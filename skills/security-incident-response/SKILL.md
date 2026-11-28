@@ -17,6 +17,10 @@ Identifique responsáveis, critérios de severidade, fontes de evidência e proc
 2. Coordene com responsáveis designados, incluindo SOC ou fornecedor quando aplicável. Proponha contenção por impacto e reversibilidade. Execute mudanças sensíveis ou comunicações externas só com autorização específica.
 3. Defina critérios de recuperação e monitore recorrência. Elabore linha do tempo, hipóteses, ações corretivas, responsáveis e condições de encerramento.
 
+## Evidência de aceite
+
+Crie ficha de exercício com critério de severidade, comunicação interna, janela, hipótese, decisões e regra para retorno seguro.
+
 ## Deliverables
 
 Use o relatório compartilhado. Registro de incidente, linha do tempo, decisões de contenção e recuperação, evidências e ações pós-incidente.

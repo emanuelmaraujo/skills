@@ -56,14 +56,17 @@ def validate(record):
         return ["record: expected an object"]
 
     issues = []
-    if type(record.get("schema_version")) is not int or record["schema_version"] != 1:
-        issues.append("schema_version: expected 1")
+    version = record.get("schema_version")
+    if type(version) is not int or version not in (1, 2):
+        issues.append("schema_version: expected 1 or 2")
+    check_provenance = type(version) is int and version == 2
     require_text(record, ("source_ref",), "record", issues)
     scope = record.get("scope")
     if not isinstance(scope, list) or not scope or not all(map(has_text, scope)):
         issues.append("scope: expected at least one nonempty path or scope label")
 
     coverage = {}
+    evidence_ids = set()
     for where, row in indexed_rows(record, "coverage", issues):
         require_text(row, ("surface", "boundary", "control"), where, issues)
         status = row.get("status")
@@ -85,6 +88,21 @@ def validate(record):
         if not known_unit:
             issues.append(f"{where}.coverage_id: unknown coverage unit")
         status = row.get("status")
+        if check_provenance:
+            require_text(row, ("collector", "evidence_id"), where, issues)
+            evidence_id = row.get("evidence_id")
+            if has_text(evidence_id):
+                if evidence_id in evidence_ids:
+                    issues.append(f"{where}.evidence_id: duplicate evidence ID")
+                evidence_ids.add(evidence_id)
+            if "retest" in row:
+                retest = row["retest"]
+                if not isinstance(retest, dict):
+                    issues.append(f"{where}.retest: expected an object")
+                else:
+                    require_text(retest, ("source_ref", "evidence_id", "result"), f"{where}.retest", issues)
+                    if retest.get("result") not in ("passed", "failed", "blocked"):
+                        issues.append(f"{where}.retest.result: invalid retest result")
         if status not in FINDINGS:
             issues.append(f"{where}.status: invalid finding status")
         elif status == "rejected":
@@ -99,6 +117,15 @@ def validate(record):
                 require_text(review, ("reviewer", "evidence"), f"{where}.independent_review", issues)
                 if review.get("method") not in ("static_review", "functional_check"):
                     issues.append(f"{where}.independent_review.method: invalid method")
+                if check_provenance:
+                    require_text(review, ("source_ref", "evidence_id"), f"{where}.independent_review", issues)
+                    if review.get("source_ref") != record.get("source_ref"):
+                        issues.append(f"{where}.independent_review.source_ref: must match the audited revision")
+                    if has_text(row.get("collector")) and has_text(review.get("reviewer")):
+                        if row["collector"].strip().casefold() == review["reviewer"].strip().casefold():
+                            issues.append(f"{where}.independent_review.reviewer: must differ from the collector")
+                    if has_text(evidence_id) and review.get("evidence_id") == evidence_id:
+                        issues.append(f"{where}.independent_review.evidence_id: must differ from initial evidence")
         if row.get("severity") not in SEVERITY:
             issues.append(f"{where}.severity: invalid severity")
         if row.get("confidence") not in CONFIDENCE:

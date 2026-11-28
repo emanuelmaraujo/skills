@@ -20,6 +20,10 @@ Produce machine-readable claims that exactly reflect visible, trusted site conte
 3. Generate safe typed JSON-LD with escaped values, omitting unavailable facts instead of inventing prices, ratings, inventory or promotions.
 4. Validate syntax and rich-result criteria using available tools, then test price/availability updates, SSR HTML output and canonical consistency.
 
+## Acceptance evidence
+
+Separate syntax, eligibility, visible consistency and evidence of changes after deploy. Check a missing, removed or updated fact in both rendered metadata and UI, and mark features outside the search engine's control as unverified.
+
 ## Deliverables
 Use the shared report. JSON-LD and source mapping, validation evidence, relevant URLs, missing fields, expected update strategy and limitations.
 

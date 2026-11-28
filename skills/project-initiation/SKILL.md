@@ -17,6 +17,10 @@ Identifique tipo e fase do projeto, patrocinador, pessoas afetadas, limitações
 2. Identifique responsáveis, autoridades de decisão, marcos, riscos e dependências iniciais. Classifique estimativas pela maturidade e declare aprovações ainda pendentes.
 3. Valide com os responsáveis o que caracteriza conclusão. Passe a execução detalhada para project-delivery-planning.
 
+## Evidência de aceite
+
+Vincule resultado, entregável, evidência e autoridade em um único mapa. Registre quais aprovações permitem execução no ambiente e o critério de pausa quando uma dependência ou limite do escopo mudar.
+
 ## Deliverables
 
 Use o relatório compartilhado. Termo de abertura com objetivo, escopo, marcos, responsabilidade e critérios de aprovação.

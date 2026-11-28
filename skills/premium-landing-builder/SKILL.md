@@ -22,6 +22,10 @@ Ship compelling marketing pages with conversion clarity, accessible semantics an
 5. Apply motion only where it supports comprehension. Provide no-motion and low-power fallbacks. Avoid blocking render or CTA behind 3D/video.
 6. Check interactions, forms, analytics consent, SEO, layouts at project-supported widths, performance and screenshots.
 
+## Acceptance evidence
+
+Exercise the primary action through acknowledgement, errors and repeat submission using approved synthetic data. Confirm consent before recording optional analytics, and verify the same action on the supported mobile layout.
+
 ## Deliverables
 Use the shared report. Working landing page, rationale, asset/license inventory, viewport evidence, SEO/accessibility checks, conversion hypotheses and known gaps.
 

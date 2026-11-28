@@ -16,5 +16,7 @@ jobs:
         run: python3 -m py_compile scripts/*.py tests/*.py
       - name: Exercise offline validator fixtures
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Validate recorded evaluation case contracts
+        run: python3 scripts/check_skill_evals.py
       - name: Validate all skill packages
         run: python3 scripts/validate_skills.py

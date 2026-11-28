@@ -12,6 +12,10 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Id
 3. Validate the delivered file with the project's tool if available. Reimport into a clean session or compare in the actual destination. Check scale, animation, appearance and required resources. An unavailable editor, validator or docked target is a separate blocked verification.
 4. Record file size, representative frames and target acceptance. Keep runtime budgets, interaction, accessibility and context-loss testing with `web-3d-experience-builder` if the work includes a viewer.
 
+## Acceptance evidence
+
+Define tolerances for delivered scale, pivot, animation and appearance. Reimport the exported artifact, compare it with the master and test one invalid variant such as a missing texture or unsupported extension. Record editor inspection and actual viewer playback separately.
+
 ## Deliverables
 
 Editable source if supplied, portable asset, export settings, validator or reimport evidence and unresolved incompatibilities. [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator)

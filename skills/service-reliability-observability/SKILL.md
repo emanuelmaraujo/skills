@@ -17,6 +17,10 @@ Identifique serviços, jornadas críticas e sinais que a operação já coleta. 
 2. Use telemetria existente. Correlacione logs, métricas e traces por identificadores sem dados pessoais. Defina alertas acionáveis com sinais sustentados, responsáveis e runbook.
 3. Teste com dados sintéticos ou telemetria histórica. Evidencie o caminho do sintoma ao diagnóstico, verifique supressão de ruído e declare lacunas de visibilidade.
 
+## Evidência de aceite
+
+Explicite política de orçamento de erro, janelas distintas para consumo do orçamento e diferença entre página urgente e ticket de degradação.
+
 ## Deliverables
 
 Use o relatório compartilhado. SLIs e SLOs propostos, painel ou especificação, alertas acionáveis, runbook e verificação.

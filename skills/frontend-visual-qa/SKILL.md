@@ -16,6 +16,10 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Us
 5. For a preview or local site, confirm required services and data are ready before navigation. Inspect the rendered route and expected state before interacting, then use known semantic controls. Without automation, use an available browser with resizing or device emulation. Reuse the browser's DevTools/CDP when permitted. Use existing fixtures or native network controls only where they reproduce the intended state. Mark uncovered states BLOCKED and give repeatable steps. Keep baseline updates disabled in audit mode.
 6. For an animated state, record the deterministic checkpoint or timing relative to the trigger. When seeking or pausing is permitted, capture the same initial, intermediate and settled states on both versions. Use existing tooling and label timing variance or reduced-motion captures. If fixes are in scope, rerun under the original conditions. Support fidelity claims with side-by-side evidence.
 
+## Acceptance evidence
+
+Version each baseline by revision, route, role, fixture, state, browser, viewport, input mode and font readiness. Compare only equivalent captures. Record which differences stem from timing or font substitution and use a project-approved tolerance for any automated comparison.
+
 ## Deliverables
 
 Use the shared report. Include route, role, viewport and orientation, trigger, expected and observed rendering, severity and capture path or limitation. Identify simulated states.

@@ -17,6 +17,10 @@ Identifique plataforma de CI, eventos confiáveis, publicação de artefatos e f
 2. Aproveite SAST, SCA e detecção de segredos já adotados. Separe sinais auditáveis de bloqueios, defina tratamento de falsos positivos e mantenha exceções com prazo. Produza SBOM e proveniência quando a cadeia de entrega exigir.
 3. Verifique YAML e fluxos de PR, release e rollback em ambiente autorizado antes de promover. Registre a cobertura efetiva.
 
+## Evidência de aceite
+
+Teste fronteira entre build com código não confiável e release privilegiada. Verificar confiança do artefato e do runner, inclusive quando o pipeline usa agente.
+
 ## Deliverables
 
 Use o relatório compartilhado. Mudanças de pipeline, matriz de permissões e gates, resultados e lacunas.

@@ -20,6 +20,10 @@ Improve credible discoverability while separating real search guidance from spec
 3. Record actual AI answer/citation samples with dates and limitations; avoid assuming model output is stable across users.
 4. Identify trustworthy content gaps and independent evidence; recommend measured experiments rather than claimed AI ranking hacks.
 
+## Acceptance evidence
+
+Keep query set, locale, engine, dates and sampling plan fixed across comparisons. Report mention, verifiable citation and factual accuracy separately. Inspect the cited material before attributing a claim.
+
 ## Deliverables
 Use the shared report. Dated baseline, query set, citations, search and content findings, hypotheses, sources and retest method.
 

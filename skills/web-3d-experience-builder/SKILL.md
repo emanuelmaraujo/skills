@@ -22,6 +22,10 @@ Deliver optional and performant 3D that demonstrates real products without obstr
 5. Provide a non-WebGL or reduced-motion fallback; controls must support touch and keyboard alternatives when essential.
 6. Benchmark on representative mobile hardware and slow networks, and test error/asset loss and route cleanup.
 
+## Acceptance evidence
+
+Observe acquisition, mount, context loss and recovery, and unmount on representative hardware. Include a rejected asset and disabled WebGL. Compare user access and resource cleanup under equivalent conditions.
+
 ## Deliverables
 Use the shared report. Viewer or scene, fallback, asset provenance, GPU budget and measured results, screenshots/video if actually captured.
 

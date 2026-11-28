@@ -21,6 +21,10 @@ Expose actionable correctness and maintainability problems rather than merely ap
 4. Review engineering standards independently: readability, duplication, tests, performance, accessibility, dependencies and secret exposure.
 5. Reconcile both axes into severity-ranked findings with file/line and reproduction; test disputed findings if permitted.
 
+## Acceptance evidence
+
+Tie each finding to the actual revision, affected path, source and acceptance criterion. Record coverage excluded by the review budget. Recheck the exact corrected revision, separating inspection evidence and tests.
+
 ## Deliverables
 Use the shared report. Two-axis review, severity, source lines, verified tests, spec coverage, risk-based review coverage, sibling paths and tenant-state matrix where relevant, blockers and explicit limitations.
 

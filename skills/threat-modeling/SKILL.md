@@ -19,6 +19,10 @@ Identifique ativos, atores e fronteiras relevantes à mudança. Ajuste a técnic
 4. Para um produto pequeno, organize o modelo em até duas páginas. Na primeira, descreva objetivo, cenário, ativos, fluxos, fronteiras e premissas. Na segunda, registre riscos prioritários, controles, responsável, verificação, risco residual e decisões pendentes. Use o [modelo de aparelho em campo](references/field-device.md) quando um terminal ou outro equipamento sair do controle físico da equipe.
 5. Se um cartão, pulseira ou outro identificador físico puder ser reatribuído, modele separadamente o ciclo de vida do objeto e de seu vínculo. Use o [exemplo de identificador reutilizável](references/reusable-physical-identifier.md).
 
+## Evidência de aceite
+
+Vincule cada risco a fronteira, versão do desenho, teste de controle e regra de reanálise. Prever após perda, troca de papel ou mudança de integração.
+
 ## Deliverables
 
 Use o relatório compartilhado. Diagrama de fluxo, registro de riscos, decisões e verificações de controles.

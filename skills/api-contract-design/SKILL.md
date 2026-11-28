@@ -18,6 +18,10 @@ Identifique consumidores, protocolo e contratos de compatibilidade. Adapte os ex
 3. Quando o contrato distingue rota inexistente de rota protegida, faça o roteamento reconhecer caminho inexistente e devolver `404` antes do desafio de autenticação da rota. Teste caminho ausente com e sem credencial, rota protegida existente sem credencial e rota existente com acesso permitido. Preserve a política explícita de ocultação de recursos dentro de rotas válidas.
 4. Revise exemplos e prove via testes de contrato em casos válidos, inválidos, vazios e legados. Encaminhe a revisão de autorização para api-security-review.
 
+## Evidência de aceite
+
+Torne compatibilidade verificável por matriz cliente × versão, incluindo mudanças semânticas, payloads existentes, cursor e concorrência.
+
 ## Deliverables
 
 Use o relatório compartilhado. Contrato, exemplos, análise de compatibilidade e relatos de teste.

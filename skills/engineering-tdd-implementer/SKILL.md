@@ -16,6 +16,10 @@ Before choosing tests, apply the [shared execution and delivery guide](reference
 5. For database-first or static changes and flows involving workers or simulators, use the [evidence patterns](references/evidence-patterns.md).
 6. Implement the smallest change for green and rerun the same assertions and fixtures with snapshot updates disabled. Refactor after green. Run applicable repository regression, lint and type checks. Keep pre-existing failures separate and preserve assertion strength.
 
+## Acceptance evidence
+
+Use a representative false-green case when the change touches test strategy. Demonstrate that an independently expected value detects the defect, then rerun the same assertion with equivalent fixtures after the fix. Preserve its ability to detect the failure through refactoring.
+
 ## Deliverables
 
 Use the shared report. Include the public entry point, red and green command/results per behavior, baseline provenance when relevant, any interface setup failure and the scope of regression checks. Identify tests written after implementation as verification.

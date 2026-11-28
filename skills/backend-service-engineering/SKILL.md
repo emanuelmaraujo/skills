@@ -14,6 +14,10 @@ Aplique o [guia compartilhado de execução e entrega](references/quality-gates.
 3. Para invariantes concorrentes, use o [teste com sessões independentes](references/migration-and-concurrency.md#teste-de-concorrência). Para consultas lentas, compare planos, estimativas, índices e volume lido com dados representativos em condições equivalentes e ambiente permitido.
 4. Verifique pelos pontos de entrada normais. Num smoke local em que as requisições compartilham IP, comece com contador limpo para o escopo de teste usando o mecanismo autorizado do projeto, ou use namespace/instância descartável isolada. Confirme o estado inicial, preserve o limitador no fluxo e verifique o limiar e o bloqueio previstos quando em escopo. Se o contador não puder ser isolado com segurança, registre a limitação. Use logs e métricas sem segredos. Para SLO e saúde de produção, use `service-reliability-observability`. Use `secure-coding-baseline` para controles transversais e esta skill para a consistência e as permissões específicas da migração.
 
+## Evidência de aceite
+
+Antes de concluir fluxos assíncronos, use uma matriz falha × etapa (antes do commit, antes/depois do envio e antes da confirmação). Verifique efeito persistido, chave estável, limites de retry, reprocessamento e reconciliação. Simule retomada sem efeito duplicado em fixtures autorizadas.
+
 ## Deliverables
 
 Use o relatório compartilhado. Inclua invariantes, matriz por versão e papel, plano de migração e recuperação quando aplicável, condições de ativação de modos e evidência do teste de concorrência.

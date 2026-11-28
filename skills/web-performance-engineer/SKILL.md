@@ -21,6 +21,10 @@ Improve measured user experience while preserving content, SEO, accessibility an
 4. Avoid regressions in analytics, navigation, auth, SEO or visual fidelity. For WebGL/video, provide poster and adaptive loading.
 5. Compare before/after under identical conditions and run functional tests. Report variance and unverified improvements.
 
+## Acceptance evidence
+
+Set a budget per critical journey and declare what counts as sufficient field or lab evidence. Compare critical-path traces, cache and hydration conditions. Recheck real interactions when initial rendering improves but interaction cost may regress.
+
 ## Deliverables
 Use the shared report. Baseline, bottleneck analysis, diff, before/after metrics, trace location, acceptance against project budget and trade-offs.
 

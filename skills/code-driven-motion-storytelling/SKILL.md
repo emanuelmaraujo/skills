@@ -21,6 +21,10 @@ Turn a visual narrative into deterministic code while keeping web preview separa
 4. For multi-scene, audio-driven or exported work, follow the [production workflow](references/production-workflow.md). Specify how to reproduce the same timeline, separate render and preview, and sample transitions and dense frames before full output.
 5. Test legibility, assets, performance, accessibility and exact timing. When a real export exists, use `video-delivery-qa` to check the delivered file. Use a native project path, an approved renderer or an explicitly scoped preview when export is blocked.
 
+## Acceptance evidence
+
+Choose an anchor frame in a difficult scene. Compare rendering that frame directly and reaching it by sequential playback using the same inputs. In an approved cross-engine pilot, preserve brief, assets, timing and checks, and report intentional variation in the final render.
+
 ## Deliverables
 Use the shared report. Storyboard, frame/timeline parameters, runnable source, format actually produced, checks, license ledger and export limitations.
 

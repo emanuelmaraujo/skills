@@ -18,6 +18,10 @@ Identifique segmento, geografia, período, decisão e fontes admissíveis. Inclu
 3. Quando dimensionar mercado, declare unidade, premissas e método. Use intervalos se a cobertura for limitada e explicite risco de dupla contagem.
 4. Separe fatos, inferências e dados ausentes. Identifique quais hipóteses competitivas precisam de validação com compradores.
 
+## Evidência de aceite
+
+Adicione ficha comparável com região, moeda, período, cobrança mínima, inclusões e log de mudanças.
+
 ## Deliverables
 
 Use o relatório compartilhado. Matriz comparativa datada, registro de leitura e qualidade por fonte e implicações verificáveis.

@@ -22,6 +22,10 @@ Audit user journeys against applicable WCAG guidance. Implement and verify fixes
 5. In audit mode, record findings and proposed corrections. When fixes are requested, address high-impact issues incrementally and retest using the same routes, states and ruleset. Record device, assistive technology and limitations.
 6. Avoid treating automation scores as certification; communicate residual issues.
 
+## Acceptance evidence
+
+Choose a sample of complete journeys by role, state and input method. Record success criteria, keyboard behavior and observed assistive-technology output separately from scanner counts. Recheck the same sample and preserve unverified states.
+
 ## Deliverables
 Use the shared report. Accessibility findings by journey and severity, WCAG references, fix diffs, keyboard/AT evidence and residual risk.
 

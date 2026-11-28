@@ -17,6 +17,10 @@ Identifique público, canal, janela de lançamento, suporte disponível e condi�
 2. Planeje piloto, ampliação e revisão. Defina prontidão, métricas de adoção, capacidade de atendimento e regra de pausa ou reversão.
 3. Registre o que será observado após lançamento. Planeje coleta de feedback e responsabilidades para correções.
 
+## Evidência de aceite
+
+Separe lançamento interno, piloto e comercial. Definir evento de ativação, base por coorte, capacidade de suporte e plano de comunicação para regressão.
+
 ## Deliverables
 
 Use o relatório compartilhado. Plano de lançamento com fases, comunicação, suporte, métricas e critérios de avanço.

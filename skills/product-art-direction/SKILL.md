@@ -14,6 +14,10 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Re
 3. For thermal print, use supported paper widths and the printer/driver's printable area, resolution and character encoding. Design for monochrome at physical size. Check contrast, wrapping, alignment, margins, accents, long item names, totals and barcode/QR scanability where used. Validate with the approved rendering path and a physical proof on the target device. Without hardware, preserve a physical-scale preview and mark actual print or scan verification BLOCKED. [Printer dimensions and printable area](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/glossary.html)
 4. Check asset rights, contrast and fidelity to the approved direction. Hand token and reusable component implementation to `design-system-architect`, operational flows to `premium-dashboard-builder` and printer trust-boundary checks to `secure-coding-baseline`.
 
+## Acceptance evidence
+
+Compare visual options on the same task, content, viewport or print format. Record brand fidelity, legibility, hierarchy and a practical trade-off. Verify that newly introduced visuals remain distinct from the references and that licenses cover any reused assets.
+
 ## Deliverables
 
 Use the shared report. Include direction, adaptations and rationale, representative prototype or audit evidence, token/component handoff and print proof where applicable.

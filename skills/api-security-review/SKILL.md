@@ -17,6 +17,10 @@ Identifique protocolo, identidades, fronteiras de confiança e fonte de autoriza
 2. Confira se permissões são verificadas no servidor por recurso, campo e ação. Revise consumo de recursos, integrações externas, proteção de segredos e consistência dos registros.
 3. Reporte com arquivo, linha, condição, impacto e correção. Valide controles em testes normais com dados sintéticos e identidades de teste. Classifique como hipótese quando faltar evidência. Quando a auditoria atravessar API, agentes, CI ou outras fronteiras, use `security-audit` para unificar cobertura e confirmação dos achados.
 
+## Evidência de aceite
+
+Cruze identidade e tenant, objeto, campo, operação, caminho indireto e efeito pretendido. Verifique a recusa e a ausência de mutação indevida sob os mesmos dados sintéticos. Registre via assistida, RPC ou worker como caminho independente quando aplicável.
+
 ## Deliverables
 
 Use o relatório compartilhado. Matriz caminho × estado da empresa quando aplicável, controles efetivos, achados priorizados, correções e evidência de regressão.

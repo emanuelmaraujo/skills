@@ -20,6 +20,10 @@ Capture decision-useful, privacy-aware analytics with consistent and reconciled 
 3. Implement minimal consent-aware client/server instrumentation without recording credentials or personal payloads.
 4. Test success/failure/retry/no-consent flows; reconcile counts over matching windows and disclose missing coverage or attribution uncertainty.
 
+## Acceptance evidence
+
+Version event changes and deprecation. Reconcile against the operational event by entity and matched time window. Verify revocation and distinguish a confirmed conversion from a duplicate, retry or cancelled transaction.
+
 ## Deliverables
 Use the shared report. Event dictionary, implementation details, consent audit, sample payloads, test matrix and reporting metric definitions.
 

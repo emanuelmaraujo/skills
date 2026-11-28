@@ -24,6 +24,10 @@ Identifique escopo aprovado, equipe, datas fixas, dependências e modelo de entr
 | --- | --- | --- | --- | --- |
 | ID do plano ou “sem item” | ID da revisão, severidade e link ou “sem revisão” | Aberto, em andamento, bloqueado, adiado ou verificado | Marco, dependência ou nenhum | Ação verificável e condição de fechamento |
 
+## Evidência de aceite
+
+Converta aceite e dependências críticas em registro de estados, dono, revisão e evidência. Incluir fila de revisão e condição de rollback no marco.
+
 ## Deliverables
 
 Use o relatório compartilhado. Plano de entrega revisável, prioridade protegida, frentes paralelas ou adiadas com justificativa, responsabilidades, dependências e critérios de transição e fechamento.

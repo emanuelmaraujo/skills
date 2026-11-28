@@ -22,6 +22,10 @@ Coordinate specialized web skills without delegating away project constraints or
 5. Stop on security/license blockers or missing approval, and surface alternatives. Reconcile conflicting outputs against real code and product requirements.
 6. Consolidate each specialist's evidence into the shared report. Record decisions and release status when relevant.
 
+## Acceptance evidence
+
+Specify the minimum input and output for each handoff and keep permissions bounded by the task. Track which evidence depends on revised design decisions. Reopen affected checks after a material change and retain unaffected evidence.
+
 ## Deliverables
 Use the shared report. Execution plan, skill routing, consolidated decisions, changes, evidence, unresolved issues, review checkpoints and final status.
 

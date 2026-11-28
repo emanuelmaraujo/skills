@@ -22,6 +22,10 @@ Optimize information hierarchy, operational speed, trust and safe actions; aesth
 5. For destructive/bulk actions, add confirmations, permissions and idempotent request handling appropriate to existing APIs.
 6. Validate with realistic high-volume and long-text fixtures. Open critical routes such as Orders as a restricted test user. Check the visible permission-denied state, safe navigation and absence of protected data, then exercise an allowed role. Instrument critical actions without sensitive data.
 
+## Acceptance evidence
+
+Cross data and permission states with pagination, totals, exports and bulk outcomes. Exercise zero and absent values separately, denied export, and a fixture where only some bulk items succeed. Keep persisted and pending effects visible after a retry.
+
 ## Deliverables
 Use the shared report. Page map, components, interaction specification, state matrix, authorization assumptions, visual QA and functional test evidence.
 

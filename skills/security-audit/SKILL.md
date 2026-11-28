@@ -17,6 +17,10 @@ Aplique o [guia compartilhado](references/quality-gates.md). Confirme alvo autor
 4. **Validação e revisão.** Para cada achado, registre a fronteira, localização na revisão fixada, controle esperado, observação, consequência, confiança e correção. Uma segunda leitura deve conferir também o controle compensatório e a hipótese alternativa. Use evidência independente de revisor autorizado ou um teste benigno produzido independentemente da hipótese. Quando faltar, mantenha a confirmação pendente. Relacione duplicatas pela causa raiz e mantenha caminhos e impactos distintos como evidências.
 5. **Entrega.** Gere o registro e rode o [validador de evidência](references/evidence-contract.md). Faça o relatório a partir do registro validado, com cobertura, bloqueios, itens pendentes, prioridade, responsável e critério de reteste. O validador confirma consistência dos dados. A comprovação do controle vem das evidências.
 
+## Evidência de aceite
+
+Vincule cada achado à revisão e ao identificador de evidência. Separe coleta, segunda leitura e reteste. Registre os papéis e a avaliação do artefato em si. Use o contrato de evidência para persistir o vínculo. O validador não certifica identidade, autoria ou independência real.
+
 ## Deliverables
 
 Use o relatório compartilhado, inventário de cobertura, registro auditável e recomendações de correção. Declare revisão estática, confirmação independente e limitações em campos distintos.

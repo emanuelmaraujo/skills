@@ -19,6 +19,10 @@ Identifique começo, fim, participantes, sistemas e critérios de bom funcioname
 4. Use a mesma unidade, limites e amostras comparáveis nos fluxos atual e futuro. Separe casos habituais das exceções. Para operações em lote, informe toques por lote e a regra de rateio antes de derivar toques por caso.
 5. Modele piloto, instrução operacional e indicadores como tempo, erro ou retrabalho. Registre critérios de transição e melhoria contínua.
 
+## Evidência de aceite
+
+Separe tempo de trabalho, fila e duração total. Acrescentar coortes de exceção e transições com responsabilidade explícita.
+
 ## Deliverables
 
 Use o relatório compartilhado. Fluxo atual e futuro, matriz de responsabilidade, procedimento, convenção de toques quando usada e critérios de acompanhamento.

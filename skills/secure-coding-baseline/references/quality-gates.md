@@ -19,6 +19,10 @@
 - Record the relevant baseline conditions, such as browser origin, viewport and input mode, or tenant state and clean fixture and limiter state. After restart, fixture changes or reset, recheck prerequisites. Classify setup failures separately and repeat the check before claiming a red, regression or measurement. Mark required evidence BLOCKED when the environment remains unavailable.
 - Name each persisted verification log with the work item ID and check, such as `T-139-browser-01.log`. When no ID exists, use the branch or a stable task slug. Add a run suffix to preserve earlier evidence and keep logs free of credentials and personal data.
 
+## Handoff between skills
+
+When several skills contribute to one task, pass the decision, owner, verified revision, permitted environment, evidence pointers, unresolved items and acceptance conditions. In discovery and delivery planning, keep the baseline and measure attached to the decision. For backend, include invariants and observed persistent state. For security, preserve scope, provenance and the status of independent review. For frontend, identify route, role, fixture and capture conditions. Reopen only evidence affected by a material change and record why.
+
 ## Collect evidence relevant to the task
 
 | Area | Evidence |

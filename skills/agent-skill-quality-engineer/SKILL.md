@@ -21,6 +21,10 @@ Make skill workflows discoverable, secure, minimal and validated by realistic ag
 4. Design two in-scope activation cases, a near-miss negative, an adversarial source case and an unavailable-tool case.
 5. Evaluate activation and final task quality separately in intended runners when available. For substantive updates, compare against the previous version under the same test conditions and record incorrect activation, regressions and resource cost. Use the [matched evaluation protocol](references/matched-evaluation.md) to separate activation, execution and grading. Use ai-evaluation for larger benchmark suites.
 
+## Acceptance evidence
+
+Use versioned cases with a frozen baseline and separate discovery, activation, behavior and evidence results. Compare natural prompts and explicit invocation, including nearby intents, Portuguese/English variants and prohibited tooling. Record runner, configuration, repetitions, cost when known, and any blocked run. Apply the matched protocol and the repository's evaluation harness when available.
+
 ## Deliverables
 Use the shared report. Proposed skill, source and license ledger, evaluation cases, static checks, real results or BLOCKED, and version/rollback decision.
 

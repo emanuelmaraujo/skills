@@ -38,11 +38,10 @@ The model may use multiple specialists for genuinely multi-disciplinary tasks. R
 
 ## Backlog and remaining limits
 
-1. Merge portable-reference packaging PR #2 before merging this stacked improvement.
-2. Check the lightweight upstream radar PR #3 independently; no AI running automatically.
-3. Test triggering *only during natural real work*, record cases that failed, and fix the affected skill.
-4. If a skill needs repetitive deterministic calculation, add a minimal script and offline unit test; do not add dependencies without a measurable task requirement.
-5. A LICENSE is currently absent. Public GitHub visibility is not itself permission to redistribute. Choose MIT/Apache/proprietary explicitly **before external mirroring or publishing installer packages**.
+1. Track status with a commit, skill, check, scope and evidence. Structural validation, runner evaluation and real-project use are separate.
+2. Maintain versioned acceptance cases and compare variants with the same runner and permitted tools. Keep runtime trials explicit and separate from offline CI.
+3. Use small deterministic scripts and offline fixtures where they verify a specific requirement. Prefer the existing toolchain.
+4. Track upstream origin, commit and license by reusable asset or package. A public repository alone does not authorize redistribution.
 
 ## Evidence taxonomy
 

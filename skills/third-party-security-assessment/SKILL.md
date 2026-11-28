@@ -17,6 +17,10 @@ Identifique serviço, criticidade, dados e acessos envolvidos, dependências e r
 2. Vincule lacunas a condições de contratação, controles compensatórios ou aceite. Registre dependências do cliente e encaminhe cláusulas à revisão competente.
 3. Defina prazo de reavaliação e gatilhos como incidente, alteração relevante do serviço ou mudança na finalidade dos dados.
 
+## Evidência de aceite
+
+Adicione matriz de responsabilidade compartilhada e plano de saída com dados, revogação, incidentes e dependências.
+
 ## Deliverables
 
 Use o relatório compartilhado. Parecer por fornecedor, questões em aberto, evidência, condições e agenda de reavaliação.
