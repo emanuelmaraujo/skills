@@ -1,0 +1,6 @@
+# Matched evaluation and activation
+
+1. Freeze versions, runner/model, environment, tool permissions, fixtures and status of dependencies. Prepare positives and near misses in realistic language. Evaluate implicit activation separately from an explicit invocation. A matched output comparison uses the same briefing and conditions with the current skill and a baseline.
+2. Write observable assertions before examining outputs. Score each response against the same criteria. Where possible hide variant labels during scoring. Record what ran, wrong or missed activations, evidence quality, elapsed time and known resource/cost limits. Preserve the output or its sanitized pointer.
+3. Evaluate behavior against material criteria. For UI, wait for the real route and expected data before screenshots. Use project tools or manual checks when browser automation is prohibited. For video, require the final media only for tasks that call for it. Keep licensing and control failures separate from aggregate quality.
+4. Apply the smallest improvement that explains the evidence and rerun the same cases. Record regressions and ownership. Treat runner-specific features as optional and keep package references portable. [Anthropic Skill Creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) · [Agent Skills format](https://agentskills.io/specification)

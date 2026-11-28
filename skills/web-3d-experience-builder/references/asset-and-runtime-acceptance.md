@@ -1,0 +1,6 @@
+# Asset and runtime acceptance
+
+1. Identify the master and distribution files with rights, revision and target. For GLB/glTF, prefer an approved validator. Record dimensions, scale/unit, axes, origin/pivot, material fidelity, textures, external resources, animation names and supported extensions. Preview in the runtime; source-editor appearance is independent evidence. [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator)
+2. Capture before/after evidence if you optimize. Compare transfer size, time to first usable state, model/texture fidelity, draw calls and observable frame performance under equivalent conditions. Record device, network and cache. For desktop tooling such as Blender, preserve the editable source and test a fresh import of the actual delivered GLB.
+3. Start with a minimal viewer. Add particles, physics or post-processing one at a time only when the brief needs the behavior. Set the project's budgets and a lower-cost or static path on constrained hardware.
+4. Exercise loading, asset failure, context loss, recovery and repeated mount/unmount. Verify relevant buffers, materials and textures are disposed when their owner releases them. Shared resources need an explicit owner. Verify keyboard controls, semantics and fallback navigation. [Three.js disposal guide](https://threejs.org/manual/en/how-to-dispose-of-objects.html)

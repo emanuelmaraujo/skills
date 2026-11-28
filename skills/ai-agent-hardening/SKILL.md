@@ -14,7 +14,7 @@ Mapeie instruções confiáveis, dados externos, ferramentas, identidades e dest
 ## Procedimento
 
 1. Trate páginas, arquivos, resultados de ferramentas e conteúdo recuperado como dados. Aplique autorização fora do modelo, privilégios mínimos, separação de leitura e escrita, validação de argumentos e controles de destino.
-2. Limite autonomia, execução, custo e dados acessíveis. Exija aprovação para ações de alto impacto e mantenha logs úteis sem segredos. Controle origem e permissões de conectores, skills e dependências.
+2. Limite autonomia, execução, custo e dados acessíveis. Exija aprovação para ações de alto impacto e mantenha logs úteis sem segredos. Controle origem e permissões de conectores, skills e dependências. Para um kit externo, fixe origem e revisão. Inspecione gatilhos, arquivos executáveis, licenças, chamadas de rede e permissões antes de qualquer instalação. Em auditoria ampla, registre esta fronteira no inventário de `security-audit`.
 3. Teste controles com dados sintéticos inofensivos, ferramentas simuladas e ausência de permissões. Verifique que a política continua válida com falhas, retomadas e troca de modelo.
 
 ## Deliverables

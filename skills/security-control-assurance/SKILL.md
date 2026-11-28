@@ -15,7 +15,7 @@ Identifique requisito, período, população, controle e proprietário. Ajuste a
 
 1. Transforme requisitos em perguntas verificáveis. Defina o que observar, quem consultar e quais evidências são suficientes. Separe desenho do controle, implementação e operação ao longo do tempo.
 2. Confronte política com evidência operacional. Registre amostra, data, fonte, exceção e efeito sobre o teste. Minimize dados sensíveis nas evidências.
-3. Classifique resultado por requisito, documente lacunas e determine evidência de reteste. Encaminhe aceites de risco para a governança responsável.
+3. Classifique resultado por requisito, documente lacunas e determine evidência de reteste. Encaminhe aceites de risco para a governança responsável. Use a evidência de `security-audit` como insumo para controles de código, preservando o período da amostra e as limitações de execução e de confirmação.
 
 ## Deliverables
 

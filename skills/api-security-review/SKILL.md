@@ -15,7 +15,7 @@ Identifique protocolo, identidades, fronteiras de confiança e fonte de autoriza
 
 1. Mapeie rotas, identidades, papéis, tenants e campos expostos. Trace o controle efetivo no servidor ou banco. Inclua RPCs alcançáveis, funções `SECURITY DEFINER`, grants e políticas RLS no mapa da API, e procure funções irmãs e chamadas indiretas. Use o [checklist de caminhos e consistência](references/tenant-path-review.md) para estados de empresa e efeitos persistentes.
 2. Confira se permissões são verificadas no servidor por recurso, campo e ação. Revise consumo de recursos, integrações externas, proteção de segredos e consistência dos registros.
-3. Reporte com arquivo, linha, condição, impacto e correção. Valide controles em testes normais com dados sintéticos e identidades de teste. Classifique como hipótese quando faltar evidência.
+3. Reporte com arquivo, linha, condição, impacto e correção. Valide controles em testes normais com dados sintéticos e identidades de teste. Classifique como hipótese quando faltar evidência. Quando a auditoria atravessar API, agentes, CI ou outras fronteiras, use `security-audit` para unificar cobertura e confirmação dos achados.
 
 ## Deliverables
 

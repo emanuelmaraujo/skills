@@ -47,7 +47,7 @@
     },
     {
       "repository": "anthropics/skills",
-      "purpose": "Skill authoring, testing and frontend design",
+      "purpose": "Skill authoring, activation tests, matched evaluations, visual design and local web testing patterns",
       "classification": "reference",
       "automatic_import": false,
       "notes": "Review source content, licensing, executable files and quality before adoption"
@@ -114,6 +114,13 @@
       "classification": "candidate",
       "automatic_import": false,
       "notes": "code-driven-motion-storytelling · logo-animation. Reaproveite o método de separar composição, prévia, stills de controle, legendas e exportação final. Revise os termos do motor e a proveniência antes de copiar arquivos do pacote. Licença a considerar: Motor com termos próprios; licença dos arquivos do pacote a confirmar."
+    },
+    {
+      "repository": "cloudflare/security-audit-skill",
+      "purpose": "Phased defensive code audits, coverage and independently checked evidence",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Compare coverage, evidence and reporting. The local defensive workflow and validator are maintained separately."
     },
     {
       "repository": "trailofbits/skills",

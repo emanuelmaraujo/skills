@@ -19,7 +19,7 @@ Engineer purposeful, reversible motion that respects accessibility, CPU/GPU budg
 2. Inspect animation ownership and lifecycle. Clean up listeners, observers, timelines and contexts on unmount/navigation.
 3. Animate transform/opacity by default; avoid unnecessary forced layouts and continuously running decorative loops.
 4. Implement prefers-reduced-motion and an equivalent no-motion path; keyboard, focus and scroll anchors must work independently.
-5. Test interruptions, rapid navigation, route transitions, hidden tabs, mobile touch, resizing and degraded device performance.
+5. Use the [interaction review matrix](references/interaction-review.md) for multi-element motion, interactive state or regressions. Test interruption and contrast with the equivalent reduced-motion path.
 6. Measure rather than assert smoothness: document test device/browser, frame drops, CPU usage where available, and loading footprint.
 
 ## Deliverables

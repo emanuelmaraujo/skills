@@ -18,7 +18,7 @@ Deliver optional and performant 3D that demonstrates real products without obstr
 1. Confirm that 3D solves a user need; inspect assets and permissions, target platforms, SSR constraints and existing stack.
 2. Choose between the existing renderer, an approved self-contained viewer or a static rendering using maintenance and performance trade-offs. If WebGL or new dependencies are prohibited, use existing assets with native HTML controls and identify any interaction that remains blocked.
 3. Separate 3D canvas from accessible HTML navigation, controls, labels and product copy; implement loading poster and graceful fallback.
-4. Compress models/textures, lazy-load offscreen scenes, limit draw calls/pixel ratio and account for context loss.
+4. For offline asset preparation, use `3d-asset-preflight`. For imported 3D assets or new renderer features, follow the [asset and runtime acceptance workflow](references/asset-and-runtime-acceptance.md). Compress where justified, lazy-load offscreen content and apply the project budget for draw calls, pixel ratio and texture data.
 5. Provide a non-WebGL or reduced-motion fallback; controls must support touch and keyboard alternatives when essential.
 6. Benchmark on representative mobile hardware and slow networks, and test error/asset loss and route cleanup.
 

@@ -1,0 +1,21 @@
+---
+name: video-delivery-qa
+description: "Use when inspecting or accepting a finished video, caption file, or media export against a delivery contract. Covers playback, streams, frame sampling, captions, audio, alpha and channel compatibility. Route original story and animation authoring to code-driven-motion-storytelling."
+---
+
+# video-delivery-qa
+
+Apply the [shared execution and delivery guide](references/quality-gates.md). Work on the supplied media and project criteria. If no delivery spec is available, list the properties you observed and leave acceptance by the destination open.
+
+## Procedure
+
+1. Confirm exact file, version, target player or editor, expected dimensions, aspect ratio, duration, frame rate, codecs, and requirements for audio, captions or alpha.
+2. Inspect stream metadata with an available tool. Decode the requested streams and review playback. Use the [media acceptance checklist](references/media-acceptance.md) for reproducible probe and decode examples.
+3. Inspect labeled frames at the opening, each risky transition, densest caption or composition, final content and loop seam where applicable. Listen for sync, speech intelligibility, clipping and missing audio. Review caption timing, wording, visual placement and collisions. When transparency matters, inspect decoded alpha over light and dark backgrounds.
+4. Record timestamp, expected result and evidence for each failure. Repeat checks on the final, exact deliverable if a correction was requested. Keep preview, metadata, decode and destination-player evidence distinct.
+
+## Deliverables
+
+Use the shared report. Provide a contract-to-evidence checklist with file/version, stream properties, inspected timestamps, caption and playback evidence, and unavailable destination checks. Produce corrections only when requested.
+
+See [evaluation cases](references/evaluation-cases.md) when maintaining this skill.

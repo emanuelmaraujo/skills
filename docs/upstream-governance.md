@@ -1,6 +1,6 @@
 # External skill ecosystem — monitored sources
 
-This repository monitors **61 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
+This repository monitors **62 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
 
 ## Ground rules
 
@@ -14,7 +14,9 @@ This repository monitors **61 upstream references** using `upstreams.json` and a
 - `sickn33/antigravity-awesome-skills` is a large discovery collection, not a trusted direct install source.
 - Review weekly updates before any copying; respect upstream MIT/Apache/mixed license texts and attribution obligations, including files with licenses different from repo root.
 
-See the [motion, 3D and video adoption review](motion-3d-video-radar.md) for 14 sources, their role and suggested pilots. The [second visual tooling review](visual-tooling-radar.md) covers media, web motion, 3D, vector tooling and design skills.
+See the [motion, 3D and video adoption review](motion-3d-video-radar.md) for 14 sources, their role and suggested pilots. The [second visual tooling review](visual-tooling-radar.md) covers media, web motion, 3D, vector tooling and design skills. See the [skill maturity review](motion-skill-maturity.md) for gaps, updates, and remaining pilots.
+
+See the [security audit comparison and rollout](security-audit-roadmap.md) for the Cloudflare and Anthropic sources and the local defensive adaptation.
 
 ## Current incorporation
 

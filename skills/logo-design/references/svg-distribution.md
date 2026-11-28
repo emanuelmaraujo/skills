@@ -1,0 +1,6 @@
+# Verificação de SVG master e distribuição
+
+1. Preserve o master aprovado e mantenha licença de fontes, origem de ativos e versões. Gere a variante de distribuição em outro arquivo. Registre o destino, as dimensões e o significado acessível requerido.
+2. Se o projeto usar SVGO ou outro otimizador, aplique configuração versionada. Compare antes/depois com o mesmo viewport e fundos. Verifique viewBox, máscaras, clipping, gradientes, referências e IDs usados por CSS, animação ou acessibilidade. Confira se a redução de precisão preserva junções, contornos e espaços internos no tamanho real. [Documentação do SVGO](https://svgo.dev/docs/introduction/)
+3. Quando o projeto autorizar, use um renderizador como resvg para prévias estáticas e abra o arquivo real no navegador ou editor de destino. Verifique contraste, texto, transparência e ausência de recursos externos inesperados. Se o navegador ou editor for necessário e estiver indisponível, marque essa parte como BLOCKED. [resvg](https://github.com/linebender/resvg)
+4. Use geometria procedural ou inspeção de fonte apenas se a tarefa precisar. Valide acentos e caracteres representativos. Preserve a editabilidade no master e a independência de fontes externas na variante quando o canal exigir. [Paper.js](https://github.com/paperjs/paper.js) · [OpenType.js](https://github.com/opentypejs/opentype.js)

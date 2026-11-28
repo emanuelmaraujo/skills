@@ -20,7 +20,7 @@ Create coherent design decisions from the actual product and code rather than mi
 3. Propose a small semantic token layer with contrast-safe light/dark values and component variants; preserve existing public contracts where possible.
 4. In implementation mode, build a representative vertical slice: typography, buttons, cards, inputs, navigation and states, without mass rewriting unrelated screens.
 5. In audit mode, report observed inconsistencies and proposed token or variant changes. In implementation mode, document naming, migration guidance and tests. Check keyboard, zoom, high contrast and forced-colors as relevant.
-6. Validate across desktop/mobile and report visual regressions and backward compatibility.
+6. Validate across desktop/mobile and report visual regressions and backward compatibility. When handing off from Penpot or another design tool already in use, validate one real token, reusable component, interactive state and responsive rule in code. Record the authoritative source and any divergence.
 
 ## Deliverables
 Use the shared report. Design inventory, token schema, component conventions, DESIGN.md additions, migration plan, screenshots and open decisions.
