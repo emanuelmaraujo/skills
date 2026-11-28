@@ -16,12 +16,13 @@ Expose actionable correctness and maintainability problems rather than merely ap
 
 ## Workflow
 1. Pin base/head SHA and actual diff; locate issue/spec, coding conventions, security/permissions requirements.
-2. Review spec fidelity separately: contracts, behaviors, failures, missing edge cases and authorization.
-3. Review engineering standards independently: readability, duplication, tests, performance, accessibility, dependencies and secret exposure.
-4. Reconcile both axes into severity-ranked findings with file/line and reproduction; test disputed findings if permitted.
+2. If review time is limited, inventory files by risk before detailed reading. Start with authorization and tenant boundaries, money and other irreversible writes, database invariants and external effects. Record what received detailed review, what only has existing evidence and what remains unreviewed.
+3. Review spec fidelity separately: contracts, behaviors, failures, missing edge cases and authorization. For a changed business rule, search for sibling functions by shared helper, mutation, table and call sites, including legacy RPCs, readers/writers and worker entry points. For tenant-state changes show a path × state matrix (active, read-only, blocked), including alternate paths and any limited grace windows. Treat exposed RPCs, `SECURITY DEFINER` functions, effective grants and RLS as part of the API. Use `api-security-review` for deeper validation of these controls.
+4. Review engineering standards independently: readability, duplication, tests, performance, accessibility, dependencies and secret exposure.
+5. Reconcile both axes into severity-ranked findings with file/line and reproduction; test disputed findings if permitted.
 
 ## Deliverables
-Use the shared report. Two-axis review, severity, source lines, verified tests, spec coverage, blockers and explicit limitations.
+Use the shared report. Two-axis review, severity, source lines, verified tests, spec coverage, risk-based review coverage, sibling paths and tenant-state matrix where relevant, blockers and explicit limitations.
 
 ## Special safeguard
 Do not approve based only on PR description, fabricate test runs or merge changes.
