@@ -15,7 +15,8 @@ Identifique categorias, finalidade, fontes, destinos, períodos de retenção e 
 
 1. Defina minimização, controle de acesso, criptografia, segregação e mascaramento conforme o fluxo. Aplique políticas de retenção, descarte, cópias e exportação com as funções responsáveis.
 2. Confirme que trabalhadores assíncronos, caches e integrações respeitam revogação, atualização e exclusão quando aplicáveis. Cubra falhas parciais, restauração e caminhos alternativos.
-3. Valide com dados sintéticos e evidência de ciclo de vida. Encaminhe interpretação jurídica e exceções ao responsável competente.
+3. Em pedidos de exclusão com possível guarda fiscal, separe os dados operacionais que podem ser excluídos dos registros que já integram documentos fiscais ou outra guarda obrigatória confirmada. Exclua o que não foi transmitido ou incorporado quando não houver obrigação de conservar. Retenha apenas o necessário, com finalidade, fundamento, prazo e acesso restrito validados pelo responsável fiscal/jurídico. Retire esses dados do uso operacional e teste que sincronização e restauração não os reintroduzem. Informe ao titular o que foi excluído, o que permanece, motivo e prazo ou critério de descarte, sem repetir identificadores. No Brasil, confirme a exceção aplicável com o responsável competente. [LGPD, arts. 16 e 18](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
+4. Valide com dados sintéticos e evidência de ciclo de vida. Encaminhe interpretação jurídica e exceções ao responsável competente.
 
 ## Deliverables
 

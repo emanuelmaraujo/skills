@@ -13,10 +13,10 @@ Identifique protocolo, identidades, fronteiras de confiança e fonte de autoriza
 
 ## Procedimento
 
-1. Mapeie rotas, identidades, papéis, tenants e campos expostos. Trace no código onde a autenticação e a autorização são aplicadas em cada operação.
+1. Mapeie rotas, identidades, papéis, tenants e campos expostos. Trace o controle efetivo no servidor ou banco. Inclua RPCs alcançáveis, funções `SECURITY DEFINER`, grants e políticas RLS no mapa da API, e procure funções irmãs e chamadas indiretas. Use o [checklist de caminhos e consistência](references/tenant-path-review.md) para estados de empresa e efeitos persistentes.
 2. Confira se permissões são verificadas no servidor por recurso, campo e ação. Revise consumo de recursos, integrações externas, proteção de segredos e consistência dos registros.
 3. Reporte com arquivo, linha, condição, impacto e correção. Valide controles em testes normais com dados sintéticos e identidades de teste. Classifique como hipótese quando faltar evidência.
 
 ## Deliverables
 
-Use o relatório compartilhado. Matriz rota × controle, achados priorizados, correções e evidência de regressão.
+Use o relatório compartilhado. Matriz caminho × estado da empresa quando aplicável, controles efetivos, achados priorizados, correções e evidência de regressão.

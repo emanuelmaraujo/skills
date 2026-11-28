@@ -19,7 +19,8 @@ Review concrete web threat surfaces and reduce exploitable changes before they s
 2. Identify relevant risks: XSS, CSRF, open redirect, IDOR, cookie/session handling, leaked tokens, supply-chain, unsafe HTML and third-party embeds.
 3. Trace authorization enforcement to the backend; never accept UI hiding as a control. Validate redirects and external URLs.
 4. Review untrusted inputs, dependency scripts, external assets, secrets in logs and analytics; avoid broad risky security refactors.
-5. Propose minimal remediations and reproducible tests. Escalate live-environment verification rather than performing it unapproved.
+5. For personal data shown in the UI, use synthetic values to check visible text, DOM attributes (including `data-*` and labels), links and URL parameters, downloaded CSV and client-side state or payloads where relevant. For an operational CPF display, show only the approved mask. Keep CPF out of DOM attributes, URLs and CSV, and prefer masking at the server boundary where the browser needs only a masked value. Check ordinary and limited roles. In screenshots and logs, retain synthetic or redacted evidence only.
+6. Propose minimal remediations and reproducible tests. Escalate live-environment verification rather than performing it unapproved.
 
 ## Deliverables
 Use the shared report. Threat assumptions, affected files, findings with severity and evidence, remediation, tests and residual risk.

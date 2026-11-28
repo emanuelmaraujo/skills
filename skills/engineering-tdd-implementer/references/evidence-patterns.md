@@ -1,0 +1,17 @@
+# Test-first evidence patterns
+
+## Database-first smoke
+
+Use the repository smoke, migration runner and disposable database. Confirm the baseline revision, migration state, real entry point, caller and fixtures. Run the smoke **before applying the migration** and record the intended assertion failure, such as an existing RPC leaving the wrong balance. When the migration itself introduces a public schema contract, an assertion that specifically names the expected schema or catalog property can be the red for that property. Connection failure, a stale function, missing unrelated schema or absent fixture is a setup error. Apply the change in the authorized disposable instance and rerun the same assertion with equivalent fixtures.
+
+## Browser, worker and simulator
+
+Use a browser and instrumentation permitted by the repository. Prove browser origin/session and backend, worker and simulator readiness with synthetic fixtures and test-only destinations. Record the initial state, perform one real browser action with the intended role and correlate the resulting item across UI, queue or persisted state, worker and simulator using the same test ID. Wait for an observable terminal state with a bounded timeout, then assert both the user-visible result and the expected simulated effect and count. Check a retry when it is part of the contract. Logs or a screenshot alone do not prove the other links in the chain. Mark any unexercised link BLOCKED. Keep real printing, payments or messaging disconnected.
+
+## Static regression
+
+Use the existing lint or source-check runner for a rule such as “no application file uses the retired helper”. Declare the scanned paths, justified narrow exclusions and expected violation. Show a real violating file or a controlled violating fixture in the red and a permitted case that passes. Verify that the check traversed the intended files. This evidence proves a source invariant. Test runtime behavior separately when the change affects it.
+
+## Encoding on Windows PowerShell 5.1
+
+Legacy cmdlets and redirection have different defaults. Specify source encoding on reads and UTF-8 on writes. Use the project file editor or an explicit UTF-8 writer when the project requires no BOM, since `-Encoding UTF8` on Windows PowerShell 5.1 writes a BOM. Validate strict UTF-8 and known accented text on read-back. For a project with `supabase:check`, consider checking changed SQL, TOML and function sources for invalid UTF-8 and mojibake, with fixtures for accented text, corrupted text and the repository's BOM policy. Use narrow checks with actionable file/line output. [Microsoft PowerShell encoding reference](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1)

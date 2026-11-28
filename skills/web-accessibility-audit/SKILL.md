@@ -17,7 +17,7 @@ Audit user journeys against applicable WCAG guidance. Implement and verify fixes
 ## Procedure
 1. Identify core journeys and relevant WCAG conformance target; review semantics and accessible names before automated tests.
 2. Check keyboard-only navigation, focus visibility/order/return, dialogs, forms, validation messages, skip links and headings.
-3. Inspect contrast, touch targets, zoom/reflow, pointer-only interactions, status announcements and motion preferences.
+3. Inspect contrast, touch targets, zoom/reflow, pointer-only interactions, status announcements and motion preferences. Measure the actual pointer-activating area in CSS pixels. Verify hit behavior at its edges with a disposable fixture or safe interaction. Include an associated label only where it activates the same control. Exclude inert wrapper padding and areas intercepted by a different control. For a 20 px checkbox, verify whether a larger label actually toggles it. Record bounds, pointer mode, spacing exceptions and the applicable WCAG criterion or project threshold. [WCAG 2.2 Target Size](https://www.w3.org/TR/WCAG22/#target-size-minimum)
 4. Run the project's existing accessibility checks for each in-scope route and relevant state. If automation is prohibited or absent, use manual keyboard, semantics, contrast and reflow checks. Use a screen reader when available and mark unavailable checks. Record automated violation counts by route and ruleset when collected.
 5. In audit mode, record findings and proposed corrections. When fixes are requested, address high-impact issues incrementally and retest using the same routes, states and ruleset. Record device, assistive technology and limitations.
 6. Avoid treating automation scores as certification; communicate residual issues.

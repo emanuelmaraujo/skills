@@ -18,7 +18,7 @@ Optimize information hierarchy, operational speed, trust and safe actions; aesth
 1. Map top user jobs, roles, critical data and decision frequency; inspect current routes, APIs, auth and design components.
 2. Define information architecture, navigation labels, page hierarchy, filters, search and state persistence in URL where appropriate.
 3. Design representative real-data layouts including skeleton, empty, partial, error, permission-denied, stale and slow-network states.
-4. Ensure tabular density, keyboard focus, touch targets, responsive overflow and readable chart alternatives.
+4. In monetary lists, distinguish a missing amount from an explicit zero. Use the project's absence label or placeholder and format zero as currency. Verify rendering, totals, filters and sorting with missing, zero and nonzero fixtures, preserving the contract's meaning for each. Ensure tabular density, keyboard focus, touch targets, responsive overflow and readable chart alternatives.
 5. For destructive/bulk actions, add confirmations, permissions and idempotent request handling appropriate to existing APIs.
 6. Validate with realistic high-volume and long-text fixtures. Open critical routes such as Orders as a restricted test user. Check the visible permission-denied state, safe navigation and absence of protected data, then exercise an allowed role. Instrument critical actions without sensitive data.
 
