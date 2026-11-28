@@ -38,6 +38,21 @@ class SecurityAuditRecordTests(unittest.TestCase):
         self.unit.update(status="blocked", reason="Fixture unavailable")
         self.assertTrue(any("reviewed coverage" in e for e in audit.validate(self.record)))
 
+    def test_v2_links_review_and_retest_to_explicit_evidence(self):
+        self.record["schema_version"] = 2
+        self.finding.update(status="confirmed", collector="author", evidence_id="E-1")
+        self.finding["independent_review"] = {
+            "reviewer": "AUTHOR", "method": "static_review", "evidence": "reviewed code",
+            "source_ref": "different revision", "evidence_id": "E-1",
+        }
+        errors = audit.validate(self.record)
+        self.assertTrue(any("must differ from the collector" in error for error in errors))
+        self.assertTrue(any("must match the audited revision" in error for error in errors))
+        self.assertTrue(any("must differ from initial evidence" in error for error in errors))
+        self.finding["independent_review"].update(reviewer="reviewer", source_ref="fixture", evidence_id="E-2")
+        self.finding["retest"] = {"source_ref": "fix", "evidence_id": "E-3", "result": "passed"}
+        self.assertEqual(audit.validate(self.record), [])
+
     def test_bad_links_and_duplicate_ids_are_rejected(self):
         self.finding["coverage_id"] = ["invalid"]
         self.record["coverage"].append(dict(self.unit))

@@ -21,6 +21,10 @@ Identifique porte, ativos, responsabilidades e riscos. Ajuste a profundidade ao 
 
 Use identity-access-governance para aprofundar identidade e privilégios, backup-recovery-assurance para exercícios de restauração e security-incident-response para incidentes.
 
+## Evidência de aceite
+
+Separe cobertura do inventário e efetividade dos controles. Incluir denominador, exceções e escopo cego por categoria de ativo.
+
 ## Deliverables
 
 Use o relatório compartilhado. Matriz de controles, prioridades de curto prazo, responsáveis, métricas e lacunas de evidência.

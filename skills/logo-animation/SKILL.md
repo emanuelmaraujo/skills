@@ -30,6 +30,10 @@ Para assinaturas vetoriais, fundo transparente ou revisão de uma animação pro
 4. Renderize ou execute a saída no canal. Compare primeiro quadro, quadro de maior movimento e repouso com o original. Verifique recorte, bordas, legibilidade, ritmo e correspondência do último quadro com a marca. Em vídeo, leia codec, resolução, FPS e duração com a ferramenta disponível. Se houver áudio, teste o sincronismo e a versão muda. Em web, teste no mobile e com movimento reduzido. Para loop, verifique a emenda.
 5. Confira dimensões, contraste, recorte e impacto da reprodução no canal. Para entrega Lottie, abra o JSON no player de destino e confira fontes, imagens, primeiro e último quadro e o substituto estático. Use `video-delivery-qa` para checagem de um arquivo final exportado e mantenha a comparação com a marca aprovada nesta skill. Preserve assinaturas visuais e sonoras aprovadas e confirme permissão antes de usar ativos ou serviços externos.
 
+## Evidência de aceite
+
+Separe matriz canal × codec/player × alfa/movimento reduzido e evidência de cor/recorte por destino, preservando master.
+
 ## Deliverables
 
 Use o relatório compartilhado. Entregue storyboard curto, duração/cadência, fonte editável se disponível e arquivo real no formato solicitado ou componente web executável. Inclua imagem de repouso e a origem da marca e do áudio quando pertinentes. Identifique como bloqueada qualquer validação ou exportação que dependa de ativo ou ferramenta indisponível.

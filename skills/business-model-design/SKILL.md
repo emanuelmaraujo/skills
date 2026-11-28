@@ -17,6 +17,10 @@ Identifique beneficiário, comprador ou patrocinador e mecanismos de financiamen
 2. Em negócios comerciais, estime custo variável, margem de contribuição e volume de equilíbrio quando houver dados. Em projetos internos, modele custo por atendimento e benefícios medidos sem confundir capacidade liberada com economia em caixa.
 3. Compare cenários e divulgue premissas, dependências e pontos frágeis. Defina medidas que sustentam ou enfraquecem o modelo.
 
+## Evidência de aceite
+
+Mapeie aquisição, ativação, retenção e receita quando aplicáveis. Use coortes apenas com dados de base. Para cada canal, declare hipóteses de capacidade e consumo de recursos e conecte variações ao equilíbrio e à contribuição incremental.
+
 ## Deliverables
 
 Use o relatório compartilhado. Mapa do modelo, premissas, cenários e hipóteses priorizadas para validação.

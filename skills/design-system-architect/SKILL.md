@@ -22,6 +22,10 @@ Create coherent design decisions from the actual product and code rather than mi
 5. In audit mode, report observed inconsistencies and proposed token or variant changes. In implementation mode, document naming, migration guidance and tests. Check keyboard, zoom, high contrast and forced-colors as relevant.
 6. Validate across desktop/mobile and report visual regressions and backward compatibility. When handing off from Penpot or another design tool already in use, validate one real token, reusable component, interactive state and responsive rule in code. Record the authoritative source and any divergence.
 
+## Acceptance evidence
+
+Ship a mapping from previous tokens to semantic tokens, components and migration versions. Exercise the same component fixture in its supported themes, focus and disabled states. Retain supported aliases until existing callers have migrated.
+
 ## Deliverables
 Use the shared report. Design inventory, token schema, component conventions, DESIGN.md additions, migration plan, screenshots and open decisions.
 

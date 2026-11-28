@@ -17,6 +17,10 @@ Mapeie instruções confiáveis, dados externos, ferramentas, identidades e dest
 2. Limite autonomia, execução, custo e dados acessíveis. Exija aprovação para ações de alto impacto e mantenha logs úteis sem segredos. Controle origem e permissões de conectores, skills e dependências. Para um kit externo, fixe origem e revisão. Inspecione gatilhos, arquivos executáveis, licenças, chamadas de rede e permissões antes de qualquer instalação. Em auditoria ampla, registre esta fronteira no inventário de `security-audit`.
 3. Teste controles com dados sintéticos inofensivos, ferramentas simuladas e ausência de permissões. Verifique que a política continua válida com falhas, retomadas e troca de modelo.
 
+## Evidência de aceite
+
+Por ferramenta e ambiente, registre identidade, tenant, escopo, destino, tipo de efeito, forma de aprovação, expiração e revogação. Revalide a operação se destino, argumentos materiais ou efeito mudarem. Verifique uma sessão expirada, um evento retomado e uma instrução externa com ferramentas simuladas.
+
 ## Deliverables
 
 Use o relatório compartilhado. Matriz fonte × ferramenta × permissão, achados defensivos, correções e prova de autorização ou bloqueio.

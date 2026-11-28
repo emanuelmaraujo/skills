@@ -18,6 +18,10 @@ Identifique categorias, finalidade, fontes, destinos, períodos de retenção e 
 3. Em pedidos de exclusão com possível guarda fiscal, separe os dados operacionais que podem ser excluídos dos registros que já integram documentos fiscais ou outra guarda obrigatória confirmada. Exclua o que não foi transmitido ou incorporado quando não houver obrigação de conservar. Retenha apenas o necessário, com finalidade, fundamento, prazo e acesso restrito validados pelo responsável fiscal/jurídico. Retire esses dados do uso operacional e teste que sincronização e restauração não os reintroduzem. Informe ao titular o que foi excluído, o que permanece, motivo e prazo ou critério de descarte, sem repetir identificadores. No Brasil, confirme a exceção aplicável com o responsável competente. [LGPD, arts. 16 e 18](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
 4. Valide com dados sintéticos e evidência de ciclo de vida. Encaminhe interpretação jurídica e exceções ao responsável competente.
 
+## Evidência de aceite
+
+Adicione inventário de superfícies derivadas, versão de evento, expiração, confirmação por destino e verificação do que resiste à restauração.
+
 ## Deliverables
 
 Use o relatório compartilhado. Mapa de dados, controles e testes de acesso, retenção e descarte, com exceções e dependências.

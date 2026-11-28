@@ -14,6 +14,10 @@ Aplique o [guia compartilhado de execução e entrega](references/quality-gates.
 3. Use a versão do [OWASP ASVS](https://asvs.owasp.org/) adotada pelo projeto ou identifique a edição oficial consultada. Para cada requisito pertinente, registre ID versionado (como `v5.0.0-1.2.5` se houver chamadas ao sistema), aplicabilidade, fluxo ou arquivo, evidência, resultado e lacuna. Use o texto oficial para delimitar a cobertura. Registre o controle do protocolo de impressão como requisito do projeto quando a cobertura ASVS for insuficiente.
 4. Verifique casos permitidos, negados e de erro pela interface normal. Aplique controles transversais aqui e use a skill responsável para mecanismos específicos, como permissões de migração no backend.
 
+## Evidência de aceite
+
+Organize perfis por contexto, ligar requisito a controles da rota normal e separar não aplicável de evidência faltante. Restringir a skill ao baseline da mudança.
+
 ## Deliverables
 
 Use o relatório compartilhado. Inclua evidência por controle, requisitos ASVS aplicados, correções autorizadas e lacunas de verificação.

@@ -17,6 +17,10 @@ Identifique tipo e versão do ativo, função, ambiente, dependências e caminho
 2. Para cada ajuste, defina efeito esperado, compatibilidade, verificações e reversão. Teste em ambiente representativo ou grupo piloto autorizado antes de ampliar.
 3. Confira configuração e saúde funcional após a mudança. Registre desvios, riscos residuais e responsáveis. Alterações em produção exigem autorização específica.
 
+## Evidência de aceite
+
+Gere baseline verificável de política e estado efetivo, com exceção temporária e detecção de mudança após atualização.
+
 ## Deliverables
 
 Use o relatório compartilhado. Baseline versionada com configuração esperada, prioridades, plano de piloto e evidência de verificação.

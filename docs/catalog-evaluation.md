@@ -1,5 +1,7 @@
 # Catalog of skill cases and source references
 
+See the [acceptance cases for the 60-skill audit](catalog-acceptance.md) for one domain-specific check per package.
+
 Repository maintenance material. These scenarios are proposals for later evaluation. Consult the [evaluation protocol](evaluation.md) for the execution and scoring record.
 
 ## Cross-skill regression cases

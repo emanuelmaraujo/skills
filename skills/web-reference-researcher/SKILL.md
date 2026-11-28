@@ -21,6 +21,10 @@ Research references and convert them into implementable design observations with
 4. Assign each reference one role: **structure**, **visual direction**, **interaction** (maximum three primary inspirations). Note distinctiveness and copyright risk.
 5. Rank candidates by product fit, mobile UX, feasibility, accessibility, cost and maintainability. Document unknown licenses rather than assuming reuse rights. Separate observed layout or interaction from downloaded assets. In a comparative design task, score candidate directions on the same content, viewport and acceptance criteria, and state which observations could not be verified.
 
+## Acceptance evidence
+
+Record each reference as opened, search snippet only or blocked. Describe what was directly observed by viewport and state. Keep hypotheses about an unavailable state separate from confirmed design behavior.
+
 ## Deliverables
 Use the shared report. Reference matrix with URL/date, observed pattern, selected role, evidence, risks, design brief and explicitly rejected options.
 

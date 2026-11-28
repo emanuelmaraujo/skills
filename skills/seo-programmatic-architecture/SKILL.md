@@ -17,8 +17,12 @@ Ship useful unique pages with sound data provenance and index strategy, not mass
 ## Workflow
 1. Validate dataset rights, unique entity IDs, freshness, search intent and value that differs meaningfully by page.
 2. Design URL taxonomy, index/noindex, canonical deduplication, sitemaps and internal links.
-3. Implement small accessible pilot using a rendering approach that meets indexing needs with real data, clear provenance and stable pagination.
+3. In planning or audit mode, propose a small pilot. When implementation is authorized, build a small accessible pilot using a rendering approach that meets indexing needs with real data, clear provenance and stable pagination.
 4. Define safeguards against thin pages, missing fields, changing source data, stale URLs and faceted index explosion; measure pilot outcomes before scaling.
+
+## Acceptance evidence
+
+Before scaling an approved pilot, exercise empty, duplicate and retired entity fixtures. Define the quality threshold and supported redirect or removal behavior in the URL lifecycle. Use these as acceptance criteria without generating pages in audit mode.
 
 ## Deliverables
 Use the shared report. Data/URL contracts, template sketch, indexing rules, pilot evidence, freshness plan, data-quality thresholds and rollback.

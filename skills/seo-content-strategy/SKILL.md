@@ -20,6 +20,10 @@ Plan original, user-helpful editorial coverage backed by evidence and product ex
 3. Rank opportunities by utility, differentiation, feasibility, trustworthy sources and potential user action.
 4. Produce briefs with original thesis, questions, source requirements, visual needs, internal links, author review and planned updates.
 
+## Acceptance evidence
+
+For each brief, identify the distinguishing evidence, competing pages, accountable reviewer and review date. Where briefs serve the same intent, document consolidation or the concrete distinction that justifies separate pages.
+
 ## Deliverables
 Use the shared report. Topic map, prioritized briefs, source register, content checklist, editorial validation and measurement plan.
 

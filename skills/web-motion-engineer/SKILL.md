@@ -22,6 +22,10 @@ Engineer purposeful, reversible motion that respects accessibility, CPU/GPU budg
 5. Use the [interaction review matrix](references/interaction-review.md) for multi-element motion, interactive state or regressions. Test interruption and contrast with the equivalent reduced-motion path.
 6. Measure rather than assert smoothness: document test device/browser, frame drops, CPU usage where available, and loading footprint.
 
+## Acceptance evidence
+
+Verify the last user intent after rapid reversals and unmount. Compare state, focus and frame behavior with the reduced-motion path. Use same-device traces to distinguish layout/paint work from visible timing differences.
+
 ## Deliverables
 Use the shared report. Motion map (element, trigger, duration/easing), source changes, reduced-motion behavior, cleanup review and evidence.
 

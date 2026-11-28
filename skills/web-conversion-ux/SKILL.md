@@ -22,6 +22,10 @@ Use ethical behavioral design and observable user tasks rather than visual trend
 5. Prioritize experiments; plan analytics events without PII or unintended tracking; require consent/privacy controls where needed.
 6. Report audit findings and proposed experiments. Assess measured outcomes with available data and attribution caveats.
 
+## Acceptance evidence
+
+For each inferred friction point, report the observed volume, segment, window and instrumentation coverage. Separate measurement gaps from user-facing failures and hypotheses before prioritizing an experiment.
+
 ## Deliverables
 Use the shared report. Funnel map, friction findings, hypotheses, prioritized experiments, event schema and validated/unknown outcomes.
 

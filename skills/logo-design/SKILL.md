@@ -30,6 +30,10 @@ Identifique público, aplicações, escala, contraste e ativos da marca. Use as 
 | Marca de produto físico | Assinaturas de linha e monograma em área pequena, placa física e versão monocromática. Use especificações do fornecedor para impressão ou gravação. |
 | Alimentação e varejo | Leitura no cardápio, avatar circular, selo e assinatura sobre fundos da marca. Faça prova no tamanho físico quando houver impressão. |
 
+## Evidência de aceite
+
+Defina grade de decisão de variantes e validação de glifos, direitos e independente de fonte apenas no formato que exige.
+
 ## Deliverables
 
 Use o relatório compartilhado. Prévia visual e rationale em português, SVG master e variantes contratadas. Exporte PNG transparente, favicon ou PDF apenas conforme o uso. Registre origem dos ativos, resultados observados, lacunas e limitações de renderização. Para animar uma marca aprovada, encaminhe à skill `logo-animation` e informe quais grupos do SVG podem mover de forma independente.

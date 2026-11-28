@@ -20,6 +20,10 @@ Diagnose verifiable blockers to search discoverability, without guaranteeing sea
 3. Distinguish observed defects from hypotheses and third-party claims. Rank fixes by expected business impact and reproduction evidence.
 4. In audit mode, give the prioritized correction and verification plan. If implementation is requested, apply the smallest authorized correction and recrawl or retest. Search engines control indexing.
 
+## Acceptance evidence
+
+For each sampled URL, record discovery, crawl access, technical eligibility and observed index state separately. Compare initial and rendered markup and use first-party index evidence when available.
+
 ## Deliverables
 Use the shared report. URL audit table, reproduction, indexability/technical findings, priority, tests, uncertainty and verification plan.
 

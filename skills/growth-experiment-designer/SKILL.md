@@ -20,6 +20,10 @@ Measure causal impact with predeclared hypotheses and fair comparisons.
 3. Plan sticky variant assignment, exposure events and exclusions; validate both variants and data consistency.
 4. Evaluate with real closed-window data, checking sample-ratio mismatch, uncertainty and harms. Offer alternatives if traffic is insufficient.
 
+## Acceptance evidence
+
+Specify the minimum detectable effect, statistical power or decision model and planned handling of early stopping. Compare assigned and exposed samples separately. If exposure or allocation fails an agreed check, pause the decision and identify the data that must be recollected.
+
 ## Deliverables
 Use the shared report. Experiment design, sample assumptions, event specifications, guardrails, quality checks, analysis and go/no-go evidence.
 

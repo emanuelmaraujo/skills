@@ -12,6 +12,10 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Id
 3. Compare the exact outputs to the masters at normal and small sizes, against light and dark backgrounds and in the intended renderer. Include a controlled case with a removed reference or missing geometry to show the check detects deterioration.
 4. Check static render, embedding, accessible name as applicable, unexpected external assets and compatibility. Record what the local renderer and the target browser or editor separately demonstrated.
 
+## Acceptance evidence
+
+Record asset names, referenced IDs, external resources, semantic requirements and render tolerances in a versioned manifest. Verify geometry and accessibility metadata separately from visual output. Include a variant with a broken reference to prove detection.
+
 ## Deliverables
 
 Source and distribution by asset, asset provenance and license, transformation configuration, before/after evidence and limitations. For original brand design, refer to `logo-design`.
