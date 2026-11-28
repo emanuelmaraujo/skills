@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy": "observe-and-open-issues-only",
-  "curated_at": "2026-11-09",
+  "curated_at": "2026-11-28",
   "sources": [
     {
       "repository": "coreyhaines31/marketingskills",
@@ -110,10 +110,10 @@
     },
     {
       "repository": "remotion-dev/skills",
-      "purpose": "Programmatic video patterns",
+      "purpose": "Pacote oficial de skills de composição, preview, render, legendas e licenças",
       "classification": "candidate",
       "automatic_import": false,
-      "notes": "Review source content, licensing, executable files and quality before adoption"
+      "notes": "code-driven-motion-storytelling · logo-animation. Reaproveite o método de separar composição, prévia, stills de controle, legendas e exportação final. Revise os termos do motor e a proveniência antes de copiar arquivos do pacote. Licença a considerar: Motor com termos próprios; licença dos arquivos do pacote a confirmar."
     },
     {
       "repository": "trailofbits/skills",
@@ -128,6 +128,97 @@
       "classification": "discovery",
       "automatic_import": false,
       "notes": "Review source content, licensing, executable files and quality before adoption"
+    },
+    {
+      "repository": "mrdoob/three.js",
+      "purpose": "Biblioteca 3D para navegador",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder. Viewer de GLB com câmera, iluminação, controles HTML e imagem de fallback. Compare desempenho, perda de contexto e descarte de geometrias/texturas. Licença a considerar: MIT."
+    },
+    {
+      "repository": "blender/blender",
+      "purpose": "Aplicativo 3D e espelho oficial",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder · logo-animation. Prepare e valide um GLB no Blender e confira material, escala, eixos, texturas e peso no viewer. Aplique também a renders de vinhetas. Licença a considerar: GNU GPL."
+    },
+    {
+      "repository": "mattdesl/gifenc",
+      "purpose": "Codificador de GIF em JavaScript",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-animation. Crie a versão GIF a partir de quadros aprovados. Verifique paleta, banda de cor, transparência binária, duração e emenda. Preserve o master. Licença a considerar: MIT."
+    },
+    {
+      "repository": "lume/lume",
+      "purpose": "Componentes declarativos 3D para web",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder. Avalie uma cena pequena se o projeto já usar Web Components. Compare fallback, integração com SSR, carga e comportamento em mobile. Licença a considerar: MIT."
+    },
+    {
+      "repository": "CreateJS/TweenJS",
+      "purpose": "Interpolação e timelines CreateJS",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "web-motion-engineer. Use como referência de manutenção em projetos CreateJS. Revise easing, cancelamento e descarte. Compare com CSS ou Web Animations em projetos novos. Licença a considerar: MIT."
+    },
+    {
+      "repository": "airbnb/lottie-web",
+      "purpose": "Player web de animações Lottie/Bodymovin",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-animation · web-motion-engineer. Reproduza uma assinatura vetorial aprovada. Confira suporte do export, assets externos, quadro estático, movimento reduzido e descarte do player. Licença a considerar: MIT."
+    },
+    {
+      "repository": "jonobr1/two.js",
+      "purpose": "API de desenho 2D com renderizadores SVG, Canvas e WebGL",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Prototipe diagramas vetoriais dirigidos pelo tempo. Escolha o renderizador pelo volume e pelo destino. Verifique nitidez, custo e fallback. Licença a considerar: MIT."
+    },
+    {
+      "repository": "jeremyckahn/shifty",
+      "purpose": "Interpolação independente de renderizador",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "web-motion-engineer · code-driven-motion-storytelling. Separe interpolação, relógio e desenho. Prove estados em instantes conhecidos e cancelamento de animações, mesmo usando outra biblioteca. Licença a considerar: MIT."
+    },
+    {
+      "repository": "ManimCommunity/manim",
+      "purpose": "Animação matemática e explicadores em Python",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Use cenas, equações e transformações explícitas para vídeos didáticos. Confira legibilidade e dependências do projeto, incluindo LaTeX se usado. Licença a considerar: MIT."
+    },
+    {
+      "repository": "juliangarnier/anime",
+      "purpose": "Motor de animação JavaScript com timelines e SVG",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-motion-engineer · logo-animation. Use para sequências DOM/SVG quando já fizer parte da stack. Valide versão, interrupção, movimento reduzido e cleanup. Licença a considerar: MIT."
+    },
+    {
+      "repository": "franciscop/ola",
+      "purpose": "Interpolação suave de valores numéricos variáveis",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "premium-dashboard-builder · web-motion-engineer. Experimente suavizar valores de telemetria sem alterar o dado canônico. Valide mudanças abruptas e leitura imediata em movimento reduzido. Licença a considerar: MIT."
+    },
+    {
+      "repository": "motiondivision/motion",
+      "purpose": "Biblioteca de animação para React e JavaScript",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-motion-engineer · premium-dashboard-builder. Pilote transições de layout e entrada/saída em componentes React. Teste foco, navegação rápida, movimento reduzido e custo de carregamento. Licença a considerar: MIT no repositório; conteúdo premium separado."
+    },
+    {
+      "repository": "motion-canvas/motion-canvas",
+      "purpose": "Biblioteca TypeScript e editor de animação vetorial",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Compare cenas compostas por geradores, prévia e sincronização com voz. Renderize uma amostra curta antes de escolher o exportador do projeto. Licença a considerar: MIT."
     }
   ]
 }
