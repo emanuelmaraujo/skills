@@ -1,6 +1,6 @@
 # External skill ecosystem — monitored sources
 
-This repository monitors **18 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
+This repository monitors **31 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
 
 ## Ground rules
 
@@ -13,6 +13,8 @@ This repository monitors **18 upstream references** using `upstreams.json` and a
 - `every-app/open-seo` includes a running application and MCP/service dependencies; do not confuse integration with a self-contained skill.
 - `sickn33/antigravity-awesome-skills` is a large discovery collection, not a trusted direct install source.
 - Review weekly updates before any copying; respect upstream MIT/Apache/mixed license texts and attribution obligations, including files with licenses different from repo root.
+
+See the [motion, 3D and video adoption review](motion-3d-video-radar.md) for 14 sources, their role and suggested pilots.
 
 ## Current incorporation
 
