@@ -219,6 +219,216 @@
       "classification": "integration",
       "automatic_import": false,
       "notes": "code-driven-motion-storytelling. Compare cenas compostas por geradores, prévia e sincronização com voz. Renderize uma amostra curta antes de escolher o exportador do projeto. Licença a considerar: MIT."
+    },
+    {
+      "repository": "FFmpeg/FFmpeg",
+      "purpose": "Pós-produção e inspeção de mídia",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling · logo-animation. Separe composição de transcodificação. Valide streams, FPS, áudio e duração com ffprobe. Confira a licença do build e dos codecs."
+    },
+    {
+      "repository": "m-bain/whisperX",
+      "purpose": "Transcrição, alinhamento de palavras e diarização",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Use para gerar rascunho de legendas. Revise português, nomes próprios, tempo e troca de falantes. Valide modelo, GPU e acesso ao áudio."
+    },
+    {
+      "repository": "librosa/librosa",
+      "purpose": "Análise musical em Python",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Use batidas e ataques como candidatos a cortes, com revisão auditiva e trilha autorizada."
+    },
+    {
+      "repository": "greensock/GSAP",
+      "purpose": "Timelines web, SVG e animação acionada por scroll",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-motion-engineer · logo-animation. Use quando a stack já usa GSAP. Verifique foco, desmontagem, movimento reduzido e termos da Standard License."
+    },
+    {
+      "repository": "cocopon/tweakpane",
+      "purpose": "Painel de parâmetros para protótipos",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder. Ajuste luz, câmera ou partículas durante a prototipagem e persista presets aprovados no código. Restrinja o painel de depuração ao ambiente de desenvolvimento."
+    },
+    {
+      "repository": "Alchemist0823/three.quarks",
+      "purpose": "Partículas e efeitos para Three.js",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder. Pilote um único efeito que ajude a explicar o produto. Limite emissão, overdraw e carga em mobile."
+    },
+    {
+      "repository": "pmndrs/react-postprocessing",
+      "purpose": "Pós-processamento em React Three Fiber",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder. Meça antes/depois e desabilite passes dispensáveis no perfil limitado."
+    },
+    {
+      "repository": "pmndrs/react-three-rapier",
+      "purpose": "Física Rapier em React Three Fiber",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "web-3d-experience-builder. Use só se colisão ou gravidade fizerem parte da interação. Teste reset, desempenho e alternativa acessível."
+    },
+    {
+      "repository": "gongnyang/reelforge",
+      "purpose": "Pipeline de vídeo narrado com cenas editáveis",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Estude a ficha de cena, revisão por trecho e exportação repetível. Valide pressupostos de idioma, mídia e dependências."
+    },
+    {
+      "repository": "gkurt/tegaki",
+      "purpose": "Animação de escrita à mão na web",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-animation · web-motion-engineer. Pilote uma assinatura aprovada. Verifique acentos, legibilidade, licença de fonte e quadro estático."
+    },
+    {
+      "repository": "omkamal/animated-diagrams-skill",
+      "purpose": "Skill para diagramas animados",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Reaproveite sequência de estados e destaques por etapa. Entregue diagrama estático ou texto equivalente."
+    },
+    {
+      "repository": "alchaincyf/huashu-design",
+      "purpose": "Skill de direção visual e entregas HTML",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "product-art-direction. Examine a seleção de referências e direções. Use conteúdo real e preserve identidade aprovada. Revise direitos das amostras."
+    },
+    {
+      "repository": "AgentsORG/design-engineering",
+      "purpose": "Referência de revisão e avaliação de design por agentes",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "agent-skill-quality-engineer · web-design-orchestrator. Extraia uma rubrica reproduzível e compare amostras com o mesmo briefing. Revise scripts, custos e permissões antes de usar o fluxo."
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "purpose": "Composição e renderização de vídeo a partir de HTML",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Compare com Motion Canvas e Remotion sobre o mesmo roteiro. Separe composição, prévia e validação do MP4."
+    },
+    {
+      "repository": "tugrawork-creator/saas-motion-kit",
+      "purpose": "Storyboards e linguagem de movimento para vídeos SaaS",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "product-art-direction · code-driven-motion-storytelling. Use a ideia de variar tom e ritmo por objetivo. Confirme a licença antes de reutilizar templates ou transições."
+    },
+    {
+      "repository": "sarpstar/cinecode",
+      "purpose": "Fluxo de filmes programáticos",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Compare storyboard, fonte editável e uso de áudio. Confira as ferramentas e a procedência dos assets citados pelo pacote."
+    },
+    {
+      "repository": "kiselas/every-frame-is-code",
+      "purpose": "Render quadro a quadro com HTML, Canvas e WebGL",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Avalie tempo determinístico, amostras de quadros e fallback para render. Use fixture pequena e revise o ambiente de captura."
+    },
+    {
+      "repository": "Vincentwei1021/video-shotcraft",
+      "purpose": "Planejamento de tomadas para vídeos de produto",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Prototipe uma ficha de tomada com ponto de atenção, duração e continuidade. Confira direitos das prévias e editor de destino."
+    },
+    {
+      "repository": "sub-level/marketing-videos",
+      "purpose": "Pipeline de lançamento com Remotion",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling · product-art-direction. Estude a estrutura gancho, demonstração e fechamento. Use provas reais de produto e mídia autorizada."
+    },
+    {
+      "repository": "mylxsw/cinematic-video-skill",
+      "purpose": "Vídeo narrativo e revisão de layout",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Compare verificação factual, fluxo de prévia e checagem de safe area. Separe fontes factuais dos scripts de render."
+    },
+    {
+      "repository": "vibegameengine/video-motion-craft",
+      "purpose": "Composição e edição com Remotion e FFmpeg",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "code-driven-motion-storytelling. Examine o fluxo de edição e montagem. Confira licenças e atribuições de cada material incorporado antes de reaproveitar."
+    },
+    {
+      "repository": "Leonxlnx/taste-skill",
+      "purpose": "Direção visual com referências e QA em navegador",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "product-art-direction · frontend-visual-qa. Use brief visual e comparação antes/depois. Reaproveite critérios de revisão sem impor scripts, fontes ou estética à stack."
+    },
+    {
+      "repository": "emilkowalski/skills",
+      "purpose": "Revisão de interações, animação e acabamento de UI",
+      "classification": "candidate",
+      "automatic_import": false,
+      "notes": "web-motion-engineer. Transforme critérios de interrupção, foco, timing e desempenho em testes sobre o componente real."
+    },
+    {
+      "repository": "penpot/penpot",
+      "purpose": "Plataforma de design e prototipagem",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "design-system-architect · web-design-orchestrator. Compare handoff de tokens, componentes e especificação de interação quando o projeto usar Penpot."
+    },
+    {
+      "repository": "svgdotjs/svg.js",
+      "purpose": "Manipulação e animação de SVG",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-animation · code-driven-motion-storytelling. Anime grupos e trajetórias de um SVG aprovado. Preserve viewBox, estados estáticos e compatibilidade com a stack."
+    },
+    {
+      "repository": "opentypejs/opentype.js",
+      "purpose": "Leitura de fontes OpenType em JavaScript",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-design · logo-animation. Inspecione glifos e métricas e compare contornos. Verifique acentos, kerning e permissão de uso ou incorporação da fonte."
+    },
+    {
+      "repository": "fogleman/primitive",
+      "purpose": "Aproximação de imagens por formas geométricas",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "product-art-direction. Experimente releituras de uma imagem licenciada. Compare legibilidade e reconhecimento em tamanho real."
+    },
+    {
+      "repository": "svg/svgo",
+      "purpose": "Otimização de SVG",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-design · logo-animation. Use configuração versionada. Prove que IDs, máscaras, referências, viewBox e semântica usados continuam válidos."
+    },
+    {
+      "repository": "linebender/resvg",
+      "purpose": "Renderização de SVG",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-design · frontend-visual-qa. Gere previews raster reproduzíveis. Compare com o navegador real quando a entrega depender de fontes, CSS ou interação."
+    },
+    {
+      "repository": "paperjs/paper.js",
+      "purpose": "Geometria vetorial e desenho 2D em Canvas",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "logo-design · code-driven-motion-storytelling. Use operações de paths e geometria procedural para gerar SVG editável. Compare contornos, precisão e tamanho final."
     }
   ]
 }
