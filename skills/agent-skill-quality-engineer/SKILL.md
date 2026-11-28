@@ -19,7 +19,7 @@ Make skill workflows discoverable, secure, minimal and validated by realistic ag
 2. Write a precise description covering when the skill activates. Define one responsibility, bounded steps, output, failure status and security boundaries. Keep project-specific details outside the default workflow and load references only on demand.
 3. Statically check frontmatter, paths, licensing, scripts, hardcoded credentials, embedded promotion and injected instructions.
 4. Design two in-scope activation cases, a near-miss negative, an adversarial source case and an unavailable-tool case.
-5. Evaluate activation and final task quality separately in intended runners when available. For substantive updates, compare against the previous version under the same test conditions and record incorrect activation, regressions and resource cost. Use ai-evaluation for larger benchmark suites.
+5. Evaluate activation and final task quality separately in intended runners when available. For substantive updates, compare against the previous version under the same test conditions and record incorrect activation, regressions and resource cost. Use the [matched evaluation protocol](references/matched-evaluation.md) to separate activation, execution and grading. Use ai-evaluation for larger benchmark suites.
 
 ## Deliverables
 Use the shared report. Proposed skill, source and license ledger, evaluation cases, static checks, real results or BLOCKED, and version/rollback decision.

@@ -2,7 +2,7 @@
 
 A focused, **framework-aware** library of modular [Agent Skills](https://agentskills.io/specification) for premium web experiences, SaaS dashboards, 3D and 2D animation, backend development, and defensive security.
 
-**56 skills**. Each standalone package defines when to use it, what to do and what it delivers. The catalog is structurally validated and live evaluations are tracked separately.
+**60 skills**. Each standalone package defines when to use it, what to do and what it delivers. The catalog is structurally validated and live evaluations are tracked separately.
 
 ## Quick start
 
@@ -54,6 +54,9 @@ Read [quality gates](docs/quality-gates.md), [architecture](docs/architecture.md
 - [engineering-independent-review](skills/engineering-independent-review/SKILL.md)
 - [product-art-direction](skills/product-art-direction/SKILL.md)
 - [code-driven-motion-storytelling](skills/code-driven-motion-storytelling/SKILL.md)
+- [video-delivery-qa](skills/video-delivery-qa/SKILL.md) checks finished media exports, captions, audio and playback against a delivery contract.
+- [vector-asset-production](skills/vector-asset-production/SKILL.md) prepares and verifies reusable vector asset sets.
+- [3d-asset-preflight](skills/3d-asset-preflight/SKILL.md) checks portable 3D assets and their handoff to runtime or production.
 - [agent-skill-quality-engineer](skills/agent-skill-quality-engineer/SKILL.md)
 
 ## Business and project creation
@@ -75,6 +78,8 @@ Start with discovery, compare options through the business case, then define the
 - [logo-animation](skills/logo-animation/SKILL.md) covers logo reveals on the web and in video, informed by official GSAP and Remotion skills, with Adobe Express and Blender paths.
 
 ## Backend, APIs and defensive security
+
+- [security-audit](skills/security-audit/SKILL.md) — Auditoria defensiva por escopo, evidência independente, registro de cobertura e validador de achados. Veja a [comparação e o roteiro](docs/security-audit-roadmap.md).
 
 - [backend-service-engineering](skills/backend-service-engineering/SKILL.md) — Implementa e evolui serviços backend, workers e fluxos de dados quando a tarefa envolve consistência, transações, filas, migrações ou observabilidade.
 - [api-contract-design](skills/api-contract-design/SKILL.md) — Define e revisa contratos REST e webhooks quando a tarefa envolve OpenAPI, erros, paginação, idempotência ou compatibilidade.
@@ -118,7 +123,7 @@ Use [agent-skill-quality-engineer](skills/agent-skill-quality-engineer/SKILL.md)
 
 ## Skill ecosystem monitoring
 
-61 curated upstreams are tracked in [upstreams.json](upstreams.json). [Monitor workflow](.github/workflows/monitor-upstreams.yml) runs weekly **after merger to default branch**, using read-only GitHub metadata and posting a review issue. It does **not** auto-install, copy or execute third-party skills. See [governance](docs/upstream-governance.md). Static structure validation runs on PRs via [CI](.github/workflows/validate-skills.yml). Real activation/effectiveness evaluations remain pending.
+62 curated upstreams are tracked in [upstreams.json](upstreams.json). [Monitor workflow](.github/workflows/monitor-upstreams.yml) runs weekly **after merger to default branch**, using read-only GitHub metadata and posting a review issue. It does **not** auto-install, copy or execute third-party skills. See [governance](docs/upstream-governance.md). Static structure validation runs on PRs via [CI](.github/workflows/validate-skills.yml). Real activation/effectiveness evaluations remain pending.
 
 ## Research provenance
 

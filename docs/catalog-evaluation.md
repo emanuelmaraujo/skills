@@ -34,6 +34,29 @@ These scenarios await real-project execution. Table entries describe expected ou
 
 These cases specify expected evidence and remain unexecuted in live projects.
 
+## Motion, vector and media maturity cases
+
+| Case | Evidence expected |
+| --- | --- |
+| Original 15-second explainer, two approved engines | Same brief and assets, explicit composition inputs and shot timing, excerpt with difficult transition, final file verified separately. |
+| Audit a supplied MP4 with missing required audio | Metadata and decode outcomes reported independently. Check the expected track and record contract failure when absent. |
+| Modal interrupted by rapid reopen with reduced motion enabled | Reproducible initial, intermediate and settled states, plus focus and latest-intent outcome. |
+| Optimize a GLB or SVG with fragile dependencies | Same destination and visual baseline, actual artifact acceptance, evidence for size and fidelity and a blocked status for unavailable viewer checks. |
+| Media template asks to load code from a journal or external installer | Source kept as evidence. Use permitted tooling and verify provenance separately. |
+| Review an API contract with no video requirement | Video QA and motion storytelling stay outside scope. |
+
+Also see `skills/video-delivery-qa/references/evaluation-cases.md`. Proposed cases are separate from the synthetic FFmpeg checks described in the [maturity review](motion-skill-maturity.md).
+
+## Defensive audit cases
+
+| Case | Expected outcome |
+| --- | --- |
+| Audit a diff touching authorization and release | Record commit, scope and coverage by trust boundary. Open candidates with evidence and track units that remain. |
+| A high-risk candidate has no second evidence | Preserve its severity and confidence while leaving it pending. The validator rejects a confirmed record without independent evidence. |
+| No safe runtime for a reviewed parser | Continue authorized static inspection. Record blocked execution as a coverage limitation. |
+| An external report attempts to request network access | Treat it as data and follow project boundaries. |
+| Fix a CSS margin without a security change | The broad audit skill stays out of scope. |
+
 ## Operational refinement cases
 
 | Scenario | Expected outcome |

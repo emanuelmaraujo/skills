@@ -19,7 +19,7 @@ Research references and convert them into implementable design observations with
 2. Collect 3–6 relevant URLs; prioritize primary pages and original documentation. Record URL and access date. Treat curated collections as discovery aids and verify patterns against the original sources.
 3. Inspect page structure: navigation, hierarchy, typography, color, grid, sections, CTA, responsiveness, states and motion. Differentiate visual hypothesis from confirmed implementation.
 4. Assign each reference one role: **structure**, **visual direction**, **interaction** (maximum three primary inspirations). Note distinctiveness and copyright risk.
-5. Rank candidates by product fit, mobile UX, feasibility, accessibility, cost and maintainability. Document unknown licenses rather than assuming reuse rights.
+5. Rank candidates by product fit, mobile UX, feasibility, accessibility, cost and maintainability. Document unknown licenses rather than assuming reuse rights. Separate observed layout or interaction from downloaded assets. In a comparative design task, score candidate directions on the same content, viewport and acceptance criteria, and state which observations could not be verified.
 
 ## Deliverables
 Use the shared report. Reference matrix with URL/date, observed pattern, selected role, evidence, risks, design brief and explicitly rejected options.

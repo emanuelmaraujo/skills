@@ -38,6 +38,10 @@ Follow the [shared execution and delivery guide](quality-gates.md) for precedenc
 | System-wide secure coding and output boundaries | `secure-coding-baseline` |
 | Migration consistency, concurrency and migration-specific authorization | `backend-service-engineering` |
 | Red/green validity and public behavior tests | `engineering-tdd-implementer` |
+| Acceptance evidence for a finished video, captions or media export | `video-delivery-qa` |
+| Coverage and confirmation of a defensive audit across boundaries | `security-audit` |
+| Vector asset set normalization and distribution | `vector-asset-production` |
+| Offline 3D asset verification and handoff | `3d-asset-preflight` |
 
 Builders apply the project baseline. Specialists supply deeper evidence when required by risk, acceptance criteria or the task. Reuse evidence when conditions match.
 
