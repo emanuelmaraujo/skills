@@ -22,6 +22,8 @@ Identifique categorias, finalidade, fontes, destinos, períodos de retenção e 
 
 Adicione inventário de superfícies derivadas, versão de evento, expiração, confirmação por destino e verificação do que resiste à restauração.
 
+Quando a exclusão local preceder a revogação em um provedor, verifique se a fila continua capaz de concluir após perder o vínculo local. Retenha apenas a referência opaca necessária, com acesso e prazo definidos. Teste que uma atualização já reservada não cancela a revogação mais recente e que os dados residuais saem da fila quando a revogação é confirmada.
+
 ## Deliverables
 
 Use o relatório compartilhado. Mapa de dados, controles e testes de acesso, retenção e descarte, com exceções e dependências.
