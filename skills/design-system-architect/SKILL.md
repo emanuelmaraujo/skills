@@ -16,7 +16,7 @@ Create coherent design decisions from the actual product and code rather than mi
 
 ## Procedure
 1. Inspect current CSS variables, theme providers, CSS or framework configuration, component tree, screenshots, brand assets and existing DESIGN.md.
-2. Inventory inconsistencies: type scale, spacing, radii, elevations, colors, focus, semantic state colors, density and breakpoints.
+2. Inventory inconsistencies: type scale, spacing, radii, elevations, colors, focus, semantic state colors, density and breakpoints. Express type and spacing tokens in rem, not fixed px, so a fluid root size can scale the interface proportionally from 1366 px to Full HD and beyond; flag px font sizes and page width caps near 1200 px as defects.
 3. Propose a small semantic token layer with contrast-safe light/dark values and component variants; preserve existing public contracts where possible.
 4. In implementation mode, build a representative vertical slice: typography, buttons, cards, inputs, navigation and states, without mass rewriting unrelated screens.
 5. In audit mode, report observed inconsistencies and proposed token or variant changes. In implementation mode, document naming, migration guidance and tests. Check keyboard, zoom, high contrast and forced-colors as relevant.
