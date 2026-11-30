@@ -22,3 +22,7 @@
 2. Sincronize a disputa com barreira, latch ou bloqueio controlado. Confirme que o primeiro participante chegou ao ponto crítico, coordene a tentativa do segundo e libere o primeiro. Use timeout limitado e limpeza garantida. Evite sleeps arbitrários e confirme sobreposição.
 3. Verifique o resultado de cada participante e o estado persistido. Para idempotência, confirme um único efeito visível mesmo após repetição. Para conflito, confirme erro ou retry previsto e ausência de escrita parcial. Varie a ordem quando ela mudar o resultado. Por exemplo, dispare o mesmo job com a mesma chave em dois workers isolados e confirme apenas um efeito depois que ambos terminarem.
 4. Use o runner ou cliente já disponível. Se não houver banco ou sessões independentes, marque a verificação como BLOCKED. Evidência unitária pode cobrir a regra local.
+
+## Configuração opcional na stack de teste
+
+Para opções com valor padrão, valide a entrada normal com a variável ausente, vazia no arquivo de exemplo e preenchida com um valor de teste válido. Confira também como a stack descartável combina o exemplo com as substituições da suíte. Registre presença, tipo e resultado da validação em diagnóstico, sem emitir valores. Diferencie configuração inválida dos erros de autenticação ou do provedor.
