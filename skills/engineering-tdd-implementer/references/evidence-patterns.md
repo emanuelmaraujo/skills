@@ -2,7 +2,11 @@
 
 ## Database-first smoke
 
+Antes de escrever uma correção descrita em um relatório de revisão, compare a revisão de referência com as migrations posteriores e os testes da base atual. Se a correção já estiver presente, execute um controle pelo caminho público com o critério original, inclusive os dados e comportamentos que devem ser preservados. Registre o controle verde na base e associe a migration existente. Reserve a evidência vermelho → verde para os comportamentos que ainda apresentam a falha.
+
 Use the repository smoke, migration runner and disposable database. Confirm the baseline revision, migration state, real entry point, caller and fixtures. Run the smoke **before applying the migration** and record the intended assertion failure, such as an existing RPC leaving the wrong balance. When the migration itself introduces a public schema contract, an assertion that specifically names the expected schema or catalog property can be the red for that property. Connection failure, a stale function, missing unrelated schema or absent fixture is a setup error. Apply the change in the authorized disposable instance and rerun the same assertion with equivalent fixtures.
+
+For a multi-RPC smoke, name each check and map it to its RPC dependencies before running the suite. Probe the required schemas and signatures at startup using the project’s read-only catalog or discovery helper. Where API exposure or caller access also needs verification, use the intended role and a safe read-only probe or an isolated synthetic fixture. Report a distinct `FAIL` with the missing RPC or unavailable signature for every affected check. Continue running independent checks and exit nonzero if any check fails. Treat an unrelated missing RPC or permission as a prerequisite failure, distinct from a business-rule red. A named assertion that an expected new RPC exists can serve as the schema-contract red.
 
 ## Browser, worker and simulator
 
