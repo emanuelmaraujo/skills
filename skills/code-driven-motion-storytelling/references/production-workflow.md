@@ -3,7 +3,8 @@
 ## Plan once
 
 - Confirm target, channel, ratio, dimensions, frame rate, duration and delivery formats. Check the project's renderer, fonts, media and permissions before choosing tools.
-- Create a shot list with time or frame range, factual claim and source when applicable, visual subject, attention point, transition and audio cue. Define what the viewer should understand before each cut. For diagrams, define states and a static equivalent.
+- Build a treatment around the action the viewer should feel or understand. A fast detail against a stable title can make an operation vivid; a held wide shot can communicate weight or uncertainty. Try the central movement as a short preview. A cut matching direction can pull the eye across shots, while a deliberate break in direction can mark a change of idea. Time sound to the action or use silence to make the arrival felt.
+- For production, capture the consequential decisions in shot timing, claims, focal points and audio cues. For diagrams, record states and a static equivalent.
 - Give each composition a stable ID. Record props, source assets and versions, font fallback, seed and frame/time origin. Convert time to frames using the declared frame rate and verify the last valid frame. Drive exported scenes from time or frame and seed. Expose a deterministic seek or render path if the engine supports it. Keep interactive state out of the export path unless captured as reproducible inputs.
 
 ## Reusable tracks
@@ -19,8 +20,21 @@
 | Parameterized, editable React video | Remotion. Confirm project licensing, renderer and dependencies. [Agent Skills](https://www.remotion.dev/docs/agents/skills) |
 | HTML/CSS composition with exported video | HyperFrames. Validate the actual render path, local asset resolution and any browser requirement. [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | Vector explainer or mathematical visualization | Motion Canvas or Manim, based on the stack and what must remain editable. [Motion Canvas](https://github.com/motion-canvas/motion-canvas) · [Manim](https://github.com/ManimCommunity/manim) |
+| Assembly, animation of raster frames, re-encode and metadata | FFmpeg with a reviewed local build. Use the approved source for product shots, lock frame rate and export preset, and confirm codecs with ffprobe. |
 | Browser interactive deliverable | SVG, Canvas, or the existing renderer. Review keyboard access, reduced motion and static equivalent. |
 
 - Render the shortest excerpt that exercises the hardest scene, a transition, dense text and intended audio. Capture a labeled contact sheet or representative stills. Check bounds and overlap when a permitted tool can measure them, then inspect the frames visually using product content. Check the same shots in other ratios before promising variants.
 - Keep speech, music and effects separate when useful. If transcription or beat analysis is used, treat timestamps as draft evidence. Review language, names, timing, reading load, non-speech cues and speech/music balance by listening. Keep assets and raw transcripts inside the permitted workflow.
 - Record the exact composition ID, props, output settings and commands. Render the requested artifact, then hand the contract and file to `video-delivery-qa`. If export is blocked, identify the runnable preview or frames and which checks remain blocked.
+
+## Promotional and vertical formats
+
+- Put the hook and product or message in the opening shot. Prove the promise with a product view, action or supplied evidence. Time prices and terms to be readable in their final position and preserve the complete offer through channel variants.
+- Compose each output against its crop and overlay. Check a silent playthrough, sound-on when required, a vertical grid cover and the CTA hold. Reframe from the shot list if a crop conceals a product feature or caption.
+- In Remotion, keep the frame clock explicit and validate props, fonts and asset readiness. In HyperFrames, verify the local composition contract and seek behavior, then render and sample seam frames. In a frame-to-FFmpeg path, fix fps, duration and color/pixel format and decode the actual delivered streams. Use optional engines only after checking version, license, dependencies and external calls.
+
+For vertical campaign motion, engine-specific controls and timeline acceptance, read the [vertical video engine guide](vertical-video-engines.md).
+
+## Motion from product geometry
+
+In the Sulco study, a record leaves its sleeve, becomes a close-up and recedes behind the offer. Rotation and grooves express the medium and preserve continuity across cuts. A stable final price leaves room for the object's quieter movement. Procedural SVG, outlined display type and PyMuPDF generated frames; FFmpeg encoded the delivery. The mechanism is useful for geometric artwork with predictable frame states. Review small type in the final raster, and use continuous playback to judge rhythm and sound. [Sulco frames](https://github.com/emanuelmaraujo/skills/blob/main/docs/examples/creative-limits/retail/quadros.png)

@@ -11,3 +11,7 @@ Record trigger, intent, logical state, visual state, easing, duration, owner, in
 | Scroll or drag choreography | Confirm native scroll, keyboard alternative, interruptibility and targets under the applicable pointer modes. |
 
 Use CSS/WAAPI for bounded native interactions if supported. Use the project's approved engine for layout, orchestration or gestures when it simplifies the implementation and meets the budget. In audit mode, capture a trace and compare against the same task conditions before proposing engine changes. [Motion reduced-motion API](https://motion.dev/docs/react-use-reduced-motion) · [Animation performance reference](https://github.com/emilkowalski/skills/tree/main/skills/animation-performance)
+
+## Product behavior as motion vocabulary
+
+The Sulco film uses the motion of a disc leaving its sleeve. In an interactive product viewer, the same geometry may explain orientation or confirm a drag; map the movement to the viewer's input and current state. Verify interruption and reduced-motion behavior on the actual interactive surface. The campaign film demonstrates the motif, not those interaction properties. [Sulco frames](https://github.com/emanuelmaraujo/skills/blob/main/docs/examples/creative-limits/retail/quadros.png)
