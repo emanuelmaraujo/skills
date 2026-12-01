@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Côdea — Fogo baixo</title>
+<style>
+  :root { color-scheme: light; --paper: #ffe5ba; --ember: #f7b879; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #220906; }
+  .poster {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 1080px;
+    height: 1350px;
+    color: var(--paper);
+    font: 30px "Bahnschrift", Arial, sans-serif;
+  }
+  .poster > img { width: 100%; height: 100%; object-fit: cover; }
+  .poster::after {
+    content: "";
+    position: absolute;
+    inset: 76% 0 0;
+    z-index: 0;
+    background: linear-gradient(0deg, #210b08cc, transparent);
+    pointer-events: none;
+  }
+  .poster > :not(img) { z-index: 1; }
+  .brand {
+    position: absolute;
+    margin: 0;
+    left: 84px;
+    top: 73px;
+    font: bold 24px Georgia, serif;
+    letter-spacing: .39em;
+  }
+  h1 {
+    position: absolute;
+    top: 100px;
+    left: 34px;
+    width: 688px;
+    margin: 0;
+    line-height: 0;
+  }
+  h1 img { width: 100%; height: auto; }
+  .dish {
+    position: absolute;
+    top: 526px;
+    left: 88px;
+    margin: 0;
+    font: italic 32px/1.22 "Palatino Linotype", Georgia, serif;
+  }
+  .dish span { display: block; color: var(--ember); }
+  footer {
+    position: absolute;
+    left: 84px;
+    right: 84px;
+    bottom: 63px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 23px;
+  }
+  footer::before { content: ""; position: absolute; top: 0; left: 0; width: 115px; border-top: 1px solid #ffe5ba8c; }
+  .price { font: 59px/1 "Palatino Linotype", Georgia, serif; letter-spacing: -.06em; }
+  .action { font: italic 34px/1 "Palatino Linotype", Georgia, serif; letter-spacing: .01em; }
+</style>
+<main class="poster">
+  <img src="photo.jpg" alt="Abóbora assada com tahine e sálvia em prato de cerâmica sob luz oblíqua">
+  <p class="brand">CÔDEA</p>
+  <h1><img src="lettering.png" alt="Fogo baixo."></h1>
+  <p class="dish">Abóbora na brasa<span>Tahine e sálvia</span></p>
+  <footer><span class="price">R$ 48</span><span class="action">Reserve sua mesa</span></footer>
+</main>
+</html>

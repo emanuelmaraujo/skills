@@ -2,7 +2,7 @@
 
 A focused, **framework-aware** library of modular [Agent Skills](https://agentskills.io/specification) for premium web experiences, SaaS dashboards, 3D and 2D animation, backend development, and defensive security.
 
-**60 skills**. Each standalone package defines when to use it, what to do and what it delivers. The catalog is structurally validated and live evaluations are tracked separately.
+**65 skills**. Each standalone package defines when to use it, what to do and what it delivers. The catalog is structurally validated and live evaluations are tracked separately.
 
 ## Quick start
 
@@ -76,6 +76,26 @@ Start with discovery, compare options through the business case, then define the
 
 - [logo-design](skills/logo-design/SKILL.md) covers briefs, concepts, SVG masters and application tests. Adapted from [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) under MIT.
 - [logo-animation](skills/logo-animation/SKILL.md) covers logo reveals on the web and in video, informed by official GSAP and Remotion skills, with Adobe Express and Blender paths.
+
+## Design gráfico, campanhas e produção visual
+
+| Skill | Entrega |
+| --- | --- |
+| [graphic-design-production](skills/graphic-design-production/SKILL.md) | Peças editoriais e comerciais, infográficos, mockups e arquivos para impressão ou canais digitais. |
+| [social-campaign-planning](skills/social-campaign-planning/SKILL.md) | Posicionamento, voz, campanha, calendário e avaliação de hipóteses. |
+| [social-content-production](skills/social-content-production/SKILL.md) | Carrosséis, feed, Stories, roteiros, anúncios e adaptação de peças por canal. |
+| [commercial-image-production](skills/commercial-image-production/SKILL.md) | Direção fotográfica, geração, edição e composição com preservação de produto. |
+| [visual-delivery-qa](skills/visual-delivery-qa/SKILL.md) | Revisão de artes exportadas, legibilidade, dados comerciais e prova. |
+
+Use [code-driven-motion-storytelling](skills/code-driven-motion-storytelling/SKILL.md) para produção audiovisual e [video-delivery-qa](skills/video-delivery-qa/SKILL.md) para aceitar o arquivo final. Veja a [pesquisa e o registro de validação](docs/visual-production-expansion.md) e os [exemplos reproduzíveis](docs/examples/visual-production/README.md).
+
+O [laboratório de campanhas sociais](docs/examples/social-campaign-lab/README.md) mostra uma campanha completa de varejo, testes em seis segmentos e uma comparação de carrosséis renderizados.
+
+A [revisão de direção criativa](docs/creative-direction-review.md) registra o diagnóstico e o [experimento visual de quatro condições](docs/examples/creative-direction-study/README.md).
+
+O [laboratório de mecanismos criativos](docs/examples/creative-limits/README.md) compara lettering nativo e composição híbrida e apresenta uma peça vetorial de serviços e um Reel procedural de varejo.
+
+O [repertório de produção criativa](docs/creative-production-repertoire.md) reúne as técnicas demonstradas e indica onde aplicá-las em arte, frontend, identidade e motion.
 
 ## Backend, APIs and defensive security
 

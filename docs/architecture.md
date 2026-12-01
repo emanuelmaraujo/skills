@@ -40,6 +40,11 @@ Follow the [shared execution and delivery guide](quality-gates.md) for precedenc
 | Red/green validity and public behavior tests | `engineering-tdd-implementer` |
 | Acceptance evidence for a finished video, captions or media export | `video-delivery-qa` |
 | Coverage and confirmation of a defensive audit across boundaries | `security-audit` |
+| Editorial and commercial static composition | `graphic-design-production` |
+| Social campaign objectives, voice and calendar | `social-campaign-planning` |
+| Social copy and production by format | `social-content-production` |
+| Commercial image acquisition, editing and compositing | `commercial-image-production` |
+| Acceptance evidence for exported static creatives | `visual-delivery-qa` |
 | Vector asset set normalization and distribution | `vector-asset-production` |
 | Offline 3D asset verification and handoff | `3d-asset-preflight` |
 
