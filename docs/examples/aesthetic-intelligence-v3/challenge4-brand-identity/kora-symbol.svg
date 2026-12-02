@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="kora-sym-title">
+  <title id="kora-sym-title">KORA — Símbolo Master (Arco de Forno + K em Espaço Negativo)</title>
+  <!-- Continuous-curvature squircle outer kiln frame (anti bone-effect cubic Beziers, +2% optical overshoot on top arch) -->
+  <path id="kiln-body" fill="#161412" fill-rule="evenodd"
+        d="M 128 20 C 194 20 232 58 232 124 L 232 214 C 232 226 224 234 212 234 L 44 234 C 32 234 24 226 24 214 L 24 124 C 24 58 62 20 128 20 Z
+           M 82 70 L 106 70 L 106 122 L 156 70 L 186 70 L 130 128 L 190 198 L 158 198 L 112 144 L 106 150 L 106 198 L 82 198 Z"/>
+  <!-- Terracotta glaze key wedge (30-degree acoustic/ceramic chamfer) -->
+  <path id="glaze-wedge" fill="#C85A32"
+        d="M 156 198 L 190 198 L 210 234 L 176 234 Z"/>
+</svg>

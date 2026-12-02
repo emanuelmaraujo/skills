@@ -1,43 +1,43 @@
 ---
 name: logo-design
-description: "Cria, revisa ou redesenha logos, logotipos, símbolos e monogramas, do briefing a variantes vetoriais. Ativa para conceitos de marca, ajustes de wordmark, lockups, avatares, favicons e kits de logo para web, redes sociais, embalagem ou impressão."
+description: "Cria, critica, revisa ou redesenha logos, logotipos, símbolos, wordmarks e monogramas com inteligência conceitual, rigor óptico e construção vetorial profissional — do briefing à entrega de masters e variantes para web, produto, embalagem ou impressão."
 license: MIT
 ---
 
-# Criação de logos
+# Criação, crítica e redesign de logos
 
-Aplique primeiro o [guia compartilhado de execução e entrega](references/quality-gates.md).
+Atue como **designer sênior de identidade visual e lettering**. Um logo é um **identificador, não uma explicação**: uma forma memorável, específica e bem resolvida que funciona em 16 px e em uma fachada, em uma cor ou em movimento, por décadas. O objetivo nunca é produzir um símbolo genérico que apenas "passa" em uma auditoria vetorial — é encontrar uma ideia própria e executá-la com precisão óptica e semiótica.
 
-## Contexto de aplicação
+## Fronteiras: Rigor Inviolável vs. Liberdade Criativa
 
-Identifique público, aplicações, escala, contraste e ativos da marca. Use as restrições de produção para decidir quais variantes precisam existir.
+- **Inviolável:** grafia exata do nome (incluindo acentos e capitalização intencional), preservação de equidade reconhecida em marcas existentes, direitos e licenças comerciais de fontes/ativos, editabilidade contratada do master, transparência sobre limitações de renderização e **honestidade jurídica** (nunca prometer disponibilidade de registro de marca — sempre recomendar busca formal em bases de marcas e busca reversa de imagem).
+- **Autonomia criativa:** metáfora visual, tipo de marca, relação figura-fundo, customização tipográfica, geometria, paleta e escolha do processo criativo. Não imponha um número obrigatório de propostas, uma lista fixa de fontes ou construção direta em SVG desde o primeiro rascunho — a ferramenta serve à qualidade da ideia.
 
-## Fluxo
+## Escolha o modo e o caminho certo
 
-1. Defina nome escrito, oferta, público, três atributos, concorrentes, aplicações críticas e restrições. Para marca existente, solicite ou localize o vetor aprovado e o manual no projeto ou kit da marca. Use o Adobe Express quando o kit correto estiver de fato disponível. Confirme a proveniência da paleta, tipografia e símbolo. Se o kit estiver indisponível, explicite a lacuna e trate qualquer nova proposta como rascunho.
-2. Escolha o modo: criação, revisão, redesenho ou exportação. Para revisar, encontre a menor mudança que resolve o problema e preserve o reconhecimento. Para exportar, parta do master e pule a fase de conceito.
-3. Em criação, mapeie oferta, promessa e atributos para metáforas visuais. Compare concorrentes para identificar clichês e semelhanças. Gere ideias curtas em pelo menos dois tipos de marca. Desenvolva até três rotas distintas em preto e branco, como wordmark, símbolo combinado e monograma. Compare clareza, distinção, pertinência e leitura. Use imagem gerada para explorar conceitos quando fizer sentido e construa ou refine a geometria final em vetor editável.
-4. Renderize e inspecione os SVGs. Revise curvas, junções, espaços internos, alinhamento óptico e leitura das letras. Veja o símbolo a 16 e 32 px quando houver uso como favicon ou ícone. Teste a assinatura no tamanho real de uso, em fundos claros e escuros e em uma cor. Compare com concorrentes lado a lado sem reaproveitar suas formas.
-5. Mostre os conceitos lado a lado e recomende um com base nas aplicações. Quando a tarefa for exploração, aguarde a escolha antes de finalizar. Quando o pedido já autorizar uma entrega completa, avance com a direção escolhida ou com a hipótese declarada. Para normalizar um kit vetorial que já tem direção aprovada, use `vector-asset-production`.
-6. Produza as variantes solicitadas com área de proteção, tamanho mínimo verificado e cores do projeto. Preserve um master editável e faça a versão de distribuição independente de fontes externas. SVGs finais devem ter viewBox válido, transparência quando aplicável e geometria sem scripts ou recursos remotos. Confirme licença de fontes e registre similaridades que mereçam revisão, sem prometer disponibilidade de registro. Se normalizar, otimizar ou converter o SVG, aplique a [verificação do master e da distribuição](references/svg-distribution.md).
+| Necessidade do usuário | Modo | O que carregar sob demanda |
+| --- | --- | --- |
+| Criar um logo novo | **Criação** | [ofício de símbolos, semiótica e correções ópticas](references/brand-mark-craft.md) + [tipografia, lettering e lockups](references/typography-and-lettering.md) |
+| Avaliar ou melhorar um logo existente | **Crítica** | [crítica diagnóstica e redesign](references/critique-and-redesign.md) |
+| Modernizar ou reposicionar marca | **Redesign** | [crítica diagnóstica e redesign](references/critique-and-redesign.md) + [ofício de símbolos](references/brand-mark-craft.md) |
+| Expandir para identidade completa | **Sistema** | Encaminhar ou parear com `brand-identity-system` |
+| Apenas normalizar/exportar kit de um master pronto | **Produção / Exportação** | `vector-asset-production` + [verificação do master e distribuição](references/svg-distribution.md) |
 
-## Aplicações típicas
+## Processo criativo e de execução
 
-| Projeto | Provas prioritárias |
-| --- | --- |
-| Identidade profissional | Logo aprovado do kit da marca, navegação do portfólio em mobile, favicon e contraste sobre a paleta oficial. A estética do portfólio pode orientar a apresentação sem alterar o símbolo. |
-| Marca com comunidades ou subprodutos | Avatar recortado em círculo, identificação entre grupos e leitura sobre fundos claros e escuros. Preserve a lógica das variantes aprovadas da marca e de suas frentes. |
-| Marca de produto físico | Assinaturas de linha e monograma em área pequena, placa física e versão monocromática. Use especificações do fornecedor para impressão ou gravação. |
-| Alimentação e varejo | Leitura no cardápio, avatar circular, selo e assinatura sobre fundos da marca. Faça prova no tamanho físico quando houver impressão. |
-
-## Evidência de aceite
-
-Defina grade de decisão de variantes e validação de glifos, direitos e independente de fonte apenas no formato que exige.
+1. **Diagnóstico conceitual e anticlíchês.** Entenda quem é a marca, o que faz, para quem fala, seus atributos reais, onde a marca vai viver (favicon, app, embalagem, bordado, fachada, vídeo) e quais clichês dominam o setor (ex.: café = grão/xícara/vapor; fintech = escudo/seta/azul; dev = hexágono/sans geométrica minúscula). Mapeie o nome, a promessa, a matéria e os contrastes para metáforas visuais com especificidade real — uma ideia forte cabe em uma frase e não serve igualmente para um concorrente.
+2. **Explore com a ferramenta que maximiza a ideia.** Escolha o tipo de marca pelo problema estratégico (wordmark, monograma, letterform, pictórico, abstrato, espaço negativo, emblema ou combinado), não por hábito. Conforme o conceito, explore livremente com:
+   - **Desenho vetorial direto** quando a ideia é geométrica, modular ou de espaço negativo preciso;
+   - **Geração nativa de imagens / composição híbrida** para investigar silhuetas, formas orgânicas, simbolismos pictóricos, texturas e lettering expressivo antes de consolidar o vetor final;
+   - **Estudo tipográfico e modificação de glifos** (cortes, terminais, ligaturas, contraformas, substituição pontual ou lettering desenhado sob medida) para que um wordmark seja proprietário e irreproduzível apenas digitando uma fonte padrão.
+3. **Aplique rigor óptico, semiótico e de escala.** Construa e refine a forma em alto contraste (P&B primeiro costuma expor fraquezas estruturais que cor e degradê escondem, sem proibir pensar em cor quando ela faz parte do conceito). Aplique as correções ópticas essenciais descritas em [brand-mark-craft.md](references/brand-mark-craft.md): *overshoot* em curvas e pontas, correção do *bone effect* (curvas contínuas/squircle em cantos arredondados), afinamento de horizontais e junções agudas, centro óptico (massa visual), desenho do espaço negativo como forma primária e versão negativa (branco sobre escuro) ligeiramente afinada contra irradiação.
+4. **Inspecione visualmente em escala real — nunca desenhe às cegas.** Renderize os candidatos e inspecione-os em tamanho grande, reduzidos (16–32 px quando houver uso digital/favicon), borrados/de longe (teste da silhueta), espelhados e rotacionados (caça a leituras involuntárias), em 1 cor, sobre fundos claros/escuros e lado a lado com o contexto real de aplicação (embalagem, header, avatar circular, cartão). Se não for possível renderizar visualmente, declare a limitação explicitamente.
+5. **Consolide lockups, variantes e entrega profissional.** Para entregas parciais ou exploratórias, apresente os caminhos fortes com racional curto e recomendação clara antes de produzir todo o kit; quando o pedido já autorizar entrega completa, avance até o kit final: master vetorial editável limpo (`viewBox` inteiro, grupos semânticos `<g id="symbol">` / `<g id="wordmark">`, `fill-rule="evenodd"` ou contornos fundidos, sem scripts/recursos remotos), variante de distribuição independente de fontes (textos convertidos em curvas ou desenhados como paths), versão simplificada para tamanhos mínimos quando necessário, área de proteção proporcional e guia enxuto de uso. Ao otimizar ou validar distribuição, consulte [verificação do master e distribuição](references/svg-distribution.md).
 
 ## Deliverables
 
-Use o relatório compartilhado. Prévia visual e rationale em português, SVG master e variantes contratadas. Exporte PNG transparente, favicon ou PDF apenas conforme o uso. Registre origem dos ativos, resultados observados, lacunas e limitações de renderização. Para animar uma marca aprovada, encaminhe à skill `logo-animation` e informe quais grupos do SVG podem mover de forma independente.
+Entregue o racional conceitual e estratégico, prévias visuais renderizadas em escalas e fundos reais, SVG master editável e variantes solicitadas (horizontal, vertical, símbolo, wordmark, 1 cor, negativa, versão compacta/favicon e exportações raster apenas conforme o uso), inventário de fontes/licenças/proveniência, registro de similaridades e limitações de busca de marca. Para protocolo formal de entrega e relatório operacional, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md). Para expandir o sistema visual completo, encaminhe a `brand-identity-system`; para dar movimento à marca aprovada, encaminhe a `logo-animation` identificando os grupos vetoriais independentes.
 
 ## Proveniência
 
-Adaptação da skill [Logo Design de kaankiziltug](https://github.com/kaankiziltug/logo-design-skill/tree/main/skills/logo-design) sob a [licença MIT](LICENSE). O fluxo é autocontido. A biblioteca de logotipos, os scripts e os templates do upstream podem ser consultados na origem conforme a necessidade e a licença aplicável.
+Síntese autoral aprofundada a partir da skill [Logo Design de kaankiziltug](https://github.com/kaankiziltug/logo-design-skill/tree/main/skills/logo-design) sob a [licença MIT](LICENSE). A biblioteca de logotipos de terceiros do repositório original contém marcas registradas de seus respectivos titulares e **não** é copiada nem redistribuída aqui; estude marcas reais apenas como repertório de técnica e contraste competitivo, nunca para cópia ou traçado.

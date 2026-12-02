@@ -499,6 +499,41 @@
       "classification": "integration",
       "automatic_import": false,
       "notes": "MIT library (not an Agent Skill). Elevates PBR lighting and camera staging in web-3d-experience-builder."
+    },
+    {
+      "repository": "kaankiziltug/logo-design-skill",
+      "purpose": "Logo design craft, optical corrections, typography, critique, redesign and identity-system methodology",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT code/docs upstream for logo-design and brand-identity-system. NEVER copy or redistribute third-party trademark SVGs from assets/library/ — those marks belong to their respective owners and are study-only."
+    },
+    {
+      "repository": "jakubkrehel/make-interfaces-feel-better",
+      "purpose": "Optical interface craft: concentric border radii, shadow-as-border, pure-neutral image outlines, icon strokes and 10%-speed motion review",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Distilled optical/surface principles into design-system-architect, premium-dashboard-builder, premium-landing-builder and frontend-visual-qa without adopting fixed universal values."
+    },
+    {
+      "repository": "jakubkrehel/skills",
+      "purpose": "Modular design-engineering skills covering UI, motion, typography, colors, accessibility, layout and worst-case break testing",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Track for evolving UI craft and component stress-testing patterns."
+    },
+    {
+      "repository": "rive-app/rive-wasm",
+      "purpose": "Web/WASM runtime for Rive interactive State Machines, Data Binding and WebGL2/WebGPU offscreen rendering",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT web runtime (zero runtime royalties). Note: authoring/exporting .riv binaries requires a Rive account and free exports include a Rive splash screen."
+    },
+    {
+      "repository": "RitvikChunamari/rcs-frontend-skill",
+      "purpose": "Adaptive frontend direction, single-dominant style composition and Micro/Product/Flagship depth scaling",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Selective conceptual reference for depth scaling and coherent style composition."
     }
   ]
 }

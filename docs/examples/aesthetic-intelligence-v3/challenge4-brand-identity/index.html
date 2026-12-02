@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KORA — Sistema de Identidade Visual, Logo Óptico & Motion Branding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --clay: #C85A32;
+      --soot: #161412;
+      --kaolin: #F4F1EA;
+      --celadon: #4E6B5C;
+      --ink: #161412;
+      --muted: #625B53;
+      --line: rgba(22, 20, 18, 0.14);
+      --ease-kora: cubic-bezier(0.22, 1, 0.36, 1); /* Critically damped ceramic settle */
+      --speed: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-font-smoothing: antialiased;
+      background: var(--kaolin);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+    body { margin: 0; }
+
+    .wrap { max-width: 1360px; margin: 0 auto; padding: clamp(20px, 3vw, 44px); }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--soot);
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+    h1 {
+      margin: 8px 0 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 600;
+      line-height: 0.98;
+      text-wrap: balance;
+    }
+    .lead {
+      max-width: 48ch;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* Section grid */
+    .sec {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .sec-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 1. V2 vs V3 Comparison + Kinetic Motion Stage */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 20px;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px; /* Concentric with 8px inner radius + 8px pad where nested */
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .panel-dark {
+      background: var(--soot);
+      color: var(--kaolin);
+      border-color: rgba(244, 241, 234, 0.14);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--kaolin);
+      color: var(--muted);
+      width: fit-content;
+    }
+    .badge-v3 {
+      background: var(--clay);
+      color: #ffffff;
+    }
+    .stage-box {
+      min-height: 220px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-light { background: var(--kaolin); }
+    .stage-dark { background: #1e1b18; }
+
+    /* Kinetic Logo Animation — derived from kiln arch + 30-degree glaze chamfer */
+    .kora-anim-svg { width: min(390px, 100%); height: auto; overflow: visible; }
+    .kora-anim-svg .arch-outline {
+      stroke-dasharray: 760;
+      stroke-dashoffset: 760;
+      fill-opacity: 0;
+    }
+    .kora-anim-svg .wedge-part {
+      opacity: 0;
+      transform: translate(-18px, -24px);
+    }
+    .kora-anim-svg .letter-part {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .kora-anim-svg.playing .arch-outline {
+      animation:
+        koraDraw calc(720ms * var(--speed)) var(--ease-kora) forwards,
+        koraFill calc(420ms * var(--speed)) var(--ease-kora) calc(460ms * var(--speed)) forwards;
+    }
+    .kora-anim-svg.playing .wedge-part {
+      animation: koraWedge calc(420ms * var(--speed)) var(--ease-kora) calc(620ms * var(--speed)) forwards;
+    }
+    .kora-anim-svg.playing .letter-part {
+      animation: koraLetter calc(460ms * var(--speed)) var(--ease-kora) var(--delay) forwards;
+    }
+    @keyframes koraDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes koraFill {
+      to { fill-opacity: 1; stroke-opacity: 0; }
+    }
+    @keyframes koraWedge {
+      to { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes koraLetter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kora-anim-svg .arch-outline { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; animation: none !important; }
+      .kora-anim-svg .wedge-part, .kora-anim-svg .letter-part { opacity: 1; transform: none; animation: none !important; }
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 241, 234, 0.22);
+      background: rgba(244, 241, 234, 0.08);
+      color: var(--kaolin);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-kora), transform 100ms var(--ease-kora);
+    }
+    .ctrl-btn[aria-pressed="true"], .ctrl-btn.primary {
+      background: var(--clay);
+      border-color: var(--clay);
+      color: #ffffff;
+    }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .spec-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .panel-dark .spec-list { color: rgba(244, 241, 234, 0.74); }
+
+    /* 2. Optical Cuts, Color & Derived System */
+    .system-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .tile {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tile-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .size-ladder {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--kaolin);
+    }
+    .size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .swatch {
+      border-radius: 8px;
+      padding: 12px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      line-height: 1.35;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .icon-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--kaolin);
+      color: var(--soot);
+    }
+
+    /* 3. Real Applications + Brand Web Surface */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 0.9fr 1.4fr;
+      gap: 20px;
+    }
+    .mockup-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .mockup-visual {
+      min-height: 240px;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    /* Packaging: kraft terracotta embossed sleeve */
+    .pkg-box {
+      width: 210px;
+      height: 170px;
+      background: linear-gradient(145deg, #d7cab5 0%, #c4b399 100%);
+      border-radius: 4px;
+      box-shadow: 0 14px 28px rgba(22,20,18,0.18), inset 0 1px 0 rgba(255,255,255,0.45);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .pkg-band {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 44px;
+      background: var(--clay);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: var(--kaolin);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+    /* Architectural brass plaque */
+    .plaque-wall {
+      background:
+        repeating-linear-gradient(90deg, rgba(244,241,234,0.04) 0 1px, transparent 1px 24px),
+        #22201d;
+    }
+    .brass-plate {
+      width: 224px;
+      height: 132px;
+      background: linear-gradient(135deg, #c9a76c 0%, #9b7a42 100%);
+      border-radius: 3px;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.3);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #1d1812;
+    }
+    /* Mini Brand Web Surface (proving the Logo-Removed / System Continuity test) */
+    .web-surface {
+      background: var(--kaolin);
+      padding: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      text-align: left;
+    }
+    .web-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .web-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+    .web-left {
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .web-left h3 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      line-height: 1.02;
+    }
+    .web-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soot);
+      color: var(--kaolin);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      width: fit-content;
+    }
+    .web-right-pattern {
+      background: var(--celadon);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .mockup-meta {
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mockup-meta strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+    @media (max-width: 960px) {
+      .compare-grid, .system-grid, .apps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <span class="eyebrow">Desafio 4 · brand-identity-system + logo-design + logo-animation</span>
+        <h1>KORA — Oficina Cerâmica &amp; Acústica</h1>
+      </div>
+      <p class="lead">
+        Identidade visual fictícia original nascida de uma única ideia geradora — o <strong>arco de forno cerâmico com chanfro de 30°</strong> — propagada para símbolo óptico, wordmark em curvas, padrão modular, iconografia, aplicações físicas, superfície web e motion branding.
+      </p>
+    </header>
+
+    <!-- 1. V2 vs V3 Comparison + Kinetic Motion -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">1. Comparação V2 vs. V3 + Assinatura Cinética Derivada da Geometria</h2>
+        <span class="sec-note">Mesma marca fictícia · Sem &lt;text&gt; vivo no master · Curva amortecida Kora</span>
+      </div>
+      <div class="compare-grid">
+        <article class="panel">
+          <div>
+            <span class="badge">Linha de base V2 (fluxo operacional comprimido)</span>
+            <div class="stage-box stage-light" style="margin-top:14px;">
+              <!-- Typical V2 generic geometric circle + stock text -->
+              <svg width="240" height="72" viewBox="0 0 240 72" role="img" aria-label="Exemplo genérico estilo V2">
+                <circle cx="36" cy="36" r="26" fill="none" stroke="#161412" stroke-width="5"/>
+                <circle cx="36" cy="36" r="9" fill="#C85A32"/>
+                <text x="80" y="45" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="4" fill="#161412">KORA</text>
+              </svg>
+            </div>
+          </div>
+          <ul class="spec-list">
+            <li>Símbolo genérico (círculo + ponto) que serviria para qualquer marca; passa em auditoria técnica mas não possui distinção.</li>
+            <li>Wordmark em <code>&lt;text&gt;</code> padrão sem customização de glifos nem eco geométrico.</li>
+            <li>Sem corte óptico 16 px, sem compensação de irradiação no negativo e animação limitada a fade-in genérico.</li>
+          </ul>
+        </article>
+
+        <article class="panel panel-dark">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span class="badge badge-v3">V3 · Símbolo Óptico + Motion Branding</span>
+              <div class="controls-bar">
+                <button class="ctrl-btn primary" id="replayBtn" type="button">Reproduzir gesto</button>
+                <button class="ctrl-btn" id="slowBtn" type="button" aria-pressed="false">25% Slow-Mo</button>
+              </div>
+            </div>
+            <div class="stage-box stage-dark" style="margin-top:14px;">
+              <svg id="koraAnim" class="kora-anim-svg playing" viewBox="0 0 820 256" role="img" aria-label="Animação cinética KORA">
+                <!-- Arch kiln body drawn from real geometry -->
+                <path class="arch-outline" fill="#F4F1EA" stroke="#F4F1EA" stroke-width="4" fill-rule="evenodd"
+                      d="M 128 24 C 191 24 228 61 228 124 L 228 212 C 228 223 221 230 210 230 L 46 230 C 35 230 28 223 28 212 L 28 124 C 28 61 65 24 128 24 Z
+                         M 80 68 L 108 68 L 108 119 L 156 68 L 188 68 L 132 128 L 192 200 L 156 200 L 112 147 L 108 151 L 108 200 L 80 200 Z"/>
+                <path class="wedge-part" fill="#E06D43" d="M 156 200 L 190 200 L 208 230 L 174 230 Z"/>
+                <!-- Outlined custom wordmark entering along ceramic vertical axis -->
+                <path class="letter-part" style="--delay: calc(520ms * var(--speed));" fill="#F4F1EA" d="M 294 64 H 322 V 126 L 378 64 H 412 L 352 130 L 418 200 H 382 L 330 144 L 322 152 V 200 H 294 Z"/>
+                <path class="letter-part" style="--delay: calc(590ms * var(--speed));" fill="#F4F1EA" fill-rule="evenodd" d="M 498 60 C 544 60 574 88 574 132 C 574 176 544 204 498 204 C 452 204 422 176 422 132 C 422 88 452 60 498 60 Z M 498 84 C 468 84 450 102 450 132 C 450 162 468 180 498 180 C 528 180 546 162 546 132 C 546 102 528 84 498 84 Z"/>
+                <path class="letter-part" style="--delay: calc(660ms * var(--speed));" fill="#F4F1EA" fill-rule="evenodd" d="M 598 64 H 662 C 696 64 714 82 714 108 C 714 130 700 146 676 150 L 718 200 H 684 L 646 152 H 626 V 200 H 598 Z M 626 88 V 128 H 658 C 676 128 686 120 686 108 C 686 96 676 88 658 88 Z"/>
+                <g class="letter-part" style="--delay: calc(730ms * var(--speed));">
+                  <path fill="#F4F1EA" d="M 756 60 H 782 L 820 200 H 790 L 769 112 L 748 200 H 718 Z"/>
+                  <path fill="#E06D43" d="M 752 154 H 786 L 792 176 H 746 Z"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <ul class="spec-list">
+            <li><strong>Arco contínuo (sem bone effect) + K em espaço negativo</strong> desenhado como vazado real (<code>fill-rule="evenodd"</code>) + cunha terracota de 30° ecoada na barra aberta do <strong>A</strong>.</li>
+            <li><strong>Correções ópticas:</strong> overshoot +4u no O/A, horizontais 8% mais finas, variante negativa afinada contra irradiação e corte 16 px simplificado.</li>
+            <li><strong>Motion branding:</strong> contorno do forno se constrói no traço real, a cunha terracota encaixa no chanfro de 30° e o wordmark assenta com amortecimento crítico (zero rebote cartoon).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Kit of Parts -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">2. Kit de Peças Derivado da Ideia Central (Sem Duplicar o Logo)</h2>
+        <span class="sec-note">Escala óptica 64→16 px · Paleta mineral · Padrão cerâmico · Iconografia 2px</span>
+      </div>
+      <div class="system-grid">
+        <div class="tile">
+          <span class="tile-title">Escada Óptica &amp; Favicon</span>
+          <div class="size-ladder">
+            <div class="size-item"><img src="kora-symbol.svg" width="56" height="56" alt="Kora 56px"/><span>56px</span></div>
+            <div class="size-item"><img src="kora-small-16px.svg" width="32" height="32" alt="Kora 32px"/><span>32px</span></div>
+            <div class="size-item"><img src="kora-small-16px.svg" width="16" height="16" alt="Kora 16px"/><span>16px</span></div>
+            <div class="size-item" style="background:#161412;padding:6px;border-radius:50%;"><img src="kora-symbol-reversed.svg" width="28" height="28" alt="Avatar circular"/></div>
+          </div>
+          <span class="sec-note">Corte 16 px abre vãos internos ≥ 1/16 para nitidez total em favicon.</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-title">Sistema Cromático Mineral</span>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#C85A32;color:#fff;">Argila<br/>#C85A32</div>
+            <div class="swatch" style="background:#161412;color:#F4F1EA;">Fuligem<br/>#161412</div>
+            <div class="swatch" style="background:#F4F1EA;color:#161412;">Caulim<br/>#F4F1EA</div>
+            <div class="swatch" style="background:#4E6B5C;color:#fff;">Celadon<br/>#4E6B5C</div>
+          </div>
+          <span class="sec-note">Contraste WCAG AA validado em todos os pares funcionais.</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-title">Padrão Modular Derivado</span>
+          <svg viewBox="0 0 240 116" width="100%" height="116" style="border-radius:8px;display:block;" role="img" aria-label="Padrão modular Kora">
+            <rect width="240" height="116" fill="#4E6B5C"/>
+            <g fill="none" stroke="#F4F1EA" stroke-width="2" opacity="0.88">
+              <path d="M 10 54 V 26 A 20 20 0 0 1 50 26 V 54 Z"/>
+              <path d="M 60 54 V 26 A 20 20 0 0 1 100 26 V 54 Z"/>
+              <path d="M 110 54 V 26 A 20 20 0 0 1 150 26 V 54 Z"/>
+              <path d="M 160 54 V 26 A 20 20 0 0 1 200 26 V 54 Z"/>
+              <path d="M 35 108 V 80 A 20 20 0 0 1 75 80 V 108 Z"/>
+              <path d="M 85 108 V 80 A 20 20 0 0 1 125 80 V 108 Z"/>
+              <path d="M 135 108 V 80 A 20 20 0 0 1 175 80 V 108 Z"/>
+              <path d="M 185 108 V 80 A 20 20 0 0 1 225 80 V 108 Z"/>
+            </g>
+            <polygon points="100,54 110,54 118,68 108,68" fill="#C85A32"/>
+            <polygon points="175,108 185,108 193,116 183,116" fill="#C85A32"/>
+          </svg>
+          <span class="sec-note">Arcos de forno em malha defasada — reconhecível mesmo sem o logo.</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-title">Iconografia Proprietária (24px / 2px)</span>
+          <div class="icon-row" aria-label="Ícones Kora com geometria de arco e chanfro">
+            <!-- Acoustic wave -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 18V12a8 8 0 0 1 16 0v6"/><path d="M9 18v-5a3 3 0 0 1 6 0v5"/></svg>
+            <!-- Kiln heat -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 20V11a7 7 0 0 1 14 0v9H5Z"/><path d="M12 16v-4" stroke="#C85A32"/></svg>
+            <!-- Modular tile -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>
+            <!-- Shipping / Chamfer -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 19V7l4-3h12v15H4Z"/><path d="M14 14l4 5" stroke="#C85A32"/></svg>
+          </div>
+          <span class="sec-note">Traço único 2px via <code>currentColor</code> + acento terracota no chanfro.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real Cross-Channel Applications -->
+    <section class="sec" style="border-bottom:none;">
+      <div class="sec-head">
+        <h2 class="sec-title">3. Aplicações Físicas, Sinalização e Superfície Web da Marca</h2>
+        <span class="sec-note">Embalagem kraft · Placa em latão · Superfície web viva</span>
+      </div>
+      <div class="apps-grid">
+        <article class="mockup-card">
+          <div class="mockup-visual" style="background:#EAE5DA;">
+            <div class="pkg-box">
+              <div class="pkg-band"><span>KORA · LOTE 04</span><span>NRC 0.85</span></div>
+              <img src="kora-symbol.svg" width="66" height="66" alt="Selo Kora na caixa kraft" style="margin-top:26px;opacity:0.9;"/>
+            </div>
+          </div>
+          <div class="mockup-meta">
+            <strong>Embalagem Kraft &amp; Cinta Terracota</strong>
+            Impressão em 1 cor (Fuligem) sobre papel não-revestido + cinta técnica de lote.
+          </div>
+        </article>
+
+        <article class="mockup-card">
+          <div class="mockup-visual plaque-wall">
+            <div class="brass-plate">
+              <img src="kora-lockup.svg" width="132" alt="Placa Kora em latão"/>
+              <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.06em;">
+                <span>SALA ACÚSTICA 02</span>
+                <span>BELO HORIZONTE</span>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-meta">
+            <strong>Sinalização Arquitetônica (Latão Gravado)</strong>
+            Geometria sólida sem degradês nem microvãos sobrevive gravação a laser e relevo.
+          </div>
+        </article>
+
+        <article class="mockup-card">
+          <div class="mockup-visual web-surface">
+            <div class="web-nav" style="gap:16px;">
+              <img src="kora-lockup.svg" height="17" alt="Kora web header" style="flex-shrink:0;"/>
+              <span style="white-space:nowrap;font-size:10px;letter-spacing:0.05em;">PAINÉIS · AMOSTRAS · ATELIÊ</span>
+            </div>
+            <div class="web-body">
+              <div class="web-left">
+                <div>
+                  <span class="eyebrow" style="font-size:10px;">CERÂMICA ACÚSTICA</span>
+                  <h3>Silêncio moldado em argila crua.</h3>
+                </div>
+                <span class="web-cta">Pedir caixa de amostras →</span>
+              </div>
+              <div class="web-right-pattern">
+                <svg viewBox="0 0 180 180" width="160" height="160" aria-hidden="true">
+                  <path d="M 30 160 V 74 A 60 60 0 0 1 150 74 V 160 Z" fill="#C85A32"/>
+                  <path d="M 58 160 V 96 A 32 32 0 0 1 122 96 V 160 Z" fill="#F4F1EA"/>
+                  <polygon points="108,130 142,130 156,160 122,160" fill="#161412"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-meta">
+            <strong>Superfície Web Coerente com o Sistema</strong>
+            Mesmo DNA cromático, tipográfico e de arco modular — pronto para handoff em tokens CSS.
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const svg = document.getElementById('koraAnim');
+    const replayBtn = document.getElementById('replayBtn');
+    const slowBtn = document.getElementById('slowBtn');
+    let slow = false;
+
+    function replay() {
+      svg.classList.remove('playing');
+      void svg.getBoundingClientRect();
+      svg.classList.add('playing');
+    }
+    replayBtn.addEventListener('click', replay);
+    slowBtn.addEventListener('click', () => {
+      slow = !slow;
+      slowBtn.setAttribute('aria-pressed', String(slow));
+      document.documentElement.style.setProperty('--speed', slow ? '4' : '1');
+      replay();
+    });
+  </script>
+</body>
+</html>

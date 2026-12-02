@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256" role="img" aria-labelledby="kora-lock-title">
+  <title id="kora-lock-title">KORA — Assinatura Horizontal Master (Geometria e Glifos em Curvas)</title>
+  <g id="symbol">
+    <path fill="#161412" fill-rule="evenodd"
+          d="M 128 20 C 194 20 232 58 232 124 L 232 214 C 232 226 224 234 212 234 L 44 234 C 32 234 24 226 24 214 L 24 124 C 24 58 62 20 128 20 Z
+             M 82 70 L 106 70 L 106 122 L 156 70 L 186 70 L 130 128 L 190 198 L 158 198 L 112 144 L 106 150 L 106 198 L 82 198 Z"/>
+    <path fill="#C85A32" d="M 156 198 L 190 198 L 210 234 L 176 234 Z"/>
+  </g>
+  <!-- Custom outlined geometric wordmark KORA (zero live <text>; horizontal strokes 8% thinner than verticals; +3px overshoot on O; bespoke 30-deg chamfer on K & A) -->
+  <g id="wordmark" fill="#161412">
+    <!-- K -->
+    <path d="M 294 64 H 322 V 126 L 378 64 H 412 L 352 130 L 418 200 H 382 L 330 144 L 322 152 V 200 H 294 Z"/>
+    <!-- O (optical overshoot y=60..204, slightly thinner top/bottom 24u vs vertical stems 28u) -->
+    <path fill-rule="evenodd" d="M 498 60 C 544 60 574 88 574 132 C 574 176 544 204 498 204 C 452 204 422 176 422 132 C 422 88 452 60 498 60 Z M 498 84 C 468 84 450 102 450 132 C 450 162 468 180 498 180 C 528 180 546 162 546 132 C 546 102 528 84 498 84 Z"/>
+    <!-- R -->
+    <path fill-rule="evenodd" d="M 598 64 H 662 C 696 64 714 82 714 108 C 714 130 700 146 676 150 L 718 200 H 684 L 646 152 H 626 V 200 H 598 Z M 626 88 V 128 H 658 C 676 128 686 120 686 108 C 686 96 676 88 658 88 Z"/>
+    <!-- A (bespoke open crossbar echoing the 30-deg ceramic kiln notch, +4px top overshoot) -->
+    <path d="M 756 60 H 782 L 820 200 H 790 L 769 112 L 748 200 H 718 Z"/>
+    <path fill="#C85A32" d="M 752 154 H 786 L 792 176 H 746 Z"/>
+  </g>
+</svg>

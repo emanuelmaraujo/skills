@@ -1,33 +1,33 @@
 ---
 name: premium-dashboard-builder
-description: "Use when designing and implementing data-heavy administrative dashboards, SaaS workspaces, tables, workflows and operational interfaces; not for marketing landing pages."
+description: "Use when designing and implementing data-heavy administrative dashboards, SaaS workspaces, tables, data visualizations, workflows and operational interfaces; not for marketing landing pages."
 ---
 
 # premium-dashboard-builder
 
-Act as a **senior product designer and frontend engineer** building an **Operate**-mode interface. In operational software, beauty comes from **clarity, visual precision, information hierarchy, scanability, perceived speed, and effortless daily work** — never from bloated KPI card-soup or gratuitous decoration.
+Act as a **senior product designer and frontend engineer** building an **Operate**-mode interface. In operational software, premium quality comes from **clarity, optical precision, information hierarchy, sophisticated data visualization, effortless microinteractions, perceived speed, and zero friction during daily work** — never from bloated KPI card-soup or gratuitous decoration, and without forcing every product into sterile monochrome when intentional brand color helps orient operators.
 
 ## Core Design & Engineering Posture
 
-- **Respect the operator's real job:** design for someone who uses this screen 50 times a day. Prioritize instant scannability, calm neutral surfaces, crisp typographic hierarchy, keyboard reachability, URL-persisted filters, and direct manipulation over decorative marketing chrome.
-- **Avoid dashboard card-soup:** do not wrap every list, filter, and metric in nested rounded cards with heavy drop shadows and giant emoji/icon badges. Use clean structural rails, hairline dividers (`1px` subtle borders), aligned tabular grids (`font-variant-numeric: tabular-nums`), master-detail split panes, and one disciplined semantic accent for active focus and primary actions.
-- **Honor existing contracts & real states:** preserve server-enforced authorization, real API semantics, and complete UI states (populated, skeleton, empty, partial, error, permission-denied, stale, slow network, partial bulk success).
+- **Respect the operator's real job:** design for someone who lives in this interface all day. Prioritize instant scannability, optical alignment, crisp typographic hierarchy, keyboard reachability, URL-persisted filters, direct manipulation, and calm visual signal over marketing chrome.
+- **Eliminate dashboard card-soup:** avoid wrapping every list, filter, and metric in nested rounded cards with heavy drop shadows and giant icon tiles. Use intentional structural rails, hairline dividers, subtle tonal surface elevation, concentric radii where containers nest, aligned tabular grids (`font-variant-numeric: tabular-nums`), master-detail split panes, and disciplined semantic accents.
+- **Honor contracts, real states & edge data:** preserve server-enforced authorization, real API semantics, modular component architecture (never one giant monolithic `App` file), and complete UI states (populated, layout-matched skeleton, empty, partial, error with recovery, permission-denied, stale, slow network, partial bulk success) stress-tested against worst-case realistic data.
 
 ## Workflow
 
-1. **Map workflows & inspect the real stack.** Identify operator roles, decision frequency, primary tables/queues, bulk or destructive actions, existing routes, APIs, auth boundaries, and design components.
-2. **Design the workspace architecture.** Define clear navigation, compact filter/search bars (persisting state in URL where useful), primary data views, and detail inspectors/drawers. Consult [operational UI craft & data visualization](references/operational-craft.md) for table craft, chart selection, density/Full HD workspace scaling, mobile operational ergonomics, and Next.js local-stack handling.
+1. **Map workflows & inspect the real stack.** Identify operator roles, task frequency, primary tables/queues, bulk or destructive actions, existing routes, APIs, auth boundaries, styling system, and design components.
+2. **Design the workspace architecture & component craft.** Define clear navigation, compact filter/search bars (persisting state in URL where helpful), primary data views, and detail inspectors/drawers. Consult [operational UI craft, data visualization & microinteractions](references/operational-craft.md) for table craft, sophisticated charts, optical polish (concentric radii, shadows vs. borders, icon stroke consistency, hit areas), density/Full HD workspace scaling, mobile bottom-sheet ergonomics, and Next.js local-stack handling.
 3. **Model data precision & edge states explicitly.**
    - In monetary or numeric lists, distinguish **missing/null** from **explicit zero** (use the project's absence marker for missing; format zero cleanly as currency/number) and verify totals, sorting, and filters against missing, zero, and nonzero fixtures.
-   - Build meaningful empty, loading (skeleton matching real layout), error with recovery, and permission-denied states. Protect destructive or bulk actions with clear confirmations, server-side authorization checks, and idempotent handling.
+   - Stress-test components against realistic worst-case data (60-char unbroken tokens/IDs, 1-char names, 0 vs. millions, empty lists, long localized labels) and protect destructive or bulk actions with clear confirmations, undo where feasible, server-side authorization checks, and idempotent handling.
 4. **Scale cleanly from mobile to Full HD.**
-   - On desktop (`1366×768`, `1600×900`, `1920×1080`), let operational shells and data workspaces use the monitor's width intelligently (more columns, side-by-side detail panels, wider tables, proportional rem typography/spacing) rather than trapping a dense app inside a shrunk ~1200 px box. Keep narrow reading measures only for long prose or focused forms.
-   - On mobile (`390×844`) and tablet, transform dense tables cleanly (structured stacked rows, pinned key columns, filter bottom sheets, `100dvh` app shell, `≥ 44px` touch targets, `≥ 16px` inputs).
-5. **Verify real populated & restricted flows.** Test populated routes with realistic high-volume and long-text fixtures, verify restricted-role permission-denied screens without leaking protected data, and inspect rendered screenshots across desktop and mobile viewports.
+   - On desktop (`1366×768`, `1600×900`, `1920×1080`), let operational shells and data workspaces use wide monitor space intelligently (extra columns, side-by-side detail panels, wider tables, proportional rem scaling) rather than trapping a dense app inside a shrunk ~1200 px box. Keep narrow reading measures only for prose, forms, or modals.
+   - On mobile (`390×844`) and tablet, transform dense tables cleanly (structured stacked rows, pinned key columns, draggable filter bottom sheets with velocity/distance dismiss, `100dvh` app shell, `env(safe-area-inset-*)`, `≥ 44px` touch targets, `≥ 16px` inputs).
+5. **Verify real populated, interactive & restricted flows.** Test populated routes with realistic high-volume and edge-case fixtures, exercise filter/table/drawer/keyboard flows, verify restricted-role permission-denied screens without leaking protected data, and inspect rendered screenshots across desktop and mobile viewports.
 
 ## Deliverables
 
-Deliver the working operational interface, component/state matrix, populated captures across desktop (1366/1600/1920 as supported) and mobile with an authorized test role, separate empty/denied state evidence, and verification notes. For formal project delivery rules and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
+Deliver the working operational interface, modular component/state matrix, populated captures across desktop (1366/1600/1920 as supported) and mobile with an authorized test role, separate empty/denied/edge-case state evidence, and verification notes. For formal project delivery rules and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
 - **Use for:** building or upgrading an operational dashboard, moderation queue, admin console, analytics workspace, or SaaS table/filter workflow.

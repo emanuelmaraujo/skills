@@ -21,14 +21,14 @@ None of the patterns below are forbidden when the brand or brief asks for them �
 | Purple/indigo-to-pink gradient hero or `background-clip: text` rainbow headline | Reads as default starter template | Ground palette in the brand/subject; spend one vivid accent with restraint |
 | Generic SaaS microcopy (`Get Started`, `Learn More`, `Trusted by 100+ teams`) | Vague and interchangeable | Specific verb + outcome (`Start 14-day trial`, `Inspect live demo`) and verified proof only |
 | Identical fade-and-slide-up scroll animation on every section | Mechanical and slow | One orchestrated hero arrival + 1–2 memorable interactive or scroll moments where motion clarifies the story |
-| Pure `#000` background with `#fff` glare or uniform warm-cream + terracotta by habit | Unexamined defaults | Calibrate background temperature and contrast (`rgba(255,255,255,0.92)` on rich charcoal, crisp white `#fff` when fresh/editorial, or subject-derived grounds) |
+| Pure `#000` background with `#fff` glare, uniform warm-cream + thin serif + italic accent + pill buttons by habit | The newer "tasteful AI default" when used without subject grounding | Calibrate ground temperature, color lock (keep true `#fff` crisp white when intended — never silently warm it into cream), and typographic idiom from the brand itself |
 
 ## 3. Concept-First & Hybrid Asset Workflow (Optional)
 
 For greenfield launches or major redesigns where visual impact is decisive:
 1. Optionally produce a visual direction board (live reference observations, generated concept visuals, or bespoke hero photography/illustrations with planned negative space).
-2. Extract a tight token system (ground, surface, ink, muted ink, hairline border, primary accent, display/body type scale, radii, shadow depth) before coding.
-3. Keep all UI copy, buttons, forms, navigation, and semantic structure **100% code-native**; use generated/photographic raster or custom SVG strictly for genuine visual assets (product photography, editorial scenes, textures, illustrations, brand marks) that blend seamlessly into the page's real lighting and ground color.
+2. Extract a tight token system (ground, surface, ink, muted ink, hairline border, primary accent, display/body/chrome type scale, radii, shadow depth) before coding, and **honor color lock** (do not wash clean hero photography with an unmotivated tint overlay — blend via framing, edge fades, or masks).
+3. Keep all UI copy, buttons, forms, navigation, and semantic structure **100% code-native**; use generated/photographic raster or custom SVG strictly for genuine visual assets (product photography, editorial scenes, textures, illustrations, brand marks) that blend seamlessly into the page's real lighting and ground color. Apply pure-neutral `1px` inset outlines (`oklch(0 0 0 / 0.1)` light / `oklch(1 0 0 / 0.1)` dark) on framed images that meet matching grounds.
 
 ## 4. Mobile Craft (Beyond Vertical Stacking)
 

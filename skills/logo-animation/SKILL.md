@@ -1,39 +1,36 @@
 ---
 name: logo-animation
-description: "Cria, implementa ou revisa animação de logo a partir de marca aprovada, incluindo logo reveal, vinheta, assinatura animada, wordmark em motion e loops de marca. Cobre web, vídeo vertical ou horizontal, GIF e cenas 3D com saída conforme o canal."
+description: "Cria, dirige, implementa ou revisa animação de logo e motion branding a partir de marca aprovada — cobrindo identidade cinética, comportamento de marca em movimento, logo reveals, assinaturas interativas, morphing, lettering animado, vinhetas, loops e cenas 3D para web, produto, vídeo e redes."
 ---
 
-# Animação de logos
+# Animação de logos e motion branding
 
-Aplique primeiro o [guia compartilhado de execução e entrega](references/quality-gates.md).
+Atue como **diretor de motion branding e creative technologist**. Animar uma marca não é aplicar um efeito genérico de entrada, fade ou rotação sobre um vetor — é traduzir a **personalidade, a geometria e o comportamento físico da identidade em movimento**, de um microgesto silencioso em um header web a uma identidade cinética completa ou vinheta audiovisual.
 
-## Contexto de aplicação
+## Fronteiras: Fidelidade da Marca vs. Expressão Cinética
 
-Identifique ativo autorizado, público, canal e possibilidades de reprodução e edição. Escolha técnicas e formatos pelas restrições do destino.
+- **Inviolável:** o quadro de repouso (estado final resolvido) deve corresponder fielmente ao master aprovado da marca (geometria, proporções, espaçamento, cores e lettering intactos — nunca deformar letras ou alterar a assinatura aprovada). Preserve transparência/alfa quando o canal exigir, respeite `prefers-reduced-motion` na web, confirme licenças de fontes/áudio e trabalhe sempre sobre uma cópia editável ao separar camadas.
+- **Autonomia criativa:** ritmo, física (peso, elasticidade, amortecimento, inércia), trajetória, construção/desconstrução, morphing, comportamento responsivo/interativo, identidade cinética e direção de luz/som. **Não imponha durações universais:** um logo animado pode viver como um gesto nítido de ~400–700 ms na abertura/hover de uma interface, um loop ambiental sutil ou uma vinheta autoral de 2–5 s — o canal, a frequência de exposição e o conceito da marca definem o tempo.
 
-## Fluxo
+## Processo de direção e execução
 
-Para assinaturas vetoriais, fundo transparente ou revisão de uma animação pronta, consulte [motion vetorial e revisão](references/vector-motion-and-review.md). Em revisão, use o master aprovado como referência e decodifique o alfa antes de aprovar o export. Ao exportar para sobreposição, use um formato com alfa compatível com o editor e confira em fundos claros e escuros.
-
-1. Confirme o vetor ou PNG oficial, o canal, a proporção, a duração, a área segura e se há assinatura sonora licenciada. Se houver apenas PNG, anime o ativo inteiro ou suas camadas fornecidas. Se o efeito exigir paths separados, peça o vetor ou trate a reconstrução como proposta. Preserve formas, espaçamento e cores no quadro final. Trabalhe numa cópia para separar camadas.
-2. Defina um gesto que nasça da marca: aparecimento por máscara, traço que percorre um contorno real, montagem das partes ou mudança controlada de luz. Proponha início, transformação e repouso, em quadros ou segundos. Use a duração do briefing ou do canal. Na ausência de referência, experimente 0,6–1,2 s na web e 2–4 s em vinhetas sociais. Reserve tempo suficiente para ler a assinatura final. Ajuste ao pedido.
-3. Escolha o motor pelo formato e pela stack existente. Use `web-motion-engineer` para comportamento de UI e `code-driven-motion-storytelling` para narrativa audiovisual.
-
-| Destino | Implementação |
-| --- | --- |
-| Web, portfólio ou landing page | Use SVG/CSS para um gesto simples. Para várias partes, use a técnica de timeline já adotada no projeto. Garanta marca estática com prefers-reduced-motion, layout estável e limpeza do timeline em desmontagem. |
-| Reels, TikTok ou vídeo de marca | Use um editor ou renderizador por quadros que permita revisão da fonte e exportação no formato pedido. Dirija a animação por frame, declare FPS e proporção e valide a composição antes do export. Use 9:16 para social vertical e 16:9 conforme o briefing. |
-| Editor visual | Use um editor disponível que suporte os ativos e a saída. Se indisponível, entregue um roteiro reproduzível ou use uma ferramenta local compatível. |
-| 3D | Quando volume, material ou iluminação fizerem parte da ideia, use a ferramenta 3D disponível e avalie câmera, tempo de render e uma prévia curta antes do lote. |
-| GIF ou loop | Gere a partir de render verificado e apenas se o canal precisar. Confira duração, recorte, qualidade da paleta e tamanho. Preserve MP4 ou fonte como master quando aplicável. |
-
-4. Renderize ou execute a saída no canal. Compare primeiro quadro, quadro de maior movimento e repouso com o original. Verifique recorte, bordas, legibilidade, ritmo e correspondência do último quadro com a marca. Em vídeo, leia codec, resolução, FPS e duração com a ferramenta disponível. Se houver áudio, teste o sincronismo e a versão muda. Em web, teste no mobile e com movimento reduzido. Para loop, verifique a emenda.
-5. Confira dimensões, contraste, recorte e impacto da reprodução no canal. Para entrega Lottie, abra o JSON no player de destino e confira fontes, imagens, primeiro e último quadro e o substituto estático. Use `video-delivery-qa` para checagem de um arquivo final exportado e mantenha a comparação com a marca aprovada nesta skill. Preserve assinaturas visuais e sonoras aprovadas e confirme permissão antes de usar ativos ou serviços externos.
-
-## Evidência de aceite
-
-Separe matriz canal × codec/player × alfa/movimento reduzido e evidência de cor/recorte por destino, preservando master.
+1. **Leia a geometria e defina o comportamento da marca.** Confirme o master autorizado (SVG ou camadas; se houver apenas PNG, anime o bloco/camadas reais ou trate eventual vetorização como proposta explícita). Antes de escolher curva ou software, pergunte: *como esta marca se move no mundo?* Uma marca de precisão acústica assenta com amortecimento crítico sem rebote; uma marca editorial tipográfica corta e recompõe ritmicamente; uma marca orgânica flui e se metamorfoseia. Consulte [identidade cinética, técnicas e escolha de motor](references/motion-branding.md).
+2. **Crie um gesto que nasça da própria forma.** Em vez de efeitos genéricos, derive a coreografia de elementos reais do master:
+   - Construção/desconstrução a partir das diagonais, arcos, módulos ou espaços negativos do símbolo;
+   - **Lettering animado** e desenho de traços respeitando a ordem natural de escrita/leitura;
+   - **Morphing** entre o símbolo, uma forma do sistema gráfico ou um estado de componente da UI;
+   - **Revelações por máscara/clipping** motivadas pela arquitetura do logo;
+   - **Identidade cinética e interativa** respondendo a estado real do produto (hover, scroll, carregamento, sucesso, áudio ou dados) em vez de apenas reproduzir um vídeo linear.
+3. **Escolha o motor pelo destino, interatividade e licença.** Não imponha uma única engine — combine ou escolha conforme o produto:
+   - **CSS / SVG / WAAPI:** microgestos leves em header, loaders, hover e assinaturas web com zero dependência externa.
+   - **Motion (`motion/react`) ou GSAP:** coreografias SVG/DOM complexas, morphing, timelines reversíveis e integração com scroll/UI (`web-motion-engineer`; conferir termos da Standard License do GSAP quando comercial).
+   - **Rive (`rive-wasm` / State Machines):** ideal quando a marca precisa responder em tempo real a estados reais do produto, ponteiro ou dados vinculados (*Data Binding*) em runtime leve WASM/WebGL2/WebGPU — registrando honestamente que o runtime é MIT, mas a exportação de `.riv` usa conta Rive e o plano gratuito inclui splash screen.
+   - **Lottie (`lottie-web` / dotLottie):** entrega vetorial leve vinda de fluxo After Effects/Lottie Creator para reprodução linear ou triggers simples.
+   - **HyperFrames / Remotion / Motion Canvas / FFmpeg:** vinhetas audiovisuais, Reels/Stories, aberturas de vídeo e exports com canal alfa (WebM alpha, ProRes 4444 ou sequência PNG) — coordenando com `code-driven-motion-storytelling` em narrativas longas.
+   - **Canvas / WebGL / WebGPU / 3D (Three.js, R3F, Blender):** quando materialidade, luz, refração ou volume fazem parte real do conceito (`web-3d-experience-builder`).
+4. **Integre identidade sonora quando pertinente.** Se o canal tiver áudio, trate o som com causalidade, harmonia no mesmo quadro do impacto/assentamento e utilidade — sempre validando também a leitura 100% silenciosa e usando apenas áudio original ou licenciado.
+5. **Inspecione em movimento real, escala pequena e alfa decodificado.** Consulte [motion vetorial e revisão](references/vector-motion-and-review.md). Compare quadro inicial, momento de maior transformação e quadro de repouso contra o master aprovado; assista em velocidade normal, em escala pequena e em câmera lenta (ex.: 10–25% no inspetor) para detectar tensões de curva ou colisão; em sobreposições, decodifique o alfa real e teste sobre fundos claros e escuros; na web, valide `prefers-reduced-motion`, estabilidade de layout (CLS zero) e limpeza na desmontagem. Para QA de arquivo de vídeo final, acione `video-delivery-qa`.
 
 ## Deliverables
 
-Use o relatório compartilhado. Entregue storyboard curto, duração/cadência, fonte editável se disponível e arquivo real no formato solicitado ou componente web executável. Inclua imagem de repouso e a origem da marca e do áudio quando pertinentes. Identifique como bloqueada qualquer validação ou exportação que dependa de ativo ou ferramenta indisponível.
+Entregue o conceito de comportamento cinético (por que a marca se move assim), storyboard/timeline enxuta, fonte editável, entrega executável ou arquivo final no formato solicitado (componente web/SVG/Rive/Lottie ou vídeo/alfa/GIF verificado), quadro de repouso comparado ao master aprovado, notas de áudio/redução de movimento e limitações reais de verificação. Para protocolo formal de entrega e relatório operacional, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).

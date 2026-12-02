@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="kora-rev-title">
+  <title id="kora-rev-title">KORA — Símbolo Negativo Afinado (Compensação de Irradiação -3.5%)</title>
+  <!-- Irradiation-compensated reversed white mark: slightly inset outer contour & slightly wider interior counter -->
+  <path fill="#F4F1EA" fill-rule="evenodd"
+        d="M 128 24 C 191 24 228 61 228 124 L 228 212 C 228 223 221 230 210 230 L 46 230 C 35 230 28 223 28 212 L 28 124 C 28 61 65 24 128 24 Z
+           M 80 68 L 108 68 L 108 119 L 156 68 L 188 68 L 132 128 L 192 200 L 156 200 L 112 147 L 108 151 L 108 200 L 80 200 Z"/>
+  <path fill="#E06D43"
+        d="M 156 200 L 190 200 L 208 230 L 174 230 Z"/>
+</svg>

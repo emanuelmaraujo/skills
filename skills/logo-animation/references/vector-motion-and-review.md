@@ -3,7 +3,7 @@
 # Motion de marca
 
 1. Leia a geometria, as cores e as aplicações do master. Escolha um gesto que ressalte uma característica reconhecível: diagonal, curva, encontro ou espaço negativo.
-2. Defina entrada, acento e repouso. Compare dois timings do mesmo gesto. Comece com 0,6 a 1,2 s para a entrada e 0,4 a 0,8 s de repouso. Dê a cada atraso uma função de leitura. Prefira aceleração marcada e chegada suave. Mova ou revele as partes reais do SVG sem deformar letras.
+2. Defina início, transformação/acento e repouso. Compare dois ritmos do mesmo gesto calibrando a duração ao canal e à frequência (de um microgesto breve em UI a uma vinheta elaborada — sem impor tempo fixo universal). Dê a cada atraso uma função de leitura e mova ou revele as partes reais do SVG sem deformar letras.
 3. Termine com a geometria e as cores do master. Preserve transparência em cada quadro. Para vídeo, selecione WebM com alfa, ProRes 4444 ou sequência PNG conforme o canal. Para web, respeite movimento reduzido e mantenha a geometria estática disponível.
 4. Aplique a revisão de motion de marca neste arquivo. Exemplos: Um símbolo geométrico pode usar encaixe em diagonal. Um selo pode usar o arco da faixa para revelar o lettering.
 
@@ -29,7 +29,7 @@ Timeline resumida, motivo do gesto, export transparente e fonte editável quando
 
 # Revisão de motion de marca
 
-1. Assista em velocidade normal e em escala pequena. Identifique o acento principal, a chegada e o tempo em que a marca permanece legível. Observe se dois gestos competem ou se detalhes passam rápido demais.
+1. Assista em velocidade normal, em escala pequena e em câmera lenta (ex.: 10–25% no inspetor de animações). Identifique o acento principal, a chegada e o tempo em que a marca permanece legível. Observe se dois gestos competem, se há quinas de curva abruptas ou se detalhes passam rápido demais.
 2. Inspecione entrada, acento e repouso. Compare a geometria, as cores e os espaços do último quadro com o SVG aprovado. Confirme que o lettering conserva forma, proporção e posição.
 3. Decodifique o vídeo com decoder que preserve o alfa. Confirme regiões transparentes e opacas, bordas e ausência de matte. Componha amostras sobre fundo claro e escuro e use variante oficial adequada para contraste. Use uma cópia estática quando houver movimento reduzido no alvo web.
 4. Registre o que foi verificado. Identifique a falha pelo quadro ou tempo e proponha um ajuste específico de duração, deslocamento, curva ou exportação.
