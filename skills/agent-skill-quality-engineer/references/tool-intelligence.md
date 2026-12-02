@@ -34,7 +34,7 @@ When the ideal tool for a high-craft deliverable is not currently available:
 1. **Check outside `PATH` first** (standard install directories, local project `node_modules`, virtual environments) in read-only mode.
 2. **Evaluate strong already-installed alternatives** (e.g., live Playwright Chromium + FFmpeg + `numpy` audio synthesis when Remotion/HyperFrames is absent) and verify whether they achieve the target craft without compromise.
 3. **Weigh real benefit vs. overhead:** only propose installing a new tool when it materially improves visual quality, fidelity, or workflow velocity.
-4. **Research before proposing:** confirm the official source/maintainer, license (open source vs. proprietary), whether a local project install suffices vs. global install, disk/system impact, and any API/service cost.
+4. **Research before proposing:** confirm the official source/maintainer, **exact license** (OSI open source vs. source-available/company-licensed tools such as Remotion vs. proprietary), whether a local project install suffices vs. global install, disk/system impact, and any API/service cost. Never mislabel source-available or commercially restricted tools as open source.
 5. **Never install silently.** Never install global software, system packages, paid services, or external CLIs without explicit user authorization.
 6. **Propose transparently** with: tool name, exact creative gain, official source/license, local vs. global impact, and a ready fallback if the user prefers not to install.
 7. **Install only after explicit approval** from the official source.

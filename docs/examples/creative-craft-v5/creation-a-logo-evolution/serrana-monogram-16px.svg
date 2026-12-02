@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SERRANA Corte Óptico 16px">
-  <path fill="#181412" d="M 8 102 L 46 38 L 65 68 L 88 24 L 120 102 L 95 102 L 84 72 L 65 102 L 46 74 L 30 102 Z"/>
-  <rect x="8" y="109" width="112" height="7" fill="#181412"/>
-  <circle cx="63" cy="28" r="13" fill="#9A3B1B"/>
+  <!-- Optical 16px adaptation: wider V-notch aperture, bolder mountain legs, thicker horizon bar, larger sun with open gap -->
+  <path fill="#181412" d="M 4 98 L 44 36 L 64 68 L 88 26 L 124 98 L 93 98 L 83 74 L 64 98 L 45 75 L 33 98 Z"/>
+  <rect x="4" y="106" width="120" height="12" fill="#181412"/>
+  <circle cx="62" cy="24" r="16.5" fill="#9A3B1B"/>
 </svg>
