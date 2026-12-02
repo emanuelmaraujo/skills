@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 260" role="img" aria-labelledby="mare-title mare-desc">
+  <title id="mare-title">MARÉ — Primary master wordmark</title>
+  <desc id="mare-desc">Custom sculpted high-contrast editorial wordmark for MARÉ featuring Roman thin-thick rhythm, flared chisel terminals, calligraphic R tail with inflection node, and tidal acute accent over É.</desc>
+  <g id="wordmark" fill="#0D1014" fill-rule="evenodd">
+    <path id="glyph-M" d="M 42 84
+L 84 84
+L 124 185
+L 164 84
+L 202 84
+C 197 86 194 90 194 98
+L 194 202
+C 194 210 197 214 204 216
+L 160 216
+C 167 214 170 210 170 202
+L 170 112
+L 126 219
+L 119 219
+L 64 104
+L 64 202
+C 64 210 68 214 78 216
+L 40 216
+C 49 214 52.5 210 52.5 202
+L 52.5 98
+C 52.5 90 48.5 86 42 84
+Z"/>
+    <path id="glyph-A" d="M 281 79
+L 291 79
+L 346 203
+C 349 210 353 214 360 216
+L 310 216
+C 318 214 321 209 318 201
+L 306 174
+L 251 174
+L 239 201
+C 236 209 239 214 248 216
+L 210 216
+C 217 214 221 209 225 201
+L 281 79
+Z
+M 278 109
+L 255 164
+L 301 164
+L 278 109
+Z"/>
+    <path id="glyph-R" d="M 374 84
+L 446 84
+C 479 84 498 97 498 119
+C 498 139 484 152 460 156
+C 475 161 482 170 490 185
+C 498 200 505 210 519 214
+L 516 218
+C 496 220 480 212 469 193
+C 459 175 451 162 433 160
+L 414 160
+L 414 202
+C 414 210 417 214 424 216
+L 374 216
+C 381 214 385 210 385 202
+L 385 98
+C 385 90 381 86 374 84
+Z
+M 414 94
+L 414 150
+L 440 150
+C 461 150 472 138 472 120
+C 472 103 460 94 439 94
+L 414 94
+Z"/>
+    <path id="glyph-E" d="M 540 84
+L 654 84
+L 658 110
+L 652 110
+C 646 98 637 94 620 94
+L 580 94
+L 580 143
+L 616 143
+C 627 143 632 139 636 131
+L 641 131
+L 641 165
+L 636 165
+C 632 157 627 153 616 153
+L 580 153
+L 580 206
+L 624 206
+C 642 206 651 200 658 186
+L 664 186
+L 658 216
+L 540 216
+C 547 214 551 210 551 202
+L 551 98
+C 551 90 547 86 540 84
+Z"/>
+    <path id="glyph-acute" d="M 624 38
+C 631 38 636 42 634 49
+C 632 55 623 59 612 63
+C 601 67 592 70 584 73
+L 582 70
+C 591 62 601 52 610 43
+C 615 39 619 38 624 38
+Z"/>
+  </g>
+</svg>

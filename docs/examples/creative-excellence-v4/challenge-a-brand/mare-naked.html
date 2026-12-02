@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MARÉ — Apresentação Nua do Logo &amp; Anatomia Bézier</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: #FFFFFF; color: #0D1014; font-family: system-ui, -apple-system, sans-serif; }
+  .sheet { max-width: 1280px; margin: 0 auto; padding: 48px 40px 64px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #E2E0DA; padding-bottom: 16px; margin-bottom: 36px; gap: 16px; flex-wrap: wrap; }
+  .top h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .top span { font-family: ui-monospace, monospace; font-size: 12px; color: #57534E; }
+  .naked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .plate { border: 1px solid #E2E0DA; padding: 60px 44px; display: grid; place-items: center; }
+  .plate.dark { background: #0D1014; border-color: #0D1014; }
+  .plate img { width: min(460px, 100%); height: auto; display: block; }
+  .anatomy-box { border: 1px solid #E2E0DA; padding: 32px 40px; background: #FAFAF8; margin-bottom: 32px; }
+  .label { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #57534E; margin: 0 0 18px; }
+  .scales { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; padding: 28px 36px; border: 1px solid #E2E0DA; }
+  .scale-item { display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: ui-monospace, monospace; font-size: 11px; color: #57534E; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #0D1014; display: grid; place-items: center; }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <h1>MARÉ — Apresentação Nua do Logo (P&amp;B · Sem Mockups)</h1>
+      <span>Wordmark autoral puro · Contraste fino-grosso romano · Curvas Bézier cúbicas</span>
+    </header>
+
+    <section class="naked-grid">
+      <div class="plate">
+        <img src="mare-wordmark.svg" alt="MARÉ wordmark preto sobre branco puro" />
+      </div>
+      <div class="plate dark">
+        <img src="mare-wordmark-reversed.svg" alt="MARÉ wordmark branco sobre preto" />
+      </div>
+    </section>
+
+    <section class="anatomy-box">
+      <p class="label">Anatomia Bézier &amp; Correções Ópticas — contraste fino-grosso no M/A, overshoot +5u/+3u, extremos ortogonais e inflexão na cauda do R e no acento pt-BR</p>
+      <svg viewBox="0 0 760 270" width="100%" style="max-width:960px;display:block;margin:0 auto;">
+        <line x1="20" y1="84" x2="730" y2="84" stroke="#123A6B" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.65"/>
+        <line x1="20" y1="216" x2="730" y2="216" stroke="#123A6B" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.65"/>
+        <line x1="220" y1="79" x2="345" y2="79" stroke="#8F2D22" stroke-width="0.8" opacity="0.7"/>
+        <line x1="88" y1="219" x2="165" y2="219" stroke="#8F2D22" stroke-width="0.8" opacity="0.7"/>
+
+        <text x="730" y="79" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#123A6B">CAP 84</text>
+        <text x="730" y="211" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#123A6B">BASE 216</text>
+        <text x="284" y="70" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#8F2D22">+5u overshoot</text>
+        <text x="122" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#8F2D22">+3u apex</text>
+
+        <g fill="#0D1014" fill-rule="evenodd" opacity="0.93">
+          <path d="M 42 84
+L 84 84
+L 124 185
+L 164 84
+L 202 84
+C 197 86 194 90 194 98
+L 194 202
+C 194 210 197 214 204 216
+L 160 216
+C 167 214 170 210 170 202
+L 170 112
+L 126 219
+L 119 219
+L 64 104
+L 64 202
+C 64 210 68 214 78 216
+L 40 216
+C 49 214 52.5 210 52.5 202
+L 52.5 98
+C 52.5 90 48.5 86 42 84
+Z"/>
+          <path d="M 281 79
+L 291 79
+L 346 203
+C 349 210 353 214 360 216
+L 310 216
+C 318 214 321 209 318 201
+L 306 174
+L 251 174
+L 239 201
+C 236 209 239 214 248 216
+L 210 216
+C 217 214 221 209 225 201
+L 281 79
+Z
+M 278 109
+L 255 164
+L 301 164
+L 278 109
+Z"/>
+          <path d="M 374 84
+L 446 84
+C 479 84 498 97 498 119
+C 498 139 484 152 460 156
+C 475 161 482 170 490 185
+C 498 200 505 210 519 214
+L 516 218
+C 496 220 480 212 469 193
+C 459 175 451 162 433 160
+L 414 160
+L 414 202
+C 414 210 417 214 424 216
+L 374 216
+C 381 214 385 210 385 202
+L 385 98
+C 385 90 381 86 374 84
+Z
+M 414 94
+L 414 150
+L 440 150
+C 461 150 472 138 472 120
+C 472 103 460 94 439 94
+L 414 94
+Z"/>
+          <path d="M 540 84
+L 654 84
+L 658 110
+L 652 110
+C 646 98 637 94 620 94
+L 580 94
+L 580 143
+L 616 143
+C 627 143 632 139 636 131
+L 641 131
+L 641 165
+L 636 165
+C 632 157 627 153 616 153
+L 580 153
+L 580 206
+L 624 206
+C 642 206 651 200 658 186
+L 664 186
+L 658 216
+L 540 216
+C 547 214 551 210 551 202
+L 551 98
+C 551 90 547 86 540 84
+Z"/>
+          <path d="M 624 38
+C 631 38 636 42 634 49
+C 632 55 623 59 612 63
+C 601 67 592 70 584 73
+L 582 70
+C 591 62 601 52 610 43
+C 615 39 619 38 624 38
+Z"/>
+        </g>
+
+        <!-- Clean leader callouts positioned in open whitespace -->
+        <g stroke="#8F2D22" stroke-width="1" fill="none">
+          <line x1="498" y1="119" x2="526" y2="62"/>
+          <line x1="490" y1="185" x2="520" y2="238"/>
+          <line x1="634" y1="45" x2="660" y2="36"/>
+        </g>
+        <g fill="#FFFFFF" stroke="#8F2D22" stroke-width="1.5">
+          <circle cx="498" cy="119" r="3.5"/>
+          <circle cx="490" cy="185" r="3.5"/>
+          <circle cx="634" cy="45" r="3.5"/>
+        </g>
+        <text x="526" y="57" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#8F2D22">extremo X (G2)</text>
+        <text x="520" y="250" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#8F2D22">inflexão S (cauda R)</text>
+        <text x="665" y="39" font-family="ui-monospace, monospace" font-size="9" fill="#8F2D22">acento pt-BR</text>
+      </svg>
+    </section>
+
+    <section class="scales">
+      <div class="scale-item"><img src="mare-wordmark.svg" width="180" alt="180px"/><span>Wordmark 180px</span></div>
+      <div class="scale-item"><img src="mare-wordmark.svg" width="96" alt="96px"/><span>Header 96px</span></div>
+      <div class="scale-item"><img src="mare-monogram-16px.svg" width="48" height="48" alt="48px"/><span>M´ 48px</span></div>
+      <div class="scale-item"><img src="mare-monogram-16px.svg" width="24" height="24" alt="24px"/><span>M´ 24px</span></div>
+      <div class="scale-item"><img src="mare-monogram-16px.svg" width="16" height="16" alt="16px"/><span>Favicon 16px</span></div>
+      <div class="scale-item"><div class="avatar"><img src="mare-monogram-reversed.svg" width="22" height="22" alt="Avatar"/></div><span>Avatar 36px</span></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="mono-title">
+  <title id="mono-title">MARÉ — Optical Monogram M´ (16px–64px cut)</title>
+  <g id="monogram" fill="#0D1014" fill-rule="evenodd">
+    <path id="mono-M" d="M 32 76
+L 78 76
+L 124 166
+L 170 76
+L 216 76
+L 216 218
+L 176 218
+L 176 128
+L 128 220
+L 118 220
+L 66 126
+L 66 218
+L 32 218
+Z"/>
+    <path id="mono-acute" d="M 206 29
+C 215 29 221 35 219 44
+C 217 52 206 57 192 61
+C 178 65 166 68 152 71
+L 149 66
+C 163 56 177 45 189 35
+C 195 30 200 29 206 29
+Z"/>
+  </g>
+</svg>

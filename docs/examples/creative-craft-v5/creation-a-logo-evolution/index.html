@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERRANA — Evolução de Logo Existente (Masters em Curvas Puras · V5.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: #FFFFFF; color: #181412;
+      font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    .sheet { max-width: 1360px; margin: 0 auto; padding: 38px 36px 52px; }
+    .top {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1.5px solid #181412; margin-bottom: 24px;
+    }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A3B1B; margin: 0 0 8px; font-weight: 600; }
+    h1 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+    .lead { margin: 0; max-width: 56ch; font-size: 13px; line-height: 1.55; color: #544C46; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 24px; }
+    .plate { border: 1px solid #DFDCD5; border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 186px auto; background: #FFFFFF; }
+    .plate-head { padding: 11px 18px; background: #F8F7F4; border-bottom: 1px solid #E5E2DB; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .plate-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .plate-scope { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #544C46; }
+    .plate-stage { display: grid; place-items: center; padding: 18px 28px; background: #FFFFFF; }
+    .plate-stage img { width: min(370px, 100%); height: auto; display: block; }
+    .plate-notes { padding: 13px 18px; border-top: 1px solid #E5E2DB; font-size: 12.5px; line-height: 1.5; color: #4E4741; background: #FCFBF9; }
+    .plate-notes strong { color: #181412; }
+    .diag-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+    .diag-card { border: 1px solid #DFDCD5; border-radius: 6px; padding: 18px 22px; background: #F8F7F4; display: grid; gap: 12px; }
+    .diag-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #181412; margin: 0; }
+    .overlay-stage { position: relative; height: 140px; background: #FFFFFF; border: 1px solid #E5E2DB; display: grid; place-items: center; }
+    /* Literal file-based overlay: both <img> load the exact saved SVG files at identical 370px box */
+    .overlay-img { position: absolute; width: 370px; height: auto; pointer-events: none; }
+    .overlay-orig { opacity: 0.42; filter: sepia(1) hue-rotate(165deg) saturate(4.5) brightness(0.95); }
+    .overlay-ref { opacity: 0.85; mix-blend-mode: multiply; }
+    .scale-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E5E2DB; padding: 16px 22px; }
+    .s-item { display: grid; justify-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #544C46; }
+    .dark-chip { background: #181412; padding: 8px; border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
+    @media (max-width: 900px) { .grid-4, .diag-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <div>
+        <p class="kicker">Criação A (V5.1) · Masters 100% em Curvas Puras (Zero &lt;text&gt;) · Editáveis Separados</p>
+        <h1>SERRANA — Restauração Fiel, Refinamento Óptico e Brand Refresh</h1>
+      </div>
+      <p class="lead">
+        <strong>Nota metodológica:</strong> o original é um espécime sintético de laboratório (não um documento histórico real) gerado a partir de <code>serrana-original-flawed.svg</code> (420×150 → 156×56 px, desfoque 0,5 px, JPEG Q24 → 420×150 px JPEG Q32). Todos os masters finais foram convertidos em curvas puras.
+      </p>
+    </header>
+
+    <section class="grid-4">
+      <article class="plate">
+        <div class="plate-head">
+          <span class="plate-tag" style="color:#544C46;">0 · Espécime Degradado (156px→420px JPG)</span>
+          <span class="plate-scope">Arquivo original preservado</span>
+        </div>
+        <div class="plate-stage"><img src="serrana-original-degraded.jpg" alt="Espécime degradado SERRANA"/></div>
+        <div class="plate-notes"><strong>Defeitos simulados:</strong> compressão JPEG severa, sombra datada, contraforma sufocada entre picos e sol, e kerning quebrado (<code>S E RR A N A</code>).</div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <span class="plate-tag" style="color:#194769;">1 · Restauração Fiel (Curvas Puras)</span>
+          <span class="plate-scope">serrana-restored.svg · zero &lt;text&gt;</span>
+        </div>
+        <div class="plate-stage"><img src="serrana-restored.svg" alt="SERRANA Restauração Fiel"/></div>
+        <div class="plate-notes"><strong>Fidelidade integral:</strong> reconstrói exatamente a silhueta dupla, posição do sol, filete duplo e espaçamento legado em paths Bézier limpos (versão editável salva à parte em <code>*-editable.svg</code>).</div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <span class="plate-tag" style="color:#0D6648;">2 · Refinamento Óptico (Curvas Puras)</span>
+          <span class="plate-scope">serrana-refined.svg · zero &lt;text&gt;</span>
+        </div>
+        <div class="plate-stage"><img src="serrana-refined.svg" alt="SERRANA Refinamento Óptico"/></div>
+        <div class="plate-notes"><strong>Mesma marca, ofício superior:</strong> abre contraformas (<code>fill-rule="evenodd"</code>), centraliza o sol no vale sem tocar nos picos, limpa a base e equaliza o kerning óptico de todos os pares em <code>SERRANA</code>.</div>
+      </article>
+
+      <article class="plate">
+        <div class="plate-head">
+          <span class="plate-tag" style="color:#9A3B1B;">3 · Brand Refresh Aberto (Sem App-Icon)</span>
+          <span class="plate-scope">serrana-refresh.svg · zero &lt;text&gt;</span>
+        </div>
+        <div class="plate-stage"><img src="serrana-refresh.svg" alt="SERRANA Brand Refresh aberto"/></div>
+        <div class="plate-notes"><strong>Evolução sem molde de ícone de app:</strong> mantém as 2 âncoras (serra dupla + sol ocre) em um emblema aberto escultórico ancorado no horizonte, pareado a wordmark maior em curvas puras.</div>
+      </article>
+    </section>
+
+    <section class="diag-grid">
+      <article class="diag-card">
+        <p class="diag-title">Sobreposição Direta dos Arquivos Reais (serrana-original-flawed.svg em Ciano × serrana-refined.svg)</p>
+        <div class="overlay-stage">
+          <img class="overlay-img overlay-orig" src="serrana-original-flawed.svg" alt="Arquivo original sobreposto"/>
+          <img class="overlay-img overlay-ref" src="serrana-refined.svg" alt="Arquivo refinado sobreposto"/>
+        </div>
+        <span style="font-size:12px;color:#544C46;">Comparação 100% reproduzível carregando os dois arquivos SVG reais na mesma caixa (370 px): a silhueta externa permanece fiel enquanto o kerning <code>R-A-N-A</code> e o respiro do sol se corrigem.</span>
+      </article>
+
+      <article class="diag-card">
+        <p class="diag-title">Escala 16px, Carimbo 1 Cor &amp; Contrastes WCAG 2.1 Recalculados</p>
+        <div class="scale-row">
+          <div class="s-item"><img src="serrana-monogram-16px.svg" width="52" height="52" alt="52px"/><span>Símbolo 52px</span></div>
+          <div class="s-item"><img src="serrana-monogram-16px.svg" width="28" height="28" alt="28px"/><span>Ícone 28px</span></div>
+          <div class="s-item"><img src="serrana-monogram-16px.svg" width="16" height="16" alt="16px"/><span>Favicon 16px</span></div>
+          <div class="s-item"><img src="serrana-monogram-1color.svg" width="44" height="44" alt="1 cor"/><span>1 Cor / Carimbo</span></div>
+          <div class="s-item">
+            <div class="dark-chip">
+              <svg viewBox="0 0 128 128" width="26" height="26"><path fill="#F5F2EB" d="M 8 102 L 46 38 L 65 68 L 88 24 L 120 102 L 95 102 L 84 72 L 65 102 L 46 74 L 30 102 Z"/><rect x="8" y="109" width="112" height="7" fill="#F5F2EB"/><circle cx="63" cy="28" r="13" fill="#E07346"/></svg>
+            </div>
+            <span>Avatar 42px</span>
+          </div>
+        </div>
+        <span style="font-size:12px;color:#544C46;">WCAG 2.1 recalculado: <code>#181412/#FFFFFF</code> = <strong>18.30:1 (AAA)</strong> · <code>#9A3B1B/#FFFFFF</code> = <strong>6.96:1 (AA)</strong> · <code>#544C46/#FFFFFF</code> = <strong>8.40:1 (AAA)</strong> · <code>#E07346/#181412</code> = <strong>5.85:1 (AA)</strong>.</span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

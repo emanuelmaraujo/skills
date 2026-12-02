@@ -23,7 +23,8 @@ Descreva a cena de forma narrativa e fotográfica, nunca como pilha de chavões 
 1. **Sujeito e invariantes:** descreva forma, cor, acabamento, detalhes fixos e o que **não** pode mudar em relação à foto de referência (ex.: ausência de rótulo, formato da alça, serrilhas verticais da tampa).
 2. **Geometria do quadro e espaço de texto:** especifique proporção (9:16, 4:5, 1:1), posição exata do objeto (ex.: terço inferior direito sobre rocha basáltica) e onde o fundo deve permanecer calmo para receber tipografia.
 3. **Iluminação e ótica:** direção da luz, dureza da sombra, distância focal aparente, profundidade de campo e textura fílmica sutil.
-4. **Exclusões objetivas** (quando o motor suportar): sem texto, sem letras, sem marcas d'água, sem rótulos inventados.
+4. **Separação explícita em múltiplas referências:** quando o motor receber mais de uma imagem de referência (ex.: Imagem 1 = produto ou pessoa; Imagem 2 = cenário, iluminação ou material), declare explicitamente o que herdar e o que **ignorar** de cada referência para impedir contaminação de paleta, estilo ou rótulo entre elas.
+5. **Exclusões objetivas** (quando o motor suportar): sem texto, sem letras, sem marcas d'água, sem rótulos inventados, sem alisamento artificial de textura ou bokeh falso quando o estilo pedir nitidez arquitetônica.
 
 ## 4. Integração, recorte e checagem de defeitos
 

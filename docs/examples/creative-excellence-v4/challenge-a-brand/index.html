@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARÉ — Editora de Fotografia &amp; Livros de Arte · Identidade &amp; Motion Branding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0D1014;
+      --paper: #F5F2EB;
+      --surface: #FFFFFF;
+      --sand: #E5DFD2;
+      --tide: #123A6B;
+      --vermilion: #8F2D22;
+      --muted: #524E47;
+      --rule: rgba(13, 16, 20, 0.14);
+      --rule-strong: rgba(13, 16, 20, 0.82);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease-tide: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 48px) clamp(16px, 3vw, 40px) 72px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .folio {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tide);
+      margin: 0 0 12px;
+    }
+    .masthead h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .masthead p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 52ch;
+      text-wrap: pretty;
+    }
+
+    /* Section chrome */
+    .sec {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sec:last-child { border-bottom: none; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.4vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .sec-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* 1. Kinetic Motion Branding Stage (Tidal Optical Compression & Shear Resolve) */
+    .motion-stage {
+      background: var(--ink);
+      color: var(--paper);
+      padding: clamp(24px, 4vw, 48px);
+      border-radius: 4px;
+      display: grid;
+      gap: 28px;
+    }
+    .motion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+      padding-bottom: 18px;
+    }
+    .motion-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.72);
+    }
+    .motion-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(245, 242, 235, 0.34);
+      background: transparent;
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .btn.primary {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--tide);
+      border-color: #6B9CE0;
+      color: var(--paper);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover:not(.primary):not([aria-pressed="true"]) {
+        border-color: var(--paper);
+      }
+    }
+    .btn:focus-visible, input[type="range"]:focus-visible {
+      outline: 2px solid #88B4EE;
+      outline-offset: 2px;
+    }
+
+    .scrub-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(245, 242, 235, 0.78);
+    }
+    .scrub-range {
+      appearance: none;
+      width: 140px;
+      height: 2px;
+      background: rgba(245, 242, 235, 0.28);
+      outline: none;
+      cursor: ew-resize;
+    }
+    .scrub-range::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      cursor: ew-resize;
+    }
+
+    .canvas-box {
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      padding: 20px 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tide-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 242, 235, 0.28), transparent);
+      transform-origin: center;
+    }
+    #mareMotionSvg {
+      width: min(680px, 100%);
+      height: auto;
+      overflow: visible;
+    }
+    .motion-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      border-top: 1px solid rgba(245, 242, 235, 0.14);
+      padding-top: 20px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(245, 242, 235, 0.78);
+    }
+    .motion-notes strong {
+      display: block;
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* 2. Non-Derivative Brand Universe */
+    .universe-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    .photo-feature {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--sand);
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .photo-stage {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-overlay-type {
+      position: absolute;
+      top: clamp(16px, 3vw, 32px);
+      left: clamp(16px, 3vw, 32px);
+      max-width: 22ch;
+      color: var(--ink);
+    }
+    .photo-overlay-type .kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tide);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .photo-overlay-type h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.04;
+      margin: 0;
+    }
+    .caption-bar {
+      padding: 14px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pillars-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .card-flat {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 22px 24px;
+    }
+    .card-flat .k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .swatch {
+      padding: 14px 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.35;
+      border: 1px solid rgba(13, 16, 20, 0.12);
+    }
+    .wcag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .wcag-table td {
+      padding: 6px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .wcag-table td:last-child { text-align: right; color: var(--tide); font-weight: 500; }
+
+    .type-specimen {
+      display: grid;
+      gap: 10px;
+    }
+    .type-display {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.06;
+      font-weight: 500;
+      margin: 0;
+    }
+    .type-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--tide);
+      margin: 0;
+    }
+    .type-colophon {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* 3. Honestly Labeled Applications (Zero Logo-Geometry Wallpaper) */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 0.95fr 1.25fr;
+      gap: 20px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      display: grid;
+      grid-template-rows: 260px auto;
+    }
+    .app-visual {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-meta {
+      padding: 16px 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .app-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .app-meta strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* Conceptual simulation 1: Hardcover linen spine & cover */
+    .book-sim {
+      width: 172px;
+      height: 214px;
+      background: var(--tide);
+      color: var(--paper);
+      position: relative;
+      padding: 20px 18px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -8px 14px 28px rgba(13, 16, 20, 0.22);
+    }
+    .book-sim::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border-right: 1px solid rgba(245, 242, 235, 0.16);
+    }
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.05;
+      font-style: italic;
+    }
+    .book-num {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(245, 242, 235, 0.24);
+      padding-top: 8px;
+    }
+
+    /* Conceptual simulation 2: Colophon Title Page (Logo-Removed Recognition Test) */
+    .colophon-sim {
+      width: 196px;
+      height: 214px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 22px rgba(13, 16, 20, 0.08);
+    }
+    .colophon-sim h4 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.04;
+      margin: 0;
+    }
+    .colophon-sim .rule-line {
+      height: 1px;
+      background: var(--ink);
+      margin: 10px 0;
+    }
+    .colophon-sim p {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Interactive prototype 3: Editorial Web Strip */
+    .web-proto {
+      padding: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: var(--paper);
+      align-items: stretch;
+    }
+    .web-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+    .web-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+    .web-copy {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .web-copy h4 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1.02;
+      margin: 0;
+    }
+    .web-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 8px 12px;
+      width: fit-content;
+    }
+    .web-thumb {
+      overflow: hidden;
+      border-left: 1px solid var(--rule);
+    }
+    .web-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .masthead, .universe-grid, .apps-grid, .motion-notes {
+        grid-template-columns: 1fr;
+      }
+      .swatches {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .web-split {
+        grid-template-columns: 1fr;
+      }
+      .web-thumb {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="masthead">
+      <div>
+        <p class="folio">Desafio A (V4) · logo-design + brand-identity-system + logo-animation</p>
+        <h1>MARÉ — Editora de Fotografia &amp; Livros de Arte</h1>
+      </div>
+      <p>
+        Identidade brasileira liderada por <strong>wordmark escultural em curvas Bézier</strong> (sem ícone geométrico de aplicativo) e universo editorial nascido de <strong>tipografia, fotografia de luz rasante, tecido de encadernação e grade de colofão</strong> — nunca de papel de parede repetindo o logo. Veja primeiro o <a href="mare-naked.html" style="color:var(--tide);">logo nu em P&amp;B</a>.
+      </p>
+    </header>
+
+    <!-- 1. Conceptual Motion Branding -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>1. Motion Branding Conceitual — Compressão Óptica de Maré</h2>
+        <span class="sec-meta">Sem stroke-dashoffset · Sem letter-stagger genérico · Equilíbrio óptico final = master aprovado</span>
+      </div>
+
+      <div class="motion-stage">
+        <div class="motion-toolbar">
+          <span class="motion-caption">Comportamento: recuo de maré (tensão horizontal + cisalhamento sutil) → encaixe de kerning óptico</span>
+          <div class="motion-controls">
+            <label class="scrub-wrap" for="tideScrub">
+              Tensão
+              <input id="tideScrub" class="scrub-range" type="range" min="0" max="100" value="100" aria-label="Controlar progresso da resolução cinética MARÉ" />
+              <span id="tideVal">100%</span>
+            </label>
+            <button id="playBtn" class="btn primary" type="button">Reproduzir resolução</button>
+            <button id="slowBtn" class="btn" type="button" aria-pressed="false">15% Slow-Mo</button>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <div id="tideHorizon" class="tide-horizon" aria-hidden="true"></div>
+          <svg id="mareMotionSvg" viewBox="0 0 712 260" role="img" aria-label="Animação cinética do wordmark MARÉ">
+            <g fill="#F5F2EB" fill-rule="evenodd">
+              <g id="m-M"><path d="M 42 84 L 84 84 L 124 185 L 164 84 L 202 84 C 197 86 194 90 194 98 L 194 202 C 194 210 197 214 204 216 L 160 216 C 167 214 170 210 170 202 L 170 112 L 126 219 L 119 219 L 64 104 L 64 202 C 64 210 68 214 78 216 L 40 216 C 49 214 52.5 210 52.5 202 L 52.5 98 C 52.5 90 48.5 86 42 84 Z"/></g>
+              <g id="m-A"><path d="M 281 79 L 291 79 L 346 203 C 349 210 353 214 360 216 L 310 216 C 318 214 321 209 318 201 L 306 174 L 251 174 L 239 201 C 236 209 239 214 248 216 L 210 216 C 217 214 221 209 225 201 L 281 79 Z M 278 109 L 255 164 L 301 164 L 278 109 Z"/></g>
+              <g id="m-R"><path d="M 374 84 L 446 84 C 479 84 498 97 498 119 C 498 139 484 152 460 156 C 475 161 482 170 490 185 C 498 200 505 210 519 214 L 516 218 C 496 220 480 212 469 193 C 459 175 451 162 433 160 L 414 160 L 414 202 C 414 210 417 214 424 216 L 374 216 C 381 214 385 210 385 202 L 385 98 C 385 90 381 86 374 84 Z M 414 94 L 414 150 L 440 150 C 461 150 472 138 472 120 C 472 103 460 94 439 94 L 414 94 Z"/></g>
+              <g id="m-E"><path d="M 540 84 L 654 84 L 658 110 L 652 110 C 646 98 637 94 620 94 L 580 94 L 580 143 L 616 143 C 627 143 632 139 636 131 L 641 131 L 641 165 L 636 165 C 632 157 627 153 616 153 L 580 153 L 580 206 L 624 206 C 642 206 651 200 658 186 L 664 186 L 658 216 L 540 216 C 547 214 551 210 551 202 L 551 98 C 551 90 547 86 540 84 Z"/></g>
+              <g id="m-acute"><path d="M 624 38 C 631 38 636 42 634 49 C 632 55 623 59 612 63 C 601 67 592 70 584 73 L 582 70 C 591 62 601 52 610 43 C 615 39 619 38 624 38 Z"/></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="motion-notes">
+          <div>
+            <strong>Ideia cinética proprietária</strong>
+            Em vez de contornar linhas e empilhar letras, o próprio espaçamento entre glifos funciona como maré: expande com cisalhamento orgânico e converge com inércia diferencial até o kerning óptico exato.
+          </div>
+          <div>
+            <strong>Acento como pontuação final</strong>
+            O agudo caligráfico desliza sobre um arco curvo curto depois que o corpo da palavra estabiliza — fechando a leitura em português sem rebote artificial.
+          </div>
+          <div>
+            <strong>Acessibilidade &amp; repouso fiel</strong>
+            Em <code>prefers-reduced-motion: reduce</code> ou em 100%, todas as transformações zeram exatamente sobre as coordenadas puras do master aprovado.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Non-Derivative Brand Universe -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>2. Universo Visual Não-Derivativo (Fotografia, Matéria, Tipografia &amp; Contraste Real)</h2>
+        <span class="sec-meta">Reconhecimento sem depender de padrão geométrico repetido · WCAG 2.1 calculado matematicamente</span>
+      </div>
+
+      <div class="universe-grid">
+        <article class="photo-feature">
+          <div class="photo-stage">
+            <img src="mare-editorial-books.jpg" alt="Livros de arte encadernados em linho ultramar e algodão cru sobre travertino sob luz matinal costeira" />
+            <div class="photo-overlay-type">
+              <span class="kicker">Direção Fotográfica · Luz Matinal</span>
+              <h3>Matéria, silêncio e papel sem verniz.</h3>
+            </div>
+          </div>
+          <div class="caption-bar">
+            <span>Fotografia editorial dirigida com espaço negativo planejado no terço esquerdo</span>
+            <span>Linho ultramar · Algodão cru · Travertino</span>
+          </div>
+        </article>
+
+        <div class="pillars-stack">
+          <article class="card-flat">
+            <p class="k">Paleta Editorial &amp; Contraste WCAG 2.1 Medido</p>
+            <div class="swatches">
+              <div class="swatch" style="background:#0D1014;color:#F5F2EB;">Tinta<br/>#0D1014</div>
+              <div class="swatch" style="background:#F5F2EB;color:#0D1014;">Papel<br/>#F5F2EB</div>
+              <div class="swatch" style="background:#123A6B;color:#F5F2EB;">Maré<br/>#123A6B</div>
+              <div class="swatch" style="background:#E5DFD2;color:#0D1014;">Areia<br/>#E5DFD2</div>
+              <div class="swatch" style="background:#8F2D22;color:#F5F2EB;">Lacre<br/>#8F2D22</div>
+            </div>
+            <table class="wcag-table" aria-label="Razões de contraste WCAG 2.1 verificadas">
+              <tr><td>Tinta #0D1014 / Papel #F5F2EB</td><td>17,05:1 · AAA</td></tr>
+              <tr><td>Tinta #0D1014 / Areia #E5DFD2</td><td>14,36:1 · AAA</td></tr>
+              <tr><td>Papel #F5F2EB / Maré #123A6B</td><td>10,19:1 · AAA</td></tr>
+              <tr><td>Lacre #8F2D22 / Papel #F5F2EB</td><td>7,32:1 · AAA</td></tr>
+            </table>
+          </article>
+
+          <article class="card-flat">
+            <p class="k">Sistema Tipográfico Editorial (Complemento ao Wordmark)</p>
+            <div class="type-specimen">
+              <p class="type-display">Cadernos de luz atlântica, tiragem numerada.</p>
+              <p class="type-italic">Ensaios fotográficos &amp; monografias de arquitetura brasileira</p>
+              <p class="type-colophon">COLOFÃO · ISBN 978-65-0000-001-4 · SALVADOR / RIO DE JANEIRO · PAPEL PÓLEN BOLD 120G</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Honestly Labeled Applications -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>3. Aplicações (Rotuladas com Transparência: Simulações vs. Protótipo)</h2>
+        <span class="sec-meta">Teste sem logo na folha de rosto · Zero alegação falsa de prova física impressa</span>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-card">
+          <div class="app-visual" style="background:#E9E4D8;">
+            <div class="book-sim">
+              <img src="mare-wordmark-reversed.svg" width="82" alt="MARÉ em hot-stamp claro na capa" />
+              <div>
+                <div class="book-title">Litoral<br/>Bruto</div>
+                <div class="book-num"><span>VOL. 04</span><span>2026</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <span class="app-tag">Simulação conceitual digital</span>
+            <strong>Capa em Linho Ultramar &amp; Hot-Stamp</strong>
+            O wordmark vive como assinatura silenciosa no topo; a composição e a matéria carregam o peso editorial.
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-visual" style="background:#EAE6DC;">
+            <div class="colophon-sim">
+              <div>
+                <p style="color:var(--tide);margin-bottom:8px;">COLEÇÃO MONOGRAFIAS · 04</p>
+                <h4>Arquitetura de água &amp; sombra</h4>
+              </div>
+              <div>
+                <div class="rule-line"></div>
+                <p>TEXTO: CLARA MENDES<br/>FOTOGRAFIA: L. BARRETO<br/>IMPRESSÃO OFFSET · 500 EX.</p>
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <span class="app-tag">Simulação conceitual · Teste sem logo</span>
+            <strong>Folha de Rosto &amp; Grade de Colofão</strong>
+            Mesmo sem o logo presente, o par tipográfico, a régua seca, o azul maré e o ritmo de margem mantêm identidade imediata.
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-visual web-proto">
+            <div class="web-bar" style="gap:16px;">
+              <img src="mare-wordmark.svg" height="15" style="flex-shrink:0;" alt="MARÉ" />
+              <span style="white-space:nowrap;">CATÁLOGO · ENSAIOS</span>
+            </div>
+            <div class="web-split">
+              <div class="web-copy">
+                <div>
+                  <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--vermilion);letter-spacing:0.06em;">PRÉ-VENDA · TIRAGEM 500</span>
+                  <h4>Livros feitos para durar mais que a tela.</h4>
+                </div>
+                <span class="web-cta">Explorar catálogo →</span>
+              </div>
+              <div class="web-thumb">
+                <img src="mare-editorial-books.jpg" alt="Livros MARÉ em linho" />
+              </div>
+            </div>
+          </div>
+          <div class="app-meta">
+            <span class="app-tag">Protótipo interativo web</span>
+            <strong>Continuidade Editorial no Digital</strong>
+            Mesma temperatura de papel, fotografia de luz real e contraste AAA — pronto para tokens CSS sem repetir o logo como ornamento.
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const elM = document.getElementById('m-M');
+    const elA = document.getElementById('m-A');
+    const elR = document.getElementById('m-R');
+    const elE = document.getElementById('m-E');
+    const elAcute = document.getElementById('m-acute');
+    const horizon = document.getElementById('tideHorizon');
+    const scrub = document.getElementById('tideScrub');
+    const valEl = document.getElementById('tideVal');
+    const playBtn = document.getElementById('playBtn');
+    const slowBtn = document.getElementById('slowBtn');
+
+    let slow = false;
+    let rafId = null;
+
+    function easeOutExpo(t) {
+      return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    function applyState(progress) {
+      // progress: 0 (receded tidal spread) -> 1 (exact approved optical kerning lock)
+      const p = Math.max(0, Math.min(1, progress));
+      const inv = 1 - easeOutExpo(p);
+      // Differential horizontal tidal pull & gentle shear returning to 0 at p=1
+      const skew = (inv * -7.5).toFixed(3);
+      elM.setAttribute('transform', `translate(${(-inv * 72).toFixed(2)}, 0) skewX(${skew})`);
+      elA.setAttribute('transform', `translate(${(-inv * 24).toFixed(2)}, 0) skewX(${(inv * -5.2).toFixed(3)})`);
+      elR.setAttribute('transform', `translate(${(inv * 24).toFixed(2)}, 0) skewX(${(inv * -4.0).toFixed(3)})`);
+      elE.setAttribute('transform', `translate(${(inv * 72).toFixed(2)}, 0) skewX(${(inv * -3.0).toFixed(3)})`);
+
+      // Acute blade arcs down cleanly in the final 45% of the resolve
+      const ap = Math.max(0, Math.min(1, (p - 0.32) / 0.68));
+      const aInv = 1 - easeOutExpo(ap);
+      const ax = (aInv * 48).toFixed(2);
+      const ay = (-aInv * 26).toFixed(2);
+      const aRot = (aInv * 16).toFixed(2);
+      elAcute.setAttribute('transform', `translate(${ax}, ${ay}) rotate(${aRot} 610 56)`);
+      elAcute.style.opacity = String(Math.min(1, ap * 1.4));
+
+      // Subtle horizon tension line breathes with compression
+      horizon.style.transform = `scaleX(${(0.32 + 0.68 * easeOutExpo(p)).toFixed(3)})`;
+      horizon.style.opacity = String((0.25 + 0.75 * easeOutExpo(p)).toFixed(3));
+
+      scrub.value = String(Math.round(p * 100));
+      valEl.textContent = `${Math.round(p * 100)}%`;
+    }
+
+    // Expose deterministic frame API for capture/MP4 verification
+    window.__setMareProgress = (p) => {
+      if (rafId) cancelAnimationFrame(rafId);
+      applyState(p);
+    };
+
+    function play() {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyState(1);
+        return;
+      }
+      const duration = slow ? 6200 : 1250;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        applyState(t);
+        if (t < 1) rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    scrub.addEventListener('input', (e) => {
+      if (rafId) cancelAnimationFrame(rafId);
+      applyState(Number(e.target.value) / 100);
+    });
+    playBtn.addEventListener('click', play);
+    slowBtn.addEventListener('click', () => {
+      slow = !slow;
+      slowBtn.setAttribute('aria-pressed', String(slow));
+      play();
+    });
+
+    applyState(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SONDA M1 — Gravador de Campo de Precisão · Engenharia Acústica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mist: #EAE8E1;
+      --surface: #F6F5F0;
+      --white: #FFFFFF;
+      --stone: #DCD8CE;
+      --carbon: #15171A;
+      --graphite: #25282E;
+      --muted: #4E525A;
+      --amber: #9A4200;       /* Verified AA on Mist (5.18:1) & Surface (5.86:1) */
+      --amber-bright: #C86014;
+      --steel: #194769;       /* Verified AAA on Surface (8.9:1) */
+      --hairline: rgba(21, 23, 26, 0.14);
+      --hairline-strong: rgba(21, 23, 26, 0.78);
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--mist);
+      color: var(--carbon);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* Sticky Top Navigation (clean desktop + genuine mobile drawer) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 58px;
+      padding: 0 clamp(16px, 3vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(234, 232, 225, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar { background: var(--mist); backdrop-filter: none; }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--carbon);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: inset 0 0 0 2px rgba(21, 23, 26, 0.15);
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-desktop a {
+      text-decoration: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 140ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-desktop a:hover { color: var(--carbon); }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 3px;
+      border: 1px solid var(--carbon);
+      background: transparent;
+      color: var(--carbon);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease), transform 90ms var(--ease);
+    }
+    .btn.primary {
+      background: var(--carbon);
+      color: var(--surface);
+      border-color: var(--carbon);
+    }
+    .btn.amber {
+      background: var(--amber);
+      color: #FFFFFF;
+      border-color: var(--amber);
+    }
+    .btn:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.primary:hover { background: var(--amber); border-color: var(--amber); color: #FFFFFF; }
+      .btn.amber:hover { background: var(--carbon); border-color: var(--carbon); }
+      .btn:not(.primary):not(.amber):hover { background: var(--carbon); color: var(--surface); }
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 2px solid var(--steel);
+      outline-offset: 2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--carbon);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 58px 0 auto 0;
+      z-index: 49;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 16px 20px 24px;
+      box-shadow: 0 18px 36px rgba(21, 23, 26, 0.14);
+    }
+    .mobile-drawer.open { display: grid; gap: 6px; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 8px;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--carbon);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    /* ACT 1: Daylight Architectural Hero (Color Lock — Zero Wash Overlay) */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 58px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: #E2DED4;
+      border-bottom: 1px solid var(--hairline-strong);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 58%;
+      display: block;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 72px) clamp(16px, 3vw, 44px) 32px;
+      display: grid;
+      align-content: start;
+      gap: 20px;
+    }
+    .hero-copy {
+      max-width: 520px;
+    }
+    .spec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: clamp(15px, 1.35vw, 17px);
+      line-height: 1.55;
+      color: #2D3036;
+      max-width: 44ch;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Live acoustic telemetry rail at hero base */
+    .hero-rail {
+      position: relative;
+      z-index: 2;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--hairline-strong);
+      padding: 12px clamp(16px, 3vw, 44px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .rail-metrics {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .rail-metrics strong { color: var(--carbon); font-weight: 600; }
+    #heroWaveCanvas {
+      width: 100%;
+      height: 28px;
+      display: block;
+    }
+
+    /* Shared Section Layout */
+    .section {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(48px, 7vw, 96px) clamp(16px, 3vw, 44px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .section-dark {
+      background: var(--carbon);
+      color: var(--surface);
+      max-width: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .section-dark-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.42fr 1fr;
+      gap: 24px;
+      align-items: baseline;
+      margin-bottom: clamp(28px, 4vw, 48px);
+    }
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .section-dark .section-index { color: #E2873B; }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+
+    /* ACT 2: Macro Craft Split */
+    .macro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: stretch;
+    }
+    .macro-frame {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(21, 23, 26, 0.12);
+      background: var(--carbon);
+      min-height: 360px;
+    }
+    .macro-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .macro-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(21, 23, 26, 0.86);
+      color: var(--surface);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .spec-pillars {
+      display: grid;
+      align-content: space-between;
+      border-top: 1px solid var(--hairline-strong);
+    }
+    .pillar-row {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--amber);
+    }
+    .pillar-row h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .pillar-row p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ACT 3: Interactive Acoustic Field Studio (Motion Integrated with Product Purpose) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .scope-panel {
+      background: #1B1E23;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 20px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 16px;
+    }
+    .scope-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(246, 245, 240, 0.74);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #F6F5F0;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #E2873B;
+    }
+    .scope-canvases {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 16px;
+      align-items: center;
+    }
+    #fieldWaveCanvas, #polarCanvas {
+      width: 100%;
+      height: 240px;
+      display: block;
+      background: #121418;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+    }
+    .scope-readout {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(246, 245, 240, 0.78);
+    }
+    .scope-readout strong { color: #FFFFFF; }
+
+    .controls-panel {
+      background: #1B1E23;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 22px;
+      display: grid;
+      gap: 22px;
+      align-content: start;
+    }
+    .ctrl-group-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 245, 240, 0.65);
+      margin: 0 0 10px;
+    }
+    .env-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 8px 12px;
+      text-align: left;
+      background: #121418;
+      color: rgba(246, 245, 240, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: #E2873B;
+      color: #15171A;
+      border-color: #E2873B;
+      font-weight: 600;
+    }
+    .polar-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* Bespoke machined range sliders (zero default browser chrome!) */
+    .slider-block {
+      display: grid;
+      gap: 8px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .slider-head strong { color: #E2873B; }
+    .machined-range {
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #2C3038;
+      border-radius: 2px;
+      outline: none;
+      cursor: ew-resize;
+    }
+    .machined-range::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(90deg, #C86014 0 2px, #8E3D04 2px 4px);
+      border: 1px solid #F4B07A;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: ew-resize;
+    }
+
+    /* ACT 4: Full-Page Craft Coherence — Specs, Kit Matrix & Pre-Order Form */
+    .kits-table-wrap {
+      border-top: 2px solid var(--carbon);
+      margin-bottom: 48px;
+    }
+    .kit-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.6fr 0.7fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .kit-row.featured {
+      background: var(--surface);
+      padding: 24px 20px;
+      margin: 0 -20px;
+      border-left: 3px solid var(--amber);
+    }
+    .kit-name {
+      display: grid;
+      gap: 4px;
+    }
+    .kit-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .kit-name strong {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .kit-items {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .kit-price {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .kit-price small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+      padding-top: 12px;
+    }
+    .specs-dl {
+      margin: 0;
+      border-top: 1px solid var(--hairline-strong);
+    }
+    .specs-dl div {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13.5px;
+    }
+    .specs-dl dt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .specs-dl dd {
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .order-form {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(22px, 3vw, 32px);
+      display: grid;
+      gap: 18px;
+    }
+    .order-form h3 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 600;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 16px; /* >= 16px prevents iOS auto-zoom */
+      color: var(--carbon);
+      background: var(--white);
+      border: 1px solid rgba(21, 23, 26, 0.24);
+      border-radius: 3px;
+    }
+    .form-feedback {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      min-height: 18px;
+      margin: 0;
+    }
+    .form-feedback.err { color: #9E1C1C; }
+    .form-feedback.ok { color: var(--steel); }
+
+    /* Editorial Footer */
+    .footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px clamp(16px, 3vw, 44px) 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .nav-desktop { display: none; }
+      .nav-right .btn { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .section-head, .macro-grid, .studio-grid, .order-grid, .scope-canvases {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        min-height: auto;
+        background: var(--mist);
+      }
+      .hero-bg {
+        position: relative;
+        order: 2;
+        aspect-ratio: 16 / 10;
+        border-top: 1px solid var(--hairline);
+      }
+      .hero-bg img {
+        object-position: 62% 58%;
+      }
+      .hero-content {
+        order: 1;
+        padding: 28px 16px 24px;
+      }
+      .hero-copy {
+        background: transparent;
+        backdrop-filter: none;
+        padding: 0;
+        border: none;
+      }
+      .hero-rail {
+        order: 3;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .kit-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .kit-row.featured { margin: 0; }
+      .kit-price { text-align: left; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .seg-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>SONDA · M1</a>
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <a href="#engenharia">Engenharia</a>
+      <a href="#escuta">Escuta Interativa</a>
+      <a href="#kits">Kits &amp; Preços</a>
+      <a href="#reserva">Reserva</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn primary" href="#reserva">Reservar Lote 02</a>
+      <button id="menuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu mobile">
+    <a href="#engenharia">01 · Engenharia &amp; Matéria</a>
+    <a href="#escuta">02 · Escuta Interativa</a>
+    <a href="#kits">03 · Kits &amp; Especificações</a>
+    <a href="#reserva">04 · Reservar Lote 02</a>
+  </nav>
+
+  <main id="top">
+    <!-- ACT 1: Daylight Studio Hero -->
+    <section class="hero" aria-label="Apresentação do gravador de campo SONDA M1">
+      <div class="hero-bg">
+        <img src="sonda-hero.jpg" alt="Gravador de campo portátil SONDA M1 em alumínio escovado com dial recartilhado âmbar sobre calcário claro" />
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="spec-kicker">Gravador de Campo Modular · 32-Bit Float</p>
+          <h1>Capte o silêncio antes do ruído existir.</h1>
+          <p class="hero-lead">
+            Chassi fresado em alumínio 6061, pré-amplificadores discretos com ruído equivalente de −129 dBu e dial analógico de ganho tátil. Feito para documentaristas, sound designers e gravação de campo sem menus enterrados.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#reserva">Reservar Lote 02 · R$ 3.890</a>
+            <a class="btn" href="#escuta">Testar padrão polar ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-rail" aria-label="Telemetria acústica ao vivo">
+        <div class="rail-metrics">
+          <span>EIN <strong>−129 dBu</strong></span>
+          <span>DINÂMICA <strong>136 dB</strong></span>
+          <span>BATERIA <strong>18 h</strong></span>
+        </div>
+        <canvas id="heroWaveCanvas" width="600" height="28" aria-hidden="true"></canvas>
+        <span style="color:var(--amber);font-weight:600;">LOTE 02 · CURITIBA, BR</span>
+      </div>
+    </section>
+
+    <!-- ACT 2: Macro Materiality & Precision -->
+    <section id="engenharia" class="section">
+      <div class="section-head">
+        <span class="section-index">01 · Matéria &amp; Precisão Mecânica</span>
+        <h2>Um dial que você ajusta de olhos fechados no escuro.</h2>
+      </div>
+
+      <div class="macro-grid">
+        <figure class="macro-frame" style="margin:0;">
+          <img src="sonda-macro.jpg" alt="Macro da malha acústica preta, chanfro de alumínio fresado e dial âmbar recartilhado do SONDA M1" />
+          <figcaption class="macro-caption">MALHA DE AÇO MICROPERFURADA · ANODIZAÇÃO ÂMBAR · CHANFRO 45°</figcaption>
+        </figure>
+
+        <div class="spec-pillars">
+          <div class="pillar-row">
+            <span class="pillar-num">32-bit</span>
+            <div>
+              <h3>Conversão dupla sem clipagem</h3>
+              <p>Dois conversores ADC em paralelo capturam de um sussurro em estúdio a uma trovoada costeira sem jamais estourar o pico digital.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">192 g</span>
+            <div>
+              <h3>Bloco usinado em alumínio 6061</h3>
+              <p>Blindagem eletromagnética natural contra interferência de celular e isolamento mecânico da cápsula contra vibração de mão.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">0,4 dB</span>
+            <div>
+              <h3>Passos táteis sem tela acesa</h3>
+              <p>O dial lateral recartilhado oferece detent mecânico preciso e chave física de filtro passa-alta — zero toque acidental no bolso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: Integrated Interactive Acoustic Field Studio -->
+    <section id="escuta" class="section section-dark">
+      <div class="section-dark-inner">
+        <div class="section-head">
+          <span class="section-index">02 · Escuta Interativa no Campo</span>
+          <h2>Sinta a cápsula responder ao ambiente, ao ganho e ao corte de graves.</h2>
+        </div>
+
+        <div class="studio-grid">
+          <div class="scope-panel">
+            <div class="scope-top">
+              <span class="live-pill"><span class="live-dot" aria-hidden="true"></span><span id="envTitle">MATA ATLÂNTICA · 05H40</span></span>
+              <span id="polarLabel">PADRÃO: CARDIOIDE · 48 kHz / 32-BIT FLOAT</span>
+            </div>
+
+            <div class="scope-canvases">
+              <canvas id="fieldWaveCanvas" width="520" height="240" role="img" aria-label="Forma de onda estéreo ao vivo respondendo ao ambiente e ganho"></canvas>
+              <canvas id="polarCanvas" width="260" height="240" role="img" aria-label="Diagrama polar de captação acústica"></canvas>
+            </div>
+
+            <div class="scope-readout">
+              <span>PICO ESTÉREO <strong id="peakDb">−14,2 dBFS</strong></span>
+              <span>PISO DE RUÍDO <strong id="floorDb">−78,4 dB</strong></span>
+              <span>FILTRO HPF <strong id="hpfReadout">80 Hz · 12 dB/oct</strong></span>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div>
+              <p class="ctrl-group-label">Cena acústica simulada</p>
+              <div class="env-grid" role="group" aria-label="Escolher cena acústica">
+                <button class="seg-btn" type="button" data-env="mata" aria-pressed="true">Mata Atlântica</button>
+                <button class="seg-btn" type="button" data-env="chuva" aria-pressed="false">Chuva em Concreto</button>
+                <button class="seg-btn" type="button" data-env="voz" aria-pressed="false">Estúdio · Voz</button>
+                <button class="seg-btn" type="button" data-env="vento" aria-pressed="false">Costão &amp; Vento</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="ctrl-group-label">Padrão polar da cápsula</p>
+              <div class="polar-row" role="group" aria-label="Escolher padrão polar">
+                <button class="seg-btn" type="button" data-polar="cardioid" aria-pressed="true">Cardioide</button>
+                <button class="seg-btn" type="button" data-polar="omni" aria-pressed="false">Omni</button>
+                <button class="seg-btn" type="button" data-polar="figure8" aria-pressed="false">Figura-8</button>
+              </div>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="gainRange">Ganho do Pré (Dial Lateral)</label>
+                <strong id="gainVal">+24 dB</strong>
+              </div>
+              <input id="gainRange" class="machined-range" type="range" min="0" max="60" value="24" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="hpfRange">Corte de Graves (HPF)</label>
+                <strong id="hpfVal">80 Hz</strong>
+              </div>
+              <input id="hpfRange" class="machined-range" type="range" min="0" max="160" step="20" value="80" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: Full-Page Coherence — Transparent Kit Matrix, Tech Specs & Pre-Order -->
+    <section id="kits" class="section">
+      <div class="section-head">
+        <span class="section-index">03 · Edições, Especificações &amp; Reserva</span>
+        <h2>Três configurações honestas. Mesmo núcleo acústico em todas.</h2>
+      </div>
+
+      <div class="kits-table-wrap" role="region" aria-label="Comparação de kits SONDA M1">
+        <article class="kit-row">
+          <div class="kit-name">
+            <span class="kit-code">ED-01 · Essencial</span>
+            <strong>SONDA M1 Corpo</strong>
+          </div>
+          <p class="kit-items">Gravador M1 em alumínio 6061, cápsula estéreo X/Y acoplada, cabo USB-C trançado e estojo rígido de feltro prensado.</p>
+          <div class="kit-price">R$ 3.890<small>ou 10× sem juros</small></div>
+          <button class="btn pick-kit" type="button" data-kit="SONDA M1 Corpo — R$ 3.890">Selecionar</button>
+        </article>
+
+        <article class="kit-row featured">
+          <div class="kit-name">
+            <span class="kit-code">ED-02 · Recomendado para Campo</span>
+            <strong>SONDA M1 Campo</strong>
+          </div>
+          <p class="kit-items">Tudo do M1 Corpo + suspensão antivibração usinada, protetor corta-vento de pele sintética calibrada e bateria externa magnética (+18 h).</p>
+          <div class="kit-price">R$ 4.690<small>Envio Lote 02 · Abr/26</small></div>
+          <button class="btn amber pick-kit" type="button" data-kit="SONDA M1 Campo — R$ 4.690">Selecionar Kit</button>
+        </article>
+
+        <article class="kit-row">
+          <div class="kit-name">
+            <span class="kit-code">ED-03 · Produção &amp; Cinema</span>
+            <strong>SONDA M1 Estúdio</strong>
+          </div>
+          <p class="kit-items">Tudo do M1 Campo + cápsula Mid/Side intercambiável, adaptador duplo mini-XLR balanceado (phantom 48 V) e maleta estanque IP67.</p>
+          <div class="kit-price">R$ 5.890<small>Garantia 3 anos</small></div>
+          <button class="btn pick-kit" type="button" data-kit="SONDA M1 Estúdio — R$ 5.890">Selecionar</button>
+        </article>
+      </div>
+
+      <div id="reserva" class="order-grid">
+        <div>
+          <p class="spec-kicker" style="margin-bottom:12px;">Ficha Técnica Verificada</p>
+          <dl class="specs-dl">
+            <div><dt>Pré-amplificadores</dt><dd>Discretos classe A · −129 dBu EIN (A-weighted)</dd></div>
+            <div><dt>Formatos</dt><dd>WAV BWF 32-bit float · 48 / 96 / 192 kHz</dd></div>
+            <div><dt>Armazenamento</dt><dd>64 GB interno + microSDXC até 1 TB</dd></div>
+            <div><dt>Entradas</dt><dd>Cápsula modular SONDA + 2× linha/mic 3,5 mm com trava</dd></div>
+            <div><dt>Dimensões</dt><dd>118 × 64 × 17,5 mm · 192 g</dd></div>
+            <div><dt>Origem</dt><dd>Projeto e usinagem em Curitiba, Paraná</dd></div>
+          </dl>
+        </div>
+
+        <form id="orderForm" class="order-form" novalidate>
+          <div>
+            <p class="spec-kicker" style="margin-bottom:6px;">Lote 02 · 150 Unidades Numeradas</p>
+            <h3>Garantir reserva sem cobrança imediata</h3>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fName">Nome completo</label>
+              <input id="fName" name="name" type="text" placeholder="Ex.: Marina Vasconcelos" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">E-mail de trabalho</label>
+              <input id="fEmail" name="email" type="email" placeholder="marina@estudio.com.br" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fKit">Configuração escolhida</label>
+            <select id="fKit" name="kit">
+              <option value="SONDA M1 Campo — R$ 4.690" selected>SONDA M1 Campo — R$ 4.690</option>
+              <option value="SONDA M1 Corpo — R$ 3.890">SONDA M1 Corpo — R$ 3.890</option>
+              <option value="SONDA M1 Estúdio — R$ 5.890">SONDA M1 Estúdio — R$ 5.890</option>
+            </select>
+          </div>
+          <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+          <button class="btn primary" type="submit">Solicitar posição no Lote 02</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SONDA INSTRUMENTOS ACÚSTICOS LTDA · PROJETO FICTÍCIO DE VALIDAÇÃO V4</span>
+    <span>ENGENHARIA · ESCUTA · CONTRATO DE GARANTIA 3 ANOS</span>
+  </footer>
+
+  <script>
+    // Mobile drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    menuBtn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Fechar' : 'Menu';
+    });
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menu';
+      });
+    });
+
+    // Kit quick-pick wires straight to form
+    const kitSelect = document.getElementById('fKit');
+    document.querySelectorAll('.pick-kit').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        kitSelect.value = btn.dataset.kit;
+        document.getElementById('reserva').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        kitSelect.focus({ preventScroll: true });
+      });
+    });
+
+    // Validated reservation form
+    const form = document.getElementById('orderForm');
+    const feedback = document.getElementById('formFeedback');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      if (name.length < 2) {
+        feedback.textContent = 'Informe seu nome completo para registrar a reserva.';
+        feedback.className = 'form-feedback err';
+        document.getElementById('fName').focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.textContent = 'Informe um e-mail válido para enviarmos o aviso do Lote 02.';
+        feedback.className = 'form-feedback err';
+        document.getElementById('fEmail').focus();
+        return;
+      }
+      feedback.textContent = `Reserva registrada para ${name} (${kitSelect.value}). Posição estimada: #048/150.`;
+      feedback.className = 'form-feedback ok';
+    });
+
+    // Interactive Acoustic Field + Polar Pattern Visualizer (responds to scene, polar, gain, HPF & scroll velocity)
+    const ENVS = {
+      mata: { title: 'MATA ATLÂNTICA · 05H40', baseFreq: 2.2, hf: 0.72, lf: 0.25, peak: -14.2, floor: -78.4 },
+      chuva: { title: 'CHUVA EM CONCRETO · 18H15', baseFreq: 4.1, hf: 0.92, lf: 0.42, peak: -9.6, floor: -64.1 },
+      voz: { title: 'ESTÚDIO SECO · VOZ PRÓXIMA', baseFreq: 1.4, hf: 0.35, lf: 0.65, peak: -11.8, floor: -84.0 },
+      vento: { title: 'COSTÃO & VENTO · 38 KM/H', baseFreq: 0.9, hf: 0.48, lf: 0.98, peak: -7.4, floor: -58.5 },
+    };
+
+    const state = { env: 'mata', polar: 'cardioid', gain: 24, hpf: 80, t: 0, scrollVel: 0 };
+    const envTitle = document.getElementById('envTitle');
+    const polarLabel = document.getElementById('polarLabel');
+    const peakDb = document.getElementById('peakDb');
+    const floorDb = document.getElementById('floorDb');
+    const hpfReadout = document.getElementById('hpfReadout');
+    const gainRange = document.getElementById('gainRange');
+    const gainVal = document.getElementById('gainVal');
+    const hpfRange = document.getElementById('hpfRange');
+    const hpfVal = document.getElementById('hpfVal');
+
+    function updateReadouts() {
+      const cfg = ENVS[state.env];
+      const gainDelta = (state.gain - 24) * 0.45;
+      const hpfDrop = (state.hpf / 160) * cfg.lf * 6.5;
+      const pk = Math.min(-0.8, cfg.peak + gainDelta - hpfDrop * 0.4);
+      const fl = Math.min(-32, cfg.floor + gainDelta * 0.6 - hpfDrop);
+      envTitle.textContent = cfg.title;
+      const pName = state.polar === 'cardioid' ? 'CARDIOIDE' : state.polar === 'omni' ? 'OMNIDIRECIONAL' : 'FIGURA-8 (M/S)';
+      polarLabel.textContent = `PADRÃO: ${pName} · 48 kHz / 32-BIT FLOAT`;
+      peakDb.textContent = `${pk.toFixed(1).replace('.', ',')} dBFS`;
+      floorDb.textContent = `${fl.toFixed(1).replace('.', ',')} dB`;
+      hpfReadout.textContent = state.hpf === 0 ? 'DESLIGADO (FULL RANGE)' : `${state.hpf} Hz · 12 dB/oct`;
+      gainVal.textContent = `+${state.gain} dB`;
+      hpfVal.textContent = state.hpf === 0 ? 'OFF' : `${state.hpf} Hz`;
+    }
+
+    document.querySelectorAll('[data-env]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.env = btn.dataset.env;
+        document.querySelectorAll('[data-env]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        updateReadouts();
+        drawAll();
+      });
+    });
+
+    document.querySelectorAll('[data-polar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.polar = btn.dataset.polar;
+        document.querySelectorAll('[data-polar]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        updateReadouts();
+        drawAll();
+      });
+    });
+
+    gainRange.addEventListener('input', () => { state.gain = Number(gainRange.value); updateReadouts(); drawAll(); });
+    hpfRange.addEventListener('input', () => { state.hpf = Number(hpfRange.value); updateReadouts(); drawAll(); });
+
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const dy = Math.abs(window.scrollY - lastY);
+      lastY = window.scrollY;
+      state.scrollVel = Math.min(1.8, state.scrollVel + dy * 0.015);
+    }, { passive: true });
+
+    const heroCanvas = document.getElementById('heroWaveCanvas');
+    const heroCtx = heroCanvas.getContext('2d');
+    const waveCanvas = document.getElementById('fieldWaveCanvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    const polarCanvas = document.getElementById('polarCanvas');
+    const polarCtx = polarCanvas.getContext('2d');
+
+    function drawHeroWave() {
+      const w = heroCanvas.width, h = heroCanvas.height;
+      heroCtx.clearRect(0, 0, w, h);
+      heroCtx.strokeStyle = 'rgba(21,23,26,0.16)';
+      heroCtx.beginPath(); heroCtx.moveTo(0, h / 2); heroCtx.lineTo(w, h / 2); heroCtx.stroke();
+      heroCtx.strokeStyle = '#9A4200';
+      heroCtx.lineWidth = 1.5;
+      heroCtx.beginPath();
+      const boost = 1 + state.scrollVel * 0.9;
+      for (let x = 0; x < w; x += 3) {
+        const nx = x / w;
+        const env = Math.sin(nx * Math.PI);
+        const y = h / 2 + (Math.sin(nx * 24 + state.t * 2.2) * 5.5 + Math.sin(nx * 62 - state.t * 3.8) * 2.6) * env * boost;
+        if (x === 0) heroCtx.moveTo(x, y); else heroCtx.lineTo(x, y);
+      }
+      heroCtx.stroke();
+    }
+
+    function drawFieldWave() {
+      const w = waveCanvas.width, h = waveCanvas.height;
+      const cfg = ENVS[state.env];
+      const amp = (0.45 + state.gain / 48) * (1 - (state.hpf / 160) * cfg.lf * 0.38);
+      waveCtx.clearRect(0, 0, w, h);
+      // Calibrated dB grid
+      waveCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+      waveCtx.lineWidth = 1;
+      for (let i = 1; i < 6; i++) {
+        const y = (h / 6) * i;
+        waveCtx.beginPath(); waveCtx.moveTo(0, y); waveCtx.lineTo(w, y); waveCtx.stroke();
+      }
+      // Left & Right stereo channels
+      [
+        { color: '#E2873B', cy: h * 0.36, phase: 0 },
+        { color: '#78A9D6', cy: h * 0.66, phase: 1.7 },
+      ].forEach((ch) => {
+        waveCtx.strokeStyle = ch.color;
+        waveCtx.lineWidth = 1.6;
+        waveCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const u = x / w;
+          const lfWave = Math.sin(u * 10 * cfg.baseFreq + state.t * 1.6 + ch.phase) * cfg.lf * (1 - state.hpf / 210);
+          const hfWave = Math.sin(u * 48 * cfg.baseFreq - state.t * 3.2 + ch.phase) * cfg.hf * 0.55
+                       + Math.cos(u * 95 + state.t * 5.1) * cfg.hf * 0.22;
+          const y = ch.cy + (lfWave + hfWave) * 34 * amp;
+          if (x === 0) waveCtx.moveTo(x, y); else waveCtx.lineTo(x, y);
+        }
+        waveCtx.stroke();
+      });
+    }
+
+    function drawPolar() {
+      const w = polarCanvas.width, h = polarCanvas.height;
+      const cx = w / 2, cy = h / 2, rMax = Math.min(w, h) * 0.37;
+      polarCtx.clearRect(0, 0, w, h);
+      // Concentric dB rings & axes
+      polarCtx.strokeStyle = 'rgba(255,255,255,0.1)';
+      polarCtx.lineWidth = 1;
+      [0.33, 0.66, 1.0].forEach((f) => {
+        polarCtx.beginPath(); polarCtx.arc(cx, cy, rMax * f, 0, Math.PI * 2); polarCtx.stroke();
+      });
+      polarCtx.beginPath();
+      polarCtx.moveTo(cx - rMax - 12, cy); polarCtx.lineTo(cx + rMax + 12, cy);
+      polarCtx.moveTo(cx, cy - rMax - 12); polarCtx.lineTo(cx, cy + rMax + 12);
+      polarCtx.stroke();
+
+      // Polar response lobe
+      const scale = 0.68 + (state.gain / 60) * 0.32;
+      polarCtx.beginPath();
+      for (let deg = 0; deg <= 360; deg += 2) {
+        const rad = (deg * Math.PI) / 180;
+        let resp = 1;
+        if (state.polar === 'cardioid') resp = 0.5 + 0.5 * Math.cos(rad);
+        else if (state.polar === 'figure8') resp = Math.abs(Math.cos(rad));
+        else resp = 0.88 + 0.06 * Math.cos(rad * 2);
+        const r = rMax * resp * scale;
+        const x = cx + Math.sin(rad) * r;
+        const y = cy - Math.cos(rad) * r;
+        if (deg === 0) polarCtx.moveTo(x, y); else polarCtx.lineTo(x, y);
+      }
+      polarCtx.closePath();
+      polarCtx.fillStyle = 'rgba(226, 135, 59, 0.22)';
+      polarCtx.fill();
+      polarCtx.strokeStyle = '#E2873B';
+      polarCtx.lineWidth = 2;
+      polarCtx.stroke();
+
+      // 0 deg reference marker
+      polarCtx.fillStyle = 'rgba(246,245,240,0.65)';
+      polarCtx.font = '10px IBM Plex Mono, monospace';
+      polarCtx.textAlign = 'center';
+      polarCtx.fillText('0° EIXO', cx, 18);
+    }
+
+    function drawAll() {
+      drawHeroWave();
+      drawFieldWave();
+      drawPolar();
+    }
+
+    updateReadouts();
+    drawAll();
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      function loop() {
+        state.t += 0.025;
+        state.scrollVel *= 0.92;
+        drawAll();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

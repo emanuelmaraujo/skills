@@ -23,6 +23,18 @@
 6. Executar só verificações estáticas leves locais/CI existentes. Quando você já estiver usando a skill com César/Claude/Codex, coletar feedback natural da execução; avaliações adicionais com IA apenas quando você pedir explicitamente.
 7. Revisar o diff e fazer merge somente após autorização. Atualizar instalações globais de forma explícita, não por mudança automática silenciosa.
 
+## Modo C — Comparação leve de novas estrelas do GitHub (zero tokens)
+
+Quando você quiser revisar **apenas novos repositórios estrelados** que ainda não estão em `upstreams.json` (sem importar nada automaticamente e sem gastar tokens de IA):
+
+```sh
+gh api --paginate "user/starred?per_page=100" --jq '.[] | {name: .full_name, description, url: .html_url, stars: .stargazers_count}' \
+  | python scripts/diff_starred_upstreams.py
+```
+
+- Também aceita `--input arquivo.jsonl`, `--fetch` (consulta `gh api` em modo somente leitura) e `--ignore-file` (um arquivo opcional com `owner/repo` já triados e descartados para não reaparecerem no diff).
+- Saída: apenas a tabela enxuta de repositórios novos ordenados por relevância/estrelas. Decisões de licença, segurança e inclusão em `upstreams.json` continuam 100% manuais e por PR revisável.
+
 ## Prompt para Work ou César — executar apenas quando solicitado
 
 > Analise a issue de feedback selecionada do repositório `emanuelmaraujo/skills`. Examine somente a skill afetada e até três implementações de referência bem mantidas. Preserve o propósito, melhore gatilho, instruções especializadas, exemplos, portabilidade e segurança; não faça análise geral do catálogo nem benchmarking com IA. Use branch isolada, validação estática barata e PR revisável. Não faça merge, deploy, instalações externas ou testes pagos. Se não houver feedback concreto, registre sugestões e não reescreva arquivos por reescrever.
@@ -33,6 +45,6 @@ O GitHub Actions **detecta novidades**. Melhorar o conteúdo exige julgamento hu
 
 ## Prioridades de evolução e memória institucional
 
-- **Prioridade atual:** elevar continuamente a excelência em **frontend premium, UI/UX, design de produto, landing pages, dashboards/SaaS, experiência mobile, design engineering, motion design e microinterações, direção artística, tipografia/composição, curadoria visual e experiências interativas/3D**, mantendo o acompanhamento contínuo de design gráfico, marketing, produção visual, backend e segurança.
-- **O que investigar em auditorias futuras:** não limitar a busca a novas Agent Skills — observar também técnicas avançadas, repertórios visuais, motores, bibliotecas e exemplos de excelência (com atenção especial a *UI/UX Pro Max*, *Impeccable*, *Anthropic Frontend Design*, *Emil Kowalski*, *Taste Skill*, *Design Engineering*, *OpenAI Frontend App Builder*, *GSAP*, *Motion* e novas fontes relevantes além dessas).
-- **Evitar regressões já diagnosticadas:** antes de editar ou criar uma skill, consulte os aprendizados consolidados em [skill-intelligence-principles.md](../skills/agent-skill-quality-engineer/references/skill-intelligence-principles.md), [frontend-intelligence-review.md](frontend-intelligence-review.md) e [creative-direction-review.md](creative-direction-review.md) — especialmente não reintroduzir rituais de auditoria antes da concepção criativa, não transformar repertório contextual em proibição estética universal e validar mudanças relevantes pelo resultado real produzido em projetos.
+- **Prioridade atual:** elevar continuamente a excelência em **frontend premium, creative development, interface craft, UI/UX, design de produto, landing pages, dashboards/SaaS, experiência mobile, design engineering, motion design/Rive/microinterações, experiências interativas/3D/TSL/WebGPU, direção artística, criação de logos, identidades visuais como sistema e motion branding**, mantendo o acompanhamento contínuo de design gráfico, marketing, produção visual, backend e segurança.
+- **O que investigar em auditorias futuras:** não limitar a busca a novas Agent Skills — observar também técnicas avançadas, repertórios visuais, estúdios reais (*Pentagram*, *DIA*, *Ordinary Folk*, *Studio Freight*, *Basement*, *Rauno Freiberg*), motores, bibliotecas, runtimes e ferramentas emergentes (áudio, vetor, motion, geração multimodal) guiados por [tool-intelligence.md](../skills/agent-skill-quality-engineer/references/tool-intelligence.md), além de referências consolidadas (*Make Interfaces Feel Better*, *Emil Kowalski*, *Impeccable*, *UI/UX Pro Max*, *Anthropic Frontend Design*, *AgentsORG Design Engineering*, *OpenAI Frontend App Builder*, *GSAP*, *Motion*, *Rive*, *Three.js/TSL* e `kaankiziltug/logo-design-skill`).
+- **Evitar regressões já diagnosticadas:** antes de editar ou criar uma skill, consulte os aprendizados consolidados em [skill-intelligence-principles.md](../skills/agent-skill-quality-engineer/references/skill-intelligence-principles.md), [creative-excellence-v4-review.md](creative-excellence-v4-review.md), [aesthetic-intelligence-v3-review.md](aesthetic-intelligence-v3-review.md), [frontend-intelligence-review.md](frontend-intelligence-review.md) e [creative-direction-review.md](creative-direction-review.md) — especialmente não reintroduzir rituais de auditoria antes da concepção criativa, não transformar repertório contextual em proibição ou fórmula estética universal, respeitar a economia de contexto, divergir antes de convergir e validar mudanças relevantes pelo resultado real renderizado.

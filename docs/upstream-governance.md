@@ -1,6 +1,6 @@
 # External skill ecosystem — monitored sources
 
-This repository monitors **71 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
+This repository monitors **85 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
 
 ## Ground rules
 

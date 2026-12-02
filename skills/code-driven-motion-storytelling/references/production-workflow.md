@@ -25,6 +25,13 @@
 
 - Render the shortest excerpt that exercises the hardest scene, a transition, dense text and intended audio. Capture a labeled contact sheet or representative stills. Check bounds and overlap when a permitted tool can measure them, then inspect the frames visually using product content. Check the same shots in other ratios before promising variants.
 - Keep speech, music and effects separate when useful. If transcription or beat analysis is used, treat timestamps as draft evidence. Review language, names, timing, reading load, non-speech cues and speech/music balance by listening. Keep assets and raw transcripts inside the permitted workflow.
+- **Post-production & FFmpeg assembly craft (calibrate to genre & channel):**
+  - **Subtitles last:** apply burned-in subtitles/captions as the *final* filter stage (after overlays and graphics) so visual layers never obscure captions.
+  - **Lossless segment assembly & clean cuts:** prefer per-segment extraction followed by `-c copy` concatenation to avoid generational re-encoding loss. Use brief audio edge fades (often ~`15–30ms` `afade`) across dialogue/music splices to eliminate audible clicks/pops, while preserving intentional hard cuts or percussive transients when editorial rhythm calls for them.
+  - **Accurate overlay & caption timing:** shift overlay timestamps cleanly with `setpts=PTS-STARTPTS+T/TB`, and compute output SRT/subtitle timecodes strictly on the *final assembled timeline* (never raw source offsets).
+  - **Word-boundary speech cuts:** snap speech edits to verified word boundaries with natural breathing room so dialogue is never clipped mid-syllable.
+  - **Measured audio finishing:** measure real loudness with `ebur128=peak=true`; normalize to the **actual destination target** (e.g., around `-14 LUFS` / `≤ -1 dBTP` is a common web/social spoken baseline, whereas broadcast uses `-23`/`-24 LUFS` and dynamic trailers need wider headroom). Duck music beneath speech by ear and measurement (often ~`-10` to `-15 dB` for narration, adjusted to arrangement density), and align SFX attack transients to the visual impact frame.
+  - **Deterministic browser/code renders:** assert custom webfonts have actually finished loading (`document.fonts.check(...)`) before capturing any frame, and anchor typing/reveal animations to the full final string width so live text never drifts horizontally mid-reveal.
 - Record the exact composition ID, props, output settings and commands. Render the requested artifact, then hand the contract and file to `video-delivery-qa`. If export is blocked, identify the runnable preview or frames and which checks remain blocked.
 
 ## Promotional and vertical formats

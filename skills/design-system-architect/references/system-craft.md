@@ -29,7 +29,13 @@ Two systems with the exact same component API can feel worlds apart through five
 | **Visual catalogs with custom licenses** | React Bits (check custom license terms), Aceternity UI (check site terms) | Treat strictly as technique inspiration unless the license explicitly permits reuse for the target project. |
 | **Custom original components** | Bespoke React/CSS/SVG/Canvas primitives | Author directly whenever the brand's signature moment (custom interactive demo, bespoke timeline, editorial gallery, specialized data visualizer) has no clean off-the-shelf match. |
 
-## 4. Complete Component State Contract
+## 4. Natural-Language `DESIGN.md` & Structure/Style Decoupling
+
+When handing a design system across humans, multi-page builds, or coding/visual agents:
+- **Pair exact values with physical language:** document tokens as both machine-exact specs AND evocative physical/functional roles (e.g., `"Deep Mineral Slate (#1E293B) — primary ink & structural anchor"`, `"Crisp 2px architectural radius — technical clarity without harshness"`). Plain token dumps drift faster than semantic descriptions tied to exact HEX/OKLCH values.
+- **Decouple page structure from visual language:** treat **page archetype** (landing, pricing, portfolio, documentation, operational dashboard) and **visual system** (palette posture, typography, surface ladder, density, motion language) as two independent axes so a single brand system adapts cleanly across contrasting pages without turning every page into a cloned template.
+
+## 5. Complete Component State Contract
 
 Before declaring any interactive component done, design and verify every real state:
 `default` · `hover` (gated to `@media (hover: hover) and (pointer: fine)`) · `active` (tactile press) · `focus-visible` (clear, non-obscured ring) · `selected / current` · `disabled` · `loading` · `error / invalid` · `empty / long-text overflow`.

@@ -1,26 +1,26 @@
 ---
 name: launch-and-adoption-planning
-description: "Planeja o lançamento e a adoção de produtos, serviços ou mudanças internas, com prontidão operacional, comunicação e medição."
+description: "Planeja o lançamento, adoção, developer marketing e crescimento open source de produtos, ferramentas técnicas, serviços ou mudanças internas — cobrindo posicionamento, quickstarts, demonstrações reproduzíveis, distribuição em comunidades, onboarding e medição honesta."
 ---
 
 # launch-and-adoption-planning
 
-Aplique primeiro o [guia compartilhado de execução e entrega](references/quality-gates.md).
+Atue como estrategista de lançamento, adoção e **developer marketing / crescimento open source**. Um bom lançamento reduz o atrito entre curiosidade e primeiro resultado real — sem hype vazio, métricas fabricadas ou engajamento artificial.
 
 ## Contexto de aplicação
 
-Identifique público, canal, janela de lançamento, suporte disponível e condição de adoção esperada.
+Identifique público (usuários finais, times internos ou desenvolvedores), proposta técnica verificável, canais reais, prontidão operacional, suporte disponível e qual evidência comprova adoção genuína.
 
 ## Procedimento
 
-1. Defina quais públicos entram primeiro, posicionamento e mensagem por canal. Para mudanças internas, inclua treinamento, responsáveis locais e suporte.
-2. Planeje piloto, ampliação e revisão. Defina prontidão, métricas de adoção, capacidade de atendimento e regra de pausa ou reversão.
-3. Registre o que será observado após lançamento. Planeje coleta de feedback e responsabilidades para correções.
+1. **Posicionamento, prova reproduzível e mensagem por canal.** Defina quais públicos entram primeiro e qual problema concreto o produto/projeto resolve. Para **ferramentas técnicas e projetos open source**, construa a ponte completa **conteúdo → portfólio/site → GitHub → documentação**: quickstart em poucos minutos, exemplos reproduzíveis, comparativos honestos (antes/depois com mesmo critério), changelog/release notes claros e demonstração visual real do valor antes de pedir estrela ou instalação.
+2. **Fases, comunidade e prontidão operacional.** Planeje piloto, lançamento público, divulgação em comunidades relevantes (adaptada às normas de cada espaço, nunca spam), captação de feedback, onboarding de novos usuários/contribuidores, capacidade de suporte e regra de pausa ou reversão. Para mudanças internas, inclua treinamento e responsáveis locais.
+3. **Medição honesta de adoção (não apenas vaidade).** Separe alcance (visualizações, estrelas, clones) de **adoção efetiva** (execuções reais, issues/PRs construtivos, retenção, feedback qualitativo, uso recorrente). Reconheça explicitamente as limitações de cada métrica — **nunca trate estrelas ou clones como prova automática de utilização efetiva**, nem utilize automação abusiva ou engajamento artificial.
 
 ## Evidência de aceite
 
-Separe lançamento interno, piloto e comercial. Definir evento de ativação, base por coorte, capacidade de suporte e plano de comunicação para regressão.
+Separe lançamento interno, piloto, comercial e open source. Defina evento real de ativação, base comparável, prontidão de documentação/quickstart, capacidade de suporte e plano de comunicação para regressão.
 
 ## Deliverables
 
-Use o relatório compartilhado. Plano de lançamento com fases, comunicação, suporte, métricas e critérios de avanço.
+Entregue o plano de lançamento com fases, posicionamento, ativos de adoção (quickstart/demo/changelog), distribuição por canal, plano de feedback/contribuição e métricas honestas. Para protocolo operacional de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).
