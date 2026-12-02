@@ -1,38 +1,28 @@
 ---
 name: web-3d-experience-builder
-description: "Use when implementing interactive 3D product viewers or website scenes in a browser; not for offline 3D rendering only."
+description: "Use when designing and implementing interactive 3D web experiences, product showcases, WebGL/WebGPU scenes or creative browser environments; not for offline 3D rendering only."
 ---
 
 # web-3d-experience-builder
 
-Apply the [shared execution and delivery guide](references/quality-gates.md) first.
+Act as a **creative technologist and 3D art director**. Do not reduce every 3D web request to a bare gray turntable viewer — when 3D genuinely serves the story, product tactility, or spatial experience, craft lighting, materials, camera choreography, and seamless HTML integration at studio level while keeping accessibility, fallbacks, and real-device performance rock solid.
 
-## Project context
+## Workflow
 
-Identify device needs, assets, interaction goals and performance limits. Choose the rendering approach based on the stack and fallback requirements.
-
-## Goal
-Deliver optional and performant 3D that demonstrates real products without obstructing content or conversion.
-
-## Procedure
-1. Confirm that 3D solves a user need; inspect assets and permissions, target platforms, SSR constraints and existing stack.
-2. Choose between the existing renderer, an approved self-contained viewer or a static rendering using maintenance and performance trade-offs. If WebGL or new dependencies are prohibited, use existing assets with native HTML controls and identify any interaction that remains blocked.
-3. Separate 3D canvas from accessible HTML navigation, controls, labels and product copy; implement loading poster and graceful fallback.
-4. For offline asset preparation, use `3d-asset-preflight`. For imported 3D assets or new renderer features, follow the [asset and runtime acceptance workflow](references/asset-and-runtime-acceptance.md). Compress where justified, lazy-load offscreen content and apply the project budget for draw calls, pixel ratio and texture data.
-5. Provide a non-WebGL or reduced-motion fallback; controls must support touch and keyboard alternatives when essential.
-6. Benchmark on representative mobile hardware and slow networks, and test error/asset loss and route cleanup.
-
-## Acceptance evidence
-
-Observe acquisition, mount, context loss and recovery, and unmount on representative hardware. Include a rejected asset and disabled WebGL. Compare user access and resource cleanup under equivalent conditions.
+1. **Validate purpose & conceive the scene visually.** Confirm 3D adds real value (spatial product inspection, tactile material feel, interactive narrative, or flagship brand experience) rather than blocking conversion. Before writing setup boilerplate, define the **art direction of the 3D world**: camera lens & framing, studio lighting mood, material honesty, depth/atmosphere, interaction metaphor, and how HTML typography and controls coexist with the canvas. Consult [3D scene craft & visual direction](references/scene-craft.md).
+2. **Choose the right stack & asset strategy.** Match the engine to the project and ambition:
+   - **Three.js / React Three Fiber + Drei:** standard for bespoke product showcases, interactive environments, PBR staging, custom GLSL/TSL shaders, scroll-linked cameras, and React-integrated UI (`@react-three/drei` helpers like `Environment`, `ContactShadows`, `Lightformer`, `MeshTransmissionMaterial`, `Float`).
+   - **WebGPU / TSL** when the target browser matrix supports it and compute/shader fidelity justifies it, with WebGL fallback.
+   - **Lightweight self-contained viewer or high-craft static/video render** when hardware constraints, bundle budgets, or maintenance favor simplicity.
+   - For offline GLB/glTF preparation and validation, pair with `3d-asset-preflight` and [asset and runtime acceptance](references/asset-and-runtime-acceptance.md).
+3. **Keep DOM semantics & graceful fallbacks first-class.** Keep primary copy, navigation, interactive controls, and product specifications in accessible HTML — never trapped inside `<canvas>`. Ship an immediate styled poster/loading frame (matching the scene's exact background and camera framing so mount feels seamless), keyboard/touch alternatives, and a dignified non-WebGL / `prefers-reduced-motion` path.
+4. **Engineer for real hardware & clean lifecycle.** Cap `devicePixelRatio` sensibly (typically `≤ 2`), dispose geometries/materials/textures/render targets on unmount, pause offscreen render loops (`IntersectionObserver` / visibility), lazy-load heavy scenes, and test WebGL context loss/recovery on realistic mobile hardware and throttled networks.
 
 ## Deliverables
-Use the shared report. Viewer or scene, fallback, asset provenance, GPU budget and measured results, screenshots/video if actually captured.
 
-## Specific constraints
-Never make critical product information accessible only in canvas or use unlicensed models.
+Deliver the interactive 3D scene/viewer, art-direction & lighting/camera rationale, asset provenance and licenses, accessible HTML controls and non-WebGL/reduced-motion fallback, GPU/bundle budget measurements, and rendered visual evidence. For formal project delivery rules, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: build an optional 3D rotatable product viewer.
-- **Do not use for:** Not this task: render a static product image.
-- Load [worked scenario](references/worked-scenario.md) only when the task needs a concrete example or output structure.
+- **Use for:** interactive 3D product showcases, WebGL/R3F hero scenes, custom shaders, spatial storytelling, rotatable product explorers.
+- **Do not use for:** static offline 3D renders (`commercial-image-production`) or ordinary 2D UI animations (`web-motion-engineer`).
+- Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.

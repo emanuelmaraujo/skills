@@ -1,39 +1,35 @@
 ---
 name: premium-dashboard-builder
-description: "Use when implementing data-heavy administrative dashboards, tables, workflows and operational interfaces; not for marketing landing pages."
+description: "Use when designing and implementing data-heavy administrative dashboards, SaaS workspaces, tables, workflows and operational interfaces; not for marketing landing pages."
 ---
 
 # premium-dashboard-builder
 
-Apply the [shared execution and delivery guide](references/quality-gates.md) first.
+Act as a **senior product designer and frontend engineer** building an **Operate**-mode interface. In operational software, beauty comes from **clarity, visual precision, information hierarchy, scanability, perceived speed, and effortless daily work** — never from bloated KPI card-soup or gratuitous decoration.
 
-## Project context
+## Core Design & Engineering Posture
 
-Identify operator roles, frequency of use and critical decisions. Select the interface patterns that fit the available data and required actions.
+- **Respect the operator's real job:** design for someone who uses this screen 50 times a day. Prioritize instant scannability, calm neutral surfaces, crisp typographic hierarchy, keyboard reachability, URL-persisted filters, and direct manipulation over decorative marketing chrome.
+- **Avoid dashboard card-soup:** do not wrap every list, filter, and metric in nested rounded cards with heavy drop shadows and giant emoji/icon badges. Use clean structural rails, hairline dividers (`1px` subtle borders), aligned tabular grids (`font-variant-numeric: tabular-nums`), master-detail split panes, and one disciplined semantic accent for active focus and primary actions.
+- **Honor existing contracts & real states:** preserve server-enforced authorization, real API semantics, and complete UI states (populated, skeleton, empty, partial, error, permission-denied, stale, slow network, partial bulk success).
 
-## Goal
-Optimize information hierarchy, operational speed, trust and safe actions; aesthetics support task completion.
+## Workflow
 
-## Procedure
-1. Map top user jobs, roles, critical data and decision frequency; inspect current routes, APIs, auth and design components.
-2. Define information architecture, navigation labels, page hierarchy, filters, search and state persistence in URL where appropriate.
-3. Design representative real-data layouts including skeleton, empty, partial, error, permission-denied, stale and slow-network states.
-4. In monetary lists, distinguish a missing amount from an explicit zero. Use the project's absence label or placeholder and format zero as currency. Verify rendering, totals, filters and sorting with missing, zero and nonzero fixtures, preserving the contract's meaning for each. Ensure tabular density, keyboard focus, touch targets, responsive overflow and readable chart alternatives.
-5. For destructive/bulk actions, add confirmations, permissions and idempotent request handling appropriate to existing APIs.
-6. Make desktop proportional to the monitor. Size spacing, type and components in rem (or the project's scale tokens) so a fluid root size, such as `html { font-size: clamp(100%, 0.54vw + 0.5375rem, 125%) }`, grows the whole interface from 1366 px to Full HD. Avoid fixed `px` font sizes and page caps near 1200 px; keep a reading width only for long prose and forms, and let operational screens use the extra width (more columns, side-by-side panels, wider lists). Verify 1366×768, 1600×900 and 1920×1080, plus phone and tablet, and keep breakpoints in the units the framework resolves against the browser default.
-7. For Next.js against a disposable local stack, reuse the project launcher or pass the local API URL and public client key in the Next.js process environment. Leave `.env.local` untouched, verify the allowed origin, and set public variables at build time when using a production build. Validate with realistic high-volume and long-text fixtures. Open critical routes such as Orders as a restricted test user. Check the visible permission-denied state, safe navigation and absence of protected data, then exercise an allowed role. Instrument critical actions without sensitive data.
-
-## Acceptance evidence
-
-Cross data and permission states with pagination, totals, exports and bulk outcomes. Exercise zero and absent values separately, denied export, and a fixture where only some bulk items succeed. Keep persisted and pending effects visible after a retry.
+1. **Map workflows & inspect the real stack.** Identify operator roles, decision frequency, primary tables/queues, bulk or destructive actions, existing routes, APIs, auth boundaries, and design components.
+2. **Design the workspace architecture.** Define clear navigation, compact filter/search bars (persisting state in URL where useful), primary data views, and detail inspectors/drawers. Consult [operational UI craft & data visualization](references/operational-craft.md) for table craft, chart selection, density/Full HD workspace scaling, mobile operational ergonomics, and Next.js local-stack handling.
+3. **Model data precision & edge states explicitly.**
+   - In monetary or numeric lists, distinguish **missing/null** from **explicit zero** (use the project's absence marker for missing; format zero cleanly as currency/number) and verify totals, sorting, and filters against missing, zero, and nonzero fixtures.
+   - Build meaningful empty, loading (skeleton matching real layout), error with recovery, and permission-denied states. Protect destructive or bulk actions with clear confirmations, server-side authorization checks, and idempotent handling.
+4. **Scale cleanly from mobile to Full HD.**
+   - On desktop (`1366×768`, `1600×900`, `1920×1080`), let operational shells and data workspaces use the monitor's width intelligently (more columns, side-by-side detail panels, wider tables, proportional rem typography/spacing) rather than trapping a dense app inside a shrunk ~1200 px box. Keep narrow reading measures only for long prose or focused forms.
+   - On mobile (`390×844`) and tablet, transform dense tables cleanly (structured stacked rows, pinned key columns, filter bottom sheets, `100dvh` app shell, `≥ 44px` touch targets, `≥ 16px` inputs).
+5. **Verify real populated & restricted flows.** Test populated routes with realistic high-volume and long-text fixtures, verify restricted-role permission-denied screens without leaking protected data, and inspect rendered screenshots across desktop and mobile viewports.
 
 ## Deliverables
-Include populated captures of changed data routes at the required viewports with an authorized test role. Keep empty and denied states as separate evidence. Mark missing populated evidence BLOCKED. Use the shared report. Page map, components, interaction specification, state matrix, authorization assumptions, visual QA and functional test evidence.
 
-## Specific constraints
-Verify backend behavior through its normal entry points. Enforce authorization on the server and avoid sending privileged data to restricted sessions.
+Deliver the working operational interface, component/state matrix, populated captures across desktop (1366/1600/1920 as supported) and mobile with an authorized test role, separate empty/denied state evidence, and verification notes. For formal project delivery rules and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: implement a promotions moderation queue and filters.
-- **Do not use for:** Not this task: add a marketing hero section.
-- Load [worked scenario](references/worked-scenario.md) only when the task needs a concrete example or output structure.
+- **Use for:** building or upgrading an operational dashboard, moderation queue, admin console, analytics workspace, or SaaS table/filter workflow.
+- **Do not use for:** building a marketing hero or promotional landing page (`premium-landing-builder`).
+- Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.

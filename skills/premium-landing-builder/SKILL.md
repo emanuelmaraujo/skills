@@ -1,38 +1,30 @@
 ---
 name: premium-landing-builder
-description: "Use when implementing a responsive marketing landing, hero or pricing page; use conversion UX separately when only diagnosing funnel friction."
+description: "Use when designing and implementing a responsive marketing landing page, commercial website, hero or pricing page with distinctive art direction; use web-conversion-ux separately when only diagnosing funnel friction."
 ---
 
 # premium-landing-builder
 
-Apply the [shared execution and delivery guide](references/quality-gates.md) first.
+Act as a **senior product designer, art director, and design engineer**. Ship commercial websites and landing pages with a distinctive point of view, expressive typography, credible assets, deliberate rhythm, and crisp conversion clarity — never generic AI templates stitched from identical card grids.
 
-## Project context
+## Boundaries: Product Truth vs. Creative Freedom
 
-Identify the intended audience, offer or purpose, call to action and publishing constraints. Adapt the page structure to the visitor's decision.
+- **Inviolable:** product facts, real pricing/terms, working CTAs and forms, accessible semantics/contrast/keyboard flow, lawful analytics consent, asset licensing, and **zero fabricated social proof, fake metrics, or invented testimonials**.
+- **Creative autonomy:** wherever the brand or brief leaves visual axes open, make opinionated, subject-specific choices about palette, typography, layout architecture, section cadence, negative space, imagery, and motion. In an **authorized redesign or greenfield build**, build fresh components that serve the new visual world instead of forcing outdated UI primitives to wear a new coat of paint; in a **refinement**, preserve the incumbent brand system.
 
-## Goal
-Ship compelling marketing pages with conversion clarity, accessible semantics and restrained motion.
+## Workflow
 
-## Procedure
-1. Read the product and repo. Define one primary action and supporting proof; reject unsubstantiated testimonials, discounts and metrics.
-2. Select up to three research references for structure, visual direction and motion; write a brief including audience, offer, copy, sections and mobile hierarchy.
-3. Build an accessible page skeleton using existing framework/components, semantic headings, real metadata, responsive images and working CTAs.
-4. Add distinctive art direction: type, spacing, colors, assets, rhythm and brand-specific graphics before special effects.
-5. Apply motion only where it supports comprehension. Provide no-motion and low-power fallbacks. Avoid blocking render or CTA behind 3D/video.
-6. Check interactions, forms, analytics consent, SEO, layouts at project-supported widths, performance and screenshots.
-
-## Acceptance evidence
-
-Exercise the primary action through acknowledgement, errors and repeat submission using approved synthetic data. Confirm consent before recording optional analytics, and verify the same action on the supported mobile layout.
+1. **Ground the visual world in the subject.** Understand the offer, audience, one primary action, and concrete proof. Let the **business and material world** dictate the aesthetic: a physical product, café, or craft brand leads with tactile photography and honest surfaces; a software or developer product leads with its real domain UI doing real work — not abstract glowing cards or dark WebGL shaders slapped onto unrelated businesses.
+2. **Choose architecture & rhythm (break the template).** A landing page does *not* have to follow `Hero → 3 icon cards → testimonials → FAQ → CTA`. Shape the structure around the visitor's actual decision and vary section width, alignment, density, and media-to-text ratio so no two consecutive bands feel repeated. Consult [landing craft & anti-default repertoire](references/landing-craft.md) for typographic scale, container discipline, asset/concept workflows, and empirical AI-default tells.
+3. **Conceive visuals before or alongside code when warranted.** For greenfield flagships or high-impact redesigns, optionally establish a visual concept (curated references, generated hero imagery/art assets, or bespoke SVG illustrations) before writing full-page CSS — keeping all interactive controls, copy, navigation, and accessibility strictly code-native.
+4. **Build with optical & mobile-native precision.** Craft responsive typography (including deliberate control/button/nav sizing), intentional container models (open bands, editorial grids, rails, full-bleed frames — not nested rounded cards everywhere), purposeful motion (`web-motion-engineer`) with `prefers-reduced-motion` support, and genuine mobile UX (not just a squished desktop stack). Never hide the primary offer or CTA behind heavy 3D/video loaders.
+5. **Inspect the real rendered page (desktop + mobile).** View screenshots at representative widths (mobile ~390 px, laptop 1366/1440 px, desktop 1920 px), exercise forms/CTAs/error states with synthetic data, and run a subtractive design pass: cut filler badges, eyebrow clutter, and repeated section patterns until every element earns its space.
 
 ## Deliverables
-Use the shared report. Working landing page, rationale, asset/license inventory, viewport evidence, SEO/accessibility checks, conversion hypotheses and known gaps.
 
-## Specific constraints
-No fake social proof, unsupported guarantees, intrusive animation or third-party tracking without a lawful basis.
+Deliver the working responsive landing page, brief art-direction rationale, asset/license inventory, rendered desktop + mobile evidence, primary-action test results, accessibility/SEO checks, and known gaps. For formal operational delivery and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: build a SaaS pricing page with clear CTA.
-- **Do not use for:** Not this task: investigate why an existing page has low conversion.
-- Load [worked scenario](references/worked-scenario.md) only when the task needs a concrete example or output structure.
+- **Use for:** building or redesigning a product landing page, launch site, hero, or commercial pricing page.
+- **Do not use for:** diagnosing why an existing checkout funnel has low conversion without redesigning (`web-conversion-ux`).
+- Load [worked scenario](references/worked-scenario.md) only when a concrete example is needed.

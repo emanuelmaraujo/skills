@@ -30,3 +30,9 @@
 ## Diferença importante
 
 O GitHub Actions **detecta novidades**. Melhorar o conteúdo exige julgamento humano ou uso pontual de um agente quando autorizado. Nenhum workflow gratuito de GitHub implica raciocínio de IA gratuito. O relatório aprofundado do ChatGPT é um processo separado e não é acionado por este GitHub Action.
+
+## Prioridades de evolução e memória institucional
+
+- **Prioridade atual:** elevar continuamente a excelência em **frontend premium, UI/UX, design de produto, landing pages, dashboards/SaaS, experiência mobile, design engineering, motion design e microinterações, direção artística, tipografia/composição, curadoria visual e experiências interativas/3D**, mantendo o acompanhamento contínuo de design gráfico, marketing, produção visual, backend e segurança.
+- **O que investigar em auditorias futuras:** não limitar a busca a novas Agent Skills — observar também técnicas avançadas, repertórios visuais, motores, bibliotecas e exemplos de excelência (com atenção especial a *UI/UX Pro Max*, *Impeccable*, *Anthropic Frontend Design*, *Emil Kowalski*, *Taste Skill*, *Design Engineering*, *OpenAI Frontend App Builder*, *GSAP*, *Motion* e novas fontes relevantes além dessas).
+- **Evitar regressões já diagnosticadas:** antes de editar ou criar uma skill, consulte os aprendizados consolidados em [skill-intelligence-principles.md](../skills/agent-skill-quality-engineer/references/skill-intelligence-principles.md), [frontend-intelligence-review.md](frontend-intelligence-review.md) e [creative-direction-review.md](creative-direction-review.md) — especialmente não reintroduzir rituais de auditoria antes da concepção criativa, não transformar repertório contextual em proibição estética universal e validar mudanças relevantes pelo resultado real produzido em projetos.

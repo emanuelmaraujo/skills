@@ -1,21 +1,25 @@
-# Revisão de artes exportadas
+# Protocolo de inspeção visual, factual e técnica
 
-| Passagem | Evidência |
+## Passagens de revisão
+
+| Passagem | O que verificar e como evidenciar |
 | --- | --- |
-| Integridade | Abra ou decodifique todos os arquivos, confira ordem, dimensões efetivas e proporções. Teste páginas cortadas, imagens ausentes, perfil e transparência quando exigidos. |
-| Consumo | Veja a folha de contato e cada exportação em largura de telefone, recorte real ou escala física. Verifique reconhecimento da promessa, pausa para leitura, palavras truncadas e CTA fora da zona segura. |
-| Detalhe | A 100%, inspecione linhas de base, espaçamento, margens, recorte, halos, compressão e colisões. Meça contraste dos pixels na região efetiva do texto sobre o fundo mais adverso. |
-| Conteúdo | Confira copy e dados com a fonte aprovada. Revise ortografia, moeda, datas, tamanhos, negações, condições, ordem dos slides e elementos de marca. |
-| Correção | Para cada problema, preserve a evidência anterior e reproduza a inspeção com mesmo recorte, escala e fonte no arquivo final. |
+| **1. Integridade do arquivo** | Abra ou decodifique todos os arquivos; confira ordem, dimensões efetivas, proporção, transparência/perfil de cor e ausência de páginas cortadas ou fontes substituídas. |
+| **2. Escala de consumo (~360 px / tamanho físico)** | Veja a folha de contato e cada arte na largura real do celular (ou escala impressa). Registre o 1º/2º/3º olhar em 2 segundos, legibilidade de corpo e condições, e proteção contra UI da plataforma ou recorte da grade (ex.: 4:5 → 3:4). |
+| **3. Direção de arte & anti-clichê** | Julgue integração foto-grafismo, kerning, colisões entre grafismos e letras, excesso de peso/ruído e presença de *tells* de template. Distinga explicitamente **decisão expressiva deliberada** de **defeito real** e de **preferência pessoal**. |
+| **4. Detalhe a 100%** | Inspecione recortes, halos, sombras de contato, artefatos de compressão em áreas lisas de cor, alinhamento óptico e contraste medido sobre o fundo mais adverso atrás do texto. |
+| **5. Auditoria factual (omissões + invenções)** | Confronte cada texto visível (e quadros de vídeo) com o briefing aprovado: preço, moeda, data, condições, volume/unidade SI (`mL`, `g`, `kg`), descrição completa do produto e CTA. Trate **tanto omissão de atributo obrigatório quanto atributo inventado** (material, vedação, SKU fictício, benefício sem prova) como **P0**. |
+| **6. Correção e reteste** | Preserve a evidência anterior, corrija no mestre editável e repita a inspeção no arquivo reexportado na mesma escala. |
 
-Use Pillow, ImageMagick ou ferramenta de edição para folha de contato. Metadados e OCR podem priorizar regiões; inspecione falsos positivos, especialmente em tipografia expressiva e texto sobre fotos. Uma marcação de objetos fora do canvas é útil em fontes estruturadas; combine-a com o render para detectar máscaras, fontes substituídas e problemas de leitura.
+## Classificação de achados
 
-Classifique preço incorreto, produto diferente, texto crítico omitido e arquivo inválido como impedimentos de entrega. Localize problemas com coordenada ou recorte e indique a correção. Para avaliar diferença estética, compare sob as mesmas condições e associe preferência a objetivo, público e problemas observáveis. Use prova física, preview na superfície ou confirmação de destino sempre que esses itens determinarem aceitação.
+- **P0 (Bloqueante):** preço/data/condição incorretos, atributo obrigatório omitido, alegação/material/SKU inventado, produto deformado, texto ilegível em 360 px, corte quebrado ou arquivo inválido.
+- **P1 (Enfraquece a peça):** colisão de elemento gráfico com letra, quebra de continuidade fotográfica, clichê de template que derruba percepção de marca, kerning que funde palavras, ritmo/abertura fracos.
+- **P2 (Polimento):** micro-ajuste de margem, respiro fino de botão, limpeza de artefato discreto em área secundária.
 
-Para uma folha de contato local, execute `python scripts/contact_sheet.py prova.png slide-01.png slide-02.png` a partir da pasta da skill, com Pillow disponível. Informe os arquivos em ordem e escolha um caminho de saída novo. O utilitário aplica orientação EXIF, preserva a escala relativa de cada peça na célula e rotula dimensões.
+Evite resumir a revisão a uma nota genérica de 0 a 10: uma lista cirúrgica de P0/P1/P2 aponta exatamente o que melhorar e o que manter intacto.
 
-## Zonas seguras
+## Utilitários locais (opcionais)
 
-Registre por exportação um contrato JSON com `assets` contendo `file` (nome do arquivo ao lado do manifesto), `size` ([largura, altura]), `safe` ([esquerda, topo, direita, base]), `critical` (rótulo → caixa medida) e, quando aplicável, `blocked` (lista de caixas de stickers ou overlays). Coordenadas em pixels do render, com borda direita e base exclusivas. Use caixas do layout final ou meça sobre o arquivo. Confirme a máscara visual atual e teste os recortes mais restritivos separadamente.
-
-Execute `python scripts/social_preflight.py caminho/preflight.json --overlays caminho/provas` a partir da pasta da skill, com Pillow disponível e um diretório novo para as provas. O status é 0 sem divergências, 1 com achados e 2 para entrada inválida. As provas sobre o render são diagnósticas. Inspecione cortes de produto, contraste local, preços e acentos visualmente.
+- **Folha de contato:** a partir da pasta da skill (com Pillow disponível), execute `python scripts/contact_sheet.py prova.png slide-01.png slide-02.png` informando os arquivos em ordem e um caminho de saída novo. O script aplica orientação EXIF, preserva escala relativa e rotula dimensões.
+- **Zonas seguras:** registre um manifesto JSON com `assets` contendo `file`, `size` (`[largura, altura]`), `safe` (`[esquerda, topo, direita, base]`), `critical` (rótulo → caixa medida) e `blocked` (caixas de stickers/overlays). Execute `python scripts/social_preflight.py caminho/preflight.json --overlays caminho/provas`. Status `0` = sem divergências, `1` = achados, `2` = entrada inválida. Lembre-se: a checagem geométrica é **diagnóstica** — formas, fotografia e tipografia sangrada podem ultrapassar a zona segura intencionalmente; o que importa é proteger texto essencial, produto e CTA.

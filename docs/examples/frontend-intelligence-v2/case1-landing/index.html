@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121514">
+  <meta name="description" content="Brava Torrefação — Cafés especiais de origem única da Serra da Mantiqueira (MG), torrados toda segunda-feira em pequenos lotes e enviados no mesmo dia para todo o Brasil.">
+  <title>Brava Torrefação — Cafés Especiais da Serra da Mantiqueira</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Palette grounded in brava-hero.jpg: Mantiqueira wet slate, linen cloth, amber pour-over */
+      --slate-950: #101312;
+      --slate-900: #141817;
+      --slate-850: #1B201F;
+      --slate-800: #232927;
+      --slate-700: #333B38;
+
+      --linen-100: #F4F1EC;
+      --linen-200: #EBE6DE;
+      --linen-300: #DFD8CC;
+
+      --ink-dark: #161817;
+      --ink-dark-muted: #525651;
+      --ink-light: rgba(244, 241, 236, 0.94);
+      --ink-light-muted: rgba(244, 241, 236, 0.68);
+      --ink-light-subtle: rgba(244, 241, 236, 0.48);
+
+      --amber-600: #B35018;
+      --amber-500: #C85D1F;
+      --amber-400: #DE7A3C;
+      --amber-tint: rgba(200, 93, 31, 0.12);
+
+      --error-light: #F28B7D;
+      --error-bg: rgba(242, 139, 125, 0.1);
+      --success-light: #8AC99A;
+
+      --rule-dark: rgba(22, 24, 23, 0.14);
+      --rule-dark-strong: rgba(22, 24, 23, 0.28);
+      --rule-light: rgba(244, 241, 236, 0.14);
+      --rule-light-strong: rgba(244, 241, 236, 0.28);
+
+      /* Typography */
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Motion curves (web-motion-engineer) */
+      --ease-out-crisp: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+      /* Layout */
+      --container-max: 1240px;
+      --gutter: clamp(1.25rem, 4vw, 3.25rem);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      background-color: var(--slate-950);
+      color: var(--ink-dark);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink-dark);
+      background-color: var(--linen-100);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    a {
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber-400);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 200;
+      padding: 0.75rem 1rem;
+      background: var(--amber-500);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==================== HEADER / NAV ==================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding-top: env(safe-area-inset-top, 0px);
+      transition: background-color 220ms var(--ease-out-crisp), border-color 220ms var(--ease-out-crisp);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(16, 19, 18, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--rule-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink-light);
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--amber-400);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light-subtle);
+      margin-left: 0.25rem;
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .desktop-nav a {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--ink-light-muted);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      position: relative;
+      transition: color 160ms var(--ease-out-crisp);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 1.15rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      color: var(--ink-light);
+      border: 1px solid var(--rule-light-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(20, 24, 23, 0.42);
+      transition: background-color 160ms var(--ease-out-crisp), border-color 160ms var(--ease-out-crisp), transform 110ms var(--ease-out-crisp);
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: rgba(20, 24, 23, 0.45);
+      border: 1px solid var(--rule-light-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-light);
+      cursor: pointer;
+      transition: transform 110ms var(--ease-out-crisp), background-color 160ms var(--ease-out-crisp);
+    }
+
+    .menu-toggle:active {
+      transform: scale(0.96);
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 12, 11, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out-crisp);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      width: min(86vw, 340px);
+      height: 100dvh;
+      background: var(--slate-900);
+      border-left: 1px solid var(--rule-light);
+      padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1.5rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 280ms var(--ease-sheet);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1.5rem;
+    }
+
+    .drawer-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .drawer-links a span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-light-subtle);
+    }
+
+    .drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-light-subtle);
+      margin: 0;
+    }
+
+    /* ==================== BAND 1: FULL-BLEED EDITORIAL HERO ==================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      background-color: var(--slate-950);
+      color: var(--ink-light);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 50%;
+    }
+
+    /* Directional scrim preserves right-side pour-over light and amber glass while giving left copy crisp contrast */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(16, 19, 18, 0.56) 0%, rgba(16, 19, 18, 0.06) 22%, rgba(16, 19, 18, 0.14) 76%, rgba(16, 19, 18, 0.86) 100%),
+        linear-gradient(96deg, rgba(16, 19, 18, 0.88) 0%, rgba(16, 19, 18, 0.72) 38%, rgba(16, 19, 18, 0.24) 58%, rgba(16, 19, 18, 0.05) 100%);
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding-top: clamp(6rem, 12vh, 8.5rem);
+      padding-bottom: clamp(2.25rem, 5vh, 3.75rem);
+    }
+
+    .hero-copy {
+      max-width: 40rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.45vw, 4.15rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.032em;
+      margin: 0 0 1.35rem;
+      color: var(--ink-light);
+      font-variation-settings: "opsz" 96, "SOFT" 45;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: #F6E6D4;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+      line-height: 1.55;
+      color: var(--ink-light-muted);
+      max-width: 38ch;
+      margin: 0 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 52px;
+      padding: 0 1.65rem;
+      background-color: var(--amber-500);
+      color: #FFFBF7;
+      font-size: 0.96875rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out-crisp), transform 110ms var(--ease-out-crisp), box-shadow 180ms var(--ease-out-crisp);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-light);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-light-strong);
+      padding-bottom: 2px;
+      transition: border-color 160ms var(--ease-out-crisp), color 160ms var(--ease-out-crisp);
+    }
+
+    /* Hero bottom factual bar */
+    .hero-strip {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--rule-light);
+      background: rgba(16, 19, 18, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 2rem;
+      padding-block: 1.05rem;
+      margin: 0;
+      list-style: none;
+    }
+
+    .hero-facts li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light-subtle);
+    }
+
+    .fact-value {
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      font-weight: 400;
+    }
+
+    /* Orchestrated hero arrival (Lead / Support / Decoration) */
+    .hero-reveal-lead {
+      animation: heroClipIn 520ms var(--ease-out-crisp) both;
+    }
+
+    .hero-reveal-support {
+      animation: heroSupportIn 460ms var(--ease-out-crisp) 110ms both;
+    }
+
+    .hero-reveal-action {
+      animation: heroSupportIn 440ms var(--ease-out-crisp) 185ms both;
+    }
+
+    .hero-reveal-deco {
+      animation: heroFadeOnly 420ms var(--ease-out-crisp) 260ms both;
+    }
+
+    @keyframes heroClipIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+        clip-path: inset(0 0 18% 0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0% 0);
+      }
+    }
+
+    @keyframes heroSupportIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroFadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile-native hero framing (390x844) */
+    @media (max-width: 720px) {
+      .hero {
+        min-height: 100svh;
+      }
+
+      .hero-media img {
+        object-position: 73% 30%;
+      }
+
+      .hero-scrim {
+        background:
+          linear-gradient(180deg,
+            rgba(16, 19, 18, 0.62) 0%,
+            rgba(16, 19, 18, 0.12) 18%,
+            rgba(16, 19, 18, 0.24) 40%,
+            rgba(16, 19, 18, 0.86) 60%,
+            rgba(16, 19, 18, 0.97) 100%);
+      }
+
+      .hero-body {
+        align-items: flex-end;
+        padding-top: 19rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.25rem, 9.4vw, 2.75rem);
+        margin-bottom: 0.85rem;
+      }
+
+      .hero-lead {
+        font-size: 0.975rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+      .btn-ghost-link {
+        justify-content: center;
+        border-bottom: 0;
+        color: var(--ink-light-muted);
+      }
+
+      .hero-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem 1rem;
+        padding-block: 0.85rem;
+      }
+
+      .hero-facts li:nth-child(2) {
+        display: none;
+      }
+
+      .hero-facts li {
+        gap: 0.15rem;
+      }
+
+      .fact-value {
+        font-size: 0.82rem;
+        line-height: 1.3;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    /* ==================== BAND 2: MONDAY ROAST RITUAL (OPEN EDITORIAL) ==================== */
+    .band-ritual {
+      background-color: var(--linen-100);
+      padding-block: clamp(4.5rem, 9vw, 7.5rem);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .ritual-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      }
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.028em;
+      margin: 0 0 1.25rem;
+      color: var(--ink-dark);
+      font-variation-settings: "opsz" 72, "SOFT" 40;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .section-prose {
+      font-size: 1.03rem;
+      line-height: 1.62;
+      color: var(--ink-dark-muted);
+      max-width: 44ch;
+      margin: 0;
+    }
+
+    .ritual-meta {
+      margin-top: 2.25rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--rule-dark);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    .ritual-meta div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .ritual-meta dt {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+    }
+
+    .ritual-meta dd {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .cadence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule-dark-strong);
+    }
+
+    .cadence-item {
+      display: grid;
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      gap: 1rem 1.5rem;
+      padding-block: clamp(1.5rem, 3vw, 2.1rem);
+      border-bottom: 1px solid var(--rule-dark);
+      align-items: start;
+    }
+
+    .cadence-step {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--amber-600);
+      font-weight: 500;
+      padding-top: 0.25rem;
+    }
+
+    .cadence-content h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+      color: var(--ink-dark);
+    }
+
+    .cadence-day {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .cadence-content p {
+      margin: 0;
+      font-size: 0.975rem;
+      line-height: 1.58;
+      color: var(--ink-dark-muted);
+      max-width: 54ch;
+    }
+
+    /* ==================== BAND 3: ROAST LEDGER (LOTS CATALOG, NO CARD GRID) ==================== */
+    .band-lots {
+      background-color: var(--linen-200);
+      padding-block: clamp(4.5rem, 9vw, 7.5rem);
+    }
+
+    .lots-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+
+    @media (min-width: 860px) {
+      .lots-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .lots-header .section-title {
+      margin-bottom: 0;
+      max-width: 18ch;
+    }
+
+    .lots-header-note {
+      font-size: 0.975rem;
+      color: var(--ink-dark-muted);
+      max-width: 36ch;
+      margin: 0;
+    }
+
+    /* Ledger table-like editorial list */
+    .ledger-columns {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .ledger-columns {
+        display: grid;
+        grid-template-columns: 2.3fr 1.6fr 0.85fr 2.1fr 1.15fr;
+        gap: 1.5rem;
+        padding: 0 1.25rem 0.85rem;
+        border-bottom: 1px solid var(--rule-dark-strong);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-dark-muted);
+      }
+
+      .ledger-columns span:last-child {
+        text-align: right;
+      }
+    }
+
+    .ledger-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule-dark-strong);
+    }
+
+    @media (min-width: 960px) {
+      .ledger-list {
+        border-top: 0;
+      }
+    }
+
+    .lot-row {
+      position: relative;
+      border-bottom: 1px solid var(--rule-dark);
+      transition: background-color 180ms var(--ease-out-crisp);
+    }
+
+    .lot-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--amber-600);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 240ms var(--ease-out-crisp);
+    }
+
+    .lot-row.is-active {
+      background-color: rgba(244, 241, 236, 0.72);
+    }
+
+    .lot-row.is-active::before {
+      transform: scaleY(1);
+    }
+
+    .lot-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 1.65rem 0.5rem 1.65rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "name price"
+        "meta meta"
+        "notes notes";
+      gap: 0.65rem 1rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .lot-trigger {
+        padding: 1.9rem 1.25rem;
+        grid-template-columns: 2.3fr 1.6fr 0.85fr 2.1fr 1.15fr;
+        grid-template-areas: "name meta alt notes price";
+        align-items: center;
+        gap: 1.5rem;
+      }
+    }
+
+    .lot-name-cell {
+      grid-area: name;
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .lot-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--amber-600);
+      flex-shrink: 0;
+    }
+
+    .lot-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.1vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin: 0;
+    }
+
+    .lot-meta-cell {
+      grid-area: meta;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.92rem;
+      color: var(--ink-dark-muted);
+    }
+
+    @media (min-width: 960px) {
+      .lot-meta-cell {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+
+    .lot-varietal {
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .lot-process {
+      font-size: 0.875rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .lot-alt-mobile {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .lot-alt-cell {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .lot-alt-mobile {
+        display: none;
+      }
+      .lot-alt-cell {
+        grid-area: alt;
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--ink-dark);
+      }
+    }
+
+    .lot-notes-cell {
+      grid-area: notes;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      color: var(--ink-dark-muted);
+    }
+
+    .lot-price-cell {
+      grid-area: price;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.15rem;
+    }
+
+    .lot-price {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .lot-weight {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-dark-muted);
+    }
+
+    /* Interactive Altitude & Lot Detail Inspector Strip */
+    .lot-inspector {
+      margin-top: 2rem;
+      padding: clamp(1.35rem, 3vw, 2rem);
+      background: var(--linen-100);
+      border: 1px solid var(--rule-dark);
+      border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .lot-inspector {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+      }
+    }
+
+    .altitude-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .altitude-meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+    }
+
+    .altitude-meter-head strong {
+      color: var(--amber-600);
+      font-size: 0.85rem;
+      text-transform: none;
+    }
+
+    .altitude-track {
+      position: relative;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .altitude-track svg {
+      width: 100%;
+      height: 36px;
+      overflow: visible;
+    }
+
+    .altitude-pin {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--amber-600);
+      border: 2.5px solid var(--linen-100);
+      box-shadow: 0 0 0 1.5px var(--amber-600);
+      transform: translate(-50%, -50%);
+      transition: left 360ms var(--ease-in-out-strong);
+      pointer-events: none;
+    }
+
+    .altitude-scale {
+      position: relative;
+      height: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .altitude-scale span {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .altitude-scale span:nth-child(1) { left: 8%; transform: translateX(-25%); }
+    .altitude-scale span:nth-child(2) { left: 62%; }
+    .altitude-scale span:nth-child(3) { left: 92%; transform: translateX(-75%); }
+
+    .inspector-summary h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin: 0 0 0.25rem;
+      color: var(--ink-dark);
+    }
+
+    .inspector-summary p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0 1.25rem;
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out-crisp), color 160ms var(--ease-out-crisp), transform 110ms var(--ease-out-crisp);
+    }
+
+    .btn-outline-dark:active {
+      transform: scale(0.97);
+    }
+
+    /* ==================== BAND 4: SUBSCRIPTION CONFIGURATOR & FORM ==================== */
+    .band-subscribe {
+      background-color: var(--slate-900);
+      color: var(--ink-light);
+      padding-block: clamp(4.5rem, 9vw, 7.5rem);
+      scroll-margin-top: 64px;
+    }
+
+    .subscribe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .subscribe-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6.2fr);
+      }
+    }
+
+    .band-subscribe .section-index {
+      color: var(--ink-light-subtle);
+    }
+
+    .band-subscribe .section-title {
+      color: var(--ink-light);
+    }
+
+    .band-subscribe .section-prose {
+      color: var(--ink-light-muted);
+    }
+
+    .plan-ledger {
+      margin: 2.25rem 0 2rem;
+      border-top: 1px solid var(--rule-light-strong);
+    }
+
+    .plan-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .plan-line-name {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .plan-line-name strong {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .plan-line-name span {
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+    }
+
+    .plan-line-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--amber-400);
+      white-space: nowrap;
+    }
+
+    .terms-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .terms-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.9375rem;
+      color: var(--ink-light-muted);
+    }
+
+    .terms-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 0.65rem;
+      height: 1px;
+      background: var(--amber-400);
+    }
+
+    /* Configurator Panel */
+    .config-panel {
+      background-color: var(--slate-850);
+      border: 1px solid var(--rule-light);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 3.5vw, 2.5rem);
+    }
+
+    .config-group {
+      border: 0;
+      margin: 0 0 1.5rem;
+      padding: 0;
+    }
+
+    .config-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      margin-bottom: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+    }
+
+    .config-legend span:last-child {
+      text-transform: none;
+      letter-spacing: 0.01em;
+      color: var(--ink-light);
+    }
+
+    /* Segmented selector with interruptible sliding thumb */
+    .segmented {
+      position: relative;
+      display: grid;
+      background-color: var(--slate-950);
+      border: 1px solid var(--rule-light);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segmented--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .segmented--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .segmented-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      background-color: var(--slate-800);
+      border: 1px solid var(--amber-400);
+      border-radius: 3px;
+      pointer-events: none;
+      transition: transform 210ms var(--ease-out-crisp);
+      z-index: 0;
+    }
+
+    .segmented--2 .segmented-thumb {
+      width: calc((100% - 12px) / 2);
+    }
+
+    .segmented--3 .segmented-thumb {
+      width: calc((100% - 16px) / 3);
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      min-height: 52px;
+      padding: 0.55rem 0.6rem;
+      background: transparent;
+      border: 0;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      color: var(--ink-light-muted);
+      transition: color 160ms var(--ease-out-crisp), transform 100ms var(--ease-out-crisp);
+    }
+
+    .seg-btn:active {
+      transform: scale(0.97);
+    }
+
+    .seg-btn[aria-checked="true"] {
+      color: var(--ink-light);
+    }
+
+    .seg-main {
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .seg-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-light-subtle);
+    }
+
+    .seg-btn[aria-checked="true"] .seg-sub {
+      color: var(--amber-400);
+    }
+
+    /* Optional preferred lot note */
+    .lot-pref-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      margin-bottom: 1.35rem;
+      background: var(--amber-tint);
+      border: 1px solid rgba(222, 122, 60, 0.35);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    .lot-pref-chip[hidden] {
+      display: none;
+    }
+
+    .lot-pref-clear {
+      background: transparent;
+      border: 0;
+      color: var(--ink-light-muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 32px;
+      padding: 0 0.25rem;
+    }
+
+    /* Live Summary Bar */
+    .summary-box {
+      padding: 1.15rem 1.2rem;
+      margin-bottom: 1.65rem;
+      background: rgba(16, 19, 18, 0.55);
+      border-top: 1px solid var(--rule-light-strong);
+      border-bottom: 1px solid var(--rule-light);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    @media (max-width: 440px) {
+      .summary-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .summary-selection {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .summary-selection-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .summary-selection-note {
+      font-size: 0.8125rem;
+      color: var(--ink-light-subtle);
+    }
+
+    .summary-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .summary-price-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.15rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-light);
+      display: inline-block;
+      transition: transform 180ms var(--ease-out-crisp), opacity 180ms var(--ease-out-crisp);
+    }
+
+    .summary-price-value.is-updating {
+      opacity: 0.55;
+      transform: translateY(-3px);
+    }
+
+    .summary-price-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+        gap: 1rem;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.9rem;
+      font-size: 16px; /* Prevents iOS auto-zoom without disabling pinch-zoom */
+      background-color: var(--slate-950);
+      color: var(--ink-light);
+      border: 1px solid var(--rule-light-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 160ms var(--ease-out-crisp), background-color 160ms var(--ease-out-crisp);
+    }
+
+    .field input::placeholder {
+      color: var(--ink-light-subtle);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--amber-400);
+      background-color: #131716;
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: var(--error-light);
+    }
+
+    .field-error {
+      min-height: 1.15em;
+      font-size: 0.8125rem;
+      color: var(--error-light);
+      margin: 0;
+    }
+
+    .form-banner {
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid rgba(242, 139, 125, 0.35);
+      color: var(--error-light);
+      font-size: 0.875rem;
+    }
+
+    .form-banner[hidden] {
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 54px;
+      font-size: 1rem;
+    }
+
+    .form-footnote {
+      margin: 0.85rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--ink-light-subtle);
+      text-align: center;
+    }
+
+    /* Confirmation View */
+    .confirmation-view {
+      animation: confirmIn 260ms var(--ease-out-crisp) both;
+    }
+
+    .confirmation-view[hidden],
+    .form-view[hidden] {
+      display: none;
+    }
+
+    @keyframes confirmIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .confirm-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .confirm-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(138, 201, 154, 0.45);
+      background: rgba(138, 201, 154, 0.1);
+      color: var(--success-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .confirm-check-path {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 0;
+      animation: drawCheck 340ms var(--ease-out-crisp) 120ms both;
+    }
+
+    @keyframes drawCheck {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .confirm-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0;
+      color: var(--ink-light);
+    }
+
+    .confirm-protocol {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--amber-400);
+      margin: 0.2rem 0 0;
+    }
+
+    .confirm-details {
+      margin: 1.5rem 0;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--rule-light);
+      font-size: 0.92rem;
+    }
+
+    .confirm-row dt {
+      color: var(--ink-light-subtle);
+    }
+
+    .confirm-row dd {
+      margin: 0;
+      text-align: right;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    .confirm-notice {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink-light-muted);
+      margin: 0 0 1.5rem;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 1.25rem;
+      background: transparent;
+      color: var(--ink-light);
+      border: 1px solid var(--rule-light-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out-crisp), transform 110ms var(--ease-out-crisp);
+    }
+
+    .btn-outline-light:active {
+      transform: scale(0.97);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      background-color: var(--slate-950);
+      color: var(--ink-light-muted);
+      border-top: 1px solid var(--rule-light);
+      padding-block: 2.75rem calc(2.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 780px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--ink-light);
+    }
+
+    .footer-meta {
+      font-size: 0.875rem;
+      margin: 0;
+      color: var(--ink-light-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--ink-light-muted);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-legal {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-light-subtle);
+    }
+
+    /* ==================== FINE-POINTER HOVER ONLY ==================== */
+    @media (hover: hover) and (pointer: fine) {
+      .desktop-nav a:hover {
+        color: var(--ink-light);
+      }
+
+      .nav-cta:hover {
+        background: rgba(244, 241, 236, 0.12);
+        border-color: var(--ink-light);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--amber-600);
+        box-shadow: 0 8px 24px rgba(179, 80, 24, 0.28);
+      }
+
+      .btn-ghost-link:hover {
+        color: #F6E6D4;
+        border-color: var(--amber-400);
+      }
+
+      .lot-row:hover:not(.is-active) {
+        background-color: rgba(244, 241, 236, 0.42);
+      }
+
+      .btn-outline-dark:hover {
+        background-color: var(--ink-dark);
+        color: var(--linen-100);
+      }
+
+      .btn-outline-light:hover {
+        background-color: rgba(244, 241, 236, 0.1);
+      }
+
+      .seg-btn:hover:not([aria-checked="true"]) {
+        color: var(--ink-light);
+      }
+
+      .footer-links a:hover {
+        color: var(--ink-light);
+      }
+    }
+
+    /* ==================== REDUCED MOTION ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-reveal-lead,
+      .hero-reveal-support,
+      .hero-reveal-action,
+      .hero-reveal-deco,
+      .confirmation-view,
+      .confirm-check-path {
+        animation: none !important;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Brava Torrefação — início">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 18.5L9.5 6.5L13.8 14L16.5 9.8L21 18.5H3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <line x1="3" y1="21" x2="21" y2="21" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span class="brand-wordmark">Brava</span>
+        <span class="brand-sub">Torrefação · MG</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#ciclo">Torra de segunda</a>
+        <a href="#lotes">Lotes da safra</a>
+        <a href="#assinatura">Assinatura</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-cta" href="#assinatura">Assinar a próxima torra</a>
+        <button class="menu-toggle" type="button" id="menu-open" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6.5" x2="17" y2="6.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="13.5" x2="17" y2="13.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <span class="brand-wordmark" style="color: var(--ink-light);">Brava Torrefação</span>
+        <button class="menu-toggle" type="button" id="menu-close" aria-label="Fechar menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <line x1="3.5" y1="3.5" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="14.5" y1="3.5" x2="3.5" y2="14.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="Navegação móvel">
+        <a href="#ciclo" data-drawer-link>Torra de segunda <span>01</span></a>
+        <a href="#lotes" data-drawer-link>Lotes da safra <span>02</span></a>
+        <a href="#assinatura" data-drawer-link>Assinatura mensal <span>03</span></a>
+      </nav>
+    </div>
+    <div class="drawer-footer">
+      <a class="btn-primary" href="#assinatura" data-drawer-link>Assinar a próxima torra</a>
+      <p class="drawer-meta">Serra da Mantiqueira, MG · Envio para todo o Brasil</p>
+    </div>
+  </aside>
+
+  <main id="conteudo">
+    <!-- BAND 1: EDITORIAL FULL-BLEED HERO -->
+    <section class="hero" id="topo" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img src="brava-hero.jpg" alt="Extração manual de café especial em coador de cerâmica preta sobre jarra de vidro com vapor quente e grãos torrados em bancada de pedra escura" width="1200" height="896" fetchpriority="high" decoding="sync">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-body">
+        <div class="container">
+          <div class="hero-copy">
+            <h1 class="hero-title hero-reveal-lead" id="hero-heading">
+              Torrado toda segunda.<br><em>Enviado no mesmo dia.</em>
+            </h1>
+            <p class="hero-lead hero-reveal-support">
+              Cafés especiais de origem única da Serra da Mantiqueira, torrados em pequenos lotes semanais — em grãos ou moídos na hora, para todo o Brasil.
+            </p>
+            <div class="hero-actions hero-reveal-action">
+              <a class="btn-primary" href="#assinatura">
+                Assinar a próxima torra
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="btn-ghost-link" href="#lotes">Explorar os 3 lotes atuais</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip hero-reveal-deco">
+        <div class="container">
+          <ul class="hero-facts" aria-label="Resumo da operação">
+            <li>
+              <span class="fact-label">Origem</span>
+              <span class="fact-value">Serra da Mantiqueira, MG</span>
+            </li>
+            <li>
+              <span class="fact-label">Cadência</span>
+              <span class="fact-value">Torra toda segunda · despacho no mesmo dia</span>
+            </li>
+            <li>
+              <span class="fact-label">Assinatura mensal</span>
+              <span class="fact-value">A partir de R$&nbsp;49/mês</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: MONDAY ROAST RITUAL (ASYMMETRIC EDITORIAL, ZERO CARDS) -->
+    <section class="band-ritual" id="ciclo" aria-labelledby="ritual-heading">
+      <div class="container ritual-grid">
+        <div>
+          <p class="section-index">01 / O ritmo da torrefação</p>
+          <h2 class="section-title" id="ritual-heading">
+            Sem estoque parado.<br>Cada pacote nasce <em>sob demanda.</em>
+          </h2>
+          <p class="section-prose">
+            Em vez de manter café torrado aguardando na prateleira, concentramos toda a produção da Brava na segunda-feira. Você recebe grãos recém-saídos do tambor — ou moídos na hora para coado ou espresso — preservando o frescor de origem até a última xícara.
+          </p>
+
+          <dl class="ritual-meta" aria-label="Especificações da produção">
+            <div>
+              <dt>Região</dt>
+              <dd>Serra da Mantiqueira, MG</dd>
+            </div>
+            <div>
+              <dt>Preparo</dt>
+              <dd>Grãos, coado ou espresso</dd>
+            </div>
+          </dl>
+        </div>
+
+        <ol class="cadence-list">
+          <li class="cadence-item">
+            <span class="cadence-step">01</span>
+            <div class="cadence-content">
+              <span class="cadence-day">Até domingo</span>
+              <h3>Fechamento dos pedidos da semana</h3>
+              <p>Assinaturas ativas e pedidos avulsos definem o volume exato de cada micro-lote que entra na programação da segunda-feira.</p>
+            </div>
+          </li>
+          <li class="cadence-item">
+            <span class="cadence-step">02</span>
+            <div class="cadence-content">
+              <span class="cadence-day">Segunda-feira pela manhã</span>
+              <h3>Torra em pequenos lotes por origem</h3>
+              <p>Catuaí Amarelo, Bourbon Vermelho e Arara são torrados separadamente em pequenos lotes para evidenciar dulçor natural, acidez equilibrada e limpeza na xícara.</p>
+            </div>
+          </li>
+          <li class="cadence-item">
+            <span class="cadence-step">03</span>
+            <div class="cadence-content">
+              <span class="cadence-day">Segunda-feira à tarde</span>
+              <h3>Moagem na hora e envio para todo o Brasil</h3>
+              <p>Cada pacote é embalado em grãos inteiros ou moído conforme o seu preparo — coado ou espresso — e despachado ainda no mesmo dia.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BAND 3: ROAST LEDGER (3 REAL LOTS, INTERACTIVE ALTITUDE INSPECTOR) -->
+    <section class="band-lots" id="lotes" aria-labelledby="lots-heading">
+      <div class="container">
+        <div class="lots-header">
+          <div>
+            <p class="section-index">02 / Lotes disponíveis</p>
+            <h2 class="section-title" id="lots-heading">Três origens da <em>Serra da Mantiqueira.</em></h2>
+          </div>
+          <p class="lots-header-note">
+            Selecione um lote abaixo para inspecionar altitude, processo e notas sensoriais ou levá-lo como preferência inicial da sua assinatura.
+          </p>
+        </div>
+
+        <div class="ledger-columns" aria-hidden="true">
+          <span>Lote / Propriedade</span>
+          <span>Variedade &amp; Processo</span>
+          <span>Altitude</span>
+          <span>Notas na xícara</span>
+          <span>Avulso (250 g)</span>
+        </div>
+
+        <ul class="ledger-list" id="lots-list" role="listbox" aria-label="Lotes disponíveis da safra">
+          <li class="lot-row is-active" data-lot-id="pedra-alta">
+            <button type="button" class="lot-trigger" role="option" aria-selected="true"
+              data-name="Sítio Pedra Alta"
+              data-varietal="Catuaí Amarelo"
+              data-altitude="1.380 m"
+              data-altitude-num="1380"
+              data-process="Processo natural"
+              data-notes="Mel de flor de laranjeira, amêndoa tostada e cacau"
+              data-price="R$ 54,00">
+              <div class="lot-name-cell">
+                <span class="lot-num">01</span>
+                <span class="lot-name">Sítio Pedra Alta</span>
+              </div>
+              <div class="lot-meta-cell">
+                <span class="lot-varietal">Catuaí Amarelo</span>
+                <span class="lot-process">Processo natural</span>
+                <span class="lot-alt-mobile">1.380&nbsp;m</span>
+              </div>
+              <div class="lot-alt-cell">1.380&nbsp;m</div>
+              <div class="lot-notes-cell">Mel de flor de laranjeira, amêndoa tostada e cacau</div>
+              <div class="lot-price-cell">
+                <span class="lot-price">R$&nbsp;54,00</span>
+                <span class="lot-weight">250&nbsp;g</span>
+              </div>
+            </button>
+          </li>
+
+          <li class="lot-row" data-lot-id="bela-vista">
+            <button type="button" class="lot-trigger" role="option" aria-selected="false"
+              data-name="Fazenda Bela Vista"
+              data-varietal="Bourbon Vermelho"
+              data-altitude="1.420 m"
+              data-altitude-num="1420"
+              data-process="Cereja descascado"
+              data-notes="Caramelo, pêssego maduro e finalização limpa"
+              data-price="R$ 58,00">
+              <div class="lot-name-cell">
+                <span class="lot-num">02</span>
+                <span class="lot-name">Fazenda Bela Vista</span>
+              </div>
+              <div class="lot-meta-cell">
+                <span class="lot-varietal">Bourbon Vermelho</span>
+                <span class="lot-process">Cereja descascado</span>
+                <span class="lot-alt-mobile">1.420&nbsp;m</span>
+              </div>
+              <div class="lot-alt-cell">1.420&nbsp;m</div>
+              <div class="lot-notes-cell">Caramelo, pêssego maduro e finalização limpa</div>
+              <div class="lot-price-cell">
+                <span class="lot-price">R$&nbsp;58,00</span>
+                <span class="lot-weight">250&nbsp;g</span>
+              </div>
+            </button>
+          </li>
+
+          <li class="lot-row" data-lot-id="experimental-04">
+            <button type="button" class="lot-trigger" role="option" aria-selected="false"
+              data-name="Lote Experimental 04"
+              data-varietal="Arara"
+              data-altitude="1.310 m"
+              data-altitude-num="1310"
+              data-process="Fermentação controlada"
+              data-notes="Frutas vermelhas e chocolate amargo"
+              data-price="R$ 64,00">
+              <div class="lot-name-cell">
+                <span class="lot-num">03</span>
+                <span class="lot-name">Lote Experimental 04</span>
+              </div>
+              <div class="lot-meta-cell">
+                <span class="lot-varietal">Arara</span>
+                <span class="lot-process">Fermentação controlada</span>
+                <span class="lot-alt-mobile">1.310&nbsp;m</span>
+              </div>
+              <div class="lot-alt-cell">1.310&nbsp;m</div>
+              <div class="lot-notes-cell">Frutas vermelhas e chocolate amargo</div>
+              <div class="lot-price-cell">
+                <span class="lot-price">R$&nbsp;64,00</span>
+                <span class="lot-weight">250&nbsp;g</span>
+              </div>
+            </button>
+          </li>
+        </ul>
+
+        <div class="lot-inspector" aria-live="polite">
+          <div class="altitude-meter">
+            <div class="altitude-meter-head">
+              <span>Altitude na Mantiqueira</span>
+              <strong id="inspector-altitude">1.380 m</strong>
+            </div>
+            <div class="altitude-track">
+              <svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="18" x2="300" y2="18" stroke="rgba(22,24,23,0.18)" stroke-width="1.5"/>
+                <line x1="24" y1="12" x2="24" y2="24" stroke="rgba(22,24,23,0.3)" stroke-width="1"/>
+                <line x1="186" y1="12" x2="186" y2="24" stroke="rgba(22,24,23,0.3)" stroke-width="1"/>
+                <line x1="276" y1="12" x2="276" y2="24" stroke="rgba(22,24,23,0.3)" stroke-width="1"/>
+              </svg>
+              <span class="altitude-pin" id="altitude-pin" style="left: 62%;"></span>
+            </div>
+            <div class="altitude-scale">
+              <span>1.310 m</span>
+              <span>1.380 m</span>
+              <span>1.420 m</span>
+            </div>
+          </div>
+
+          <div class="inspector-summary">
+            <h3 id="inspector-name">Sítio Pedra Alta · R$&nbsp;54,00 (250&nbsp;g)</h3>
+            <p id="inspector-desc">Catuaí Amarelo · Processo natural — mel de flor de laranjeira, amêndoa tostada e cacau.</p>
+          </div>
+
+          <button type="button" class="btn-outline-dark" id="choose-lot-btn">
+            Indicar na assinatura
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: SUBSCRIPTION CONFIGURATOR + FORM (SLATE DARK) -->
+    <section class="band-subscribe" id="assinatura" aria-labelledby="subscribe-heading">
+      <div class="container subscribe-grid">
+        <div>
+          <p class="section-index">03 / Assinatura mensal</p>
+          <h2 class="section-title" id="subscribe-heading">
+            Assine a <em>próxima torra</em> de segunda.
+          </h2>
+          <p class="section-prose">
+            Escolha a quantidade mensal e o ponto de moagem. Torramos seu café na segunda-feira em pequenos lotes e despachamos no mesmo dia para todo o Brasil.
+          </p>
+
+          <div class="plan-ledger" aria-label="Valores da assinatura mensal">
+            <div class="plan-line">
+              <div class="plan-line-name">
+                <strong>250&nbsp;g por mês</strong>
+                <span>Um pacote fresco por mês · avulso a partir de R$&nbsp;54,00</span>
+              </div>
+              <span class="plan-line-price">R$&nbsp;49,00/mês</span>
+            </div>
+            <div class="plan-line">
+              <div class="plan-line-name">
+                <strong>500&nbsp;g por mês</strong>
+                <span>Dois pacotes de 250&nbsp;g · R$&nbsp;46,00 por pacote</span>
+              </div>
+              <span class="plan-line-price">R$&nbsp;92,00/mês</span>
+            </div>
+          </div>
+
+          <ul class="terms-list">
+            <li>Pausa ou cancelamento a qualquer momento, sem multa.</li>
+            <li>Em grãos inteiros ou moído na hora para coado ou espresso.</li>
+            <li>Frete calculado no fechamento conforme o CEP de entrega.</li>
+          </ul>
+        </div>
+
+        <div class="config-panel">
+          <div class="form-view" id="form-view">
+            <fieldset class="config-group">
+              <legend class="config-legend">
+                <span>1. Quantidade mensal</span>
+                <span id="weight-caption">250 g</span>
+              </legend>
+              <div class="segmented segmented--2" role="radiogroup" aria-label="Quantidade mensal" id="weight-group">
+                <div class="segmented-thumb" id="weight-thumb" aria-hidden="true"></div>
+                <button type="button" class="seg-btn" role="radio" aria-checked="true" data-weight="250" data-price="49" data-index="0">
+                  <span class="seg-main">250 g</span>
+                  <span class="seg-sub">R$ 49,00/mês</span>
+                </button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-weight="500" data-price="92" data-index="1">
+                  <span class="seg-main">500 g</span>
+                  <span class="seg-sub">R$ 92,00/mês</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="config-group">
+              <legend class="config-legend">
+                <span>2. Moagem</span>
+                <span id="grind-caption">Grãos</span>
+              </legend>
+              <div class="segmented segmented--3" role="radiogroup" aria-label="Tipo de moagem" id="grind-group">
+                <div class="segmented-thumb" id="grind-thumb" aria-hidden="true"></div>
+                <button type="button" class="seg-btn" role="radio" aria-checked="true" data-grind="Grãos" data-index="0">
+                  <span class="seg-main">Grãos</span>
+                  <span class="seg-sub">Inteiros</span>
+                </button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-grind="Coado" data-index="1">
+                  <span class="seg-main">Coado</span>
+                  <span class="seg-sub">Média</span>
+                </button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-grind="Espresso" data-index="2">
+                  <span class="seg-main">Espresso</span>
+                  <span class="seg-sub">Fina</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="lot-pref-chip" id="lot-pref-chip" hidden>
+              <span>Preferência inicial: <strong id="lot-pref-label"></strong></span>
+              <button type="button" class="lot-pref-clear" id="lot-pref-clear">Remover</button>
+            </div>
+
+            <div class="summary-box" aria-live="polite" aria-atomic="true">
+              <div class="summary-selection">
+                <span class="summary-selection-title" id="summary-line">Assinatura mensal · 250 g · Grãos</span>
+                <span class="summary-selection-note">Frete calculado no fechamento · Pausa ou cancelamento a qualquer momento</span>
+              </div>
+              <div class="summary-price">
+                <span class="summary-price-value" id="summary-price">R$ 49,00</span>
+                <span class="summary-price-period">/mês</span>
+              </div>
+            </div>
+
+            <form id="subscription-form" novalidate>
+              <div class="form-banner" id="form-banner" role="alert" hidden></div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sub-name">Nome completo</label>
+                  <input id="sub-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Ex.: Mariana Souza" aria-describedby="err-name" required>
+                  <p class="field-error" id="err-name" role="alert"></p>
+                </div>
+
+                <div class="form-grid-row">
+                  <div class="field">
+                    <label for="sub-email">E-mail</label>
+                    <input id="sub-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" enterkeyhint="next" placeholder="voce@exemplo.com.br" aria-describedby="err-email" required>
+                    <p class="field-error" id="err-email" role="alert"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="sub-cep">CEP de entrega</label>
+                    <input id="sub-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" enterkeyhint="done" placeholder="37500-000" aria-describedby="err-cep" required>
+                    <p class="field-error" id="err-cep" role="alert"></p>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary submit-btn" id="submit-btn">
+                Assinar a próxima torra — R$ 49,00/mês
+              </button>
+              <p class="form-footnote">Torra toda segunda-feira · Sem cobrança nesta demonstração interativa.</p>
+            </form>
+          </div>
+
+          <div class="confirmation-view" id="confirmation-view" hidden tabindex="-1" aria-live="polite">
+            <div class="confirm-head">
+              <span class="confirm-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path class="confirm-check-path" d="M3.5 9.5L7.2 13.2L14.5 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Reserva registrada na próxima torra</h3>
+                <p class="confirm-protocol" id="confirm-protocol">Protocolo demonstrativo · BRV-250-GR</p>
+              </div>
+            </div>
+
+            <dl class="confirm-details">
+              <div class="confirm-row">
+                <dt>Assinante</dt>
+                <dd id="confirm-name">—</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>E-mail</dt>
+                <dd id="confirm-email">—</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>CEP informado</dt>
+                <dd id="confirm-cep">—</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Plano e moagem</dt>
+                <dd id="confirm-plan">—</dd>
+              </div>
+              <div class="confirm-row" id="confirm-lot-row" hidden>
+                <dt>Lote indicado</dt>
+                <dd id="confirm-lot">—</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Valor mensal</dt>
+                <dd id="confirm-price">—</dd>
+              </div>
+            </dl>
+
+            <p class="confirm-notice">
+              Seu café entra na torra de segunda-feira e segue no mesmo dia. O frete é calculado no fechamento, e você pode pausar ou cancelar a qualquer momento. <em>Este é um estado sintético de confirmação para demonstração.</em>
+            </p>
+
+            <button type="button" class="btn-outline-light" id="edit-subscription-btn">Alterar seleção</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-brand-name">Brava Torrefação</span>
+          <p class="footer-meta">Serra da Mantiqueira, MG · Torra toda segunda-feira, envio no mesmo dia para todo o Brasil.</p>
+        </div>
+
+        <ul class="footer-links" aria-label="Links do rodapé">
+          <li><a href="#ciclo">Torra de segunda</a></li>
+          <li><a href="#lotes">Lotes disponíveis</a></li>
+          <li><a href="#assinatura">Assinatura mensal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-legal">
+        <span>Brava Torrefação · Micro-torrefação fictícia para demonstração editorial</span>
+        <span>Frete calculado no fechamento · Pausa ou cancelamento livre</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Header scroll state ---------- */
+      var header = document.getElementById('site-header');
+      var onScroll = function () {
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ---------- Mobile Drawer ---------- */
+      var menuOpen = document.getElementById('menu-open');
+      var menuClose = document.getElementById('menu-close');
+      var drawer = document.getElementById('mobile-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+      var drawerLinks = drawer.querySelectorAll('[data-drawer-link]');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('is-open', open);
+        backdrop.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        backdrop.setAttribute('aria-hidden', String(!open));
+        menuOpen.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) {
+          menuClose.focus();
+        } else {
+          menuOpen.focus();
+        }
+      }
+
+      menuOpen.addEventListener('click', function () { setDrawer(true); });
+      menuClose.addEventListener('click', function () { setDrawer(false); });
+      backdrop.addEventListener('click', function () { setDrawer(false); });
+      drawerLinks.forEach(function (link) {
+        link.addEventListener('click', function () { setDrawer(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          setDrawer(false);
+        }
+      });
+
+      /* ---------- Lots Ledger & Interactive Altitude Inspector ---------- */
+      var lotRows = Array.prototype.slice.call(document.querySelectorAll('.lot-row'));
+      var inspectorAlt = document.getElementById('inspector-altitude');
+      var inspectorName = document.getElementById('inspector-name');
+      var inspectorDesc = document.getElementById('inspector-desc');
+      var altitudePin = document.getElementById('altitude-pin');
+      var chooseLotBtn = document.getElementById('choose-lot-btn');
+
+      var activeLot = {
+        name: 'Sítio Pedra Alta',
+        varietal: 'Catuaí Amarelo',
+        altitude: '1.380 m',
+        altitudeNum: 1380,
+        process: 'Processo natural',
+        notes: 'Mel de flor de laranjeira, amêndoa tostada e cacau',
+        price: 'R$ 54,00'
+      };
+
+      function altitudeToPercent(alt) {
+        // Maps 1310m -> 8%, 1380m -> 62%, 1420m -> 92%
+        var minAlt = 1310;
+        var maxAlt = 1420;
+        var ratio = (alt - minAlt) / (maxAlt - minAlt);
+        return (8 + ratio * 84).toFixed(2) + '%';
+      }
+
+      function selectLotRow(row) {
+        var btn = row.querySelector('.lot-trigger');
+        lotRows.forEach(function (r) {
+          var isMatch = r === row;
+          r.classList.toggle('is-active', isMatch);
+          r.querySelector('.lot-trigger').setAttribute('aria-selected', String(isMatch));
+        });
+
+        activeLot = {
+          name: btn.dataset.name,
+          varietal: btn.dataset.varietal,
+          altitude: btn.dataset.altitude,
+          altitudeNum: Number(btn.dataset.altitudeNum),
+          process: btn.dataset.process,
+          notes: btn.dataset.notes,
+          price: btn.dataset.price
+        };
+
+        inspectorAlt.textContent = activeLot.altitude;
+        inspectorName.textContent = activeLot.name + ' · ' + activeLot.price.replace(' ', '\u00a0') + ' (250\u00a0g)';
+        inspectorDesc.textContent = activeLot.varietal + ' · ' + activeLot.process + ' — ' + activeLot.notes.toLowerCase() + '.';
+        altitudePin.style.left = altitudeToPercent(activeLot.altitudeNum);
+      }
+
+      lotRows.forEach(function (row) {
+        row.querySelector('.lot-trigger').addEventListener('click', function () {
+          selectLotRow(row);
+        });
+      });
+
+      /* ---------- Subscription Configurator State ---------- */
+      var state = {
+        weight: '250',
+        price: 49,
+        grind: 'Grãos',
+        preferredLot: ''
+      };
+
+      var weightGroup = document.getElementById('weight-group');
+      var weightThumb = document.getElementById('weight-thumb');
+      var weightCaption = document.getElementById('weight-caption');
+      var grindGroup = document.getElementById('grind-group');
+      var grindThumb = document.getElementById('grind-thumb');
+      var grindCaption = document.getElementById('grind-caption');
+
+      var lotPrefChip = document.getElementById('lot-pref-chip');
+      var lotPrefLabel = document.getElementById('lot-pref-label');
+      var lotPrefClear = document.getElementById('lot-pref-clear');
+
+      var summaryLine = document.getElementById('summary-line');
+      var summaryPrice = document.getElementById('summary-price');
+      var submitBtn = document.getElementById('submit-btn');
+
+      function formatBRL(value) {
+        return 'R$ ' + String(value) + ',00';
+      }
+
+      function moveThumb(thumb, index) {
+        // Each slot width = 100% of thumb + 4px grid gap
+        thumb.style.transform = 'translateX(calc(' + index + ' * (100% + 4px)))';
+      }
+
+      function updateSummary(animatePrice) {
+        var priceText = formatBRL(state.price);
+        summaryLine.textContent = 'Assinatura mensal · ' + state.weight + ' g · ' + state.grind;
+        weightCaption.textContent = state.weight + ' g';
+        grindCaption.textContent = state.grind;
+        submitBtn.textContent = 'Assinar a próxima torra — ' + priceText + '/mês';
+
+        if (animatePrice && summaryPrice.textContent !== priceText) {
+          summaryPrice.classList.add('is-updating');
+          window.setTimeout(function () {
+            summaryPrice.textContent = priceText;
+            summaryPrice.classList.remove('is-updating');
+          }, 85);
+        } else {
+          summaryPrice.textContent = priceText;
+        }
+      }
+
+      function bindRadioGroup(group, thumb, onSelect) {
+        var buttons = Array.prototype.slice.call(group.querySelectorAll('[role="radio"]'));
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            buttons.forEach(function (b) { b.setAttribute('aria-checked', String(b === btn)); });
+            moveThumb(thumb, Number(btn.dataset.index));
+            onSelect(btn);
+          });
+
+          btn.addEventListener('keydown', function (e) {
+            var idx = buttons.indexOf(btn);
+            var nextIdx = idx;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              nextIdx = (idx + 1) % buttons.length;
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+              nextIdx = (idx - 1 + buttons.length) % buttons.length;
+            } else {
+              return;
+            }
+            e.preventDefault();
+            buttons[nextIdx].focus();
+            buttons[nextIdx].click();
+          });
+        });
+      }
+
+      bindRadioGroup(weightGroup, weightThumb, function (btn) {
+        state.weight = btn.dataset.weight;
+        state.price = Number(btn.dataset.price);
+        updateSummary(true);
+      });
+
+      bindRadioGroup(grindGroup, grindThumb, function (btn) {
+        state.grind = btn.dataset.grind;
+        updateSummary(false);
+      });
+
+      chooseLotBtn.addEventListener('click', function () {
+        state.preferredLot = activeLot.name;
+        lotPrefLabel.textContent = activeLot.name;
+        lotPrefChip.hidden = false;
+        document.getElementById('assinatura').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      lotPrefClear.addEventListener('click', function () {
+        state.preferredLot = '';
+        lotPrefChip.hidden = true;
+      });
+
+      /* ---------- Form Validation, Mask & Synthetic Confirmation / Error ---------- */
+      var form = document.getElementById('subscription-form');
+      var formView = document.getElementById('form-view');
+      var confirmationView = document.getElementById('confirmation-view');
+      var formBanner = document.getElementById('form-banner');
+
+      var nameInput = document.getElementById('sub-name');
+      var emailInput = document.getElementById('sub-email');
+      var cepInput = document.getElementById('sub-cep');
+
+      var errName = document.getElementById('err-name');
+      var errEmail = document.getElementById('err-email');
+      var errCep = document.getElementById('err-cep');
+
+      cepInput.addEventListener('input', function () {
+        var digits = cepInput.value.replace(/\D/g, '').slice(0, 8);
+        cepInput.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
+        if (cepInput.getAttribute('aria-invalid') === 'true') {
+          validateCep();
+        }
+      });
+
+      nameInput.addEventListener('input', function () {
+        if (nameInput.getAttribute('aria-invalid') === 'true') validateName();
+      });
+
+      emailInput.addEventListener('input', function () {
+        if (emailInput.getAttribute('aria-invalid') === 'true') validateEmail();
+      });
+
+      function setFieldError(input, errEl, message) {
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          errEl.textContent = message;
+          return false;
+        }
+        input.removeAttribute('aria-invalid');
+        errEl.textContent = '';
+        return true;
+      }
+
+      function validateName() {
+        var val = nameInput.value.trim();
+        if (val.length < 3) {
+          return setFieldError(nameInput, errName, 'Informe seu nome completo.');
+        }
+        return setFieldError(nameInput, errName, '');
+      }
+
+      function validateEmail() {
+        var val = emailInput.value.trim();
+        var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        if (!ok) {
+          return setFieldError(emailInput, errEmail, 'Digite um e-mail válido.');
+        }
+        return setFieldError(emailInput, errEmail, '');
+      }
+
+      function validateCep() {
+        var digits = cepInput.value.replace(/\D/g, '');
+        if (digits.length !== 8) {
+          return setFieldError(cepInput, errCep, 'Informe um CEP com 8 dígitos.');
+        }
+        return setFieldError(cepInput, errCep, '');
+      }
+
+      function grindCode(grind) {
+        if (grind === 'Coado') return 'CD';
+        if (grind === 'Espresso') return 'ES';
+        return 'GR';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formBanner.hidden = true;
+        formBanner.textContent = '';
+
+        var okName = validateName();
+        var okEmail = validateEmail();
+        var okCep = validateCep();
+
+        if (!okName || !okEmail || !okCep) {
+          formBanner.textContent = 'Revise os campos destacados para concluir a assinatura da próxima torra.';
+          formBanner.hidden = false;
+          if (!okName) nameInput.focus();
+          else if (!okEmail) emailInput.focus();
+          else cepInput.focus();
+          return;
+        }
+
+        // Synthetic server error state if email starts with "erro@"
+        if (emailInput.value.trim().toLowerCase().indexOf('erro@') === 0) {
+          formBanner.textContent = 'Não foi possível registrar agora (erro sintético de demonstração). Tente novamente com outro e-mail.';
+          formBanner.hidden = false;
+          emailInput.focus();
+          return;
+        }
+
+        document.getElementById('confirm-protocol').textContent =
+          'Protocolo demonstrativo · BRV-' + state.weight + '-' + grindCode(state.grind);
+        document.getElementById('confirm-name').textContent = nameInput.value.trim();
+        document.getElementById('confirm-email').textContent = emailInput.value.trim();
+        document.getElementById('confirm-cep').textContent = cepInput.value.trim();
+        document.getElementById('confirm-plan').textContent = state.weight + ' g · ' + state.grind;
+        document.getElementById('confirm-price').textContent = formatBRL(state.price) + '/mês (+ frete no fechamento)';
+
+        var confirmLotRow = document.getElementById('confirm-lot-row');
+        if (state.preferredLot) {
+          document.getElementById('confirm-lot').textContent = state.preferredLot;
+          confirmLotRow.hidden = false;
+        } else {
+          confirmLotRow.hidden = true;
+        }
+
+        formView.hidden = true;
+        confirmationView.hidden = false;
+        confirmationView.focus();
+      });
+
+      document.getElementById('edit-subscription-btn').addEventListener('click', function () {
+        confirmationView.hidden = true;
+        formView.hidden = false;
+        nameInput.focus();
+      });
+
+      // Initialize positions
+      moveThumb(weightThumb, 0);
+      moveThumb(grindThumb, 0);
+      updateSummary(false);
+    })();
+  </script>
+</body>
+</html>

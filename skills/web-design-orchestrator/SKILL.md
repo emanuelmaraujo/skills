@@ -1,38 +1,40 @@
 ---
 name: web-design-orchestrator
-description: "Use for a multi-step web build requiring coordinated research, design, implementation and independent QA; not for narrow one-component fixes."
+description: "Use for a multi-step web build requiring coordinated art direction, research, design system, implementation, motion/3D and independent QA; not for narrow one-component fixes."
 ---
 
 # web-design-orchestrator
 
-Apply the [shared execution and delivery guide](references/quality-gates.md) first.
+Coordinate specialized frontend, design, motion, and verification skills so the shipped interface has **both studio-grade aesthetic craft and production engineering rigor** — without burying small tasks in ceremony or letting technical checklists substitute for art direction.
 
-## Project context
+## Surface Modes & Calibration
 
-Identify the project goal, scope and available evidence. Route only the disciplines needed for this project and reuse existing project conventions.
+Classify the surface by what the visitor's success looks like (not by product category alone) before routing specialists:
 
-## Goal
-Coordinate specialized web skills without delegating away project constraints or claiming unavailable capabilities.
+| Surface Mode | Examples | Where Excellence Lives |
+| --- | --- | --- |
+| **Persuade** | Landing pages, launches, pricing, campaigns | Bold point of view, narrative rhythm, strong visual assets, clear primary action |
+| **Operate** | Dashboards, SaaS tools, admin panels, editors | Scanability, operational speed, density discipline, refined controls, keyboard & state clarity |
+| **Read** | Docs, articles, changelogs, knowledge bases | Typographic legibility, calm measure, effortless navigation and comprehension |
+| **Experience** | Portfolios, showcases, interactive storytelling | Artifact leads from viewport 1; expressive motion/3D/editorial composition; chrome recedes |
 
-## Procedure
-1. Inspect project rules and repo; define scope, business goal, brand, pages, stakeholders, success metrics and permissions.
-2. Build a minimal plan; select only relevant specialist skills and order dependencies: reference research → design system → builder → motion/3D (optional) → a11y/performance/security/visual QA.
-3. Assign one owner per decision. Product art direction owns interpretation of the visual brief and approved brand, design system owns tokens and reusable components, and the builder owns implementation. Accessibility owns WCAG evidence, performance owns runtime metrics, security owns trust-boundary findings and visual QA owns rendered comparisons. In audit mode, route only relevant evidence checks.
-4. For each stage require an evidence handoff (files, tests, sources, limitations), not merely agent self-report. Distinguish independent review from self-review.
-5. Stop on security/license blockers or missing approval, and surface alternatives. Reconcile conflicting outputs against real code and product requirements.
-6. Consolidate each specialist's evidence into the shared report. Record decisions and release status when relevant.
+Calibrate three optional design dials to fit the surface and brand: **expressiveness/variance** (minimal/centered → asymmetric/editorial), **motion richness** (quiet functional feedback → choreographed storytelling), and **density** (spacious → compact operational).
 
-## Acceptance evidence
+## Workflow
 
-Specify the minimum input and output for each handoff and keep permissions bounded by the task. Track which evidence depends on revised design decisions. Reopen affected checks after a material change and retain unaffected evidence.
+1. **Ground in the real project & scope.** Inspect repo rules, existing design tokens/assets, business goal, audience, brand constraints, security/accessibility obligations, and whether this is a **refinement** (preserves existing identity and patterns) or an **authorized redesign / greenfield build** (replaces discarded look rather than polishing it).
+2. **Route proportionally.** Select *only* the specialists the task genuinely needs:
+   - Open direction or greenfield flagship → `web-reference-researcher` / `product-art-direction` (and optional visual concepting via image generation or prototypes) → `design-system-architect` → builder (`premium-landing-builder` or `premium-dashboard-builder`) → optional `web-motion-engineer` / `web-3d-experience-builder` → `frontend-visual-qa` (+ `web-accessibility-audit`, `web-performance-engineer`, `web-security-review` as risk warrants).
+   - Targeted feature or incremental upgrade → load only the directly relevant builder/specialist; skip heavy discovery rituals.
+3. **One owner per decision.** `product-art-direction` owns visual philosophy and brand adaptation; `design-system-architect` owns semantic tokens and reusable primitives; the builder owns implementation; `web-motion-engineer` / `web-3d-experience-builder` own interaction choreography and 3D craft; `frontend-visual-qa` owns rendered visual critique and regression evidence; a11y/perf/security own their specialist domains.
+4. **Evidence-backed handoffs.** Require concrete artifacts (rendered screenshots at desktop + mobile, live state evidence, verified constraints, limitations) rather than agent self-report. Reconcile aesthetic ambition and engineering constraints early — never defer accessibility, security, or real data realities to the end.
+5. **Stop on real blockers.** Escalate missing approvals, unlicensed assets, or trust-boundary conflicts rather than guessing. Never grant subagents authority to merge, deploy, or run production writes.
 
 ## Deliverables
-Use the shared report. Execution plan, skill routing, consolidated decisions, changes, evidence, unresolved issues, review checkpoints and final status.
 
-## Specific constraints
-Do not grant another agent authority to merge, deploy or run migrations; respect least privilege and user approvals.
+Deliver the execution plan, surface mode & routing rationale, consolidated creative and technical decisions, rendered verification evidence, and unresolved gaps. For formal project delivery rules and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: create a full responsive SaaS website with QA.
-- **Do not use for:** Not this task: fix one CSS margin.
-- Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.
+- **Use for:** building or redesigning a complete responsive web product, marketing site, or multi-surface web app.
+- **Do not use for:** fixing a single CSS margin or one isolated component bug.
+- Load [worked scenario](references/worked-scenario.md) only when a concrete multi-skill handoff example is useful.

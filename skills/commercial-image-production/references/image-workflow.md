@@ -1,19 +1,32 @@
-# Direção de imagem comercial
+# Direção de imagem comercial e fluxo híbrido
 
-## Prompt e seleção
+## 1. Gramática de luz, matéria e espaço negativo
 
-Registre assunto e características fixas, cenário, eixo da câmera, enquadramento, distribuição dos elementos e espaço para a composição. Especifique direção, tamanho aparente e dureza da luz, material, cor, acabamento e profundidade de campo. Expresse exclusões somente quando o modelo suportar esse controle. Exemplos de invariantes: embalagem com tampa de rosca, três fixadores, cor de referência e o mesmo ângulo do rótulo.
+Decida a sensação física da imagem antes de ajustar parâmetros técnicos:
+- **Luz solar dura / recortada:** cria planos gráficos de alto contraste e sombras arquitetônicas que funcionam como contêineres naturais de leitura para títulos e preços — sem precisar inventar barras escuras no pós-processamento.
+- **Luz rasante (lateral ou baixa):** revela granulação, tecido, cerâmica, pintura fosca e serrilhas mecânicas; ideal para planos macro que comprovam qualidade tátil sem precisar escrever adjetivos.
+- **Luz ampla e difusa + rebatedores escuros/claros:** controla reflexos em vidro, metal polido e embalagens brilhantes, mantendo o volume legível.
+- **Enquadramento orientado à composição:** deslocar o produto para o terço direito ou inferior-direito libera 40–50% de espaço negativo contínuo (parede, céu, sombra profunda ou pedra) onde a tipografia entra com autoridade editorial.
 
-Use referência de estilo para luz ou textura, referência de composição para posição e geometria, e referência de produto para fidelidade. Se houver requisito de reprodução exata, aprove o recorte antes de gerar o fundo. Para variações comparáveis, congele fonte, enquadramento e identidade e altere um eixo por lote. Registre limites do motor com seeds ou edição e retenha o arquivo aprovado.
+## 2. Escolha do fluxo: híbrido vs. integral vs. captação
 
-Para ilustração, defina se explica, orienta, simboliza ou cria atmosfera. Selecione o tratamento pela função e densidade. Para capa, teste o recorte e o espaço de título; para artigo, coloque imagens onde melhoram a compreensão; para séries e decks, fixe uma direção visual e varie a composição conforme a função da página.
+| Cenário | Abordagem recomendada | Trade-off principal |
+| --- | --- | --- |
+| Campanha de varejo, social ou anúncios com preço, validade e múltiplos formatos | **Híbrido:** foto/cena limpa sem texto + tipografia e oferta em camada editável (HTML/CSS/SVG) | Preserva a cena e o produto intactos quando preço, data ou idioma mudam; texto sempre nítido em celular. |
+| Cartaz editorial único onde o lettering precisa habitar fisicamente a luz da cena | **Geração/edição integral** ou **extração do lettering** em camada transparente sobre a foto original | Integração expressiva máxima, mas texto achatado exige cuidado redobrado em acentos pt-BR e miniatura. |
+| Produto real com rótulo, tipografia de embalagem ou geometria patenteada | **Fotografia real / captura aprovada** (com eventual extensão controlada de cenário/fundo protegendo a máscara do produto) | Garante fidelidade jurídica e comercial do SKU; nunca regere o rótulo por inferência. |
+| Série de peças (carrossel, Story + macro, feed) | **Imagem âncora:** aprove o primeiro enquadramento (luz, cor, textura, grão) e use-o como referência direta das demais cenas | Mantém unidade de campanha como se tudo tivesse saído do mesmo dia de estúdio. |
 
-## Fusão e captação
+## 3. Como estruturar um briefing visual ou prompt de direção
 
-Para recortes, inspecione borda em dois fundos. Componha sombra com direção e intensidade coerentes com a cena. Preserve textura sem exagerar em nitidez. Em superfícies brilhantes, use luz ampla e controle de reflexos com placas claras ou escuras. Para reprodução de cor, use referência neutra sob a mesma luz e uma captura comparável da cor aprovada. Nomeie arquivo, licença, mudanças e fonte no projeto.
+Descreva a cena de forma narrativa e fotográfica, nunca como pilha de chavões (*"ultra realistic, 8k, premium, trending"*):
+1. **Sujeito e invariantes:** descreva forma, cor, acabamento, detalhes fixos e o que **não** pode mudar em relação à foto de referência (ex.: ausência de rótulo, formato da alça, serrilhas verticais da tampa).
+2. **Geometria do quadro e espaço de texto:** especifique proporção (9:16, 4:5, 1:1), posição exata do objeto (ex.: terço inferior direito sobre rocha basáltica) e onde o fundo deve permanecer calmo para receber tipografia.
+3. **Iluminação e ótica:** direção da luz, dureza da sombra, distância focal aparente, profundidade de campo e textura fílmica sutil.
+4. **Exclusões objetivas** (quando o motor suportar): sem texto, sem letras, sem marcas d'água, sem rótulos inventados.
 
-Use edição local, fotografia ou ativos aprovados quando a fidelidade for prioritária. Use o gerador disponível quando o ganho justificar custo e exposição de dados. Confira termos, preço e processamento de referências antes de usar um serviço externo. Quando houver orçamento aprovado, prove a direção em uma imagem antes de disparar o lote.
+## 4. Integração, recorte e checagem de defeitos
 
-## Foto orientada à composição
-
-Se luz e enquadramento já criam espaço para a mensagem, uma edição integral pode explorar a relação entre letra e cena. Quando a foto ou a oferta precisa se manter estável, uma alternativa é aproveitar só o lettering como camada e compor a informação comercial em texto. O tratamento de Côdea mostrou as duas saídas: integração mais fluida no raster integral; correção localizada de dados no HTML. O recorte do lettering exigiu eliminar resíduo de fundo. [Comparação Côdea](https://github.com/emanuelmaraujo/skills/blob/main/docs/examples/creative-limits/food/comparacao.png)
+- Em recortes compostos sobre outro fundo, teste as bordas em fundo claro e escuro, verifique vãos internos (alças, cabos) e construa sombra de contato coerente com o ângulo real da luz.
+- Mantenha coerência de ruído/grão, temperatura de cor e nitidez entre produto e ambiente.
+- Antes de encerrar, amplie a 100% para detectar halos, duplicação de peças, distorção de simetria, blocos de compressão em áreas lisas de cor e qualquer texto fantasma gerado pelo modelo.

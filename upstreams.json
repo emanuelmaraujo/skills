@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy": "observe-and-open-issues-only",
-  "curated_at": "2026-11-28",
+  "curated_at": "2026-12-02",
   "sources": [
     {
       "repository": "coreyhaines31/marketingskills",
@@ -436,6 +436,69 @@
       "classification": "integration",
       "automatic_import": false,
       "notes": "logo-design · code-driven-motion-storytelling. Use operações de paths e geometria procedural para gerar SVG editável. Compare contornos, precisão e tamanho final."
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "purpose": "Frontend craft, surface modes (Persuade/Operate/Read/Experience) and design critique skill",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Apache-2.0 upstream. Distilled surface-mode ambition scaling, refinement-vs-redesign separation and dual critique principles without adopting proprietary launcher binary or hooks."
+    },
+    {
+      "repository": "elayadesign/redesign-skill",
+      "purpose": "Diagnostic workflow for redesigning generic existing web projects",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Useful diagnostic framing for replacing generic layouts; do not adopt rigid font/italic bans from companion landing skill."
+    },
+    {
+      "repository": "greensock/gsap-skills",
+      "purpose": "Official GSAP skills covering timelines, ScrollTrigger, React integration and performance",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT skill docs (GSAP runtime uses Standard License — verify commercial terms separately)."
+    },
+    {
+      "repository": "shadcn-ui/ui",
+      "purpose": "Copy-paste accessible React UI component primitives",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT component catalog (not an Agent Skill). Use as an accessible engineering scaffold restyled onto each product design system."
+    },
+    {
+      "repository": "ibelick/motion-primitives",
+      "purpose": "Refined React motion component patterns and microinteractions",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT component catalog (not an Agent Skill). Study and adapt selective interaction patterns without imposing uniform visual style."
+    },
+    {
+      "repository": "magicuidesign/magicui",
+      "purpose": "Marketing UI animation and visual effect component catalog",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT component catalog (not an Agent Skill). Use selectively on Persuade/Experience surfaces; avoid cluttering operational dashboards."
+    },
+    {
+      "repository": "DavidHDev/react-bits",
+      "purpose": "Interactive React visual and text animation component showcase",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Custom license (NOASSERTION on GitHub — review exact LICENSE file before reusing any code). Treat as technique inspiration by default."
+    },
+    {
+      "repository": "pmndrs/react-three-fiber",
+      "purpose": "React renderer for Three.js interactive 3D scenes",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT library (not an Agent Skill). Pair with web-3d-experience-builder for React 3D experiences with DOM fallbacks."
+    },
+    {
+      "repository": "pmndrs/drei",
+      "purpose": "Helpers and studio staging abstractions (Environment, ContactShadows, Lightformer) for React Three Fiber",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT library (not an Agent Skill). Elevates PBR lighting and camera staging in web-3d-experience-builder."
     }
   ]
 }

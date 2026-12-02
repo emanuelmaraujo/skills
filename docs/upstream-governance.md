@@ -1,6 +1,6 @@
 # External skill ecosystem — monitored sources
 
-This repository monitors **62 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
+This repository monitors **71 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
 
 ## Ground rules
 
@@ -17,6 +17,8 @@ This repository monitors **62 upstream references** using `upstreams.json` and a
 See the [motion, 3D and video adoption review](motion-3d-video-radar.md) for 14 sources, their role and suggested pilots. The [second visual tooling review](visual-tooling-radar.md) covers media, web motion, 3D, vector tooling and design skills. See the [skill maturity review](motion-skill-maturity.md) for gaps, updates, and remaining pilots.
 
 See the [security audit comparison and rollout](security-audit-roadmap.md) for the Cloudflare and Anthropic sources and the local defensive adaptation.
+
+See [creative-direction-review.md](creative-direction-review.md) and [frontend-intelligence-review.md](frontend-intelligence-review.md) for empirical findings, creative-intelligence principles and current frontend/UI-UX/motion priorities before proposing new consolidations or rule additions.
 
 ## Current incorporation
 

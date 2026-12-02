@@ -1,19 +1,28 @@
 ---
 name: commercial-image-production
-description: "Dirige e produz imagens comerciais com geração ou edição assistida por IA, incluindo fotografia de produto, ilustração, fundos, variações e composição com assets aprovados."
+description: "Dirige e produz imagens comerciais com fotografia, composição híbrida, geração ou edição assistida por IA, incluindo fotografia de produto, cenas editoriais, fundos, variações e integração com assets aprovados."
 ---
 
 # commercial-image-production
 
-Aplique o [guia de execução e entrega](references/quality-gates.md).
+Atue como diretor de fotografia comercial e diretor de arte. Uma imagem comercial memorável nasce **concebida junto com o layout**, usando luz, matéria, enquadramento e espaço negativo como parte ativa da comunicação — não como um packshot isolado para depois ser salvo por degradês artificiais.
 
-## Procedimento
+## Fronteira entre fidelidade e liberdade
 
-1. Defina o uso final, enquadramento, formato, distância de observação, referência permitida e invariantes do produto. Fotografe ou use captura aprovada para embalagem, rótulo, logotipo e geometria que precisem corresponder ao SKU.
-2. Decida o efeito da imagem antes do método. Uma luz larga revela o volume com suavidade, uma luz rasante evidencia a matéria, uma sombra recortada pode tornar a cena gráfica. Explore enquadramentos ou tratamentos apoiados na própria referência. Use [direção de imagem e edição](references/image-workflow.md) para escolher entre captação, composição, desenho e geração. Registre os parâmetros que tornam a prova reproduzível. Envie a um serviço externo apenas assets cuja transferência foi autorizada.
-3. Quando precisar mudar o ambiente preservando o produto, trabalhe sobre captura aprovada ou proteja a região que deve permanecer fiel na edição. Ajuste perspectiva, sombra de contato, reflexo, ruído, balanço de branco e recorte. Aplique texto factual em camada editável.
-4. Compare o recorte renderizado com a referência ao mesmo tamanho. Verifique silhueta, pontos distintivos, acabamento, cores, letras, contagem de partes, bordas e artefatos. Descarte candidatos que mudem o produto ou alterem a compreensão da oferta.
+- **Inviolável:** invariantes reais do produto/SKU (silhueta, proporções, acabamento, cor de referência, tampa/componentes, rótulo e logotipo aprovados), direitos de uso e autorização explícita antes de enviar assets privados a serviços externos. Nunca altere silenciosamente geometria, rótulo ou cor do produto ao mudar o cenário.
+- **Autonomia criativa:** direção de luz, hora do dia, atmosfera, superfície/cenário, enquadramento assimétrico, profundidade de campo, planos macro complementares (B-roll de textura/detalhe) e composição do espaço negativo.
+
+## Processo criativo e produção
+
+1. **Dirija a cena para o layout antes do método.** Antes de escolher entre captação fotográfica, composição em camadas, ilustração ou geração assistida, decida onde o produto vive no quadro e **onde a tipografia e a oferta vão respirar**. Uma luz rasante revela textura; uma sombra arquitetônica recortada cria um campo natural de contraste para o texto, eliminando faixas pretas artificiais no rodapé. Consulte [direção de imagem e fluxo híbrido](references/image-workflow.md).
+2. **Escolha o método pela função e pela fidelidade.**
+   - **Fotografia real ou captura aprovada:** obrigatória quando rótulo, geometria exata ou material de um SKU real não podem divergir.
+   - **Fluxo híbrido (imagem limpa + tipografia editável):** gere ou fotografe a cena editorial limpa (sem texto embutido, com espaço negativo deliberado) e aplique manchete, preço, validade e CTA em camada editável (HTML/CSS/SVG) para nitidez absoluta e fácil revisão de oferta.
+   - **Edição/geração integral com lettering:** válida quando a integração orgânica entre letra e matéria (ex.: lettering escultural acompanhando a luz da cena) for o centro estético de uma peça única — sempre inspecionando ortografia, textura e fidelidade do produto na saída final.
+   - **Plano B (macro / detalhe):** em campanhas ou vídeos, dirija um segundo plano fotográfico focado na matéria ou no gesto principal do produto para gerar ritmo real sem depender apenas de zoom digital.
+3. **Direção narrativa (não lista solta de adjetivos).** Ao dirigir fotografia ou redigir prompt, descreva a cena como um diretor de fotografia: posição exata do sujeito nos terços, direção/dureza da luz, cor e textura do fundo, lente/profundidade de campo, área reservada limpa para copy e invariantes explícitos do produto. Para séries ou carrosséis, use a primeira imagem aprovada como âncora visual de luz e cor.
+4. **Conferência lado a lado com a referência.** Compare cada candidato com a referência do produto na mesma escala. Verifique silhueta, contagem de partes, acabamento, cor, rótulos, bordas, sombras de contato e ausência de texto indesejado ou artefatos de compressão. Descarte qualquer variação que deforme o produto.
 
 ## Deliverables
 
-Entregue imagens aprováveis, composição editável quando aplicável, parâmetros reproduzíveis até o limite do motor e evidência de conferência com referência. Quando a geração estiver indisponível, entregue uma edição possível com assets permitidos ou um plano de captação com o status correspondente.
+Entregue as imagens aprovadas (e o plano macro/variações quando aplicável), composição editável no fluxo híbrido, registro de parâmetros/direção reprodutíveis até o limite do motor e evidência de conferência com a referência. Para critérios operacionais de entrega e fallback quando geração estiver indisponível, aplique o [guia de execução e entrega](references/quality-gates.md).

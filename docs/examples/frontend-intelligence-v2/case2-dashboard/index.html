@@ -1,0 +1,4095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RotaOps — Console de Despacho e Faturamento Urbano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       RotaOps Design System Tokens — Operate Mode (Urban Logistics Precision)
+       ========================================================================= */
+    :root {
+      /* Surface hierarchy: tonal steps + hairline borders, never card-soup */
+      --surface-rail: #f3f5f4;
+      --surface-canvas: #f8f9f8;
+      --surface-base: #ffffff;
+      --surface-subtle: #f1f4f3;
+      --surface-hover: #eef3f2;
+      --surface-selected: #e6f4f1;
+      --surface-elevated: #ffffff;
+      --surface-scrim: rgba(13, 23, 21, 0.42);
+
+      /* Ink hierarchy (WCAG AA/AAA calibrated) */
+      --ink-primary: #101918;
+      --ink-secondary: #435250;
+      --ink-muted: #62716f;
+      --ink-inverse: #ffffff;
+
+      /* Crisp hairline borders */
+      --border-subtle: rgba(16, 25, 24, 0.085);
+      --border-strong: rgba(16, 25, 24, 0.16);
+      --border-divider: rgba(16, 25, 24, 0.065);
+
+      /* Disciplined single brand accent (Urban Dispatch Pine/Teal) */
+      --accent: #0c6b63;
+      --accent-hover: #09564f;
+      --accent-active: #07453f;
+      --accent-soft: rgba(12, 107, 99, 0.095);
+      --accent-border: rgba(12, 107, 99, 0.28);
+
+      /* Semantic status tokens (always paired with shape + label) */
+      --st-route-fg: #0369a1;
+      --st-route-bg: #eef8ff;
+      --st-route-bd: rgba(3, 105, 161, 0.22);
+
+      --st-wait-fg: #9a5b04;
+      --st-wait-bg: #fff8eb;
+      --st-wait-bd: rgba(180, 105, 8, 0.24);
+
+      --st-late-fg: #b91c1c;
+      --st-late-bg: #fef2f2;
+      --st-late-bd: rgba(185, 28, 28, 0.24);
+
+      --st-done-fg: #157347;
+      --st-done-bg: #edf9f2;
+      --st-done-bd: rgba(21, 115, 71, 0.22);
+
+      --st-cancel-fg: #525c5a;
+      --st-cancel-bg: #f1f3f2;
+      --st-cancel-bd: rgba(82, 92, 90, 0.20);
+
+      /* Special monetary state cues */
+      --zero-fg: #0c6b63;
+      --zero-bg: #eaf5f3;
+      --missing-fg: #8c4a08;
+      --missing-bg: #fdf5e8;
+
+      /* Typography */
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Radius scale matched to component size */
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      /* Elevation: whisper shadows ONLY for floating layers */
+      --shadow-popover: 0 1px 2px rgba(16, 25, 24, 0.05), 0 10px 28px rgba(16, 25, 24, 0.09);
+      --shadow-modal: 0 4px 12px rgba(16, 25, 24, 0.08), 0 24px 56px rgba(16, 25, 24, 0.16);
+
+      /* Motion language (zero animation on rapid filter/row select) */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --dur-fast: 130ms;
+      --dur-base: 200ms;
+      --dur-sheet: 280ms;
+
+      /* Layout dimensions (rem-based so Full HD scales proportionally) */
+      --rail-width: 13.25rem;
+      --topbar-height: 3.25rem;
+      --inspector-width: 20.5rem;
+    }
+
+    /* Fluid root typography for Full HD (1920px -> ~118.5%, 1440px -> ~102%, 1366px/390px -> 100%) */
+    html {
+      font-size: clamp(100%, 0.54vw + 0.5375rem, 125%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: var(--surface-canvas);
+      color: var(--ink-primary);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      background: var(--surface-canvas);
+      overflow-x: hidden;
+    }
+
+    /* Tabular numbers utility for all IDs, prices, timestamps, counts */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Reset native control chrome — never leave browser defaults */
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       App Shell Layout (Full viewport operational workspace)
+       ========================================================================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-canvas);
+    }
+
+    /* Left Navigation Rail */
+    .nav-rail {
+      background: var(--surface-rail);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 20;
+    }
+
+    .brand-header {
+      height: var(--topbar-height);
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--ink-inverse);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-env {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .nav-section {
+      padding: 0.875rem 0.625rem;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1875rem;
+    }
+
+    .nav-section-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 0.25rem 0.625rem 0.4rem;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.5rem 0.625rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.84375rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .nav-item svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+    .nav-item-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-item-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.0625rem 0.375rem;
+      border-radius: var(--radius-xs);
+      background: rgba(16, 25, 24, 0.06);
+      color: var(--ink-secondary);
+    }
+
+    .nav-item-lock {
+      display: inline-flex;
+      align-items: center;
+      color: var(--st-late-fg);
+      opacity: 0.9;
+    }
+
+    .nav-item-lock svg {
+      width: 0.8125rem;
+      height: 0.8125rem;
+      opacity: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-item:hover:not(.is-active) {
+        background: rgba(16, 25, 24, 0.045);
+        color: var(--ink-primary);
+      }
+    }
+
+    .nav-item.is-active {
+      background: var(--surface-base);
+      border-color: var(--border-subtle);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-item.is-active svg {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .nav-item.is-active .nav-item-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .rail-footer {
+      padding: 0.75rem 0.875rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .shift-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 0.4375rem;
+      height: 0.4375rem;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+    }
+
+    .kbd-hint-row {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+      font-size: 0.6875rem;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      padding: 0.0625rem 0.3125rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-base);
+      color: var(--ink-secondary);
+      line-height: 1.25;
+    }
+
+    /* =========================================================================
+       Main Column: Topbar + Workspace
+       ========================================================================= */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+    }
+
+    /* Operational Top Header Bar */
+    .topbar {
+      height: var(--topbar-height);
+      background: var(--surface-base);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--surface-base);
+      color: var(--ink-primary);
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .view-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.625rem;
+      min-width: 0;
+    }
+
+    .view-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .view-meta {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Role Switcher Segmented Control */
+    .role-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.1875rem;
+      gap: 0.125rem;
+    }
+
+    .role-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.78125rem;
+      font-weight: 500;
+      padding: 0.3125rem 0.625rem;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .role-btn svg {
+      width: 0.875rem;
+      height: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .role-btn.is-active {
+      background: var(--surface-base);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(16, 25, 24, 0.08);
+    }
+
+    .role-btn.is-active[data-role="restricted"] {
+      color: var(--st-late-fg);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .role-btn:hover:not(.is-active) {
+        color: var(--ink-primary);
+      }
+    }
+
+    .operator-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--border-subtle);
+      font-size: 0.78125rem;
+    }
+
+    .operator-avatar {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--radius-xs);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-weight: 600;
+      font-size: 0.75rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .operator-chip.is-restricted .operator-avatar {
+      background: var(--st-late-bg);
+      color: var(--st-late-fg);
+      border-color: var(--st-late-bd);
+    }
+
+    .operator-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .operator-role-label {
+      font-size: 0.6875rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    /* =========================================================================
+       Workspace Split: Primary Pane + Docked Detail Inspector
+       ========================================================================= */
+    .workspace-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .workspace-primary {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       Compact Operational KPI Strip (Zero Card-Soup)
+       ========================================================================= */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface-base);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .kpi-cell {
+      padding: 0.6875rem 1rem;
+      border-right: 1px solid var(--border-divider);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1875rem;
+      min-width: 0;
+    }
+
+    .kpi-cell:last-child {
+      border-right: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.71875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.375rem;
+      white-space: nowrap;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .kpi-value {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .kpi-value.is-alert {
+      color: var(--st-late-fg);
+    }
+
+    .kpi-value.is-restricted {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.71875rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Compact inline status distribution bar inside KPI strip */
+    .mix-bar {
+      display: flex;
+      height: 0.3125rem;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      margin-top: 0.25rem;
+      gap: 1px;
+    }
+
+    .mix-seg {
+      height: 100%;
+      min-width: 2px;
+    }
+
+    /* =========================================================================
+       Filter & Search Toolbar
+       ========================================================================= */
+    .toolbar {
+      background: var(--surface-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.5625rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      width: 100%;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 24rem;
+      min-width: 12rem;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.6875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.9375rem;
+      height: 0.9375rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 2.125rem;
+      padding: 0 2rem 0 2.125rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-base);
+      font-size: 0.84375rem;
+      color: var(--ink-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.375rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 0;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--ink-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .search-clear.is-visible {
+      display: inline-flex;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3125rem;
+      height: 2.125rem;
+      padding: 0 0.625rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--surface-base);
+      color: var(--ink-secondary);
+      font-size: 0.78125rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .filter-pill .pill-count {
+      font-size: 0.71875rem;
+      color: var(--ink-muted);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-pill:hover:not(.is-active) {
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+      }
+    }
+
+    .filter-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-inverse);
+      font-weight: 600;
+    }
+
+    .filter-pill.is-active .pill-count {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .select-control {
+      height: 2.125rem;
+      padding: 0 1.875rem 0 0.625rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-base);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2362716f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.55rem center;
+      appearance: none;
+      font-size: 0.78125rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .select-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn.mobile-filter-trigger {
+      display: none;
+    }
+
+    /* =========================================================================
+       Buttons
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4375rem;
+      height: 2.125rem;
+      padding: 0 0.875rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform 80ms ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink-inverse);
+      border-color: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    .btn-secondary {
+      background: var(--surface-base);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--surface-subtle);
+      }
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      border-color: transparent;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ghost:hover:not(:disabled) {
+        background: rgba(16, 25, 24, 0.05);
+        color: var(--ink-primary);
+      }
+    }
+
+    .btn-sm {
+      height: 1.875rem;
+      padding: 0 0.625rem;
+      font-size: 0.78125rem;
+    }
+
+    /* =========================================================================
+       Bulk Action Bar (Appears only when rows are selected)
+       ========================================================================= */
+    .bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5625rem 1.25rem;
+      background: #102624;
+      color: #f4faf9;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .bulk-bar.is-visible {
+      display: flex;
+    }
+
+    .bulk-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .bulk-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 0.375rem;
+      border-radius: var(--radius-xs);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .bulk-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bulk-bar .btn-ghost {
+      color: #c9dedb;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .bulk-bar .btn-ghost:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+    }
+
+    /* =========================================================================
+       Feedback Banner (Bulk Partial Success / Alerts)
+       ========================================================================= */
+    .feedback-banner {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6875rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+
+    .feedback-banner.is-visible {
+      display: flex;
+    }
+
+    .feedback-banner.is-partial {
+      background: #fff9ec;
+      border-bottom-color: rgba(180, 105, 8, 0.24);
+      color: #6b3d05;
+    }
+
+    .feedback-banner.is-success {
+      background: #edf9f2;
+      border-bottom-color: rgba(21, 115, 71, 0.22);
+      color: #115434;
+    }
+
+    .feedback-banner.is-warning {
+      background: #fef2f2;
+      border-bottom-color: rgba(185, 28, 28, 0.22);
+      color: #8f1616;
+    }
+
+    .feedback-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1875rem;
+    }
+
+    .feedback-title {
+      font-weight: 600;
+    }
+
+    .feedback-detail {
+      font-size: 0.78125rem;
+      opacity: 0.92;
+    }
+
+    /* =========================================================================
+       Operational Data Table
+       ========================================================================= */
+    .table-region {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      background: var(--surface-base);
+      position: relative;
+    }
+
+    .ops-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    .ops-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0.5rem 0.55rem;
+      text-align: left;
+      font-size: 0.71875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+    }
+
+    .ops-table thead th.col-num,
+    .ops-table tbody td.col-num {
+      text-align: right;
+      padding-right: 0.875rem;
+    }
+
+    .ops-table thead th.col-check,
+    .ops-table tbody td.col-check {
+      width: 2.35rem;
+      padding-left: 0.75rem;
+      padding-right: 0.25rem;
+      text-align: center;
+    }
+
+    .col-code { width: 5.5rem; }
+    .col-dest { width: auto; }
+    .col-zone { width: 7.4rem; display: none; }
+    .col-window { width: 6.75rem; }
+    .col-driver { width: 8.75rem; }
+    .col-status { width: 8.85rem; }
+    .col-freight { width: 6.85rem; }
+
+    /* Utilize Full HD / Wide Desktop productively by showing Zona / Bairro column */
+    @media (min-width: 1700px) {
+      .col-zone {
+        display: table-cell;
+      }
+      :root {
+        --inspector-width: 22.5rem;
+      }
+    }
+
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border: 0;
+      background: transparent;
+      padding: 0.125rem 0.25rem;
+      margin: -0.125rem -0.25rem;
+      border-radius: var(--radius-xs);
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+    }
+
+    .sort-btn.is-right {
+      flex-direction: row-reverse;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sort-btn:hover {
+        color: var(--ink-primary);
+        background: rgba(16, 25, 24, 0.05);
+      }
+    }
+
+    .sort-btn.is-sorted {
+      color: var(--accent);
+    }
+
+    .sort-arrow {
+      font-size: 0.75rem;
+      opacity: 0.45;
+      line-height: 1;
+    }
+
+    .sort-btn.is-sorted .sort-arrow {
+      opacity: 1;
+    }
+
+    .ops-table tbody tr {
+      cursor: pointer;
+    }
+
+    .ops-table tbody td {
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--border-divider);
+      vertical-align: middle;
+      font-size: 0.84375rem;
+      color: var(--ink-primary);
+      background: var(--surface-base);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ops-table tbody tr:hover td {
+        background: var(--surface-hover);
+      }
+    }
+
+    .ops-table tbody tr.is-selected td {
+      background: var(--surface-selected);
+    }
+
+    .ops-table tbody tr.is-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .ops-table tbody tr.is-checked td {
+      background: #f0f8f6;
+    }
+
+    .ops-table tbody tr.is-selected.is-checked td {
+      background: #dff1ed;
+    }
+
+    /* Custom accessible checkbox */
+    .row-checkbox {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+      vertical-align: middle;
+      margin: 0;
+    }
+
+    .order-code {
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+    }
+
+    .dest-cell {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .dest-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dest-addr {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .zone-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .window-text {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .driver-cell {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .driver-name {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .driver-name.is-unassigned {
+      color: var(--ink-muted);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .driver-veh {
+      font-size: 0.71875rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Status Badges (Color + Distinct Shape + Text Label) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--radius-xs);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .status-badge .st-icon {
+      width: 0.5rem;
+      height: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .status-badge[data-status="Em rota"] {
+      color: var(--st-route-fg);
+      background: var(--st-route-bg);
+      border-color: var(--st-route-bd);
+    }
+
+    .status-badge[data-status="Aguardando coleta"] {
+      color: var(--st-wait-fg);
+      background: var(--st-wait-bg);
+      border-color: var(--st-wait-bd);
+    }
+
+    .status-badge[data-status="Atrasado"] {
+      color: var(--st-late-fg);
+      background: var(--st-late-bg);
+      border-color: var(--st-late-bd);
+    }
+
+    .status-badge[data-status="Entregue"] {
+      color: var(--st-done-fg);
+      background: var(--st-done-bg);
+      border-color: var(--st-done-bd);
+    }
+
+    .status-badge[data-status="Cancelado"] {
+      color: var(--st-cancel-fg);
+      background: var(--st-cancel-bg);
+      border-color: var(--st-cancel-bd);
+    }
+
+    /* Monetary Cell Precision (Normal vs Explicit Zero vs Missing) */
+    .freight-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.25;
+    }
+
+    .freight-val {
+      font-weight: 600;
+      font-size: 0.84375rem;
+      white-space: nowrap;
+    }
+
+    .freight-val.is-zero {
+      color: var(--zero-fg);
+    }
+
+    .freight-val.is-missing {
+      color: var(--missing-fg);
+      font-weight: 700;
+    }
+
+    .freight-sub {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .freight-sub.is-zero {
+      color: var(--zero-fg);
+    }
+
+    .freight-sub.is-missing {
+      color: var(--missing-fg);
+    }
+
+    .freight-redacted {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 0.125rem 0.4375rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Table Footer Summary Row */
+    .table-footer {
+      background: var(--surface-canvas);
+      border-top: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .table-footer-metrics {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       Empty State
+       ========================================================================= */
+    .empty-state {
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      max-width: 28rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .empty-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       Detail Inspector Pane (Docked on Desktop, Drawer on Narrow/Mobile)
+       ========================================================================= */
+    .inspector-pane {
+      width: var(--inspector-width);
+      flex-shrink: 0;
+      background: var(--surface-base);
+      border-left: 1px solid var(--border-subtle);
+      display: none;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .inspector-pane.is-open {
+      display: flex;
+    }
+
+    .inspector-header {
+      padding: 0.875rem 1.125rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      background: var(--surface-canvas);
+    }
+
+    .inspector-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3125rem;
+      min-width: 0;
+    }
+
+    .inspector-code-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .inspector-code {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .inspector-close {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .inspector-close:hover {
+        background: rgba(16, 25, 24, 0.06);
+        color: var(--ink-primary);
+      }
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4375rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .detail-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .detail-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: var(--ink-muted);
+    }
+
+    .detail-value-strong {
+      font-size: 0.90625rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .detail-value-text {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.625rem 0.75rem;
+    }
+
+    .kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .kv-k {
+      font-size: 0.71875rem;
+      color: var(--ink-muted);
+    }
+
+    .kv-v {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .freight-callout {
+      padding: 0.6875rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .freight-callout.is-zero {
+      background: var(--zero-bg);
+      border-color: var(--accent-border);
+    }
+
+    .freight-callout.is-missing {
+      background: var(--missing-bg);
+      border-color: rgba(180, 105, 8, 0.28);
+    }
+
+    .freight-callout.is-restricted {
+      background: var(--surface-subtle);
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    .freight-callout-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .freight-callout-amount {
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .freight-callout-tag {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .freight-callout-note {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0.125rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 3.125rem 0.625rem 1fr;
+      gap: 0.5rem;
+      align-items: start;
+      font-size: 0.78125rem;
+    }
+
+    .timeline-time {
+      color: var(--ink-muted);
+      font-size: 0.71875rem;
+      padding-top: 1px;
+    }
+
+    .timeline-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--border-strong);
+      margin-top: 0.3125rem;
+    }
+
+    .timeline-item:first-child .timeline-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .timeline-text {
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .inspector-footer {
+      padding: 0.75rem 1.125rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-canvas);
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .inspector-footer .btn {
+      flex: 1;
+    }
+
+    /* =========================================================================
+       Secondary Operational Views (Motoristas, Faturamento, Ocorrências, Config)
+       ========================================================================= */
+    .module-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .module-panel {
+      background: var(--surface-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .module-panel-head {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .module-panel-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Permission Denied State (Zero Leaked Data) */
+    .denied-wrap {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      overflow-y: auto;
+      background: var(--surface-canvas);
+    }
+
+    .denied-panel {
+      width: 100%;
+      max-width: 34rem;
+      background: var(--surface-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .denied-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+    }
+
+    .denied-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-md);
+      background: var(--st-late-bg);
+      border: 1px solid var(--st-late-bd);
+      color: var(--st-late-fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .denied-code {
+      font-size: 0.71875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--st-late-fg);
+    }
+
+    .denied-title {
+      margin: 0.125rem 0 0;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .denied-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .denied-audit {
+      background: var(--surface-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.875rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 1rem;
+      font-size: 0.78125rem;
+    }
+
+    .denied-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+      padding-top: 0.25rem;
+    }
+
+    /* Settings narrow measure (~65ch) per operational-craft & design-system-architect */
+    .settings-measure {
+      max-width: 42rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .setting-row {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-title {
+      font-weight: 600;
+      font-size: 0.84375rem;
+    }
+
+    .setting-desc {
+      font-size: 0.78125rem;
+      color: var(--ink-muted);
+      margin-top: 0.125rem;
+    }
+
+    /* =========================================================================
+       Modal & Mobile Sheets
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--surface-scrim);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 30rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.84375rem;
+      color: var(--ink-secondary);
+      max-height: 60dvh;
+      overflow-y: auto;
+    }
+
+    .modal-order-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      max-height: 11rem;
+      overflow-y: auto;
+    }
+
+    .modal-order-list li {
+      padding: 0.4375rem 0.6875rem;
+      border-bottom: 1px solid var(--border-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78125rem;
+    }
+
+    .modal-order-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .modal-warn {
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: #fff8eb;
+      border: 1px solid rgba(180, 105, 8, 0.25);
+      color: #7c4605;
+      font-size: 0.78125rem;
+    }
+
+    .modal-footer {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-canvas);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* Mobile Stacked Order List (Hidden on Desktop, Shown on <= 768px) */
+    .mobile-order-list {
+      display: none;
+    }
+
+    /* Mobile Nav Drawer Scrim */
+    .drawer-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--surface-scrim);
+      z-index: 35;
+    }
+
+    .drawer-scrim.is-open {
+      display: block;
+    }
+
+    /* Mobile Filter Bottom Sheet */
+    .filter-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--surface-scrim);
+      display: none;
+      align-items: flex-end;
+      z-index: 55;
+    }
+
+    .filter-sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .filter-sheet {
+      width: 100%;
+      background: var(--surface-base);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      max-height: 80dvh;
+      overflow-y: auto;
+    }
+
+    /* =========================================================================
+       Responsive Breakpoints: Laptop 1366 / Tablet / Mobile 390×844
+       ========================================================================= */
+    @media (max-width: 1380px) {
+      :root {
+        --rail-width: 13rem;
+        --inspector-width: 21rem;
+      }
+      .col-driver { width: 9.25rem; }
+      .col-status { width: 9rem; }
+      .col-freight { width: 7.75rem; }
+    }
+
+    /* At <= 1180px inspector becomes slide-over overlay so table keeps full width */
+    @media (max-width: 1180px) {
+      .inspector-pane {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(25rem, 92vw);
+        z-index: 45;
+        box-shadow: var(--shadow-modal);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(17rem, 84vw);
+        transform: translateX(-100%);
+        transition: transform var(--dur-sheet) var(--ease-out);
+        z-index: 40;
+        box-shadow: var(--shadow-modal);
+      }
+
+      .nav-rail.is-open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kpi-cell:nth-child(2) {
+        border-right: 0;
+      }
+
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-divider);
+      }
+
+      .operator-chip {
+        display: none;
+      }
+    }
+
+    /* Mobile 390×844 Operational Ergonomics */
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 0 0.75rem;
+        gap: 0.5rem;
+        height: 3.5rem;
+        padding-top: env(safe-area-inset-top);
+      }
+
+      .view-meta {
+        display: none;
+      }
+
+      .view-title {
+        font-size: 0.9375rem;
+      }
+
+      .role-btn {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.75rem;
+        min-height: 2.25rem;
+      }
+
+      .role-btn .role-long {
+        display: none;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kpi-cell {
+        padding: 0.625rem 0.75rem;
+      }
+
+      .kpi-value {
+        font-size: 1.0625rem;
+      }
+
+      .toolbar {
+        padding: 0.625rem 0.75rem;
+        gap: 0.5rem;
+      }
+
+      .toolbar-left {
+        flex-wrap: nowrap;
+        width: 100%;
+      }
+
+      .search-box {
+        flex: 1;
+        width: auto;
+      }
+
+      /* >= 16px inputs on coarse pointers prevent mobile auto-zoom */
+      .search-input,
+      .select-control {
+        font-size: 1rem;
+        height: 2.75rem;
+      }
+
+      .status-pills,
+      .toolbar-right .desktop-only-control {
+        display: none;
+      }
+
+      .btn.mobile-filter-trigger {
+        display: inline-flex;
+        height: 2.75rem;
+        min-width: 2.75rem;
+        padding: 0 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .ops-table {
+        display: none;
+      }
+
+      .mobile-order-list {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface-base);
+      }
+
+      .mobile-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4375rem;
+        padding: 0.75rem 0.875rem;
+        border-bottom: 1px solid var(--border-divider);
+        background: var(--surface-base);
+      }
+
+      .mobile-row.is-selected {
+        background: var(--surface-selected);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+
+      .mobile-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .mobile-row-id {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-check-wrap {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: -0.625rem 0 -0.625rem -0.625rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .mobile-check-wrap .row-checkbox {
+        width: 1.125rem;
+        height: 1.125rem;
+      }
+
+      .mobile-row-dest {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        min-width: 0;
+      }
+
+      .mobile-row-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.78125rem;
+        color: var(--ink-secondary);
+      }
+
+      .mobile-row-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        min-width: 0;
+      }
+
+      .bulk-bar {
+        padding: 0.625rem 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .bulk-bar .btn {
+        min-height: 2.75rem;
+      }
+
+      .table-footer {
+        padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
+      }
+
+      .inspector-pane {
+        width: 100vw;
+      }
+
+      .inspector-close {
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+
+      .inspector-footer .btn {
+        min-height: 2.75rem;
+      }
+
+      .denied-panel {
+        padding: 1.25rem;
+      }
+
+      .denied-audit {
+        grid-template-columns: 1fr;
+      }
+
+      .module-scroll {
+        padding: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Operational Navigation Rail -->
+    <aside class="nav-rail" id="navRail" aria-label="Navegação operacional">
+      <div class="brand-header">
+        <a href="#fila" class="brand-lockup" id="brandHomeLink">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17h13l4-5-4-5H3v10Z" />
+              <path d="M8 12h6" />
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">RotaOps</span>
+            <span class="brand-env">SP Capital · Turno Manhã</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="nav-section" id="primaryNav">
+        <div class="nav-section-label">Operação</div>
+        <button type="button" class="nav-item is-active" data-tab="fila" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+          <span class="nav-item-label">Fila de entregas</span>
+          <span class="nav-item-count tabular" id="navCountFila">14</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="motoristas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          <span class="nav-item-label">Motoristas</span>
+          <span class="nav-item-count tabular" id="navCountDrivers">6</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="faturamento">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span class="nav-item-label">Faturamento</span>
+          <span class="nav-item-lock" id="navLockBilling" hidden title="Restrito ao perfil Operador">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="ocorrencias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span class="nav-item-label">Ocorrências</span>
+          <span class="nav-item-count tabular" id="navCountIncidents">5</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top:0.625rem;">Sistema</div>
+        <button type="button" class="nav-item" data-tab="configuracoes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span class="nav-item-label">Configurações</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="shift-status">
+          <span class="live-dot">Despacho ativo</span>
+          <span class="mono">10:42</span>
+        </div>
+        <div class="kbd-hint-row">
+          <span>Atalhos:</span>
+          <kbd>/</kbd> busca
+          <kbd>j</kbd><kbd>k</kbd> fila
+          <kbd>Esc</kbd> fechar
+        </div>
+      </div>
+    </aside>
+
+    <!-- Scrim for Mobile Nav Drawer -->
+    <div class="drawer-scrim" id="drawerScrim"></div>
+
+    <!-- Right Main Column -->
+    <div class="main-column">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu de navegação">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          </button>
+          <div class="view-title-group">
+            <h1 class="view-title" id="topbarTitle">Fila de entregas</h1>
+            <span class="view-meta tabular" id="topbarMeta">14 pedidos · atualização em tempo real</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="role-switcher" role="group" aria-label="Alternar perfil de acesso">
+            <button type="button" class="role-btn is-active" id="roleOperatorBtn" data-role="operator" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Operador<span class="role-long"> (autorizado)</span></span>
+            </button>
+            <button type="button" class="role-btn" id="roleRestrictedBtn" data-role="restricted" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span><span class="role-long">Visualizador </span>Restrito</span>
+            </button>
+          </div>
+
+          <div class="operator-chip" id="operatorChip">
+            <span class="operator-avatar" id="operatorAvatar">CM</span>
+            <div>
+              <span class="operator-name" id="operatorName">Camila Mendes</span>
+              <span class="operator-role-label" id="operatorRoleLabel">Coord. Despacho · Acesso total</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <main class="workspace-body" id="workspaceBody">
+        <!-- Primary View Container -->
+        <section class="workspace-primary" id="workspacePrimary" aria-live="polite"></section>
+
+        <!-- Docked / Slide-Over Detail Inspector -->
+        <aside class="inspector-pane" id="inspectorPane" aria-label="Detalhes do pedido selecionado"></aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bulk Dispatch Confirmation Modal -->
+  <div class="modal-backdrop" id="bulkModal" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="bulkModalTitle">Confirmar redespacho em lote</h2>
+        <button type="button" class="inspector-close" id="bulkModalClose" aria-label="Fechar confirmação">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="bulkModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="bulkModalCancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="bulkModalConfirm">Confirmar redespacho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Bottom Sheet -->
+  <div class="filter-sheet-backdrop" id="mobileFilterSheet" role="dialog" aria-modal="true" aria-label="Filtros da fila">
+    <div class="filter-sheet" id="mobileFilterSheetContent"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       RotaOps Operational Data Store (Realistic pt-BR Fixtures)
+       Explicitly distinguishes:
+       - Normal monetary freight (number > 0)
+       - Explicit zero freight (number === 0 — cortesia/contrato)
+       - Missing/uncalculated freight (null — pendente de tabela, rendered as "—")
+       ========================================================================= */
+    const INITIAL_ORDERS = [
+      {
+        id: 'RT-4821',
+        recipient: 'Clínica Odontológica Sorriso Pleno Ltda',
+        address: 'Av. Brigadeiro Faria Lima, 3477, Conj. 114, Itaim Bibi, São Paulo/SP',
+        zone: 'Zona Oeste · Itaim',
+        window: '09:00–11:00',
+        windowStart: 540,
+        driver: 'Rafael Nogueira',
+        vehicle: 'Fiorino · FGH-4B21',
+        status: 'Em rota',
+        freight: 34.90,
+        freightReason: 'Tabela urbana faixa B (7,4 km)',
+        volumes: '2 caixas · 6,4 kg',
+        notes: 'Recepção solicita nota fiscal impressa no balcão do 11º andar.',
+        timeline: [
+          { time: '10:31', text: 'Saiu do hub Barra Funda para entrega (ETA 10:52)' },
+          { time: '09:45', text: 'Coleta conferida por Rafael Nogueira' },
+          { time: '08:20', text: 'Pedido integrado via ERP · frete calculado automaticamente' }
+        ]
+      },
+      {
+        id: 'RT-4822',
+        recipient: 'Supermercado Irmãos Vasconcelos & Filhos Ltda',
+        address: 'Rua Voluntários da Pátria, 2890, Docas B2, Santana, São Paulo/SP',
+        zone: 'Zona Norte · Santana',
+        window: '08:30–10:30',
+        windowStart: 510,
+        driver: 'Marcos Vinícius Prado',
+        vehicle: 'VUC HR · DKR-9J12',
+        status: 'Atrasado',
+        freight: 64.20,
+        freightReason: 'Carga refrigerada + espera em doca',
+        volumes: '8 caixas · 42,0 kg',
+        notes: 'Fila na doca B2 informada pelo motorista há 18 min. Janela estourada.',
+        timeline: [
+          { time: '10:36', text: 'Alerta SLA: entrega 6 min acima da janela contratada' },
+          { time: '10:12', text: 'Motorista chegou ao destino — aguardando liberação de doca' },
+          { time: '08:40', text: 'Despachado pelo hub Guarulhos Sul' }
+        ]
+      },
+      {
+        id: 'RT-4823',
+        recipient: 'Laboratório Diagnóstico Vida & Precisão — Unidade Paulista',
+        address: 'Av. Paulista, 2073, Horsa II, 8º andar, Bela Vista, São Paulo/SP',
+        zone: 'Centro · Paulista',
+        window: '10:00–12:00',
+        windowStart: 600,
+        driver: 'Juliana Siqueira',
+        vehicle: 'Moto Cargo · EPT-2C88',
+        status: 'Em rota',
+        freight: 0.00,
+        freightReason: 'Cortesia contratual — pacote mensal Enterprise (franquia 40/50)',
+        volumes: '1 malote térmico · 1,8 kg',
+        notes: 'Entrega bonificada prevista em contrato SLA-2026. Conferir lacre nº 9044.',
+        timeline: [
+          { time: '10:24', text: 'Em deslocamento pela Rua Augusta (1,2 km do destino)' },
+          { time: '09:58', text: 'Malote retirado na triagem prioritária' },
+          { time: '09:10', text: 'Frete zerado aplicado por regra contratual Enterprise' }
+        ]
+      },
+      {
+        id: 'RT-4824',
+        recipient: 'Construtora e Incorporadora Horizonte Metropolitano S.A.',
+        address: 'Estrada do M\'Boi Mirim, 5810, Galpão 4, Jardim Ângela, São Paulo/SP',
+        zone: 'Zona Sul · M\'Boi Mirim',
+        window: '11:30–13:30',
+        windowStart: 690,
+        driver: null,
+        vehicle: 'Aguardando alocação',
+        status: 'Aguardando coleta',
+        freight: null,
+        freightReason: 'Pendente de tabela — CEP fora da malha padrão (aguarda precificação)',
+        volumes: '3 volumes · 19,5 kg',
+        notes: 'Necessita validação de taxa de difícil acesso antes do faturamento.',
+        timeline: [
+          { time: '10:15', text: 'Marcado como pendente de tabela tarifária pelo motor de frete' },
+          { time: '09:50', text: 'Pedido recebido na fila de despacho' }
+        ]
+      },
+      {
+        id: 'RT-4825',
+        recipient: 'Fernanda Albuquerque Cavalcanti — Ateliê de Arquitetura',
+        address: 'Rua Harmonia, 742, Casa 3, Vila Madalena, São Paulo/SP',
+        zone: 'Zona Oeste · Pinheiros',
+        window: '08:00–10:00',
+        windowStart: 480,
+        driver: 'Diego Santoro',
+        vehicle: 'Kangoo · BXZ-7A10',
+        status: 'Entregue',
+        freight: 18.50,
+        freightReason: 'Tabela urbana faixa A (3,9 km)',
+        volumes: '1 tubo projeto · 0,9 kg',
+        notes: 'Recebido por Fernanda A. Cavalcanti com assinatura digital.',
+        timeline: [
+          { time: '09:34', text: 'Entrega concluída · comprovante fotográfico anexado' },
+          { time: '08:52', text: 'Saiu para entrega' },
+          { time: '08:05', text: 'Coletado no cliente remetente' }
+        ]
+      },
+      {
+        id: 'RT-4826',
+        recipient: 'Farmácia de Manipulação Botânica Paulista — Matriz',
+        address: 'Rua Domingos de Morais, 1844, Loja 2, Vila Mariana, São Paulo/SP',
+        zone: 'Zona Sul · Vila Mariana',
+        window: '10:30–12:30',
+        windowStart: 630,
+        driver: 'Juliana Siqueira',
+        vehicle: 'Moto Cargo · EPT-2C88',
+        status: 'Em rota',
+        freight: 22.40,
+        freightReason: 'Tabela expressa moto (5,1 km)',
+        volumes: '1 envelope lacrado · 0,5 kg',
+        notes: 'Entregar diretamente ao farmacêutico responsável.',
+        timeline: [
+          { time: '10:35', text: 'Próxima parada da rota #14 após RT-4823' },
+          { time: '10:02', text: 'Bipado na saída da base' }
+        ]
+      },
+      {
+        id: 'RT-4827',
+        recipient: 'Distribuidora de Peças Automotivas Bandeirantes Ltda',
+        address: 'Av. Raimundo Pereira de Magalhães, 11920, Portão 3, Pirituba, São Paulo/SP',
+        zone: 'Zona Norte · Pirituba',
+        window: '09:00–11:00',
+        windowStart: 540,
+        driver: 'André Luiz Ferreira',
+        vehicle: 'Sprinter · GTY-5H44',
+        status: 'Atrasado',
+        freight: 48.90,
+        freightReason: 'Tabela pesada faixa C (14,2 km)',
+        volumes: '4 caixas · 31,0 kg',
+        notes: 'Trânsito severo na Marginal Tietê sentido Castelo Branco.',
+        timeline: [
+          { time: '10:40', text: 'Atraso projetado de 25 min — destinatário notificado' },
+          { time: '09:18', text: 'Saiu do hub Barra Funda' }
+        ]
+      },
+      {
+        id: 'RT-4828',
+        recipient: 'Hospital Veterinário São Francisco de Assis — Pronto Socorro',
+        address: 'Av. Pompéia, 1521, Entrada de Suprimentos, Perdizes, São Paulo/SP',
+        zone: 'Zona Oeste · Perdizes',
+        window: '11:00–13:00',
+        windowStart: 660,
+        driver: 'Rafael Nogueira',
+        vehicle: 'Fiorino · FGH-4B21',
+        status: 'Aguardando coleta',
+        freight: 0.00,
+        freightReason: 'Reentrega bonificada — compensação de SLA (chamado #8812)',
+        volumes: '2 caixas insumos · 8,2 kg',
+        notes: 'Frete explicitamente zerado por bonificação de reentrega.',
+        timeline: [
+          { time: '10:18', text: 'Aprovada isenção de frete (R$ 0,00) pela coordenação' },
+          { time: '09:40', text: 'Reagendado para coleta na janela das 11h' }
+        ]
+      },
+      {
+        id: 'RT-4829',
+        recipient: 'Indústria Metalúrgica Nova Esperança — Filial Zona Leste',
+        address: 'Av. Jacu-Pêssego / Nova Trabalhadores, 4120, Gleba 2, Itaquera, São Paulo/SP',
+        zone: 'Zona Leste · Itaquera',
+        window: '13:00–15:00',
+        windowStart: 780,
+        driver: null,
+        vehicle: 'Aguardando alocação',
+        status: 'Aguardando coleta',
+        freight: null,
+        freightReason: 'Pendente de tabela — aguardando cubagem real na doca de origem',
+        volumes: 'Peso/cubagem não aferidos',
+        notes: 'Bloqueado para redespacho automático até confirmação da cubagem.',
+        cannotRedispatch: true,
+        cannotRedispatchReason: 'aguardando cubagem e tabela tarifária',
+        timeline: [
+          { time: '10:22', text: 'Retido na triagem por ausência de dimensões/peso' },
+          { time: '09:55', text: 'Solicitação aberta pelo portal B2B' }
+        ]
+      },
+      {
+        id: 'RT-4830',
+        recipient: 'Restaurante & Empório Casa da Serra Gastronomia',
+        address: 'Alameda Lorena, 1188, Subsolo Recebimento, Jardins, São Paulo/SP',
+        zone: 'Centro · Jardins',
+        window: '08:00–10:00',
+        windowStart: 480,
+        driver: 'Diego Santoro',
+        vehicle: 'Kangoo · BXZ-7A10',
+        status: 'Entregue',
+        freight: 27.50,
+        freightReason: 'Tabela urbana faixa A + janela matinal',
+        volumes: '3 caixas secas · 11,4 kg',
+        notes: 'Entregue dentro do prazo. Recebido por Roberto (estoquista).',
+        timeline: [
+          { time: '09:11', text: 'Entrega concluída com sucesso' },
+          { time: '08:25', text: 'Em rota para Jardins' }
+        ]
+      },
+      {
+        id: 'RT-4831',
+        recipient: 'Escritório Contábil Tributária Paulista Associados',
+        address: 'Rua Líbero Badaró, 425, 19º andar, Centro Histórico, São Paulo/SP',
+        zone: 'Centro · Sé',
+        window: '10:00–12:00',
+        windowStart: 600,
+        driver: 'Patrícia Gomes',
+        vehicle: 'Moto Cargo · CKL-8F03',
+        status: 'Cancelado',
+        freight: 15.00,
+        freightReason: 'Taxa de deslocamento em cancelamento após coleta',
+        volumes: '1 malote documental · 0,4 kg',
+        notes: 'Cliente cancelou após saída do motoboy. Taxa mínima mantida conforme contrato.',
+        timeline: [
+          { time: '10:08', text: 'Pedido cancelado a pedido do remetente' },
+          { time: '09:42', text: 'Motorista acionado para coleta' }
+        ]
+      },
+      {
+        id: 'RT-4832',
+        recipient: 'Ótica Visão Clara Comércio de Lentes Especiais',
+        address: 'Rua Tuiuti, 2140, Sala 04, Tatuapé, São Paulo/SP',
+        zone: 'Zona Leste · Tatuapé',
+        window: '11:00–13:00',
+        windowStart: 660,
+        driver: 'Patrícia Gomes',
+        vehicle: 'Moto Cargo · CKL-8F03',
+        status: 'Em rota',
+        freight: 29.80,
+        freightReason: 'Tabela urbana faixa B (9,1 km)',
+        volumes: '1 caixa frágil · 1,1 kg',
+        notes: 'Material óptico frágil. Não empilhar.',
+        timeline: [
+          { time: '10:33', text: 'Saiu da base Mooca em direção ao Tatuapé' },
+          { time: '10:10', text: 'Pedido conferido e bipado' }
+        ]
+      },
+      {
+        id: 'RT-4833',
+        recipient: 'Gráfica Rápida & Editora Impressione Comunicação Visual',
+        address: 'Av. Eng. Armando de Arruda Pereira, 2937, Jabaquara, São Paulo/SP',
+        zone: 'Zona Sul · Jabaquara',
+        window: '12:00–14:00',
+        windowStart: 720,
+        driver: 'André Luiz Ferreira',
+        vehicle: 'Sprinter · GTY-5H44',
+        status: 'Aguardando coleta',
+        freight: 41.60,
+        freightReason: 'Tabela urbana faixa C (11,8 km)',
+        volumes: '5 pacotes banners · 24,0 kg',
+        notes: 'Coleta agendada após conclusão da rota Pirituba.',
+        timeline: [
+          { time: '10:05', text: 'Pré-alocado para André Luiz Ferreira' },
+          { time: '09:20', text: 'Frete calculado e aprovado' }
+        ]
+      },
+      {
+        id: 'RT-4834',
+        recipient: 'Centro Logístico de Eventos Expo Anhembi — Pavilhão Norte',
+        address: 'Av. Olavo Fontoura, 1209, Portão 38, Santana, São Paulo/SP',
+        zone: 'Zona Norte · Santana',
+        window: '14:00–16:00',
+        windowStart: 840,
+        driver: null,
+        vehicle: 'Aguardando alocação',
+        status: 'Aguardando coleta',
+        freight: null,
+        freightReason: 'Pendente de tabela — entrega em pavilhão exige cotação de credenciamento',
+        volumes: '6 cases áudio · 48,0 kg',
+        notes: 'Solicitada cotação de taxa de entrada no pavilhão.',
+        timeline: [
+          { time: '10:28', text: 'Aguardando tabela especial de eventos' },
+          { time: '10:01', text: 'Pedido cadastrado na fila da tarde' }
+        ]
+      }
+    ];
+
+    const DRIVERS = [
+      { name: 'Rafael Nogueira', vehicle: 'Fiorino · FGH-4B21', zone: 'Zona Oeste', status: 'Em rota', completed: 7, rating: '4,9' },
+      { name: 'Marcos Vinícius Prado', vehicle: 'VUC HR · DKR-9J12', zone: 'Zona Norte', status: 'Atrasado', completed: 4, rating: '4,7' },
+      { name: 'Juliana Siqueira', vehicle: 'Moto Cargo · EPT-2C88', zone: 'Centro / Paulista', status: 'Em rota', completed: 11, rating: '5,0' },
+      { name: 'Diego Santoro', vehicle: 'Kangoo · BXZ-7A10', zone: 'Pinheiros / Jardins', status: 'Disponível', completed: 9, rating: '4,9' },
+      { name: 'André Luiz Ferreira', vehicle: 'Sprinter · GTY-5H44', zone: 'Norte / Sul', status: 'Em rota', completed: 5, rating: '4,8' },
+      { name: 'Patrícia Gomes', vehicle: 'Moto Cargo · CKL-8F03', zone: 'Zona Leste', status: 'Em rota', completed: 8, rating: '4,9' }
+    ];
+
+    const STATUS_ORDER = ['Atrasado', 'Em rota', 'Aguardando coleta', 'Entregue', 'Cancelado'];
+
+    /* =========================================================================
+       Application State
+       ========================================================================= */
+    const state = {
+      orders: INITIAL_ORDERS.map(o => ({ ...o, timeline: o.timeline.map(t => ({ ...t })) })),
+      activeTab: 'fila',
+      role: 'operator', // 'operator' | 'restricted'
+      statusFilter: 'Todos',
+      freightFilter: 'all', // 'all' | 'calculated' | 'zero' | 'missing'
+      searchQuery: '',
+      sortBy: 'code', // 'code' | 'window' | 'status' | 'freight'
+      sortDir: 'asc', // 'asc' | 'desc'
+      selectedOrderId: 'RT-4823', // Pre-selected on desktop for instant master-detail clarity
+      checkedIds: new Set(),
+      feedback: null, // { type: 'partial'|'success'|'warning', title, detail }
+      mobileNavOpen: false,
+      mobileFilterOpen: false,
+      bulkModalOpen: false,
+      settings: {
+        autoAssign: true,
+        slaAlertMinutes: '15',
+        requireBulkConfirm: true,
+        blockMissingTariffBilling: true
+      }
+    };
+
+    // On narrow mobile viewports, start with inspector closed so the queue list is visible first
+    if (window.matchMedia('(max-width: 960px)').matches) {
+      state.selectedOrderId = null;
+    }
+
+    /* =========================================================================
+       Formatting & Monetary Precision Helpers
+       ========================================================================= */
+    const brlFormatter = new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function formatBRL(value) {
+      return brlFormatter.format(value);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Monetary aggregation rule:
+     * - Missing/null values are NEVER summed as 0 and are counted separately.
+     * - Explicit zero (0) IS counted as calculated and tracked explicitly as zero/cortesia.
+     */
+    function computeFreightMetrics(list) {
+      let sum = 0;
+      let calculatedCount = 0;
+      let nonzeroCount = 0;
+      let zeroCount = 0;
+      let missingCount = 0;
+
+      for (const order of list) {
+        if (order.freight === null || order.freight === undefined) {
+          missingCount += 1;
+        } else {
+          calculatedCount += 1;
+          sum += order.freight;
+          if (order.freight === 0) {
+            zeroCount += 1;
+          } else {
+            nonzeroCount += 1;
+          }
+        }
+      }
+      return { sum, calculatedCount, nonzeroCount, zeroCount, missingCount };
+    }
+
+    function statusIconSvg(status) {
+      switch (status) {
+        case 'Em rota':
+          return '<svg class="st-icon" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>';
+        case 'Aguardando coleta':
+          return '<svg class="st-icon" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+        case 'Atrasado':
+          return '<svg class="st-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.2 9.2 8.6H.8L5 1.2Z" fill="currentColor"/></svg>';
+        case 'Entregue':
+          return '<svg class="st-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.6 5.2 4 7.6 8.6 2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        case 'Cancelado':
+        default:
+          return '<svg class="st-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      }
+    }
+
+    function renderStatusBadge(status) {
+      return `<span class="status-badge" data-status="${escapeHtml(status)}">${statusIconSvg(status)}<span>${escapeHtml(status)}</span></span>`;
+    }
+
+    function renderFreightDisplay(order) {
+      if (state.role === 'restricted') {
+        return `<span class="freight-redacted" title="Oculto no perfil Visualizador restrito">Restrito</span>`;
+      }
+      if (order.freight === null || order.freight === undefined) {
+        return `
+          <div class="freight-cell" title="${escapeHtml(order.freightReason)}">
+            <span class="freight-val is-missing tabular" data-freight-kind="missing">—</span>
+            <span class="freight-sub is-missing">Pendente tabela</span>
+          </div>
+        `;
+      }
+      if (order.freight === 0) {
+        return `
+          <div class="freight-cell" title="${escapeHtml(order.freightReason)}">
+            <span class="freight-val is-zero tabular" data-freight-kind="zero">${formatBRL(0)}</span>
+            <span class="freight-sub is-zero">Cortesia</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="freight-cell" title="${escapeHtml(order.freightReason)}">
+          <span class="freight-val tabular" data-freight-kind="normal">${formatBRL(order.freight)}</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       Filtering & Sorting (Missing always sorts last; 0 sorts cleanly at bottom/top)
+       ========================================================================= */
+    function getFilteredOrders() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.orders.filter(order => {
+        if (state.statusFilter !== 'Todos' && order.status !== state.statusFilter) {
+          return false;
+        }
+        if (state.role === 'operator') {
+          if (state.freightFilter === 'calculated' && order.freight === null) return false;
+          if (state.freightFilter === 'zero' && order.freight !== 0) return false;
+          if (state.freightFilter === 'missing' && order.freight !== null) return false;
+        }
+        if (q) {
+          const hay = [
+            order.id,
+            order.recipient,
+            order.address,
+            order.zone,
+            order.driver || 'não atribuído',
+            order.status
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'freight') {
+          const aMissing = a.freight === null || a.freight === undefined;
+          const bMissing = b.freight === null || b.freight === undefined;
+          // Missing ALWAYS sorts after calculated values (both asc and desc)
+          if (aMissing && bMissing) return a.id.localeCompare(b.id);
+          if (aMissing) return 1;
+          if (bMissing) return -1;
+          if (a.freight !== b.freight) return (a.freight - b.freight) * dir;
+          return a.id.localeCompare(b.id);
+        }
+        if (state.sortBy === 'window') {
+          if (a.windowStart !== b.windowStart) return (a.windowStart - b.windowStart) * dir;
+          return a.id.localeCompare(b.id);
+        }
+        if (state.sortBy === 'status') {
+          const ia = STATUS_ORDER.indexOf(a.status);
+          const ib = STATUS_ORDER.indexOf(b.status);
+          if (ia !== ib) return (ia - ib) * dir;
+          return a.id.localeCompare(b.id);
+        }
+        // Default: code
+        return a.id.localeCompare(b.id) * dir;
+      });
+
+      return filtered;
+    }
+
+    function syncUrlHash() {
+      try {
+        const params = new URLSearchParams();
+        params.set('tab', state.activeTab);
+        if (state.role === 'restricted') params.set('role', 'restricted');
+        if (state.statusFilter !== 'Todos') params.set('status', state.statusFilter);
+        if (state.searchQuery.trim()) params.set('q', state.searchQuery.trim());
+        const nextHash = '#' + params.toString();
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash);
+        }
+      } catch (_) {
+        // Ignore on restricted file:// environments if browser blocks replaceState
+      }
+    }
+
+    /* =========================================================================
+       Renderers
+       ========================================================================= */
+    function updateChrome() {
+      // Navigation active states
+      document.querySelectorAll('#primaryNav .nav-item').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('is-active', isActive);
+        if (isActive) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+
+      document.getElementById('navCountFila').textContent = state.orders.length;
+      const incidentCount = state.orders.filter(o => o.status === 'Atrasado' || o.freight === null).length;
+      document.getElementById('navCountIncidents').textContent = incidentCount;
+      document.getElementById('navLockBilling').hidden = state.role !== 'restricted';
+
+      // Role switcher buttons
+      const opBtn = document.getElementById('roleOperatorBtn');
+      const resBtn = document.getElementById('roleRestrictedBtn');
+      opBtn.classList.toggle('is-active', state.role === 'operator');
+      opBtn.setAttribute('aria-pressed', String(state.role === 'operator'));
+      resBtn.classList.toggle('is-active', state.role === 'restricted');
+      resBtn.setAttribute('aria-pressed', String(state.role === 'restricted'));
+
+      // Operator chip
+      const chip = document.getElementById('operatorChip');
+      chip.classList.toggle('is-restricted', state.role === 'restricted');
+      document.getElementById('operatorAvatar').textContent = state.role === 'operator' ? 'CM' : 'VR';
+      document.getElementById('operatorName').textContent = state.role === 'operator' ? 'Camila Mendes' : 'Lucas Ferraz';
+      document.getElementById('operatorRoleLabel').textContent =
+        state.role === 'operator' ? 'Coord. Despacho · Acesso total' : 'Visualizador restrito · Sem financeiro';
+
+      // Topbar title & meta
+      const titles = {
+        fila: ['Fila de entregas', `${state.orders.length} pedidos no turno · SP Capital`],
+        motoristas: ['Motoristas', `${DRIVERS.length} veículos em operação`],
+        faturamento: ['Faturamento', state.role === 'restricted' ? 'Acesso restrito' : 'Conferência de fretes do turno'],
+        ocorrencias: ['Ocorrências', `${incidentCount} pendências ativas`],
+        configuracoes: ['Configurações', 'Regras de despacho e faturamento']
+      };
+      const [title, meta] = titles[state.activeTab] || titles.fila;
+      document.getElementById('topbarTitle').textContent = title;
+      document.getElementById('topbarMeta').textContent = meta;
+    }
+
+    function renderQueueView() {
+      const container = document.getElementById('workspacePrimary');
+      const filtered = getFilteredOrders();
+      const allMetrics = computeFreightMetrics(state.orders);
+      const visMetrics = computeFreightMetrics(filtered);
+
+      const statusCounts = { Todos: state.orders.length };
+      for (const s of STATUS_ORDER) statusCounts[s] = 0;
+      for (const o of state.orders) statusCounts[o.status] = (statusCounts[o.status] || 0) + 1;
+
+      const activeFilterCount =
+        (state.statusFilter !== 'Todos' ? 1 : 0) +
+        (state.role === 'operator' && state.freightFilter !== 'all' ? 1 : 0) +
+        (state.searchQuery.trim() ? 1 : 0);
+
+      const allVisibleChecked = filtered.length > 0 && filtered.every(o => state.checkedIds.has(o.id));
+      const someVisibleChecked = filtered.some(o => state.checkedIds.has(o.id));
+
+      // Mix bar segments
+      const total = Math.max(state.orders.length, 1);
+      const mixSegments = [
+        { s: 'Entregue', c: '#157347' },
+        { s: 'Em rota', c: '#0369a1' },
+        { s: 'Aguardando coleta', c: '#d97706' },
+        { s: 'Atrasado', c: '#b91c1c' },
+        { s: 'Cancelado', c: '#94a3b8' }
+      ].map(m => {
+        const pct = ((statusCounts[m.s] || 0) / total) * 100;
+        return pct > 0 ? `<span class="mix-seg" style="width:${pct.toFixed(1)}%;background:${m.c}" title="${m.s}: ${statusCounts[m.s]}"></span>` : '';
+      }).join('');
+
+      const lateOrders = state.orders.filter(o => o.status === 'Atrasado');
+      const lateSub = lateOrders.length > 0
+        ? lateOrders.map(o => `${o.id} (${o.zone.split('·').pop().trim()})`).join(' · ')
+        : 'Nenhum atraso ativo no turno';
+
+      const unassignedCount = state.orders.filter(o => !o.driver && o.status !== 'Cancelado' && o.status !== 'Entregue').length;
+
+      // 3rd KPI cell: tariff pending for Operator; operational allocation for Restricted (zero monetary mention)
+      const thirdKpiHtml = state.role === 'restricted'
+        ? `
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Sem motorista atribuído</span></div>
+            <div class="kpi-value-row">
+              <span class="kpi-value tabular">${unassignedCount}</span>
+              <span class="kpi-sub">aguardando alocação</span>
+            </div>
+            <div class="kpi-sub">Triagem operacional de rota</div>
+          </div>
+        `
+        : `
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Pendentes de tabela</span></div>
+            <div class="kpi-value-row">
+              <span class="kpi-value tabular">${allMetrics.missingCount}</span>
+              <span class="kpi-sub">marcados como "—"</span>
+            </div>
+            <div class="kpi-sub">Não somados como R$ 0,00</div>
+          </div>
+        `;
+
+      // 4th KPI cell respects role boundary — zero financial figures leaked in restricted mode
+      const freightKpiHtml = state.role === 'restricted'
+        ? `
+          <div class="kpi-cell" data-kpi="freight-restricted">
+            <div class="kpi-label"><span>Faturamento da fila</span></div>
+            <div class="kpi-value-row">
+              <span class="kpi-value is-restricted">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Restrito ao Operador
+              </span>
+            </div>
+            <div class="kpi-sub">Valores financeiros ocultos neste perfil</div>
+          </div>
+        `
+        : `
+          <div class="kpi-cell" data-kpi="freight">
+            <div class="kpi-label">
+              <span>Frete calculado ${activeFilterCount ? '(filtrado)' : '(turno)'}</span>
+              <span class="tabular">${visMetrics.calculatedCount}/${filtered.length}</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value tabular" id="kpiFreightTotal">${formatBRL(visMetrics.sum)}</span>
+            </div>
+            <div class="kpi-sub tabular">${visMetrics.zeroCount} cortesia (R$ 0) · ${visMetrics.missingCount} ausentes (—)</div>
+          </div>
+        `;
+
+      const sortArrow = col => {
+        if (state.sortBy !== col) return '<span class="sort-arrow" aria-hidden="true">↕</span>';
+        return `<span class="sort-arrow" aria-hidden="true">${state.sortDir === 'asc' ? '↑' : '↓'}</span>`;
+      };
+
+      const ariaSort = col => {
+        if (state.sortBy !== col) return 'none';
+        return state.sortDir === 'asc' ? 'ascending' : 'descending';
+      };
+
+      const rowsHtml = filtered.map(order => {
+        const isSelected = state.selectedOrderId === order.id;
+        const isChecked = state.checkedIds.has(order.id);
+        return `
+          <tr data-order-id="${order.id}" class="${isSelected ? 'is-selected' : ''} ${isChecked ? 'is-checked' : ''}" tabindex="0">
+            <td class="col-check">
+              <input type="checkbox" class="row-checkbox" data-check-id="${order.id}" ${isChecked ? 'checked' : ''} aria-label="Selecionar pedido ${order.id}" />
+            </td>
+            <td class="col-code"><span class="order-code mono">${order.id}</span></td>
+            <td class="col-dest">
+              <div class="dest-cell">
+                <span class="dest-name" title="${escapeHtml(order.recipient)}">${escapeHtml(order.recipient)}</span>
+                <span class="dest-addr" title="${escapeHtml(order.address)}">${escapeHtml(order.address)}</span>
+              </div>
+            </td>
+            <td class="col-zone"><span class="zone-pill" title="${escapeHtml(order.zone)}">${escapeHtml(order.zone)}</span></td>
+            <td class="col-window"><span class="window-text mono">${escapeHtml(order.window)}</span></td>
+            <td class="col-driver">
+              <div class="driver-cell">
+                <span class="driver-name ${order.driver ? '' : 'is-unassigned'}" title="${escapeHtml(order.driver || 'Não atribuído')}">${escapeHtml(order.driver || 'Não atribuído')}</span>
+                <span class="driver-veh">${escapeHtml(order.vehicle)}</span>
+              </div>
+            </td>
+            <td class="col-status">${renderStatusBadge(order.status)}</td>
+            <td class="col-freight col-num">${renderFreightDisplay(order)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const mobileRowsHtml = filtered.map(order => {
+        const isSelected = state.selectedOrderId === order.id;
+        const isChecked = state.checkedIds.has(order.id);
+        return `
+          <article class="mobile-row ${isSelected ? 'is-selected' : ''}" data-order-id="${order.id}">
+            <div class="mobile-row-top">
+              <div class="mobile-row-id">
+                <label class="mobile-check-wrap" aria-label="Selecionar pedido ${order.id}">
+                  <input type="checkbox" class="row-checkbox" data-check-id="${order.id}" ${isChecked ? 'checked' : ''} />
+                </label>
+                <span class="order-code mono">${order.id}</span>
+              </div>
+              ${renderStatusBadge(order.status)}
+            </div>
+            <div class="mobile-row-dest">
+              <span class="dest-name">${escapeHtml(order.recipient)}</span>
+              <span class="dest-addr">${escapeHtml(order.address)}</span>
+            </div>
+            <div class="mobile-row-bottom">
+              <div class="mobile-row-meta">
+                <span class="mono">${escapeHtml(order.window)}</span>
+                <span>${escapeHtml(order.driver || 'Motorista não atribuído')}</span>
+              </div>
+              <div>${renderFreightDisplay(order)}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const emptyStateHtml = `
+        <div class="empty-state" id="queueEmptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+          </div>
+          <h2 class="empty-title">Nenhum pedido encontrado</h2>
+          <p class="empty-desc">
+            Nenhum registro corresponde aos filtros atuais
+            ${state.searchQuery.trim() ? `(busca: "<strong>${escapeHtml(state.searchQuery.trim())}</strong>")` : ''}
+            ${state.statusFilter !== 'Todos' ? `· status <strong>${escapeHtml(state.statusFilter)}</strong>` : ''}.
+          </p>
+          <button type="button" class="btn btn-primary" id="clearFiltersBtn">Limpar filtros</button>
+        </div>
+      `;
+
+      const feedbackHtml = state.feedback ? `
+        <div class="feedback-banner is-visible is-${state.feedback.type}" id="feedbackBanner" role="status">
+          <div class="feedback-body">
+            <span class="feedback-title">${escapeHtml(state.feedback.title)}</span>
+            <span class="feedback-detail">${escapeHtml(state.feedback.detail)}</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="dismissFeedbackBtn" aria-label="Fechar aviso">Fechar</button>
+        </div>
+      ` : '';
+
+      const freightColHeader = state.role === 'restricted'
+        ? `<th class="col-freight col-num" aria-sort="none">Frete</th>`
+        : `<th class="col-freight col-num" aria-sort="${ariaSort('freight')}">
+             <button type="button" class="sort-btn is-right ${state.sortBy === 'freight' ? 'is-sorted' : ''}" data-sort="freight">
+               Frete ${sortArrow('freight')}
+             </button>
+           </th>`;
+
+      container.innerHTML = `
+        <!-- Compact Operational KPI Strip -->
+        <div class="kpi-strip" aria-label="Resumo operacional do turno">
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Pedidos na fila</span><span class="tabular">${statusCounts['Entregue']}/${state.orders.length} entregues</span></div>
+            <div class="kpi-value-row">
+              <span class="kpi-value tabular">${state.orders.length}</span>
+              <span class="kpi-sub">${statusCounts['Em rota']} em rota · ${statusCounts['Aguardando coleta']} coleta</span>
+            </div>
+            <div class="mix-bar" aria-hidden="true">${mixSegments}</div>
+          </div>
+
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Atrasos críticos (SLA)</span></div>
+            <div class="kpi-value-row">
+              <span class="kpi-value tabular ${statusCounts['Atrasado'] > 0 ? 'is-alert' : ''}">${statusCounts['Atrasado']}</span>
+              <span class="kpi-sub">${statusCounts['Atrasado'] > 0 ? 'prioridade imediata' : 'dentro da janela'}</span>
+            </div>
+            <div class="kpi-sub">${escapeHtml(lateSub)}</div>
+          </div>
+
+          ${thirdKpiHtml}
+
+          ${freightKpiHtml}
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="toolbar" role="search">
+          <div class="toolbar-row">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                  type="search"
+                  class="search-input"
+                  id="queueSearchInput"
+                  placeholder="Buscar código, cliente, endereço ou motorista..."
+                  value="${escapeHtml(state.searchQuery)}"
+                  aria-label="Buscar na fila de entregas"
+                />
+                <button type="button" class="search-clear ${state.searchQuery ? 'is-visible' : ''}" id="searchClearBtn" aria-label="Limpar busca">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+
+              <button type="button" class="btn btn-secondary mobile-filter-trigger" id="mobileFilterBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+                <span>Filtros${activeFilterCount ? ` (${activeFilterCount})` : ''}</span>
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              ${state.role === 'operator' ? `
+                <select class="select-control desktop-only-control" id="freightFilterSelect" aria-label="Filtrar por tipo de frete">
+                  <option value="all" ${state.freightFilter === 'all' ? 'selected' : ''}>Frete: Todos</option>
+                  <option value="calculated" ${state.freightFilter === 'calculated' ? 'selected' : ''}>Frete calculado</option>
+                  <option value="zero" ${state.freightFilter === 'zero' ? 'selected' : ''}>Cortesia (R$ 0,00)</option>
+                  <option value="missing" ${state.freightFilter === 'missing' ? 'selected' : ''}>Sem tabela (—)</option>
+                </select>
+              ` : ''}
+              ${activeFilterCount ? `<button type="button" class="btn btn-ghost btn-sm desktop-only-control" id="toolbarResetBtn">Limpar</button>` : ''}
+            </div>
+          </div>
+
+          <div class="status-pills" role="group" aria-label="Filtrar por status">
+            ${['Todos', ...STATUS_ORDER].map(st => `
+              <button type="button" class="filter-pill ${state.statusFilter === st ? 'is-active' : ''}" data-status-filter="${escapeHtml(st)}">
+                <span>${escapeHtml(st)}</span>
+                <span class="pill-count tabular">${statusCounts[st] || 0}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Contextual Bulk Action Bar -->
+        <div class="bulk-bar ${state.checkedIds.size > 0 ? 'is-visible' : ''}" id="bulkActionBar" aria-live="polite">
+          <div class="bulk-bar-info">
+            <span class="bulk-count-badge tabular" id="bulkSelectedCount">${state.checkedIds.size}</span>
+            <span>${state.checkedIds.size === 1 ? 'pedido selecionado' : 'pedidos selecionados'}</span>
+          </div>
+          <div class="bulk-bar-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="bulkClearSelectionBtn">Limpar seleção</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              id="bulkRedispatchBtn"
+              ${state.role === 'restricted' ? 'disabled title="Perfil Visualizador restrito não pode redespachar pedidos"' : ''}
+            >
+              Redespachar selecionados
+            </button>
+          </div>
+        </div>
+
+        ${feedbackHtml}
+
+        <!-- Table / Mobile Stacked Rows Region -->
+        <div class="table-region" id="tableRegion">
+          ${filtered.length === 0 ? emptyStateHtml : `
+            <table class="ops-table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th class="col-check">
+                    <input
+                      type="checkbox"
+                      class="row-checkbox"
+                      id="selectAllCheckbox"
+                      ${allVisibleChecked ? 'checked' : ''}
+                      aria-label="Selecionar todos os pedidos visíveis"
+                    />
+                  </th>
+                  <th class="col-code" aria-sort="${ariaSort('code')}">
+                    <button type="button" class="sort-btn ${state.sortBy === 'code' ? 'is-sorted' : ''}" data-sort="code">
+                      Código ${sortArrow('code')}
+                    </button>
+                  </th>
+                  <th class="col-dest">Destinatário / Endereço</th>
+                  <th class="col-zone">Zona / Bairro</th>
+                  <th class="col-window" aria-sort="${ariaSort('window')}">
+                    <button type="button" class="sort-btn ${state.sortBy === 'window' ? 'is-sorted' : ''}" data-sort="window">
+                      Janela ${sortArrow('window')}
+                    </button>
+                  </th>
+                  <th class="col-driver">Motorista</th>
+                  <th class="col-status" aria-sort="${ariaSort('status')}">
+                    <button type="button" class="sort-btn ${state.sortBy === 'status' ? 'is-sorted' : ''}" data-sort="status">
+                      Status ${sortArrow('status')}
+                    </button>
+                  </th>
+                  ${freightColHeader}
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="mobile-order-list" id="mobileOrderList">${mobileRowsHtml}</div>
+          `}
+        </div>
+
+        <!-- Table Footer -->
+        <div class="table-footer">
+          <span class="tabular">Exibindo <strong>${filtered.length}</strong> de <strong>${state.orders.length}</strong> pedidos</span>
+          <div class="table-footer-metrics tabular">
+            ${state.role === 'operator'
+              ? `<span>Soma visível: <strong>${formatBRL(visMetrics.sum)}</strong> (${visMetrics.calculatedCount} calc. · ${visMetrics.zeroCount} R$ 0,00 · ${visMetrics.missingCount} ausentes)</span>`
+              : `<span>Dados financeiros protegidos · perfil Visualizador restrito</span>`
+            }
+          </div>
+        </div>
+      `;
+
+      // Indeterminate checkbox state
+      const selectAll = document.getElementById('selectAllCheckbox');
+      if (selectAll) {
+        selectAll.indeterminate = someVisibleChecked && !allVisibleChecked;
+      }
+
+      bindQueueEvents(filtered);
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const pane = document.getElementById('inspectorPane');
+      if (state.activeTab !== 'fila' || !state.selectedOrderId) {
+        pane.classList.remove('is-open');
+        pane.innerHTML = '';
+        return;
+      }
+
+      const order = state.orders.find(o => o.id === state.selectedOrderId);
+      if (!order) {
+        pane.classList.remove('is-open');
+        pane.innerHTML = '';
+        return;
+      }
+
+      let freightBlockHtml = '';
+      if (state.role === 'restricted') {
+        freightBlockHtml = `
+          <div class="freight-callout is-restricted">
+            <div class="freight-callout-top">
+              <span class="freight-callout-amount" style="font-size:0.875rem;color:var(--ink-secondary)">Dados financeiros restritos</span>
+              <span class="freight-callout-tag" style="color:var(--st-late-fg)">403</span>
+            </div>
+            <span class="freight-callout-note">O perfil Visualizador restrito não possui permissão para consultar valores de frete ou regras tarifárias.</span>
+          </div>
+        `;
+      } else if (order.freight === null || order.freight === undefined) {
+        freightBlockHtml = `
+          <div class="freight-callout is-missing">
+            <div class="freight-callout-top">
+              <span class="freight-callout-amount tabular" style="color:var(--missing-fg)">—</span>
+              <span class="freight-callout-tag" style="color:var(--missing-fg)">Pendente de tabela</span>
+            </div>
+            <span class="freight-callout-note">${escapeHtml(order.freightReason)}</span>
+          </div>
+        `;
+      } else if (order.freight === 0) {
+        freightBlockHtml = `
+          <div class="freight-callout is-zero">
+            <div class="freight-callout-top">
+              <span class="freight-callout-amount tabular" style="color:var(--zero-fg)">${formatBRL(0)}</span>
+              <span class="freight-callout-tag" style="color:var(--zero-fg)">Cortesia / Contrato</span>
+            </div>
+            <span class="freight-callout-note">${escapeHtml(order.freightReason)}</span>
+          </div>
+        `;
+      } else {
+        freightBlockHtml = `
+          <div class="freight-callout">
+            <div class="freight-callout-top">
+              <span class="freight-callout-amount tabular">${formatBRL(order.freight)}</span>
+              <span class="freight-callout-tag" style="color:var(--ink-muted)">Calculado</span>
+            </div>
+            <span class="freight-callout-note">${escapeHtml(order.freightReason)}</span>
+          </div>
+        `;
+      }
+
+      const canRedispatchSingle =
+        state.role === 'operator' &&
+        order.status !== 'Entregue' &&
+        order.status !== 'Cancelado' &&
+        !order.cannotRedispatch;
+
+      const visibleTimeline = state.role === 'restricted'
+        ? order.timeline.filter(ev => !/frete|tarif|isenção|R\$/i.test(ev.text))
+        : order.timeline;
+
+      const visibleNotes = state.role === 'restricted' && /frete|tarif|taxa|R\$/i.test(order.notes)
+        ? 'Observações financeiras ocultas no perfil Visualizador restrito.'
+        : order.notes;
+
+      pane.classList.add('is-open');
+      pane.innerHTML = `
+        <div class="inspector-header">
+          <div class="inspector-title-wrap">
+            <div class="inspector-code-row">
+              <span class="inspector-code mono">${order.id}</span>
+              ${renderStatusBadge(order.status)}
+            </div>
+            <span style="font-size:0.75rem;color:var(--ink-muted)">${escapeHtml(order.zone)}</span>
+          </div>
+          <button type="button" class="inspector-close" id="closeInspectorBtn" aria-label="Fechar detalhes do pedido">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="inspector-body">
+          <div class="detail-block">
+            <span class="detail-label">Destinatário e endereço completo</span>
+            <span class="detail-value-strong">${escapeHtml(order.recipient)}</span>
+            <span class="detail-value-text">${escapeHtml(order.address)}</span>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Despacho e logística</span>
+            <div class="detail-kv-grid">
+              <div class="kv-item">
+                <span class="kv-k">Janela de entrega</span>
+                <span class="kv-v mono">${escapeHtml(order.window)}</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-k">Volumes / Peso</span>
+                <span class="kv-v tabular">${escapeHtml(order.volumes)}</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-k">Motorista</span>
+                <span class="kv-v">${escapeHtml(order.driver || 'Não atribuído')}</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-k">Veículo</span>
+                <span class="kv-v mono" style="font-size:0.78125rem">${escapeHtml(order.vehicle)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Frete e faturamento</span>
+            ${freightBlockHtml}
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Observações operacionais</span>
+            <span class="detail-value-text">${escapeHtml(visibleNotes)}</span>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Histórico do turno</span>
+            <ul class="timeline">
+              ${visibleTimeline.map(ev => `
+                <li class="timeline-item">
+                  <span class="timeline-time mono">${escapeHtml(ev.time)}</span>
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <span class="timeline-text">${escapeHtml(ev.text)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="inspectorRedispatchBtn"
+            ${canRedispatchSingle ? '' : 'disabled'}
+            title="${state.role === 'restricted' ? 'Sem permissão no perfil restrito' : (canRedispatchSingle ? 'Enviar este pedido para redespacho' : 'Pedido não elegível para redespacho')}"
+          >
+            Redespachar pedido
+          </button>
+        </div>
+      `;
+
+      document.getElementById('closeInspectorBtn')?.addEventListener('click', () => {
+        state.selectedOrderId = null;
+        renderActiveView();
+      });
+
+      document.getElementById('inspectorRedispatchBtn')?.addEventListener('click', () => {
+        state.checkedIds = new Set([order.id]);
+        openBulkModal();
+      });
+    }
+
+    function renderDriversView() {
+      const container = document.getElementById('workspacePrimary');
+      document.getElementById('inspectorPane').classList.remove('is-open');
+
+      const rows = DRIVERS.map(d => {
+        const assigned = state.orders.filter(o => o.driver === d.name && o.status !== 'Entregue' && o.status !== 'Cancelado').length;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(d.name)}</strong></td>
+            <td class="mono">${escapeHtml(d.vehicle)}</td>
+            <td>${escapeHtml(d.zone)}</td>
+            <td>${renderStatusBadge(d.status === 'Disponível' ? 'Entregue' : d.status).replace('Entregue', d.status)}</td>
+            <td class="col-num tabular">${assigned}</td>
+            <td class="col-num tabular">${d.completed}</td>
+            <td class="col-num tabular">${d.rating}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="module-scroll">
+          <div class="module-panel">
+            <div class="module-panel-head">
+              <h2 class="module-panel-title">Frota ativa — turno manhã</h2>
+              <span style="font-size:0.75rem;color:var(--ink-muted)">${DRIVERS.length} motoristas conectados</span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="ops-table" style="display:table;table-layout:auto">
+                <thead>
+                  <tr>
+                    <th>Motorista</th>
+                    <th>Veículo / Placa</th>
+                    <th>Região</th>
+                    <th>Situação</th>
+                    <th class="col-num">Em aberto</th>
+                    <th class="col-num">Concluídas</th>
+                    <th class="col-num">Avaliação</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBillingView() {
+      const container = document.getElementById('workspacePrimary');
+      document.getElementById('inspectorPane').classList.remove('is-open');
+
+      // STRICT AUTHORIZATION BOUNDARY: Zero financial figures in DOM when restricted
+      if (state.role === 'restricted') {
+        container.innerHTML = `
+          <div class="denied-wrap" id="permissionDeniedView">
+            <div class="denied-panel" role="alert">
+              <div class="denied-header">
+                <div class="denied-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+                </div>
+                <div>
+                  <div class="denied-code">HTTP 403 · Permissão negada</div>
+                  <h2 class="denied-title">Acesso bloqueado ao módulo de Faturamento</h2>
+                </div>
+              </div>
+
+              <p class="denied-desc">
+                O perfil atual (<strong>Visualizador restrito</strong>) não possui autorização para visualizar valores de frete,
+                cortesias contratuais, faturas ou fechamentos financeiros. Nenhum dado monetário foi carregado nesta sessão.
+              </p>
+
+              <div class="denied-audit">
+                <div class="kv-item">
+                  <span class="kv-k">Usuário atual</span>
+                  <span class="kv-v">Lucas Ferraz (Visualizador restrito)</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-k">Permissão exigida</span>
+                  <span class="kv-v mono">financeiro:leitura</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-k">Módulo solicitado</span>
+                  <span class="kv-v">Faturamento e Tabelas de Frete</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-k">Política aplicada</span>
+                  <span class="kv-v">Redação completa de payload financeiro</span>
+                </div>
+              </div>
+
+              <div class="denied-actions">
+                <button type="button" class="btn btn-primary" id="deniedBackBtn">Voltar à fila de entregas</button>
+                <button type="button" class="btn btn-secondary" id="deniedSwitchOperatorBtn">Alternar para Operador (demo)</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('deniedBackBtn')?.addEventListener('click', () => {
+          state.activeTab = 'fila';
+          renderActiveView();
+        });
+        document.getElementById('deniedSwitchOperatorBtn')?.addEventListener('click', () => {
+          setRole('operator');
+        });
+        return;
+      }
+
+      const metrics = computeFreightMetrics(state.orders);
+      const calculatedOrders = state.orders.filter(o => o.freight !== null);
+      const missingOrders = state.orders.filter(o => o.freight === null);
+      const avgNonzero = metrics.nonzeroCount > 0 ? metrics.sum / metrics.nonzeroCount : 0;
+
+      container.innerHTML = `
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Total faturável (calculado)</span></div>
+            <div class="kpi-value tabular">${formatBRL(metrics.sum)}</div>
+            <div class="kpi-sub tabular">${metrics.nonzeroCount} pedidos tarifados</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Cortesias / Contrato (R$ 0,00)</span></div>
+            <div class="kpi-value tabular" style="color:var(--zero-fg)">${metrics.zeroCount}</div>
+            <div class="kpi-sub">Valor explícito R$ 0,00 · auditado</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Pendentes de tabela (—)</span></div>
+            <div class="kpi-value tabular" style="color:var(--missing-fg)">${metrics.missingCount}</div>
+            <div class="kpi-sub">Excluídos da soma até precificação</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label"><span>Ticket médio (tarifados)</span></div>
+            <div class="kpi-value tabular">${formatBRL(avgNonzero)}</div>
+            <div class="kpi-sub">Base: ${metrics.nonzeroCount} fretes &gt; R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="module-scroll">
+          <div class="module-panel">
+            <div class="module-panel-head">
+              <h2 class="module-panel-title">Auditoria de fretes sem tabela (${missingOrders.length})</h2>
+              <span style="font-size:0.75rem;color:var(--missing-fg);font-weight:600">Bloqueados para faturamento</span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="ops-table" style="display:table;table-layout:auto">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Destinatário</th>
+                    <th>Motivo da ausência</th>
+                    <th class="col-num">Frete</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${missingOrders.map(o => `
+                    <tr>
+                      <td class="mono"><strong>${o.id}</strong></td>
+                      <td>${escapeHtml(o.recipient)}</td>
+                      <td>${escapeHtml(o.freightReason)}</td>
+                      <td class="col-num"><span class="freight-val is-missing">—</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="module-panel">
+            <div class="module-panel-head">
+              <h2 class="module-panel-title">Fretes calculados e cortesias (${calculatedOrders.length})</h2>
+              <span class="tabular" style="font-size:0.78125rem;font-weight:600">Total: ${formatBRL(metrics.sum)}</span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="ops-table" style="display:table;table-layout:auto">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Destinatário</th>
+                    <th>Regra tarifária</th>
+                    <th>Status</th>
+                    <th class="col-num">Frete</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${calculatedOrders.map(o => `
+                    <tr>
+                      <td class="mono"><strong>${o.id}</strong></td>
+                      <td>${escapeHtml(o.recipient)}</td>
+                      <td>${escapeHtml(o.freightReason)}</td>
+                      <td>${renderStatusBadge(o.status)}</td>
+                      <td class="col-num">${renderFreightDisplay(o)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIncidentsView() {
+      const container = document.getElementById('workspacePrimary');
+      document.getElementById('inspectorPane').classList.remove('is-open');
+
+      const incidents = state.orders.filter(o => o.status === 'Atrasado' || o.freight === null);
+
+      container.innerHTML = `
+        <div class="module-scroll">
+          <div class="module-panel">
+            <div class="module-panel-head">
+              <h2 class="module-panel-title">Fila de triagem de ocorrências (${incidents.length})</h2>
+              <span style="font-size:0.75rem;color:var(--ink-muted)">Atrasos de SLA e pendências tarifárias</span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="ops-table" style="display:table;table-layout:auto">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Destinatário</th>
+                    <th>Tipo de ocorrência</th>
+                    <th>Detalhe</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${incidents.map(o => `
+                    <tr>
+                      <td class="mono"><strong>${o.id}</strong></td>
+                      <td>${escapeHtml(o.recipient)}</td>
+                      <td>${o.status === 'Atrasado' ? renderStatusBadge('Atrasado') : '<span class="status-badge" data-status="Aguardando coleta">Sem tabela</span>'}</td>
+                      <td>${escapeHtml(o.status === 'Atrasado' ? o.notes : (state.role === 'restricted' ? 'Pendência operacional de cadastro' : o.freightReason))}</td>
+                      <td><button type="button" class="btn btn-secondary btn-sm" data-open-order="${o.id}">Abrir na fila</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-open-order]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedOrderId = btn.dataset.openOrder;
+          state.activeTab = 'fila';
+          renderActiveView();
+        });
+      });
+    }
+
+    function renderSettingsView() {
+      const container = document.getElementById('workspacePrimary');
+      document.getElementById('inspectorPane').classList.remove('is-open');
+
+      container.innerHTML = `
+        <div class="module-scroll">
+          <div class="settings-measure">
+            <div class="module-panel">
+              <div class="module-panel-head">
+                <h2 class="module-panel-title">Regras operacionais da central</h2>
+                <span style="font-size:0.75rem;color:var(--ink-muted)">${state.role === 'restricted' ? 'Somente leitura' : 'Editável'}</span>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Confirmar ações em lote antes do redespacho</div>
+                  <div class="setting-desc">Exige revisão explícita dos pedidos selecionados e exibe alertas de inelegibilidade.</div>
+                </div>
+                <input type="checkbox" class="row-checkbox" ${state.settings.requireBulkConfirm ? 'checked' : ''} ${state.role === 'restricted' ? 'disabled' : ''} aria-label="Confirmar ações em lote" />
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Bloquear faturamento de pedidos sem tabela (—)</div>
+                  <div class="setting-desc">Garante que fretes ausentes nunca sejam somados como R$ 0,00 no fechamento.</div>
+                </div>
+                <input type="checkbox" class="row-checkbox" ${state.settings.blockMissingTariffBilling ? 'checked' : ''} ${state.role === 'restricted' ? 'disabled' : ''} aria-label="Bloquear faturamento sem tabela" />
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Alerta antecipado de SLA</div>
+                  <div class="setting-desc">Sinaliza pedidos em risco antes do encerramento da janela contratada.</div>
+                </div>
+                <select class="select-control" ${state.role === 'restricted' ? 'disabled' : ''} aria-label="Tempo de alerta SLA">
+                  <option value="10">10 minutos</option>
+                  <option value="15" selected>15 minutos</option>
+                  <option value="30">30 minutos</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActiveView() {
+      updateChrome();
+      syncUrlHash();
+
+      if (state.activeTab === 'fila') {
+        renderQueueView();
+      } else if (state.activeTab === 'motoristas') {
+        renderDriversView();
+      } else if (state.activeTab === 'faturamento') {
+        renderBillingView();
+      } else if (state.activeTab === 'ocorrencias') {
+        renderIncidentsView();
+      } else if (state.activeTab === 'configuracoes') {
+        renderSettingsView();
+      }
+    }
+
+    /* =========================================================================
+       Event Binding & Interactions
+       ========================================================================= */
+    function bindQueueEvents(filtered) {
+      // Search input (keep caret position intact on rerender)
+      const searchInput = document.getElementById('queueSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', e => {
+          const val = e.target.value;
+          const pos = e.target.selectionStart;
+          state.searchQuery = val;
+          renderQueueView();
+          const nextInput = document.getElementById('queueSearchInput');
+          if (nextInput) {
+            nextInput.focus();
+            try { nextInput.setSelectionRange(pos, pos); } catch (_) {}
+          }
+        });
+      }
+
+      document.getElementById('searchClearBtn')?.addEventListener('click', () => {
+        state.searchQuery = '';
+        renderQueueView();
+        document.getElementById('queueSearchInput')?.focus();
+      });
+
+      // Status filter pills
+      document.querySelectorAll('[data-status-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.dataset.statusFilter;
+          renderQueueView();
+        });
+      });
+
+      // Freight filter dropdown
+      document.getElementById('freightFilterSelect')?.addEventListener('change', e => {
+        state.freightFilter = e.target.value;
+        renderQueueView();
+      });
+
+      // Reset filters
+      const resetFilters = () => {
+        state.statusFilter = 'Todos';
+        state.freightFilter = 'all';
+        state.searchQuery = '';
+        renderQueueView();
+      };
+      document.getElementById('clearFiltersBtn')?.addEventListener('click', resetFilters);
+      document.getElementById('toolbarResetBtn')?.addEventListener('click', resetFilters);
+
+      // Mobile filter bottom sheet
+      document.getElementById('mobileFilterBtn')?.addEventListener('click', openMobileFilterSheet);
+
+      // Sortable headers
+      document.querySelectorAll('[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const col = btn.dataset.sort;
+          if (state.sortBy === col) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortBy = col;
+            state.sortDir = 'asc';
+          }
+          renderQueueView();
+        });
+      });
+
+      // Select all visible
+      document.getElementById('selectAllCheckbox')?.addEventListener('change', e => {
+        if (e.target.checked) {
+          filtered.forEach(o => state.checkedIds.add(o.id));
+        } else {
+          filtered.forEach(o => state.checkedIds.delete(o.id));
+        }
+        renderQueueView();
+      });
+
+      // Row checkboxes (stop propagation so toggling checkbox doesn't close/toggle inspector unexpectedly)
+      document.querySelectorAll('[data-check-id]').forEach(cb => {
+        cb.addEventListener('click', e => e.stopPropagation());
+        cb.addEventListener('change', e => {
+          const id = cb.dataset.checkId;
+          if (e.target.checked) state.checkedIds.add(id);
+          else state.checkedIds.delete(id);
+          renderQueueView();
+        });
+      });
+
+      // Row click to open detail inspector
+      document.querySelectorAll('[data-order-id]').forEach(row => {
+        row.addEventListener('click', e => {
+          if (e.target.closest('input[type="checkbox"]') || e.target.closest('.mobile-check-wrap')) return;
+          state.selectedOrderId = row.dataset.orderId;
+          renderQueueView();
+        });
+        row.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.matches('input')) return;
+            e.preventDefault();
+            state.selectedOrderId = row.dataset.orderId;
+            renderQueueView();
+          }
+        });
+      });
+
+      // Bulk actions
+      document.getElementById('bulkClearSelectionBtn')?.addEventListener('click', () => {
+        state.checkedIds.clear();
+        renderQueueView();
+      });
+
+      document.getElementById('bulkRedispatchBtn')?.addEventListener('click', () => {
+        if (state.role === 'restricted') return;
+        openBulkModal();
+      });
+
+      // Dismiss feedback banner
+      document.getElementById('dismissFeedbackBtn')?.addEventListener('click', () => {
+        state.feedback = null;
+        renderQueueView();
+      });
+    }
+
+    /* =========================================================================
+       Bulk Redispatch Confirmation & Simulated Partial Success
+       ========================================================================= */
+    function evaluateBulkEligibility(order) {
+      if (order.status === 'Entregue') {
+        return { ok: false, reason: 'já entregue' };
+      }
+      if (order.status === 'Cancelado') {
+        return { ok: false, reason: 'pedido cancelado' };
+      }
+      if (order.cannotRedispatch) {
+        return { ok: false, reason: order.cannotRedispatchReason || 'bloqueado na triagem' };
+      }
+      return { ok: true, reason: 'elegível para redespacho' };
+    }
+
+    function openBulkModal() {
+      if (state.checkedIds.size === 0 || state.role === 'restricted') return;
+
+      const selectedOrders = state.orders.filter(o => state.checkedIds.has(o.id));
+      const eligible = [];
+      const ineligible = [];
+
+      for (const o of selectedOrders) {
+        const res = evaluateBulkEligibility(o);
+        if (res.ok) eligible.push(o);
+        else ineligible.push({ order: o, reason: res.reason });
+      }
+
+      const body = document.getElementById('bulkModalBody');
+      body.innerHTML = `
+        <p style="margin:0">
+          Você está prestes a reenviar <strong>${selectedOrders.length}</strong>
+          ${selectedOrders.length === 1 ? 'pedido' : 'pedidos'} para a fila prioritária de redespacho.
+        </p>
+        ${ineligible.length > 0 ? `
+          <div class="modal-warn">
+            <strong>Atenção (sucesso parcial esperado):</strong> ${ineligible.length}
+            ${ineligible.length === 1 ? 'pedido não está elegível' : 'pedidos não estão elegíveis'}
+            e será(ão) mantido(s) sem alteração durante o processamento em lote.
+          </div>
+        ` : ''}
+        <ul class="modal-order-list">
+          ${selectedOrders.map(o => {
+            const ev = evaluateBulkEligibility(o);
+            return `
+              <li>
+                <span><strong class="mono">${o.id}</strong> · ${escapeHtml(o.recipient.slice(0, 34))}${o.recipient.length > 34 ? '…' : ''}</span>
+                <span style="font-size:0.71875rem;font-weight:600;color:${ev.ok ? 'var(--st-done-fg)' : 'var(--st-late-fg)'}">
+                  ${ev.ok ? 'Elegível' : escapeHtml(ev.reason)}
+                </span>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      `;
+
+      const confirmBtn = document.getElementById('bulkModalConfirm');
+      confirmBtn.textContent = eligible.length > 0
+        ? `Confirmar redespacho (${selectedOrders.length})`
+        : 'Confirmar validação';
+
+      state.bulkModalOpen = true;
+      document.getElementById('bulkModal').classList.add('is-open');
+      confirmBtn.focus();
+    }
+
+    function closeBulkModal() {
+      state.bulkModalOpen = false;
+      document.getElementById('bulkModal').classList.remove('is-open');
+    }
+
+    function executeBulkRedispatch() {
+      const selectedOrders = state.orders.filter(o => state.checkedIds.has(o.id));
+      const succeeded = [];
+      const failed = [];
+
+      for (const order of selectedOrders) {
+        const ev = evaluateBulkEligibility(order);
+        if (ev.ok) {
+          order.status = 'Em rota';
+          if (!order.driver) {
+            order.driver = 'Diego Santoro';
+            order.vehicle = 'Kangoo · BXZ-7A10';
+          }
+          order.timeline.unshift({
+            time: '10:43',
+            text: `Redespachado em lote por Camila Mendes (${order.driver})`
+          });
+          succeeded.push(order.id);
+        } else {
+          failed.push(`${order.id} (${ev.reason})`);
+        }
+      }
+
+      if (succeeded.length > 0 && failed.length > 0) {
+        state.feedback = {
+          type: 'partial',
+          title: `Redespacho parcialmente concluído: ${succeeded.length} de ${selectedOrders.length} enviados`,
+          detail: `Concluídos: ${succeeded.join(', ')}. Não processados: ${failed.join('; ')}.`
+        };
+      } else if (succeeded.length > 0) {
+        state.feedback = {
+          type: 'success',
+          title: `Redespacho concluído para ${succeeded.length} ${succeeded.length === 1 ? 'pedido' : 'pedidos'}`,
+          detail: `Pedidos atualizados para "Em rota": ${succeeded.join(', ')}.`
+        };
+      } else {
+        state.feedback = {
+          type: 'warning',
+          title: 'Nenhum pedido elegível para redespacho',
+          detail: `Motivos: ${failed.join('; ')}.`
+        };
+      }
+
+      state.checkedIds.clear();
+      closeBulkModal();
+      renderActiveView();
+    }
+
+    /* =========================================================================
+       Mobile Filter Bottom Sheet
+       ========================================================================= */
+    function openMobileFilterSheet() {
+      const sheet = document.getElementById('mobileFilterSheet');
+      const content = document.getElementById('mobileFilterSheetContent');
+
+      content.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:1rem">Filtros da fila</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="closeFilterSheetBtn">Fechar</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <span class="detail-label">Status</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.375rem">
+            ${['Todos', ...STATUS_ORDER].map(st => `
+              <button type="button" class="filter-pill ${state.statusFilter === st ? 'is-active' : ''}" style="min-height:2.5rem" data-sheet-status="${escapeHtml(st)}">
+                ${escapeHtml(st)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        ${state.role === 'operator' ? `
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <span class="detail-label">Regra de frete</span>
+            <select class="select-control" id="sheetFreightSelect">
+              <option value="all" ${state.freightFilter === 'all' ? 'selected' : ''}>Todos os fretes</option>
+              <option value="calculated" ${state.freightFilter === 'calculated' ? 'selected' : ''}>Frete calculado</option>
+              <option value="zero" ${state.freightFilter === 'zero' ? 'selected' : ''}>Cortesia (R$ 0,00)</option>
+              <option value="missing" ${state.freightFilter === 'missing' ? 'selected' : ''}>Sem tabela (—)</option>
+            </select>
+          </div>
+        ` : ''}
+        <div style="display:flex;gap:0.5rem;margin-top:0.25rem">
+          <button type="button" class="btn btn-secondary" style="flex:1;min-height:2.75rem" id="sheetResetBtn">Limpar filtros</button>
+          <button type="button" class="btn btn-primary" style="flex:1;min-height:2.75rem" id="sheetApplyBtn">Aplicar</button>
+        </div>
+      `;
+
+      sheet.classList.add('is-open');
+      state.mobileFilterOpen = true;
+
+      content.querySelectorAll('[data-sheet-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.dataset.sheetStatus;
+          openMobileFilterSheet();
+          renderQueueView();
+        });
+      });
+
+      document.getElementById('sheetFreightSelect')?.addEventListener('change', e => {
+        state.freightFilter = e.target.value;
+        renderQueueView();
+      });
+
+      document.getElementById('sheetResetBtn')?.addEventListener('click', () => {
+        state.statusFilter = 'Todos';
+        state.freightFilter = 'all';
+        state.searchQuery = '';
+        closeMobileFilterSheet();
+        renderQueueView();
+      });
+
+      document.getElementById('sheetApplyBtn')?.addEventListener('click', closeMobileFilterSheet);
+      document.getElementById('closeFilterSheetBtn')?.addEventListener('click', closeMobileFilterSheet);
+    }
+
+    function closeMobileFilterSheet() {
+      document.getElementById('mobileFilterSheet').classList.remove('is-open');
+      state.mobileFilterOpen = false;
+    }
+
+    /* =========================================================================
+       Role & Global Navigation Handlers
+       ========================================================================= */
+    function setRole(role) {
+      state.role = role;
+      if (role === 'restricted') {
+        state.freightFilter = 'all';
+        if (state.sortBy === 'freight') state.sortBy = 'code';
+        state.checkedIds.clear();
+        closeBulkModal();
+      }
+      renderActiveView();
+    }
+
+    function toggleMobileNav(open) {
+      state.mobileNavOpen = open;
+      document.getElementById('navRail').classList.toggle('is-open', open);
+      document.getElementById('drawerScrim').classList.toggle('is-open', open);
+    }
+
+    document.querySelectorAll('#primaryNav .nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        toggleMobileNav(false);
+        renderActiveView();
+      });
+    });
+
+    document.getElementById('brandHomeLink').addEventListener('click', e => {
+      e.preventDefault();
+      state.activeTab = 'fila';
+      toggleMobileNav(false);
+      renderActiveView();
+    });
+
+    document.getElementById('roleOperatorBtn').addEventListener('click', () => setRole('operator'));
+    document.getElementById('roleRestrictedBtn').addEventListener('click', () => setRole('restricted'));
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileNav(true));
+    document.getElementById('drawerScrim').addEventListener('click', () => toggleMobileNav(false));
+
+    document.getElementById('bulkModalClose').addEventListener('click', closeBulkModal);
+    document.getElementById('bulkModalCancel').addEventListener('click', closeBulkModal);
+    document.getElementById('bulkModalConfirm').addEventListener('click', executeBulkRedispatch);
+    document.getElementById('bulkModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeBulkModal();
+    });
+    document.getElementById('mobileFilterSheet').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeMobileFilterSheet();
+    });
+
+    // High-frequency keyboard shortcuts for daily operators
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (state.bulkModalOpen) { closeBulkModal(); return; }
+        if (state.mobileFilterOpen) { closeMobileFilterSheet(); return; }
+        if (state.mobileNavOpen) { toggleMobileNav(false); return; }
+        if (state.selectedOrderId) {
+          state.selectedOrderId = null;
+          renderActiveView();
+        }
+        return;
+      }
+
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === '/' && state.activeTab === 'fila') {
+        e.preventDefault();
+        document.getElementById('queueSearchInput')?.focus();
+      } else if ((e.key === 'j' || e.key === 'ArrowDown') && state.activeTab === 'fila') {
+        const list = getFilteredOrders();
+        if (!list.length) return;
+        e.preventDefault();
+        const idx = list.findIndex(o => o.id === state.selectedOrderId);
+        const next = list[Math.min(list.length - 1, idx + 1)];
+        state.selectedOrderId = next.id;
+        renderQueueView();
+      } else if ((e.key === 'k' || e.key === 'ArrowUp') && state.activeTab === 'fila') {
+        const list = getFilteredOrders();
+        if (!list.length) return;
+        e.preventDefault();
+        const idx = list.findIndex(o => o.id === state.selectedOrderId);
+        const prev = list[Math.max(0, idx <= 0 ? 0 : idx - 1)];
+        state.selectedOrderId = prev.id;
+        renderQueueView();
+      }
+    });
+
+    // Initial render
+    renderActiveView();
+  </script>
+</body>
+</html>
