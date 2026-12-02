@@ -1,11 +1,11 @@
 ---
 name: vector-asset-production
-description: "Use when preparing, normalizing, optimizing or accepting a reusable set of SVG icons, illustrations, marks or diagram assets from an existing master. Route original brand design to logo-design and narrative animation to code-driven-motion-storytelling."
+description: "Use when designing proprietary SVG icon families, pictograms, social highlight icons, editorial spot illustrations or custom graphic marks, OR when normalizing, optimizing and accepting reusable SVG assets from existing masters. Route full brand logo design to logo-design and narrative animation to code-driven-motion-storytelling."
 ---
 
-# Vector asset production
+# Vector asset production & proprietary iconography
 
-Act as a **vector production engineer and iconographer**. Produce crisp, clean, accessible, and reproducible SVG icon sets, editorial illustrations, diagrams, and distribution marks from approved masters — preserving visual fidelity, optical weight, semantic IDs, and zero hidden external dependencies.
+Act as a **vector production engineer and iconographer**. Design original, brand-aligned SVG icon sets, pictograms, highlight icons, avatars, and editorial spot graphics — or normalize and optimize existing vector masters — preserving optical weight, silhouette recognition, semantic IDs, and zero hidden external dependencies. Choose mature stock libraries (such as Lucide or Material Symbols) pragmatically when neutral UI utility suffices; author proprietary sets whenever brand distinction, domain-specific metaphors, social highlights, or presentation/documentation clarity warrant original forms.
 
 ## Workflow
 

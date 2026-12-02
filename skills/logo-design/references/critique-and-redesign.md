@@ -26,18 +26,30 @@ Critique sempre o trabalho em relação ao seu **objetivo e público** — nunca
 | Desaparece sobre fotos | Falta de dispositivo de visibilidade | Definir versão com contêiner proporcional ou contorno limpo |
 | "Significado oculto" que ninguém vê | Truque sutil ou complexo demais | Garantir que a forma primária já encante sozinha ou simplificar até a leitura emergir |
 
-## 3. Redesign: Evolução vs. Revolução
+## 3. Cinco Modos de Evolução de Logos Existentes (Nunca Confundir Intenção)
 
-Mudar um logo conhecido carrega risco real: reconhecimento é patrimônio acumulado. Antes de redesenhar, confirme se há **motivo real** (mudança de negócio/posicionamento, falha funcional em telas/pequeno formato, dezenas de versões inconsistentes em circulação, semelhança com concorrente) — e não mero tédio interno.
+Mudar um logo conhecido carrega risco real: reconhecimento é patrimônio acumulado. **Nunca trate um pedido de melhoria ou recuperação como autorização para destruir a identidade existente.** Antes de tocar no arquivo, classifique explicitamente o modo autorizado:
 
-| Abordagem | Quando usar | O que muda |
-| --- | --- | --- |
-| **Evolução (Refresh)** | Equidade é forte; os problemas são técnicos, ópticos ou de desgaste | Redesenho de curvas/nós, correções ópticas, limpeza de efeitos, ajuste tipográfico, criação de variantes responsivas (favicon/negativa) e calibração de cor |
-| **Revolução (Rebrand)** | Negócio, público ou posicionamento mudaram radicalmente, ou a marca atual carrega associação prejudicial | Novo conceito, símbolo e arquitetura — preservando ainda assim, quando útil, **uma âncora** (família cromática ou elemento de herança) para transição |
+| Modo | Objetivo | O que DEVE ser preservado | O que pode mudar |
+| --- | --- | --- | --- |
+| **1. Restauração fiel** | Recuperar marca antiga, degradada, escaneada ou em baixa resolução | Silhueta, proporções reconhecíveis, tipografia característica e detalhes históricos reais | Correção de ruído de digitalização, reconstrução Bézier limpa e geração de master vetorial — **jamais modernizar sem pedido** |
+| **2. Refinamento óptico** | Elevar o acabamento mantendo a essência intacta | Conceito, silhueta geral e reconhecimento imediato | Curvas Bézier, junções, contraformas, pesos, alinhamento, kerning, *overshoot*, legibilidade e reprodução — deve parecer uma versão mais bem resolvida da *mesma* marca |
+| **3. Brand refresh** | Modernizar uma identidade viva sem perder memória acumulada | As 1–2 âncoras de maior equidade (forma-chave, cor, letra marcante ou ritmo) | Limpeza de efeitos datados, redesenho tipográfico/geométrico, criação de variantes responsivas (favicon, negativa, corte 16 px) e calibração de cor |
+| **4. Expansão de identidade** | Transformar um logo existente em sistema completo | Master aprovado da marca (ou sua versão refinada) | Assinaturas alternativas, monograma, avatar, favicon, sistema cromático, tipografia, grafismos, iconografia, redes sociais e motion branding (`brand-identity-system`) |
+| **5. Rebranding** | Redesenho amplo diante de mudança estratégica real | Apenas elementos de herança ou transição quando úteis e autorizados | Conceito, símbolo, lettering e arquitetura visual — exige justificativa e autorização explícita |
 
-## 4. Auditoria de Equidade (Antes de Desenhar)
+## 4. Processos Avançados de Restauração, Reconstrução e Comparação
+
+- **Preserve o arquivo original intacto** e trabalhe sempre em uma cópia separada, documentando cada alteração intencional.
+- **Não confunda upscale raster com reconstrução vetorial:** aprimoramento de imagem por IA pode ajudar a ler formas borradas em baixa resolução, mas **não substitui** a reconstrução limpa em curvas Bézier (extremos ortogonais, pontos de inflexão, harmonia G2, `fill-rule="evenodd"` limpo).
+- **Honestidade diante de referências degradadas:** quando um detalhe histórico estiver irrecuperável por compressão ou rasura, **não invente história silenciosamente** — sinalize claramente o que é reconstrução fiel e o que é interpretação criativa proposta.
+- **Reconstrução tipográfica e símbolos orgânicos:** identifique a família/classificação original (ou reconstrua o lettering fielmente sobre o esqueleto real) preservando o temperamento expressivo em marcas orgânicas, artesanais ou ilustrativas — sem esterilizar a marca em geometria fria.
+- **Verificação por sobreposição e silhueta:** sobreponha a nova versão sobre a original na **mesma escala** (ex.: original em ciano/vermelho translúcido sob a reconstrução) para provar fidelidade estrutural na restauração/refinamento e tornar visível cada ajuste óptico. Teste também silhuetas sólidas em 1 cor, bordado/impressão quando pertinente, favicon 16 px e avatar circular.
+- **Antes/depois nu e equivalente:** apresente sempre a comparação original ↔ evolução **isolada, no mesmo tamanho e sobre fundo neutro equivalente** — nunca use mockups ou iluminação dramática para mascarar problemas do logo.
+
+## 5. Auditoria de Equidade (Antes de Desenhar)
 
 1. Liste o que o público reconhece hoje, em ordem de força: cor, silhueta do símbolo, uma letra marcante, tipografia do nome, mascote ou elemento de herança.
 2. Separe explicitamente: **o que deve sobreviver** (geralmente 1–2 âncoras mais fortes), **o que é incidental e pode sair**, e **o que causa falha prática**.
 3. Em fusões ou novas arquiteturas, avalie se a transição pede escolha de uma marca, endosso temporário (*"X, uma empresa Y"*) ou nova entidade unificada.
-4. Apresente propostas ao longo do espectro evolução ↔ revolução comparadas **no mesmo tamanho** ao lado da marca anterior, registrando impactos reais de troca (fachada, frota, embalagem, digital).
+4. Registre impactos práticos de migração (fachada, embalagem, bordado, digital, redes) ao apresentar opções no espectro restauração ↔ refinamento ↔ refresh ↔ rebranding.

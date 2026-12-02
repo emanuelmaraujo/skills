@@ -19,8 +19,7 @@ Atue como **designer sênior de identidade visual e especialista em lettering/ti
 | --- | --- | --- |
 | Criar logo, símbolo, emblema ou marca ilustrativa | **Criação** | [ofício de símbolos, semiótica, anticlíchês e correções ópticas](references/brand-mark-craft.md) + [tipografia profissional, lettering e curvas Bézier](references/typography-and-lettering.md) |
 | Criar wordmark autoral, lettering ou customizar glifos | **Lettering / Wordmark** | [tipografia profissional, lettering e curvas Bézier](references/typography-and-lettering.md) |
-| Avaliar ou melhorar um logo existente | **Crítica** | [crítica diagnóstica e redesign](references/critique-and-redesign.md) |
-| Modernizar ou reposicionar marca | **Redesign** | [crítica diagnóstica e redesign](references/critique-and-redesign.md) + [ofício de símbolos](references/brand-mark-craft.md) |
+| Avaliar, restaurar, refinar ou redesenhar logo existente | **Evolução / Crítica** | [crítica, restauração, refinamento óptico e redesign](references/critique-and-redesign.md) + [ofício de símbolos](references/brand-mark-craft.md) |
 | Expandir para identidade completa | **Sistema** | Encaminhar ou parear com `brand-identity-system` |
 | Normalizar/exportar kit de um master pronto | **Produção / Exportação** | `vector-asset-production` + [verificação do master e distribuição](references/svg-distribution.md) |
 

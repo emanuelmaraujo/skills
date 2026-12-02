@@ -61,3 +61,10 @@ Verify the identity against real physical and digital constraints early:
 - Define **clear space proportionally** from an element of the mark (e.g., cap height or stem width) rather than fixed pixels/millimeters so it scales cleanly.
 - Prefer **clear "do" examples across real contexts** over long punitive lists of forbidden distortions, while still documenting critical misuse boundaries (stretching, unauthorized recoloring, busy backgrounds without a visibility device, altering lockup geometry).
 - Plan **rollout order** (digital touchpoints first while physical inventory cycles naturally) and schedule periodic brand audits — an unstewarded identity drifts within months.
+
+## 7. Social Brand System (Flexible Editorial Presence, Not Template Wallpaper)
+
+When translating an identity to social channels (LinkedIn, Instagram, YouTube, X), build a **flexible editorial system** rather than locking every publication to one rigid slide template or brittle feed mosaic:
+- **Profile architecture:** align avatar/monogram (circular crop optical centering), cover banner, bio voice, highlight icon family (`vector-asset-production`), and link destination with the core brand and portfolio/site.
+- **Families of recognizable layouts (variation with coherence):** define 4–6 distinct visual modes sharing the same chromatic DNA, typographic hierarchy, and brand attitude while varying **scale, composition, density, imagery/illustration, ground polarity (dark/light/tinted), and motion** — e.g., editorial statement, visual before/after comparison, technical diagram/infographic, software/product demo, narrative carousel, and directed photography.
+- **Templates vs. authored pieces:** use lightweight templates for recurring operational cadence or multi-author scale, and reserve bespoke art direction (`social-content-production` + `graphic-design-production` + `code-driven-motion-storytelling`) for flagship launches, case studies, and signature pieces. Never lock feeds to fragile multi-post mosaics that break whenever posting order shifts.
