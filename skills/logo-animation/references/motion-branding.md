@@ -2,23 +2,24 @@
 
 Repertório avançado para transformar logotipos e sistemas visuais em linguagens de movimento coerentes, inspirado em estúdios de referência (DIA Studio, Pentagram, Ordinary Folk) e design engineering moderno.
 
-## 1. De "Efeito de Entrada" para Comportamento de Marca
+## 1. De "Efeito de Entrada" para Comportamento Autoral de Marca
 
-Uma animação de logo de estúdio raramente responde à pergunta *"qual efeito aplico?"* — ela responde a *"qual lei física e rítmica governa esta marca?"*:
-- **Ritmo e caráter de curva:** uma marca técnica/arquitetônica usa aceleração decidida e chegada amortecida sem overshoot; uma marca esportiva usa impulso direcional e corte seco; uma marca lúdica ou artesanal usa elasticidade tátil ou cadência orgânica (como animação em 12 fps / *stepped timing* quando motivado pelo meio).
+Uma animação de logo de estúdio raramente responde à pergunta *"qual efeito aplico?"* — ela responde a *"qual lei física, rítmica ou narrativa governa esta marca?"*:
+- **Supere o clichê padrão de animação vetorial:** desenhar contorno (`stroke-dashoffset`) → preencher cor → encaixar uma peça lateral → subir letras uma por uma em stagger é o equivalente animado do "ícone geométrico padrão". Só use desenho de contorno quando o gesto de traçar for a própria verdade conceitual da marca (caligrafia, desenho arquitetônico, costura).
+- **Ritmo e caráter de curva:** uma marca técnica/arquitetônica usa aceleração decidida e chegada amortecida sem overshoot; uma marca esportiva usa impulso direcional e corte seco; uma marca editorial ou artesanal pode usar cadência escalonada (*stepped 12 fps*, corte rítmico seco, pressão de prensa gráfica) ou fluidez orgânica.
 - **Coerência com o sistema (`brand-identity-system`):** a mesma lei de movimento que constrói o logo deve aparecer nas transições de seção do site, no loading do produto, nas cartelas sociais e nos elementos gráficos dinâmicos.
-- **Estado de repouso soberano:** o movimento conduz o olhar *até* a marca aprovada; nunca compete com ela nem deixa o lettering balançando sem motivo após pousar.
+- **Estado de repouso soberano (sem travar transformações intermediárias):** o quadro final resolvido preserva integralmente o master aprovado, mas **transformações intermediárias conceituais** (metamorfose, compressão tipográfica, tensão de kerning, transição objeto→marca) são plenamente válidas quando autorizadas e motivadas pelo conceito.
 
 ## 2. Repertório de Técnicas Autorais
 
 | Família de gesto | Como construir com rigor | Onde brilha |
 | --- | --- | --- |
-| **Derivação geométrica** | Decomponha o símbolo em seus módulos reais (diagonais, arcos, grades, contraformas) e monte-o seguindo o próprio eixo construtivo | Símbolos modulares, geométricos e marcas arquitetônicas |
-| **Lettering e traço vivo** | Use `stroke-dashoffset` sobre a ordem real dos traços ou máscaras de revelação que acompanham o fluxo da caligrafia/serifa; nunca estique/achate o glifo | Wordmarks autorais, assinaturas manuscritas, monogramas |
-| **Morphing e continuidade** | Transforme uma forma do sistema (ou o ícone compacto) na assinatura completa com contagem compatível de pontos/segmentos ou sobreposição fluida | Transições entre splash/app icon/header, loaders de marca, vinhetas |
-| **Identidade cinética (*"Time is form"*)** | Trate tipografia variável (`wght`, `wdth`, `opsz`), repetição modular, máscaras em colunas ou deslocamento rítmico como assinatura viva | Sites editoriais, campanhas, sistemas culturais/mídia, palcos interativos |
-| **Assinatura interativa / reativa** | Conecte o comportamento do símbolo a estados reais (hover magnético contido, progresso de carga, sucesso/erro, áudio, ponteiro) com reversão interrompível | Headers de produto, botões-assinatura, estados de carregamento e onboarding |
-| **Loops e vinhetas responsivas** | Projete emenda invisível (mesma posição e velocidade entre último e primeiro quadro) e variações proporcionais (horizontal 16:9, quadrado 1:1, vertical 9:16, micro-assinatura web) | Avatares animados, telas de espera, aberturas/encerramentos de vídeo |
+| **Transformação conceitual / metamorfose** | Uma forma do universo da marca (luz, dobra de papel, onda sonora, dobra de tecido, glifo em expansão) transforma-se organicamente na marca final sem parecer efeito de transição | Lançamentos, vinhetas autorais, marcas culturais e de produto |
+| **Tipografia cinética e tensão de kerning** | Anime eixos variáveis (`wght`, `wdth`, `opsz`, `slnt`), condensação/expansão de kerning ou encaixe magnético de ligaturas até o equilíbrio óptico final | Wordmarks autorais, estúdios, editoras, sistemas tipo-cêntricos (*DIA*, *COLLINS*) |
+| **Coreografia de máscara e ritmo editorial** | Cortes secos em colunas/fendas, revelações sincronizadas com ritmo tipográfico, deslocamento de contrapeso entre símbolo e nome em vez de stagger linear previsível | Identidades editoriais, moda, arquitetura, mídia digital |
+| **Derivação geométrica e traço vivo** | Quando a marca for de fato caligráfica ou modular, conduza o movimento pela ordem real da pena/escrito ou eixo construtivo — evitando `dashoffset` mecânico em blocos sólidos | Lettering caligráfico, monogramas cursivos, sistemas modulares |
+| **Morphing marca ↔ interface** | Transforme o símbolo ou wordmark em contêiner de navegação, moldura de mídia, indicador de carga ou estado real da UI com continuidade espacial | Apps, produtos digitais, headers interativos, splash→workspace |
+| **Assinatura interativa / generativa** | Conecte o comportamento da marca a variáveis reais (ponteiro, scroll, áudio, telemetria, tempo) com reversão interrompível e `prefers-reduced-motion` | Palcos web interativos, identidades responsivas e sonoras |
 
 ## 3. Matriz Honesta de Motores e Formatos
 

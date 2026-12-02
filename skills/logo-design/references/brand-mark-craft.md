@@ -13,7 +13,9 @@ As pessoas decodificam e memorizam um símbolo em uma ordem previsível:
 **Princípios semióticos práticos:**
 - **Relevante, não literal:** evoque o atributo, a tensão ou a consequência do negócio em vez de desenhar o objeto óbvio do setor (dente para dentista, xícara para cafeteria, globo para consultoria). Exceção legítima: quando o próprio nome é um objeto concreto e uma redução geométrica inventiva cria atalho imediato de memória.
 - **Um só conceito (teste de uma frase):** se o símbolo exige um parágrafo para ser explicado, há ideias demais competindo. Um pequeno quebra-cabeça visual (figura-fundo, dupla leitura sutil) recompensa o olhar; um enigma opaco falha.
-- **Simples ≠ genérico:** simplifique até a clareza máxima e torne **um detalhe inconfundivelmente proprietário** (um corte, uma junção, um ângulo, uma contraforma).
+- **Simples ≠ genérico (e minimalismo geométrico ≠ lei universal):** uma marca pode ser reduzida, caligráfica, ilustrativa, emblemática, orgânica ou até um mascote icônico — o critério é *especificidade memorável e integridade na escala real*, não redução geométrica a qualquer custo.
+- **Antídoto à armadilha do SVG programado:** modelos de código tendem a produzir círculos recortados, quadrados arredondados estilo ícone de app com uma inicial dentro, hexágonos e barras coloridas soltas simplesmente porque são fáceis de digitar em `<svg>`. Essas formas **não são proibidas**, mas exigem justificativa conceitual inevitável e execução suficientemente singular para se destacarem sem texto explicativo longo.
+- **Critique o logo nu primeiro:** avalie a marca isolada sobre fundo neutro (P&B/alto contraste) **antes** de colocá-la em embalagens, placas de latão ou mockups — mockups sedutores frequentemente mascaram símbolos fracos ou wordmarks sem caráter.
 - **Teste da familiaridade:** se a solução parece imediatamente familiar e você sabe que não a criou antes, provavelmente ecoa uma marca existente — descarte ou transforme radicalmente.
 
 ## 2. Escolha Estratégica do Tipo de Marca

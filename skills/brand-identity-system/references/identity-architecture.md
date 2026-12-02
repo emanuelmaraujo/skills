@@ -2,12 +2,18 @@
 
 Deep reference for conceiving visual identities that behave like coherent, durable systems across physical, digital, and kinetic touchpoints. Synthesizes studio practices (Pentagram, DIA Studio, Ordinary Folk) and identity-system engineering (`kaankiziltug/logo-design-skill` under MIT).
 
-## 1. The System Principle: Derived, Not Duplicated
+## 1. The System Principle: Coherent World, Not Logo Wallpaper
 
-Strong studio identities (such as Pentagram's modular timeline system for *Satalia* or DIA's rule-based kinetic typography systems) do not plaster the logo onto every corner. Instead:
-- **Extract structural DNA:** take one or two real properties of the brand idea or symbol — an angle, a corner curvature, a proportion ratio, a modular grid, a light refraction, or a typographic tension — and let patterns, frames, dividers, icon geometry, and motion grow from them.
-- **Pass the "Logo-Removed Test":** cover the logo on a poster, packaging panel, social post, or web section. If the combination of typography, color, framing, imagery, and graphic rhythm still reads unmistakably as the same brand, the system works.
-- **Balance consistency with freshness:** define what is *fixed* (recognition anchors) and what is *variable* (expressive dials) so in-house teams and developers can create new pieces without turning the brand stale or breaking it.
+Strong studio identities (*Pentagram*, *COLLINS*, *Wolff Olins*, *DIA Studio*, *Letterform Archive*, *Tátil*, *Ana Couto*, *Plau*) never turn the entire visual world into endless literal repetitions of the logo's geometry. A memorable identity can grow from **six distinct generative engines** (often combining 2–3):
+1. **Typographic voice & structural anatomy:** bespoke or variable typography acts as the primary brand signature across headlines, packaging, UI, and motion (*COLLINS / SF Symphony*, *Letterform Archive*, *Wolff Olins / Understood*, *Plau*, *Fabio Haag Type*).
+2. **Editorial grid & compositional attitude:** recognizable framing proportions, asymmetric negative space, tabular indices, or print-inspired layouts.
+3. **Photographic / filmic direction:** signature lighting, color temperature, framing distance, and human/material intimacy.
+4. **Illustrative, calligraphic, or pictorial universe:** bespoke drawing language, tactile printmaking, vernacular craft, or custom character systems.
+5. **Materiality & physical substrates:** honest paper grain, pigment, metal, ceramic, weave, or digital light behavior that carries the brand's sensory truth.
+6. **Derived geometric/graphic motifs or kinetic behaviors:** abstracting an angle, proportion, or behavioral physics — used selectively, *never* forced onto every icon, divider, and background until the system turns predictable.
+
+- **Pass the "Logo-Removed Test":** cover the logo on a poster, packaging panel, social post, or web section. If typography, color, framing, imagery, materiality, and rhythm still read unmistakably as the same brand, the system works.
+- **Be honest about application fidelity:** explicitly label **conceptual simulations**, **digital mockups**, **interactive web/UI prototypes**, and **verified physical production proofs** — never present a CSS box mockup as a physical print proof, and verify actual WCAG contrast ratios per text size on every functional color pair rather than claiming blanket compliance.
 
 ## 2. Complete Kit of Parts
 
@@ -55,3 +61,10 @@ Verify the identity against real physical and digital constraints early:
 - Define **clear space proportionally** from an element of the mark (e.g., cap height or stem width) rather than fixed pixels/millimeters so it scales cleanly.
 - Prefer **clear "do" examples across real contexts** over long punitive lists of forbidden distortions, while still documenting critical misuse boundaries (stretching, unauthorized recoloring, busy backgrounds without a visibility device, altering lockup geometry).
 - Plan **rollout order** (digital touchpoints first while physical inventory cycles naturally) and schedule periodic brand audits — an unstewarded identity drifts within months.
+
+## 7. Social Brand System (Flexible Editorial Presence, Not Template Wallpaper)
+
+When translating an identity to social channels (LinkedIn, Instagram, YouTube, X), build a **flexible editorial system** rather than locking every publication to one rigid slide template or brittle feed mosaic:
+- **Profile architecture:** align avatar/monogram (circular crop optical centering), cover banner, bio voice, highlight icon family (`vector-asset-production`), and link destination with the core brand and portfolio/site.
+- **Families of recognizable layouts (variation with coherence):** define 4–6 distinct visual modes sharing the same chromatic DNA, typographic hierarchy, and brand attitude while varying **scale, composition, density, imagery/illustration, ground polarity (dark/light/tinted), and motion** — e.g., editorial statement, visual before/after comparison, technical diagram/infographic, software/product demo, narrative carousel, and directed photography.
+- **Templates vs. authored pieces:** use lightweight templates for recurring operational cadence or multi-author scale, and reserve bespoke art direction (`social-content-production` + `graphic-design-production` + `code-driven-motion-storytelling`) for flagship launches, case studies, and signature pieces. Never lock feeds to fragile multi-post mosaics that break whenever posting order shifts.

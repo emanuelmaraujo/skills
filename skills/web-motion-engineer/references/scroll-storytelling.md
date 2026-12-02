@@ -23,25 +23,25 @@ Great scroll experiences fail when built backwards from a list of cool visual ef
   - *Accumulating visitor trace:* a restrained visual mark left by exploration (progress spine, lit chapters, subtle trail).
   - Gate all pointer-reactive seasoning strictly to `@media (hover: hover) and (pointer: fine)` and disable motion seasoning under `prefers-reduced-motion: reduce`.
 
-## 3. Portable Scroll-Scrubbed Video Engineering (Zero Vendor Lock-In)
+## 3. Portable Scroll-Scrubbed Video Engineering (Contextual Trade-Offs, Zero Vendor Lock-In)
 
-When a narrative genuinely calls for scrubbed video playback tied to scroll position (e.g., product disassembly, architectural walkthrough, studio lighting sweep), avoid brittle raw `<video src="...">` streaming or bloated frame dumps:
+When a narrative genuinely calls for scrubbed video playback tied to scroll position (e.g., product disassembly, architectural walkthrough, studio lighting sweep), pick the transport and encoding strategy for the clip's size, host, and memory budget — never apply one rigid preset everywhere:
 
-### A. Defeat Static-Host Seek Failures with Blob URLs
-Many static hosts and preview servers fail or throttle HTTP `206 Partial Content` byte-range requests, leaving `video.seekable` empty (`[0, 0]`) and causing `currentTime` writes to snap back to `0`.
-- Fetch the encoded clip once (`fetch(url).then(r => r.blob())`) and bind `video.src = URL.createObjectURL(blob)` (revoking the object URL on unmount). Once buffered in memory, frame seeking is instant and host-independent.
-- Show a lightweight poster frame immediately (`poster="..."`) so viewport 1 never flashes black while the clip initializes.
+### A. HTTP Byte-Range Streaming vs. Blob URL Preload
+- **Prefer standard HTTP byte-range streaming (`Accept-Ranges: bytes`, `206 Partial Content`)** when the host/CDN reliably supports range requests and clips are long or memory-constrained (especially on mobile Safari/Android).
+- **Use Blob URL preload (`fetch(url).then(r => r.blob())` → `URL.createObjectURL(blob)`)** specifically for short, compact scrub clips when static preview hosts throttle or drop `206` range requests (leaving `video.seekable = [0, 0]`). Always weigh RAM cost, cap file size, revoke object URLs on unmount, and show an immediate `poster` frame so viewport 1 never flashes black.
 
-### B. Encode Specifically for Scrubbing (Tight GOP, Not Bloated All-Intra)
-Standard web MP4s place keyframes every 2–10 seconds (`-g 250`), forcing the decoder to decode hundreds of frames on every backward scroll tick. Pure all-intra (`-g 1`) solves seek latency but inflates file sizes drastically. A **tight GOP** strikes the production sweet spot:
-- **Desktop cut:** native target resolution (e.g., `1280w`–`1920w`), H.264 `yuv420p`, `-g 8` (keyframe every ~8 frames), `-an` (strip unused audio), `-movflags +faststart`, subtle `-vf "unsharp=3:3:0.3"` if softness occurs after scaling.
-- **Mobile cut:** dedicated `720w` (or **native `9:16` portrait cut** rather than letterboxed/cropped `16:9`), tighter `-g 4` for fast mobile hardware-decoder seeks.
+### B. Encode Specifically for Scrubbing (Calibrate GOP & Resolution to Budget)
+Standard web MP4s place keyframes far apart (`-g 250`), forcing heavy backward seek decoding, whereas pure all-intra (`-g 1`) inflates bandwidth. Calibrate GOP and resolution to the actual clip length, motion complexity, and target device rather than hard-coding one number:
+- **Typical tight-GOP starting point:** e.g., H.264 `yuv420p`, `-an` (when silent), `-movflags +faststart`, tighter keyframe intervals (often around `-g 6` to `-g 15` on desktop; tighter on mobile) — verify seek responsiveness and visual crispness directly on target hardware instead of trusting a fixed preset.
+- **Mobile framing:** prefer dedicated portrait-composed cuts (`9:16` or `4:5`) when mobile carries a full-bleed narrative instead of awkwardly cropping `16:9` widescreen video, sizing resolution to balance sharpness and decoder speed.
 
-### C. Mobile Hardening & Decoder Safety
-- **Seek coalescing:** never hammer `video.currentTime = target` on every raw `scroll` event. Track `pendingTime` and only issue the next seek after the previous `seeked` event resolves (or on an `rAF` guard) so rapid iOS/Android flicks never stall the hardware video decoder.
-- **iOS Safari priming:** trigger a silent `play() → pause()` prime on the first user touch/pointer interaction so iOS unlocks frame rendering for scrubbed `<video muted playsinline preload="auto">`.
-- **Stable mobile viewport math:** ignore height-only `resize` events triggered by mobile browser URL bars collapsing/expanding so pinned scroll ranges don't jump mid-read; use `100svh` for hero heights.
-- **CSS sticky safety:** never place `overflow-x: hidden` on `html`, `body`, or any ancestor of a `position: sticky` stage — it silently breaks sticky pinning across browsers. Always use `overflow-x: clip`.
+### C. Mobile Hardening, Sticky Safety & Integrated Art Direction
+- **Seek coalescing:** never hammer `video.currentTime = target` on every raw `scroll` event. Track `pendingTime` and issue the next seek after `seeked` resolves (or via `rAF` guard) so rapid touch flicks never stall hardware decoders.
+- **iOS Safari priming:** trigger a silent `play() → pause()` prime on the first user touch/pointer interaction when needed to unlock frame rendering on scrubbed `<video muted playsinline preload="auto">`.
+- **Stable mobile viewport math:** ignore height-only `resize` events caused by collapsing mobile browser chrome so pinned scroll ranges don't jump mid-read; use `100svh` for hero heights.
+- **CSS sticky safety (never hide layout bugs):** when an ancestor of `position: sticky` needs horizontal containment, `overflow-x: clip` avoids breaking sticky positioning (unlike `overflow-x: hidden`). **Never** use `overflow-x: clip` to sweep genuine layout overflow or inaccessible offscreen elements under the rug — fix the overflowing element first.
+- **Integrated experience, not an isolated tech demo:** a sophisticated WebGL shader, 3D scene, or scrubbed video is **not** art direction by itself. Conceive the visual object, typography, camera choreography, pacing, brand voice, and commercial promise as one continuous experience (following studio creative-development standards such as *Codrops* case studies).
 
 ### D. Seamless Multi-Clip Camera Handoffs
 - When chaining multiple clips or transitioning between rendered video and static frames, extract the **actual encoded first and last frame** of the video (via FFmpeg) rather than original pre-encode stills — encoder color matrix and compression shifts otherwise create visible seam flashes.

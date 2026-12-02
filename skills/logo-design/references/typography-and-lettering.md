@@ -1,47 +1,50 @@
-# Tipografia, Lettering Autoral e Lockups para Marcas
+# Tipografia Profissional, Lettering Autoral, Curvas Bézier e Lockups
 
-Repertório especializado para wordmarks, monogramas, customização de glifos, ligaturas e composição de assinaturas.
+Repertório profundo para wordmarks autorais, lettering, customização de glifos, ligaturas, acentuação em português e construção vetorial com rigor de fundição tipográfica (*Glyphs Handbook*, *Letterform Archive*, *Plau*, *Fabio Haag Type*, *BP&O*).
 
-## 1. A Voz das Classificações Tipográficas
+## 1. Anatomia, Esqueleto e Voz das Letras
 
-Letras comunicam cultura e atitude antes de o leitor decodificar a palavra:
-- **Serifas humanistas / estilo antigo:** cálidas, literárias, autorais, confiáveis.
-- **Serifas transicionais / modernas (Didone):** refinamento, moda, drama e alto contraste (atenção: hastes muito finas quebram em tamanhos pequenos — exigem corte óptico dedicado).
-- **Slab serif:** presença industrial, solidez, confiança editorial ou retrô.
-- **Grotescas / neo-grotescas:** racionalidade, neutralidade suíça, clareza atemporal.
-- **Geométricas sans:** otimismo moderno, precisão técnica (mas hoje superexploradas em tech — exigem customização para ter dono).
-- **Humanistas sans:** acessibilidade, calor humano e alta leitura em texto corrido.
-- **Display / script / lettering desenhado:** altíssima personalidade (quanto mais distante do esqueleto familiar da letra, maior o impacto imediato e maior o cuidado necessário para não datar rápido nem perder leitura).
-- **Caixa e proporção:** caixa baixa soa próxima e contemporânea; caixa alta soa monumental e institucional; condensada comunica urgência/editorial; estendida comunica amplitude e luxo.
+Antes de estilizar o contorno externo, defina o **esqueleto** (a linha central que uma ferramenta de escrita percorreria) e o **modelo de contraste**:
+- **Translação (pena chata / caligráfico humanista):** contraste nasce do ângulo fixo da pena — diagonais e curvas ganham calor humano, fluxo orgânico e eixo inclinado (ótimo para marcas culturais, editoriais, artesanais, gastronomia, moda autoral).
+- **Expansão (pena flexível / Didone / moderno):** pressão varia nas hastes verticais — contraste alto, eixo vertical, elegância dramática e presença de luxo (atenção: fios finíssimos exigem corte óptico dedicado em escalas pequenas).
+- **Modulação reversa / experimental / vernacular:** horizontais mais pesadas que verticais ou traços inspirados em letreiros populares/cartazes brasileiros (como a escola de *lettering popular* e fundições brasileiras contemporâneas) — altíssima memorabilidade quando enraizados na cultura da marca.
+- **Monolinear e neo-grotesco / geométrico:** racionalidade e clareza industrial — mas exatamente por serem o padrão do mercado digital, exigem **intervenção estrutural real** (proporção, junções, terminais, ligaturas ou ritmo de contraformas) para não parecerem uma fonte genérica digitada.
+- **Terminais e junções carregam a personalidade:** um corte horizontal seco, um corte angulado a 30°, um terminal em gota/lágrima, uma saída em flaire sutil ou uma *ink trap* esculpida mudam completamente o temperamento da palavra sem precisar pendurar enfeites sobre as letras.
 
-## 2. Quatro Níveis de Propriedade Tipográfica
+## 2. Construção Profissional de Curvas Bézier (Princípios do Glyphs)
+
+**Jamais confunda quantidade de paths SVG com qualidade tipográfica.** Uma letra desenhada com precisão de fundição obedece cinco leis geométricas que eliminam curvas "moles", caroços e deformações:
+
+1. **Dois pontos de controle (alças) por segmento + "Triângulo Mágico":** cada segmento curvo usa duas alças Bézier contidas dentro do triângulo virtual formado pelos dois nós e pela interseção das extensões das alças. **Alças nunca se cruzam** nem atravessam a linha de extensão da alça oposta — cruzamentos criam dobras invisíveis, cúspides e artefatos de rasterização.
+2. **Âncoras nos extremos (Extremum Points):** coloque nós sobre a curva nos pontos absolutos mais alto, mais baixo, mais à esquerda e mais à direita de cada arco, com alças estritamente horizontais ou verticais. Isso garante controle limpo de tensão, silhueta nítida em telas e compatibilidade para morphing ou interpolação de pesos.
+3. **Nós obrigatórios em pontos de inflexão:** sempre que uma curva inverte de côncava para convexa (ex.: a espinha do `S`, pernas fluidas de `R`/`K`, til `~`, ligaturas sinuosas), coloque um nó sobre a curva no ponto exato de inflexão (curvatura zero). Forçar um "S" dentro de um único segmento cúbico gera instabilidade visual.
+4. **Harmonia de curvatura (G2 — zero *kinks*):** mesmo em nós "suaves" (tangentes colineares), uma alça muito longa encontrando uma alça muito curta gera um calombo visual (*kink*). Equilibre a razão de comprimento das alças nos dois lados do nó — deslize o nó mantendo as alças estáveis até a aceleração da curva parecer fluida.
+5. **Modulação óptica de diagonais, curvas e junções:**
+   - **Horizontais ~5–12% mais finas que verticais** para empatar o peso percebido.
+   - **Diagonais (`A, V, W, Y, K, N, Z`):** ajuste a espessura óptica (diagonais descendentes costumam sustentar peso cheio; ascendentes e encontros agudos aliviam na junção interna para não formar manchas escuras).
+   - **Contraformas internas equilibradas:** em letras como `a, e, o, d, g, R, B`, o volume de ar interno comanda a legibilidade — uma contraforma sufocada mata a letra antes mesmo da escala de favicon.
+   - **Direção consistente de contorno:** contorno externo e vazados internos em sentidos opostos (ou `fill-rule="evenodd"` limpo), com contagem de nós compatível caso o wordmark participe de morphing em `logo-animation`.
+
+## 3. Quatro Níveis de Propriedade Tipográfica
 
 Uma fonte de prateleira sem ajuste pode ser digitada por qualquer concorrente. Eleve a propriedade na medida certa para o projeto:
-1. **Kerning e ritmo óptico sob medida:** equalizar a *área visual* entre cada par de letras, não a distância métrica — letras redondas (`O`, `C`, `S`) aproximam-se mais que retas (`H`, `I`, `N`), e diagonais (`A`, `V`, `W`, `Y`, `T`) exigem compensação cuidadosa para o tamanho real de uso.
-2. **Intervenções cirúrgicas em glifos-chave:** redesenhar 1–3 letras características (`a`, `g`, `e`, `R`, `K`, `Q`), ajustar ângulos de terminais, criar uma **ligatura** natural entre pares vizinhos ou explorar uma contraforma/ponto de `i`/`j` quando reforçar o conceito (sem truque forçado).
-3. **Redesenho coerente da palavra inteira:** unificar lógica de contraste, espessura de haste, raios de canto e aberturas em toda a palavra, garantindo que o wordmark seja impossível de reproduzir digitando uma fonte comercial.
-4. **Lettering autoral sob medida:** construir o conjunto de letras do zero sobre uma lógica geométrica, caligráfica ou modular própria — explorando esboços visuais ou geração exploratória quando enriquecer a expressividade antes da construção vetorial limpa.
+1. **Ritmo de sidebearings e kerning óptico sob medida:** equalizar o *volume visual de ar* entre cada par — letras retas (`H, I, N`) pedem mais folga que redondas (`O, C, S, e`), e diagonais abertas (`A, V, W, Y, T, L, P`) exigem compensação dedicada para não abrir buracos no meio da palavra.
+2. **Intervenções cirúrgicas integradas (nunca enfeite colado):** redesenhar 1–3 letras-chave, esculpir uma **ligatura natural** (ex.: `fi`, `ra`, `st`, `oo`, `ar` compartilhando haste ou terminal), ajustar ângulos de terminais ou proporções de barra — **a intervenção deve parecer nascida da própria anatomia da letra**, nunca um bloco colorido solto acrescentado no fim.
+3. **Redesenho coerente da palavra inteira:** unificar esqueleto, eixo de contraste, terminais, aberturas e ritmo em todos os glifos (com ferramentas como `OpenType.js`, `FontTools`, `Paper.js`, `Inkscape` ou desenho Bézier manual sobre fonte licenciada).
+4. **Lettering autoral do zero:** construir a palavra inteira sobre uma lógica caligráfica, modular, arquitetônica ou ilustrativa irreproduzível por qualquer fonte comercial — explorando rascunhos visuais ou geração exploratória antes da reconstrução limpa em Bézier.
 
-**Regra de ouro do eco:** quando houver símbolo + wordmark, faça a tipografia *ecoar* sutilmente um traço do símbolo (um raio, um ângulo de corte, a abertura de uma curva) — nunca copie o símbolo literalmente dentro de cada letra.
+**Regra do eco (não da duplicação):** quando houver símbolo + wordmark, faça a tipografia *ecoar* sutilmente um DNA do símbolo (uma inclinação de terminal, o grau de contraste, o ritmo de contraforma) — nunca repita a forma literal do símbolo dentro de cada letra.
 
-## 3. Correções Ópticas em Lettering e Versões Pequenas
+## 4. Acentuação em Português e Tamanhos Pequenos
 
-- **Acentuação e idioma (pt-BR e multilíngue):** teste sempre cedilha, til, acentos agudos/circunflexos (`á`, `é`, `ç`, `ã`, `ô`), numerais e `&`. Acentos frouxos ou deslocados entregam amadorismo imediato.
-- **Corte óptico para tamanhos pequenos:** em versões reduzidas (favicon, header mobile, selo), abra contraformas e aberturas (`c`, `e`, `s`, `a`), dê um leve ganho de peso e solte ligeiramente o espacejamento.
-- **Nunca distorça tipografia:** jamais escale letras apenas na horizontal ou vertical (`scaleX`/`scaleY` desigual) — isso destrói a proporção entre hastes verticais e horizontais. Escolha ou desenhe a largura correta.
-- **Evite tracking exagerado em caixa baixa:** letras minúsculas foram desenhadas para formar silhuetas contínuas; abrir demais o tracking quebra a palavra.
+- **Diacríticos pt-BR tratados como glifos de primeira classe:** nunca improvise retângulos soltos sobre vogais.
+  - **Cedilha (`ç` / `Ç`):** ancore organicamente na base do `c`, com peso ligeiramente afinado na junção e altura controlada para não colidir com linhas inferiores.
+  - **Til (`ã`, `õ`):** respeite o contraste caligráfico da fonte (extremos mais finos, centro modulado, pontos de inflexão limpos) e calibre a largura conforme a largura da vogal (`a` vs. `o`, minúscula vs. maiúscula).
+  - **Agudo, grave e circunflexo (`á, é, í, ó, ú, à, â, ê, ô`):** alinhe pelo centro óptico da letra (não apenas caixa matemática), com ângulo coerente ao eixo da fonte e altura levemente compactada em caixa alta para não explodir a entrelinha.
+- **Corte óptico para tamanhos pequenos:** em versões reduzidas (favicon, header mobile, selo), abra contraformas e aberturas (`c, e, s, a`), reduza o contraste extremo entre grosso e fino e solte ligeiramente o espaçamento.
+- **Nunca distorça tipografia:** jamais aplique `scaleX`/`scaleY` desigual sobre letras — isso quebra instantaneamente a relação entre hastes verticais e horizontais. Evite também tracking exagerado em caixa baixa, que destrói a silhueta contínua da palavra.
 
-## 4. Anatomia de Lockups e Assinaturas Responsivas
+## 5. Anatomia de Lockups e Licenciamento
 
-Construa a família de assinaturas conforme os canais reais do projeto, travando proporções após aprovação:
-- **Horizontal:** padrão para cabeçalhos web, sinalização e documentos.
-- **Empilhada (vertical):** ideal para áreas quadradas, embalagens, capas e avatares amplos.
-- **Símbolo isolado / Monograma:** app icon, favicon, selo físico, avatar circular (em ícones de app, o símbolo costuma ocupar ~60–70% do contêiner com centralização óptica).
-- **Wordmark isolado:** quando o nome precisa aparecer limpo sobre peças onde o sistema gráfico já carrega a presença visual.
-- **Com tagline (opcional):** claramente subordinada em escala/peso e descartada automaticamente em tamanhos pequenos.
-- **Equilíbrio símbolo ↔ texto:** símbolo detalhado pede tipografia mais limpa; símbolo maciço pede peso tipográfico equilibrado que não compita. Alinhe o símbolo opticamente à banda de altura-x ou altura de capitais e derive o vão entre símbolo e wordmark de uma medida da própria marca (ex.: largura de uma haste) para escalar de forma consistente.
-
-## 5. Licenciamento e Distribuição
-
-- Confirme sempre se a licença da fonte permite **uso comercial em logo/marca registrada** (muitas fontes "grátis" são apenas para uso pessoal; famílias OFL/Apache/MIT e licenças comerciais de logo são caminhos seguros).
-- Preserve no **master editável** o registro exato da família/peso/modificações e entregue a **versão de distribuição** independente de fontes instaladas (glífos desenhados ou convertidos em curvas).
+- **Assinaturas responsivas:** horizontal (headers/sinalização), empilhada (áreas quadradas/embalagem), wordmark isolado (muitas marcas fortes — como *Collins*, *Letterform Archive* e referências brasileiras da *Plau* e *Fabio Haag* — têm no próprio wordmark o símbolo principal, dispensando um ícone à parte), símbolo/monograma isolado quando justificado (~60–70% em tiles/avatares) e corte compacto 16–24 px.
+- **Licenciamento e distribuição:** confirme se a licença da fonte base autoriza modificação e uso em logo/marca registrada (OFL/Apache/MIT ou licença comercial explícita). Guarde a proveniência no master editável e entregue a distribuição final convertida em curvas puras (zero `<text>` vivo).
