@@ -25,6 +25,13 @@
 
 - Render the shortest excerpt that exercises the hardest scene, a transition, dense text and intended audio. Capture a labeled contact sheet or representative stills. Check bounds and overlap when a permitted tool can measure them, then inspect the frames visually using product content. Check the same shots in other ratios before promising variants.
 - Keep speech, music and effects separate when useful. If transcription or beat analysis is used, treat timestamps as draft evidence. Review language, names, timing, reading load, non-speech cues and speech/music balance by listening. Keep assets and raw transcripts inside the permitted workflow.
+- **Post-production & FFmpeg assembly correctness laws:**
+  - **Subtitles last:** apply burned-in subtitles/captions as the *final* filter stage (after overlays and graphics) so visual layers never obscure captions.
+  - **Lossless segment assembly & pop-free cuts:** prefer per-segment extraction followed by `-c copy` concatenation to avoid generational re-encoding loss, and apply short audio edge fades (`~30ms` `afade`) across segment cuts to eliminate audible clicks/pops.
+  - **Accurate overlay & caption timing:** shift overlay timestamps cleanly with `setpts=PTS-STARTPTS+T/TB`, and compute output SRT/subtitle timecodes strictly on the *final assembled timeline* (never raw source offsets).
+  - **Word-boundary speech cuts:** snap speech edits to verified word boundaries (pad `30–200ms` around natural pauses) so dialogue is never clipped mid-syllable.
+  - **Measured audio finishing:** measure real loudness with `ebur128=peak=true`; normalize spoken web/social deliveries via two-pass `loudnorm` (e.g., `-14 LUFS`, true peak `≤ -1 dBTP` unless the destination specifies another target), duck music beds `-12` to `-15 dB` beneath speech, and pre-offset sound effects by their measured attack transient so peaks land on the visual frame.
+  - **Deterministic browser/code renders:** assert custom webfonts have actually finished loading (`document.fonts.check(...)`) before capturing any frame, and anchor typing/reveal animations to the full final string width so live text never drifts horizontally mid-reveal.
 - Record the exact composition ID, props, output settings and commands. Render the requested artifact, then hand the contract and file to `video-delivery-qa`. If export is blocked, identify the runnable preview or frames and which checks remain blocked.
 
 ## Promotional and vertical formats

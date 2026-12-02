@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V3 Creative &amp; Frontend Skill Ecosystem — Editorial Diagram Proof</title>
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --surface: #FFFFFF;
+      --zone-bg: #F0EEE8;
+      --ink: #181715;
+      --ink-muted: #57534E;
+      --rule: #D6D1C7;
+      --rule-strong: #9C9588;
+      --accent: #B83A28;
+      --accent-soft: #FBECE9;
+      --accent-ink: #8E281A;
+      --slate: #2D4A53;
+      --slate-soft: #E9F0F2;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px) 64px;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 400;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+      max-width: 28ch;
+      text-wrap: balance;
+    }
+
+    .conclusion {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 66ch;
+      text-wrap: pretty;
+    }
+
+    .conclusion strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-btn:hover:not([aria-pressed="true"]) {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .diagram-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    .diagram-svg {
+      display: block;
+      width: 100%;
+      min-width: 920px;
+      height: auto;
+    }
+
+    .node-group, .edge-group {
+      transition: opacity 180ms ease-out;
+    }
+
+    .diagram-svg[data-filter="critical"] [data-layer]:not([data-layer~="critical"]),
+    .diagram-svg[data-filter="qa"] [data-layer]:not([data-layer~="qa"]) {
+      opacity: 0.22;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-line {
+      width: 24px;
+      height: 0;
+      border-top: 2px solid var(--accent);
+    }
+
+    .swatch-line.support {
+      border-top: 1.5px solid var(--rule-strong);
+    }
+
+    .swatch-line.loop {
+      border-top: 1.75px dashed var(--slate);
+    }
+
+    .note {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    @media (max-width: 760px) {
+      .header {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .filter-btn, .node-group, .edge-group {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <p class="kicker">Editorial Diagram Proof · Skill Architecture V3+</p>
+        <h1>One-owner creative pipeline with rendered verification loop</h1>
+        <p class="conclusion">
+          <strong>Core takeaway:</strong> Brand philosophy, semantic tokens, specialist implementation, and live browser QA remain strictly separated across 7 concise roles — keeping <code>SKILL.md</code> prompts lean while loading deep craft references on demand.
+        </p>
+      </div>
+      <div class="controls" role="group" aria-label="Highlight diagram path">
+        <button class="filter-btn" type="button" data-mode="all" aria-pressed="true">All layers</button>
+        <button class="filter-btn" type="button" data-mode="critical" aria-pressed="false">Brand → Build path</button>
+        <button class="filter-btn" type="button" data-mode="qa" aria-pressed="false">Rendered QA loop</button>
+      </div>
+    </header>
+
+    <div class="diagram-scroll" tabindex="0" aria-label="Scrollable architecture diagram container">
+      <svg class="diagram-svg" id="ecosystem-svg" viewBox="0 0 1080 560" role="img" aria-labelledby="diag-title diag-desc">
+        <title id="diag-title">V3 Creative, Frontend and Motion Skill Ecosystem</title>
+        <desc id="diag-desc">Three-zone orthogonal architecture diagram showing how Direction and Identity skills hand off semantic tokens and assets to System and Build specialists, verified by an independent Rendered QA feedback loop.</desc>
+
+        <defs>
+          <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B83A28" />
+          </marker>
+          <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#78716C" />
+          </marker>
+          <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2D4A53" />
+          </marker>
+        </defs>
+
+        <!-- Background architectural zones (strictly behind edges and nodes) -->
+        <g class="zones">
+          <rect x="20" y="18" width="1040" height="148" rx="6" fill="#F0EEE8" stroke="#D6D1C7" stroke-width="1" />
+          <text x="44" y="40" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#57534E" letter-spacing="0.06em">01 · DIRECTION &amp; IDENTITY</text>
+
+          <rect x="20" y="204" width="1040" height="156" rx="6" fill="#F0EEE8" stroke="#D6D1C7" stroke-width="1" />
+          <text x="44" y="226" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#57534E" letter-spacing="0.06em">02 · SYSTEM &amp; BUILD</text>
+
+          <rect x="20" y="398" width="1040" height="144" rx="6" fill="#E9F0F2" stroke="#B7C8CE" stroke-width="1" />
+          <text x="44" y="420" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#2D4A53" letter-spacing="0.06em">03 · VERIFICATION</text>
+        </g>
+
+        <!-- EDGES FIRST (Law 1: connectors drawn before node shapes; Law 2-5: orthogonal, gutter-routed, fanned, masked) -->
+        <g class="edges">
+          <!-- Brand Identity -> Design System (critical path vertical, clear of 02 zone label) -->
+          <g class="edge-group" data-layer="critical">
+            <path d="M 232 146 L 232 246" fill="none" stroke="#B83A28" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <rect x="176" y="176" width="112" height="20" rx="3" fill="#F7F6F2" />
+            <text x="232" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#8E281A">brand tokens</text>
+          </g>
+
+          <!-- Art Direction -> Page & App Builders (critical path vertical) -->
+          <g class="edge-group" data-layer="critical">
+            <path d="M 520 146 L 520 246" fill="none" stroke="#B83A28" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <rect x="448" y="176" width="144" height="20" rx="3" fill="#F7F6F2" />
+            <text x="520" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#8E281A">visual philosophy</text>
+          </g>
+
+          <!-- Logo & Assets -> Expressive Craft (support vertical) -->
+          <g class="edge-group" data-layer="support">
+            <path d="M 864 146 L 864 246" fill="none" stroke="#78716C" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+            <rect x="788" y="176" width="152" height="20" rx="3" fill="#F7F6F2" />
+            <text x="864" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#57534E">SVG / raster masters</text>
+          </g>
+
+          <!-- Design System -> Builders (critical horizontal) -->
+          <g class="edge-group" data-layer="critical">
+            <path d="M 312 296 L 380 296" fill="none" stroke="#B83A28" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <rect x="319" y="274" width="54" height="18" rx="3" fill="#F0EEE8" />
+            <text x="346" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#8E281A">DESIGN.md</text>
+          </g>
+
+          <!-- Builders -> Motion / 3D / Diagrams (critical horizontal) -->
+          <g class="edge-group" data-layer="critical">
+            <path d="M 656 296 L 724 296" fill="none" stroke="#B83A28" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <rect x="663" y="274" width="54" height="18" rx="3" fill="#F0EEE8" />
+            <text x="690" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#8E281A">scenes</text>
+          </g>
+
+          <!-- Builders -> Frontend Visual QA (fanned port k=1 of 2 on QA top edge, elbows stay fully visible) -->
+          <g class="edge-group" data-layer="critical qa">
+            <path d="M 520 344 L 520 374 Q 520 382 512 382 L 392 382 Q 384 382 384 390 L 384 436" fill="none" stroke="#B83A28" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <rect x="398" y="372" width="108" height="20" rx="3" fill="#F7F6F2" />
+            <text x="452" y="386" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#8E281A">rendered build</text>
+          </g>
+
+          <!-- Expressive Craft -> Frontend Visual QA (fanned port k=2 of 2 on QA top edge) -->
+          <g class="edge-group" data-layer="qa">
+            <path d="M 864 344 L 864 374 Q 864 382 856 382 L 628 382 Q 620 382 620 390 L 620 436" fill="none" stroke="#2D4A53" stroke-width="1.6" marker-end="url(#arrow-slate)" />
+            <rect x="674" y="372" width="144" height="20" rx="3" fill="#F7F6F2" />
+            <text x="746" y="386" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#2D4A53">motion &amp; SVG proofs</text>
+          </g>
+
+          <!-- QA Feedback loop -> Design System & Builders (dashed slate, cleanly right of 03 zone label) -->
+          <g class="edge-group" data-layer="qa">
+            <path d="M 308 484 L 240 484 Q 232 484 232 476 L 232 352" fill="none" stroke="#2D4A53" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#arrow-slate)" />
+            <rect x="138" y="372" width="188" height="20" rx="3" fill="#F7F6F2" />
+            <text x="232" y="386" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#2D4A53">break-ui &amp; feel-check fixes</text>
+          </g>
+        </g>
+
+        <!-- NODES SECOND (clean opaque fills terminate connector strokes) -->
+        <g class="nodes">
+          <!-- Row 1 -->
+          <g class="node-group" data-layer="critical">
+            <rect x="44" y="56" width="268" height="90" rx="6" fill="#FFFFFF" stroke="#B83A28" stroke-width="1.75" />
+            <text x="60" y="82" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#181715">brand-identity-system</text>
+            <text x="60" y="102" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Central brand idea, dynamic systems,</text>
+            <text x="60" y="118" font-family="Inter, sans-serif" font-size="12" fill="#57534E">derived patterns &amp; sub-brand rules</text>
+            <text x="60" y="136" font-family="JetBrains Mono, monospace" font-size="10" fill="#B83A28">NEW IN V3 · ON-DEMAND REFS</text>
+          </g>
+
+          <g class="node-group" data-layer="critical">
+            <rect x="386" y="56" width="268" height="90" rx="6" fill="#FFFFFF" stroke="#181715" stroke-width="1.25" />
+            <text x="402" y="82" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#181715">product-art-direction</text>
+            <text x="402" y="102" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Surface mode (Persuade / Operate /</text>
+            <text x="402" y="118" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Read / Experience) &amp; specificity test</text>
+            <text x="402" y="136" font-family="JetBrains Mono, monospace" font-size="10" fill="#57534E">ANTI-FORMULA CALIBRATION</text>
+          </g>
+
+          <g class="node-group" data-layer="support">
+            <rect x="728" y="56" width="272" height="90" rx="6" fill="#FFFFFF" stroke="#9C9588" stroke-width="1.1" />
+            <text x="744" y="82" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#181715">logo-design &amp; visual assets</text>
+            <text x="744" y="102" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Optical mark craft, motion branding,</text>
+            <text x="744" y="118" font-family="Inter, sans-serif" font-size="12" fill="#57534E">multi-ref imagery &amp; 3D preflight</text>
+            <text x="744" y="136" font-family="JetBrains Mono, monospace" font-size="10" fill="#57534E">BRAND TRUTH &amp; MEDIA CRAFT</text>
+          </g>
+
+          <!-- Row 2 -->
+          <g class="node-group" data-layer="critical qa">
+            <rect x="44" y="246" width="268" height="98" rx="6" fill="#FFFFFF" stroke="#B83A28" stroke-width="1.75" />
+            <text x="60" y="272" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#181715">design-system-architect</text>
+            <text x="60" y="292" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Natural-language DESIGN.md, optical</text>
+            <text x="60" y="308" font-family="Inter, sans-serif" font-size="12" fill="#57534E">interface craft &amp; decoupled archetypes</text>
+            <text x="60" y="330" font-family="JetBrains Mono, monospace" font-size="10" fill="#B83A28">RADII · ELEVATION · STATES</text>
+          </g>
+
+          <g class="node-group" data-layer="critical qa">
+            <rect x="386" y="246" width="268" height="98" rx="6" fill="#FFFFFF" stroke="#B83A28" stroke-width="1.75" />
+            <text x="402" y="272" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#181715">landing &amp; dashboard builders</text>
+            <text x="402" y="292" font-family="Inter, sans-serif" font-size="12" fill="#57534E">4 color postures, surface ladder,</text>
+            <text x="402" y="308" font-family="Inter, sans-serif" font-size="12" fill="#57534E">creative dev &amp; operational density</text>
+            <text x="402" y="330" font-family="JetBrains Mono, monospace" font-size="10" fill="#B83A28">PERSUADE · OPERATE · MOBILE</text>
+          </g>
+
+          <g class="node-group" data-layer="critical qa">
+            <rect x="728" y="246" width="272" height="98" rx="6" fill="#FBECE9" stroke="#B83A28" stroke-width="1.75" />
+            <text x="744" y="272" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#181715">motion, 3D &amp; editorial diagrams</text>
+            <text x="744" y="292" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Feeling curves, Blob scrubbed video,</text>
+            <text x="744" y="308" font-family="Inter, sans-serif" font-size="12" fill="#57534E">WebGPU/TSL &amp; HTML+SVG explainers</text>
+            <text x="744" y="330" font-family="JetBrains Mono, monospace" font-size="10" fill="#8E281A">+ editorial-diagram-design</text>
+          </g>
+
+          <!-- Row 3 -->
+          <g class="node-group" data-layer="critical qa">
+            <rect x="308" y="436" width="424" height="88" rx="6" fill="#FFFFFF" stroke="#2D4A53" stroke-width="2" />
+            <text x="328" y="462" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#181715">frontend-visual-qa &amp; video-delivery-qa</text>
+            <text x="328" y="482" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Desktop + 390px renders, 8-category taxonomy, break-ui stress,</text>
+            <text x="328" y="498" font-family="Inter, sans-serif" font-size="12" fill="#57534E">10%-speed motion audit, Cold Feel-Check &amp; FFmpeg ebur128</text>
+            <text x="328" y="514" font-family="JetBrains Mono, monospace" font-size="10" fill="#2D4A53">EVIDENCE-BACKED ACCEPTANCE · ZERO SELF-CERTIFICATION</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <footer class="footer-meta">
+      <div class="legend" aria-label="Diagram legend">
+        <span class="legend-item"><span class="swatch-line"></span> Primary creative handoff</span>
+        <span class="legend-item"><span class="swatch-line support"></span> Supporting asset feed</span>
+        <span class="legend-item"><span class="swatch-line loop"></span> Rendered QA &amp; fix loop</span>
+      </div>
+      <span class="note">Self-contained HTML+SVG · Static without JS · Orthogonal gutters &amp; paper-masked labels</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const svg = document.getElementById("ecosystem-svg");
+      const buttons = Array.from(document.querySelectorAll(".filter-btn"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          if (mode === "all") {
+            svg.removeAttribute("data-filter");
+          } else {
+            svg.setAttribute("data-filter", mode);
+          }
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

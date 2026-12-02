@@ -28,6 +28,12 @@ Quatro desafios focados de alta exigência, renderizados e exercitados em Playwr
   - **Motion branding:** desenho do arco construtivo + encaixe da cunha de 30° + assentamento criticamente amortecido do wordmark, com modo 25% Slow-Mo e respeito a `prefers-reduced-motion`.
 - **Artefatos:** [index.html](challenge4-brand-identity/index.html) · [Master Symbol](challenge4-brand-identity/kora-symbol.svg) · [Master Lockup](challenge4-brand-identity/kora-lockup.svg) · [Corte 16px](challenge4-brand-identity/kora-small-16px.svg) · [Negativo Afinado](challenge4-brand-identity/kora-symbol-reversed.svg) · [Comparação V2 vs V3](challenge4-brand-identity/desktop-top.png) · [Prancha Completa](challenge4-brand-identity/desktop-full.png) · [Folha de Motion (4 quadros)](challenge4-brand-identity/motion-sheet.png) · [Gravação MP4](challenge4-brand-identity/kora-logo-motion.mp4)
 
+## Prova Complementar — Diagrama Editorial (`editorial-diagram-design`)
+
+- **Escopo pontual:** validação visual da nova skill **`editorial-diagram-design`** com um diagrama arquitetural HTML+SVG autocontido mapeando o próprio ecossistema V3+ em 7 nós, 3 zonas horizontais, roteamento ortogonal com cotovelos de `8px`, `mask rects` sob rótulos de arestas, filtro interativo progressivo (*All layers / Brand → Build / QA loop*) com quadro estático completo sem JS e contêiner `overflow-x: auto` no mobile 390px.
+- **Defeito real detectado e corrigido na inspeção visual (render-and-look):** a primeira renderização revelou cruzamento de conectores verticais sobre os títulos das zonas `02` e `03` e leve sobreposição do `mask rect` no cotovelo de `rendered build` — corrigidos com realinhamento das colunas de saída, rótulos concisos de zona e ampliação da seção reta horizontal, confirmados na segunda captura.
+- **Artefatos:** [v3-ecosystem.html](diagram-proof/v3-ecosystem.html) · [Desktop 1440](diagram-proof/v3-ecosystem-desktop.png) · [Filtro Interativo QA](diagram-proof/v3-ecosystem-qa-filter.png) · [Mobile 390](diagram-proof/v3-ecosystem-mobile.png)
+
 ## Reprodução local
 
 Execute `python docs/examples/aesthetic-intelligence-v3/render_all_v3.py` após rodar `npm install && npm run build` dentro de `challenge2-interface-craft-react/`.

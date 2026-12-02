@@ -534,6 +534,69 @@
       "classification": "reference",
       "automatic_import": false,
       "notes": "MIT upstream. Selective conceptual reference for depth scaling and coherent style composition."
+    },
+    {
+      "repository": "Nutlope/hallmark",
+      "purpose": "Anti-AI-slop web craft: color postures, surface ladder, non-eyebrow openings, copy tests and overflow-x: clip hygiene",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Distill craft mechanics into premium-landing-builder without adopting vendor stamp/branding or universal bans."
+    },
+    {
+      "repository": "nateherkai/scroll-craft",
+      "purpose": "Cinematic scroll storytelling: Feeling Curve, Peak-End pacing, Tell-Someone test, embodiment seasoning and Cold Feel-Check QA",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Adopt narrative and verification patterns in web-motion-engineer without paid CLI lock-in or fixed act/device quotas."
+    },
+    {
+      "repository": "oso95/scroll-world",
+      "purpose": "Portable scroll-scrubbed video engineering: Blob URL fetch, tight-GOP FFmpeg encoding, mobile seek coalescing, iOS priming and seam handoffs",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Distill portable playback and encoding engineering into web-motion-engineer/references/scroll-storytelling.md without paid vendor CLI coupling."
+    },
+    {
+      "repository": "google-labs-code/stitch-skills",
+      "purpose": "Natural-language DESIGN.md token translation and multi-page visual continuity patterns",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Apache-2.0 upstream. Extract portable DESIGN.md documentation patterns without coupling portable skills to Stitch MCP."
+    },
+    {
+      "repository": "superdesigndev/superdesign-prompts",
+      "purpose": "Orthogonal page-archetype structure vs. visual-system style catalog for web UI inspiration",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT catalog reference. Study structure/style decoupling without turning curated prompts into rigid templates."
+    },
+    {
+      "repository": "cathrynlavery/diagram-design",
+      "purpose": "Publication-grade self-contained HTML+SVG editorial diagram craft, subtractive clarity and orthogonal connector routing laws",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream informing editorial-diagram-design. Keep diagram palettes brand-adaptive instead of locking to one house theme."
+    },
+    {
+      "repository": "tt-a1i/archify",
+      "purpose": "Code-backed architecture/ERD/sequence/PR-diff diagrams and conclusion-first interactive one-page Explainers",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Apache-2.0 upstream informing editorial-diagram-design (architecture deltas, interactive Explainers and cross-diagram drilldowns)."
+    },
+    {
+      "repository": "browser-use/video-use",
+      "purpose": "Audiovisual editing and FFmpeg production correctness laws: subtitles last, lossless concat, afade cuts, ebur128/loudnorm and ASR word snapping",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT upstream. Distilled concrete post-production and QA rules into code-driven-motion-storytelling and video-delivery-qa."
+    },
+    {
+      "repository": "seehiong/blender-mcp-bridge",
+      "purpose": "Blender MCP automation, 2-step viewport silhouette lock, multi-view vision checks and 3D-print manifold/clearance preflight",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "MIT integration/reference. Distilled viewport silhouette lock, multi-view verification and 3D-print preflight checks into 3d-asset-preflight."
     }
   ]
 }

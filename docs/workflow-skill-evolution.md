@@ -23,6 +23,18 @@
 6. Executar só verificações estáticas leves locais/CI existentes. Quando você já estiver usando a skill com César/Claude/Codex, coletar feedback natural da execução; avaliações adicionais com IA apenas quando você pedir explicitamente.
 7. Revisar o diff e fazer merge somente após autorização. Atualizar instalações globais de forma explícita, não por mudança automática silenciosa.
 
+## Modo C — Comparação leve de novas estrelas do GitHub (zero tokens)
+
+Quando você quiser revisar **apenas novos repositórios estrelados** que ainda não estão em `upstreams.json` (sem importar nada automaticamente e sem gastar tokens de IA):
+
+```sh
+gh api --paginate "user/starred?per_page=100" --jq '.[] | {name: .full_name, description, url: .html_url, stars: .stargazers_count}' \
+  | python scripts/diff_starred_upstreams.py
+```
+
+- Também aceita `--input arquivo.jsonl`, `--fetch` (consulta `gh api` em modo somente leitura) e `--ignore-file` (um arquivo opcional com `owner/repo` já triados e descartados para não reaparecerem no diff).
+- Saída: apenas a tabela enxuta de repositórios novos ordenados por relevância/estrelas. Decisões de licença, segurança e inclusão em `upstreams.json` continuam 100% manuais e por PR revisável.
+
 ## Prompt para Work ou César — executar apenas quando solicitado
 
 > Analise a issue de feedback selecionada do repositório `emanuelmaraujo/skills`. Examine somente a skill afetada e até três implementações de referência bem mantidas. Preserve o propósito, melhore gatilho, instruções especializadas, exemplos, portabilidade e segurança; não faça análise geral do catálogo nem benchmarking com IA. Use branch isolada, validação estática barata e PR revisável. Não faça merge, deploy, instalações externas ou testes pagos. Se não houver feedback concreto, registre sugestões e não reescreva arquivos por reescrever.
