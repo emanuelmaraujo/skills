@@ -38,7 +38,11 @@ Pick the simplest visual grammar whose spatial axis carries the real meaning:
 When answering a broad architectural question, RFC, or system review, a standalone static box chart is often only half the answer. Combine diagram craft with **conclusion-first interactive structure**:
 - **Above the fold:** state the verdict/takeaway in 1–2 crisp sentences before the graphic so executives and engineers grasp the answer immediately.
 - **Progressive inspection (progressive enhancement):** allow optional lightweight interactions — e.g., clicking a zone/node to highlight its connected upstream/downstream paths and inspect concise code/file references, toggling *Overview ↔ Detail* tabs, or comparing *Before ↔ After* states.
-- **Static & print resilience:** the default unclicked HTML+SVG state MUST already tell the complete core story with zero JavaScript required, degrade gracefully under `@media (prefers-reduced-motion: reduce)`, and scroll cleanly inside a local `overflow-x: auto` container on narrow mobile screens (`390px`) without breaking page layout.
+- **Static, print & genuine mobile resilience:** the default unclicked HTML+SVG state MUST already tell the complete core story with zero JavaScript required and degrade gracefully under `@media (prefers-reduced-motion: reduce)`. On narrow viewports (`390px`), **never treat a clipped wide SVG inside `overflow-x: auto` as automatically good mobile UX** — pick the best fit for the diagram's real structure:
+  - **Layer / zone switcher + compact overview:** show a scaled overview silhouette or clean zone tabs on mobile so readers inspect one cohesive layer at comfortable reading size without losing global context.
+  - **Vertical reflow / stacked phase view:** when the diagram is sequential or layered, switch via CSS/alternate responsive layout to a clean vertical flow at narrow widths.
+  - **Semantic zoom & pan (with visible reset):** for dense architectural maps or ERDs where 2D topology is essential, offer tap-to-focus / pinch-zoom / pan controls with a clear "Fit view" button and visible edge-fade scroll indicator.
+  - **Accessible text/table companion:** pair complex visual maps with an expandable concise summary table or structured list for screen readers and rapid mobile scanning.
 
 ## 5. Redraw-Not-Convert & Visual QA Checklist
 

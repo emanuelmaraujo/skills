@@ -2,12 +2,18 @@
 
 Deep reference for conceiving visual identities that behave like coherent, durable systems across physical, digital, and kinetic touchpoints. Synthesizes studio practices (Pentagram, DIA Studio, Ordinary Folk) and identity-system engineering (`kaankiziltug/logo-design-skill` under MIT).
 
-## 1. The System Principle: Derived, Not Duplicated
+## 1. The System Principle: Coherent World, Not Logo Wallpaper
 
-Strong studio identities (such as Pentagram's modular timeline system for *Satalia* or DIA's rule-based kinetic typography systems) do not plaster the logo onto every corner. Instead:
-- **Extract structural DNA:** take one or two real properties of the brand idea or symbol — an angle, a corner curvature, a proportion ratio, a modular grid, a light refraction, or a typographic tension — and let patterns, frames, dividers, icon geometry, and motion grow from them.
-- **Pass the "Logo-Removed Test":** cover the logo on a poster, packaging panel, social post, or web section. If the combination of typography, color, framing, imagery, and graphic rhythm still reads unmistakably as the same brand, the system works.
-- **Balance consistency with freshness:** define what is *fixed* (recognition anchors) and what is *variable* (expressive dials) so in-house teams and developers can create new pieces without turning the brand stale or breaking it.
+Strong studio identities (*Pentagram*, *COLLINS*, *Wolff Olins*, *DIA Studio*, *Letterform Archive*, *Tátil*, *Ana Couto*, *Plau*) never turn the entire visual world into endless literal repetitions of the logo's geometry. A memorable identity can grow from **six distinct generative engines** (often combining 2–3):
+1. **Typographic voice & structural anatomy:** bespoke or variable typography acts as the primary brand signature across headlines, packaging, UI, and motion (*COLLINS / SF Symphony*, *Letterform Archive*, *Wolff Olins / Understood*, *Plau*, *Fabio Haag Type*).
+2. **Editorial grid & compositional attitude:** recognizable framing proportions, asymmetric negative space, tabular indices, or print-inspired layouts.
+3. **Photographic / filmic direction:** signature lighting, color temperature, framing distance, and human/material intimacy.
+4. **Illustrative, calligraphic, or pictorial universe:** bespoke drawing language, tactile printmaking, vernacular craft, or custom character systems.
+5. **Materiality & physical substrates:** honest paper grain, pigment, metal, ceramic, weave, or digital light behavior that carries the brand's sensory truth.
+6. **Derived geometric/graphic motifs or kinetic behaviors:** abstracting an angle, proportion, or behavioral physics — used selectively, *never* forced onto every icon, divider, and background until the system turns predictable.
+
+- **Pass the "Logo-Removed Test":** cover the logo on a poster, packaging panel, social post, or web section. If typography, color, framing, imagery, materiality, and rhythm still read unmistakably as the same brand, the system works.
+- **Be honest about application fidelity:** explicitly label **conceptual simulations**, **digital mockups**, **interactive web/UI prototypes**, and **verified physical production proofs** — never present a CSS box mockup as a physical print proof, and verify actual WCAG contrast ratios per text size on every functional color pair rather than claiming blanket compliance.
 
 ## 2. Complete Kit of Parts
 
