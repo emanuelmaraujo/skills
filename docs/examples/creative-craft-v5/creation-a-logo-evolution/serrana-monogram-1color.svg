@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SERRANA 1 Cor (Carimbo/Bordado)">
-  <path fill="#181412" fill-rule="evenodd"
-        d="M 64 12 C 98 12 116 30 116 64 L 116 106 L 12 106 L 12 64 C 12 30 30 12 64 12 Z
-           M 25 94 L 49 52 L 65 78 L 85 42 L 104 94 Z
-           M 60 27 A 10 10 0 1 0 60.01 27 Z"/>
-  <rect x="12" y="112" width="104" height="6" fill="#181412"/>
+  <path fill="#181412" d="M 8 102 L 46 38 L 65 68 L 88 24 L 120 102 L 95 102 L 84 72 L 65 102 L 46 74 L 30 102 Z"/>
+  <rect x="8" y="109" width="112" height="7" fill="#181412"/>
+  <circle cx="63" cy="28" r="13" fill="#181412"/>
 </svg>

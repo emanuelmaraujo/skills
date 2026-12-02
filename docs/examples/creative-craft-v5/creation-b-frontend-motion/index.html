@@ -9,18 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Chromatic Cultural Posture — verified WCAG AA/AAA ratios */
-      --indigo: #0E2144;         /* Ground: 13.8:1 vs Bone, 10.9:1 vs Citrine */
-      --indigo-deep: #091630;
-      --indigo-elev: #152D5A;
-      --citrine: #EBD957;        /* Electric sunlit architectural accent */
-      --bone: #F7F4EC;           /* Crisp paper contrast band */
-      --vermilion: #C93B20;      /* 4.92:1 vs White (AA) */
-      --ink: #0E2144;
-      --ink-muted: #42516E;
-      --bone-muted: rgba(247, 244, 236, 0.76);
-      --rule-dark: rgba(247, 244, 236, 0.18);
-      --rule-light: rgba(14, 33, 68, 0.16);
+      /* Chromatic Cultural Exhibition Palette — verified WCAG AA/AAA */
+      --indigo: #0D1E3C;         /* Prussian exhibition ground */
+      --indigo-deep: #071226;
+      --indigo-panel: #102549;
+      --citrine: #EBD957;        /* Warm architectural light accent */
+      --bone: #F5F1E6;           /* Limestone gallery paper */
+      --bone-warm: #ECE5D5;
+      --vermilion: #C43A21;      /* 5.15:1 vs White, sculptural terracotta-vermilion */
+      --ink: #0D1E3C;
+      --ink-muted: #40506D;
+      --bone-muted: rgba(245, 241, 230, 0.78);
+      --rule-dark: rgba(245, 241, 230, 0.18);
+      --rule-light: rgba(13, 30, 60, 0.16);
       --font-display: 'Space Grotesk', system-ui, sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -37,21 +38,33 @@
       font-family: var(--font-display);
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
-    /* Sticky Cultural Header */
+    /* Subtle gallery paper/concrete materiality (lightweight inline SVG noise) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* Sticky Cultural Exhibition Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      height: 60px;
-      padding: 0 clamp(16px, 3vw, 44px);
+      height: 62px;
+      padding: 0 clamp(16px, 3vw, 48px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(14, 33, 68, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(13, 30, 60, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--rule-dark);
     }
     @media (prefers-reduced-transparency: reduce) {
@@ -60,20 +73,31 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--bone);
       font-weight: 700;
-      font-size: 13.5px;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
-    .brand-bar {
-      width: 14px;
-      height: 14px;
-      background: var(--citrine);
-      display: inline-block;
+    .brand-mark {
+      width: 22px;
+      height: 16px;
+      display: inline-grid;
+      grid-template-columns: 3px 3px 3px 3px;
+      gap: 2.5px;
+      align-items: end;
     }
+    .brand-mark span {
+      display: block;
+      background: var(--citrine);
+    }
+    .brand-mark span:nth-child(1) { height: 7px; }
+    .brand-mark span:nth-child(2) { height: 15px; }
+    .brand-mark span:nth-child(3) { height: 11px; }
+    .brand-mark span:nth-child(4) { height: 16px; background: var(--vermilion); }
+
     .nav-links {
       display: flex;
       gap: 28px;
@@ -107,7 +131,7 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
@@ -117,7 +141,7 @@
     .btn.ghost {
       background: transparent;
       color: var(--bone);
-      border-color: rgba(247, 244, 236, 0.42);
+      border-color: rgba(245, 241, 230, 0.42);
     }
     .btn.vermilion {
       background: var(--vermilion);
@@ -130,7 +154,7 @@
       .btn.ghost:hover { border-color: var(--citrine); color: var(--citrine); }
       .btn.vermilion:hover { background: var(--indigo); border-color: var(--indigo); color: var(--citrine); }
     }
-    .btn:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+    .btn:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
       outline: 2px solid var(--citrine);
       outline-offset: 2px;
     }
@@ -140,7 +164,7 @@
       min-width: 44px;
       min-height: 44px;
       padding: 0 12px;
-      border: 1px solid rgba(247, 244, 236, 0.42);
+      border: 1px solid rgba(245, 241, 230, 0.42);
       background: transparent;
       color: var(--bone);
       font-family: var(--font-mono);
@@ -151,13 +175,13 @@
     .mobile-drawer {
       display: none;
       position: fixed;
-      inset: 60px 0 auto 0;
+      inset: 62px 0 auto 0;
       z-index: 49;
       background: var(--indigo-deep);
       border-bottom: 1px solid var(--citrine);
       padding: 16px 20px 24px;
     }
-    .mobile-drawer.open { display: grid; gap: 6px; }
+    .mobile-drawer.open { display: grid; gap: 4px; }
     .mobile-drawer a {
       display: flex;
       align-items: center;
@@ -170,42 +194,52 @@
       text-transform: uppercase;
     }
 
-    /* ACT 1: Monumental Chromatic Poster Hero + Live Spatial Acoustic Stage */
+    /* ACT 1: Monumental Exhibition Poster + Architectural Acoustic Maquette */
     .hero {
-      min-height: calc(100svh - 60px);
+      min-height: calc(100svh - 62px);
       display: grid;
       grid-template-rows: 1fr auto;
       border-bottom: 1px solid var(--rule-dark);
       position: relative;
-      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 38%, rgba(235, 217, 87, 0.085), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(196, 58, 33, 0.08), transparent 42%),
+        var(--indigo);
     }
     .hero-inner {
-      max-width: 1380px;
+      max-width: 1400px;
       width: 100%;
       margin: 0 auto;
-      padding: clamp(28px, 4.5vw, 64px) clamp(16px, 3vw, 44px) 32px;
+      padding: clamp(28px, 4.5vw, 56px) clamp(16px, 3vw, 48px) 32px;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: clamp(24px, 4vw, 56px);
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(24px, 4.5vw, 60px);
       align-items: center;
     }
-    .edition-tag {
-      display: inline-flex;
+    .edition-row {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+      margin: 0 0 20px;
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--citrine);
-      margin: 0 0 18px;
+    }
+    .edition-row::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--citrine);
+      flex-shrink: 0;
     }
     .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      margin: 0 0 20px;
+      font-size: clamp(2.65rem, 5.8vw, 5.25rem);
       font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -0.035em;
+      line-height: 0.93;
+      letter-spacing: -0.036em;
       text-wrap: balance;
     }
     .hero h1 em {
@@ -213,15 +247,33 @@
       font-style: italic;
       font-weight: 400;
       color: var(--citrine);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.005em;
     }
     .hero-lead {
-      margin: 0 0 28px;
-      font-size: clamp(15.5px, 1.4vw, 18px);
-      line-height: 1.55;
+      margin: 0 0 26px;
+      font-size: clamp(15.5px, 1.35vw, 18px);
+      line-height: 1.58;
       color: var(--bone-muted);
-      max-width: 46ch;
+      max-width: 45ch;
       text-wrap: pretty;
+    }
+    .material-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 14px 0 24px;
+      margin-bottom: 4px;
+      border-top: 1px solid var(--rule-dark);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+    }
+    .material-strip span strong {
+      color: var(--bone);
+      font-weight: 600;
+      margin-right: 6px;
     }
     .hero-actions {
       display: flex;
@@ -229,31 +281,123 @@
       gap: 12px;
     }
 
-    /* Synchronized Spatial Canvas Frame */
+    /* Sculptural Exhibition Plate (Live Morphing Acoustic Geometry) */
     .spatial-stage {
-      background: var(--indigo-deep);
-      border: 1px solid var(--rule-dark);
+      background: linear-gradient(180deg, rgba(7, 18, 38, 0.94) 0%, rgba(11, 27, 56, 0.92) 100%);
+      border: 1px solid rgba(245, 241, 230, 0.22);
       padding: 16px;
       display: grid;
       gap: 12px;
+      position: relative;
+    }
+    .spatial-stage::before {
+      content: "PRANCHA ESPACIAL · 32 ELEMENTOS EM TRANSIÇÃO CONTÍNUA";
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: rgba(245, 241, 230, 0.54);
+      display: block;
     }
     .stage-bar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--citrine);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .canvas-shell {
+      position: relative;
+      background: #061022;
+      border: 1px solid rgba(235, 217, 87, 0.24);
+      overflow: hidden;
     }
     #spatialCanvas {
       width: 100%;
       aspect-ratio: 4 / 3;
       display: block;
-      background: #081329;
-      border: 1px solid rgba(235, 217, 87, 0.22);
+      touch-action: none;
+      cursor: crosshair;
     }
+    .canvas-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(245, 241, 230, 0.72);
+    }
+
+    /* Interactive Acoustic Focus Scrubber (First-class Touch + Keyboard control) */
+    .stage-scrub {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 6px 2px 2px;
+    }
+    .stage-scrub label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      white-space: nowrap;
+    }
+    .stage-scrub output {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--citrine);
+      min-width: 44px;
+      text-align: right;
+    }
+    .stage-scrub input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage-scrub input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      background: rgba(245, 241, 230, 0.28);
+    }
+    .stage-scrub input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -7px;
+      background: var(--citrine);
+      border: 2px solid var(--indigo-deep);
+      border-radius: 1px;
+    }
+    .stage-scrub input[type="range"]::-moz-range-track {
+      height: 2px;
+      background: rgba(245, 241, 230, 0.28);
+    }
+    .stage-scrub input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: var(--citrine);
+      border: 2px solid var(--indigo-deep);
+      border-radius: 1px;
+    }
+
     .stage-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -261,7 +405,7 @@
     }
     .pav-btn {
       appearance: none;
-      min-height: 44px;
+      min-height: 46px;
       padding: 8px 10px;
       background: transparent;
       color: var(--bone-muted);
@@ -273,44 +417,51 @@
       touch-action: manipulation;
       transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
     }
-    .pav-btn strong { display: block; font-size: 10px; opacity: 0.72; }
+    .pav-btn strong { display: block; font-size: 9.5px; opacity: 0.72; margin-bottom: 2px; }
     .pav-btn[aria-pressed="true"] {
       background: var(--citrine);
       color: var(--indigo);
       border-color: var(--citrine);
       font-weight: 600;
     }
+    .stage-disclaimer {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.45;
+      color: rgba(245, 241, 230, 0.62);
+    }
 
-    /* Bottom Hero Ticker Rail */
+    /* Bottom Exhibition Ticker Rail */
     .hero-strip {
       border-top: 1px solid var(--rule-dark);
       background: var(--indigo-deep);
-      padding: 14px clamp(16px, 3vw, 44px);
+      padding: 14px clamp(16px, 3vw, 48px);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 0.05em;
     }
     .strip-hl { color: var(--citrine); font-weight: 600; }
 
-    /* ACT 2: Interactive Pavilion Architecture Band (Bone Paper Polarity Flip!) */
+    /* ACT 2: Interactive Pavilion Architecture Band (Limestone Paper Polarity Flip) */
     .band-bone {
       background: var(--bone);
       color: var(--ink);
       border-bottom: 1px solid var(--rule-light);
     }
     .wrap {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: clamp(48px, 6.5vw, 88px) clamp(16px, 3vw, 44px);
+      padding: clamp(48px, 6vw, 88px) clamp(16px, 3vw, 48px);
     }
     .sec-head {
       display: grid;
-      grid-template-columns: 0.42fr 1fr;
+      grid-template-columns: 0.4fr 1fr;
       gap: 24px;
       align-items: baseline;
       margin-bottom: clamp(28px, 4vw, 44px);
@@ -325,36 +476,48 @@
     }
     .sec-head h2 {
       margin: 0;
-      font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.95rem);
       font-weight: 700;
       line-height: 1.02;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.028em;
       max-width: 24ch;
       text-wrap: balance;
     }
 
     .pavilion-detail {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: clamp(24px, 4vw, 56px);
       border-top: 2px solid var(--ink);
       padding-top: 28px;
       align-items: start;
     }
+    .pav-meta-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      background: var(--bone-warm);
+      border: 1px solid var(--rule-light);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
     .pav-title {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(2rem, 3.4vw, 3rem);
-      line-height: 1.04;
+      font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+      line-height: 1.02;
       margin: 0 0 14px;
       color: var(--ink);
     }
     .pav-desc {
       margin: 0 0 22px;
       font-size: 15.5px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--ink-muted);
-      max-width: 52ch;
+      max-width: 54ch;
     }
     .acoustics-grid {
       display: grid;
@@ -362,9 +525,7 @@
       border-top: 1px solid var(--rule-light);
       border-bottom: 1px solid var(--rule-light);
     }
-    .ac-cell {
-      padding: 16px 12px 16px 0;
-    }
+    .ac-cell { padding: 16px 12px 16px 0; }
     .ac-cell span {
       display: block;
       font-family: var(--font-mono);
@@ -376,7 +537,7 @@
     }
     .ac-cell strong {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
@@ -394,7 +555,7 @@
       border-bottom: 1px solid var(--rule-light);
       padding: 18px 14px;
       display: grid;
-      grid-template-columns: 52px 1fr auto;
+      grid-template-columns: 44px 1fr auto;
       gap: 14px;
       align-items: baseline;
       text-align: left;
@@ -409,10 +570,10 @@
     }
     .pav-row[aria-pressed="true"] .pr-sub { color: var(--citrine); }
     .pr-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
-    .pr-name { font-size: 17px; font-weight: 600; display: block; }
+    .pr-name { font-size: 17px; font-weight: 600; display: block; margin-bottom: 2px; }
     .pr-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
 
-    /* ACT 3: Editorial Program Timetable (Zero Card Soup) */
+    /* ACT 3: Editorial Program Timetable */
     .program-head {
       display: flex;
       justify-content: space-between;
@@ -438,6 +599,7 @@
       text-transform: uppercase;
       cursor: pointer;
       touch-action: manipulation;
+      flex-shrink: 0;
     }
     .day-btn[aria-pressed="true"] {
       background: var(--citrine);
@@ -445,12 +607,10 @@
       border-color: var(--citrine);
       font-weight: 600;
     }
-    .schedule-list {
-      border-top: 1px solid var(--citrine);
-    }
+    .schedule-list { border-top: 1px solid var(--citrine); }
     .sched-item {
       display: grid;
-      grid-template-columns: 110px 1.3fr 0.9fr auto;
+      grid-template-columns: 100px 1.35fr 0.9fr auto;
       gap: 20px;
       align-items: baseline;
       padding: 20px 0;
@@ -463,21 +623,9 @@
       color: var(--citrine);
       font-variant-numeric: tabular-nums;
     }
-    .sched-title {
-      font-size: 19px;
-      font-weight: 600;
-      margin: 0 0 4px;
-    }
-    .sched-artist {
-      font-size: 13.5px;
-      color: var(--bone-muted);
-      margin: 0;
-    }
-    .sched-place {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--bone-muted);
-    }
+    .sched-title { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+    .sched-artist { font-size: 13.5px; color: var(--bone-muted); margin: 0; }
+    .sched-place { font-family: var(--font-mono); font-size: 11.5px; color: var(--bone-muted); }
     .sched-tag {
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -488,7 +636,7 @@
       white-space: nowrap;
     }
 
-    /* ACT 4: Free Pass Reservation (Bone Paper Ground, Full Craft Through Footer) */
+    /* ACT 4: Free Pass Demo Form */
     .pass-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -498,9 +646,18 @@
     .pass-form {
       background: #FFFFFF;
       border: 1.5px solid var(--ink);
-      padding: clamp(22px, 3vw, 32px);
+      padding: clamp(20px, 3vw, 32px);
       display: grid;
       gap: 16px;
+    }
+    .sim-banner {
+      padding: 10px 12px;
+      background: var(--bone);
+      border-left: 3px solid var(--vermilion);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink);
     }
     .field-2 {
       display: grid;
@@ -522,13 +679,14 @@
       font-family: var(--font-display);
       color: var(--ink);
       background: var(--bone);
-      border: 1px solid rgba(14, 33, 68, 0.28);
+      border: 1px solid rgba(13, 30, 60, 0.28);
     }
     .pass-feedback {
       margin: 0;
       min-height: 20px;
       font-family: var(--font-mono);
       font-size: 12px;
+      line-height: 1.45;
     }
     .pass-feedback.err { color: var(--vermilion); }
     .pass-feedback.ok { color: #0D6648; }
@@ -537,123 +695,229 @@
       background: var(--indigo-deep);
       color: var(--bone-muted);
       border-top: 1px solid var(--rule-dark);
-      padding: 32px clamp(16px, 3vw, 44px) 44px;
+      padding: 32px clamp(16px, 3vw, 48px) 44px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       font-family: var(--font-mono);
       font-size: 11px;
+    }
+
+    /* Mobile-Native Fixed Exhibition Bar (Only on compact screens, never stacked desktop blocks) */
+    .mobile-dock {
+      display: none;
     }
 
     @media (max-width: 960px) {
       .nav-links, .topbar > .btn { display: none; }
       .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .hero { min-height: auto; }
       .hero-inner, .sec-head, .pavilion-detail, .pass-grid, .field-2 {
         grid-template-columns: 1fr;
       }
-      .sched-item {
-        grid-template-columns: 1fr;
+      .hero-inner {
+        padding: 16px 16px 24px;
+        gap: 16px;
+      }
+      .edition-row { margin-bottom: 10px; font-size: 10px; }
+      .hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); margin-bottom: 10px; }
+      .hero-lead { font-size: 14.5px; line-height: 1.48; margin-bottom: 14px; }
+      .material-strip { display: none; }
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
+      .hero-actions .btn { padding: 0 10px; font-size: 10.5px; }
+      .spatial-stage { padding: 12px; gap: 9px; }
+      .spatial-stage::before { font-size: 8.5px; }
+      .stage-tabs { display: none; }
+      #canvasMode { display: none; }
+      .pav-btn { font-size: 10.5px; padding: 8px; }
+      .day-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        scroll-snap-type: x mandatory;
+      }
+      .day-btn { scroll-snap-align: start; }
+      .sched-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 16px 0;
+      }
       .sched-tag { width: fit-content; }
+      .acoustics-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .ac-cell strong { font-size: 16px; }
+      .footer { padding-bottom: 92px; }
+
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr) 1.15fr;
+        gap: 6px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(7, 18, 38, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(235, 217, 87, 0.32);
+      }
+      .dock-btn {
+        appearance: none;
+        min-height: 44px;
+        padding: 4px 6px;
+        border: 1px solid var(--rule-dark);
+        background: transparent;
+        color: var(--bone-muted);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .dock-btn[aria-pressed="true"] {
+        background: var(--citrine);
+        border-color: var(--citrine);
+        color: var(--indigo);
+      }
+      .dock-btn.cta {
+        background: var(--vermilion);
+        border-color: var(--vermilion);
+        color: #FFFFFF;
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn, .pav-btn, .pav-row { transition: none; }
+      .btn, .pav-btn, .pav-row, .dock-btn { transition: none; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top"><span class="brand-bar" aria-hidden="true"></span>BIENAL SOM &amp; ESPAÇO</a>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      BIENAL SOM &amp; ESPAÇO
+    </a>
     <nav class="nav-links" aria-label="Seções">
       <a href="#pavilhoes">Pavilhões</a>
       <a href="#programacao">Programação</a>
-      <a href="#ingresso">Ingresso Gratuito</a>
+      <a href="#ingresso">Passe Demonstrativo</a>
     </nav>
-    <a class="btn" href="#ingresso">Emitir Passe</a>
+    <a class="btn" href="#ingresso">Reservar Janela</a>
     <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mDrawer">Menu</button>
   </header>
 
   <nav id="mDrawer" class="mobile-drawer" aria-label="Menu mobile">
     <a href="#pavilhoes">01 · Pavilhões Acústicos</a>
     <a href="#programacao">02 · Programação 16–18 Out</a>
-    <a href="#ingresso">03 · Emitir Passe Gratuito</a>
+    <a href="#ingresso">03 · Reserva Demonstrativa</a>
   </nav>
 
   <main id="top">
-    <!-- ACT 1: Chromatic Cultural Hero + Synchronized Acoustic Spatial Stage -->
+    <!-- ACT 1: Exhibition Poster Hero + Sculptural Morphing Maquette -->
     <section class="hero">
       <div class="hero-inner">
         <div>
-          <p class="edition-tag">4ª Edição · Parque Ibirapuera · 16–18 Out 2026</p>
+          <p class="edition-row">4ª Edição · Parque Ibirapuera · 16–18 Out 2026</p>
           <h1>Arquitetura que se <em>escuta</em> no corpo inteiro.</h1>
           <p class="hero-lead">
-            Três pavilhões de concreto, madeira laminada e luz sonora projetados para concertos espaciais, esculturas eletroacústicas e oficinas abertas em São Paulo. Entrada gratuita mediante passe numerado.
+            Três pavilhões temporários em madeira laminada, concreto aparente e feixes ópticos construídos para concertos espaciais, esculturas eletroacústicas e oficinas abertas em São Paulo.
           </p>
+          <div class="material-strip" aria-label="Materiais e escalas dos pavilhões">
+            <span><strong>01</strong>Cúpula Madeira · 32 canais</span>
+            <span><strong>02</strong>Galeria Concreto · 16 defletores</span>
+            <span><strong>03</strong>Câmara Óptica · 24 colunas</span>
+          </div>
           <div class="hero-actions">
-            <a class="btn" href="#ingresso">Emitir passe gratuito</a>
+            <a class="btn" href="#ingresso">Simular passe gratuito</a>
             <a class="btn ghost" href="#programacao">Ver programação ↓</a>
           </div>
         </div>
 
-        <div class="spatial-stage" aria-label="Simulador espacial interativo dos pavilhões">
+        <div class="spatial-stage" id="spatialStage" aria-label="Representação esquemática interativa dos pavilhões">
           <div class="stage-bar">
             <span id="canvasTitle">PAVILHÃO 01 · RESSONÂNCIA</span>
-            <span id="canvasSpec">RT60 2,4 s · 32 CANAIS</span>
+            <span id="canvasSpec">RT60 2,4 s · 32 TRANSDUTORES</span>
           </div>
-          <canvas id="spatialCanvas" width="560" height="420" role="img" aria-label="Geometria acústica cinética do pavilhão selecionado"></canvas>
-          <div class="stage-tabs" role="group" aria-label="Alternar pavilhão no palco visual">
-            <button class="pav-btn" type="button" data-pav="0" aria-pressed="true"><strong>01</strong>Ressonância</button>
-            <button class="pav-btn" type="button" data-pav="1" aria-pressed="false"><strong>02</strong>Concreto &amp; Eco</button>
-            <button class="pav-btn" type="button" data-pav="2" aria-pressed="false"><strong>03</strong>Luz Sonora</button>
+          <div class="canvas-shell">
+            <canvas id="spatialCanvas" width="600" height="450" role="img" aria-label="Diagrama esquemático animado dos 32 elementos espaciais do pavilhão selecionado"></canvas>
+            <div class="canvas-legend">
+              <span id="canvasEntities">32 TRANSDUTORES RADIAIS · ANEL 360°</span>
+              <span id="canvasMode">ARRASTE OU USE O CONTROLE</span>
+            </div>
           </div>
+
+          <div class="stage-scrub">
+            <label for="phaseScrub">Foco &amp; Fase</label>
+            <input id="phaseScrub" type="range" min="0" max="100" value="50" aria-label="Deslocar foco acústico e fase no espaço" />
+            <output id="scrubVal" for="phaseScrub">0°</output>
+          </div>
+
+          <div class="stage-tabs" role="group" aria-label="Alternar pavilhão no diagrama espacial">
+            <button class="pav-btn" type="button" data-pav="0" aria-pressed="true"><strong>01 · 32 NÓS</strong>Ressonância</button>
+            <button class="pav-btn" type="button" data-pav="1" aria-pressed="false"><strong>02 · 16+16</strong>Concreto &amp; Eco</button>
+            <button class="pav-btn" type="button" data-pav="2" aria-pressed="false"><strong>03 · 24+8</strong>Luz Sonora</button>
+          </div>
+          <p class="stage-disclaimer">
+            Representação artística e esquemática da geometria dos pavilhões (não constitui simulação acústica quantitativa).
+          </p>
         </div>
       </div>
 
       <div class="hero-strip">
         <span><span class="strip-hl">18 OBRAS COMISSIONADAS</span> · ARQUITETURA + ARTE SONORA</span>
-        <span>CURADORIA: COLETIVO MARQUISE · SÃO PAULO, BR</span>
+        <span>CURADORIA FICTÍCIA: COLETIVO MARQUISE · SÃO PAULO, BR</span>
       </div>
     </section>
 
-    <!-- ACT 2: Interactive Pavilion Architecture (Bone Paper Contrast Band) -->
+    <!-- ACT 2: Interactive Pavilion Architecture (Limestone Paper Band) -->
     <section id="pavilhoes" class="band-bone">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-kicker">01 · Espaços &amp; Acústica</span>
-          <h2>Cada pavilhão muda a física do som e o desenho do movimento.</h2>
+          <span class="sec-kicker">01 · Espaços &amp; Materialidade</span>
+          <h2>Cada pavilhão altera o percurso físico do som e a luz do ambiente.</h2>
         </div>
 
         <div class="pavilion-detail">
           <div>
+            <span id="pavMaterial" class="pav-meta-tag">Madeira Laminada Colada · Planta Circular</span>
             <h3 id="pavTitle" class="pav-title">Pavilhão 01 — Ressonância Circular</h3>
             <p id="pavDesc" class="pav-desc">
-              Cúpula de madeira laminada colada com 32 transdutores radiais suspensos. O público caminha livremente no centro enquanto ondas estacionárias desenham zonas de silêncio e pressão acústica sem amplificação frontal.
+              Cúpula em madeira laminada colada com 32 transdutores radiais suspensos em dois anéis concêntricos. O público caminha livremente no centro enquanto ondas estacionárias desenham zonas de silêncio e pressão sonora sem amplificação frontal.
             </p>
             <div class="acoustics-grid">
               <div class="ac-cell"><span>Reverberação</span><strong id="mRt">2,4 s</strong></div>
-              <div class="ac-cell"><span>Arranjo</span><strong id="mCh">32 canais</strong></div>
+              <div class="ac-cell"><span>Elementos</span><strong id="mCh">32 transdutores</strong></div>
               <div class="ac-cell"><span>Capacidade</span><strong id="mCap">180 / sessão</strong></div>
             </div>
           </div>
 
-          <div class="pav-switcher-list" role="group" aria-label="Selecionar pavilhão para detalhes acústicos">
+          <div class="pav-switcher-list" role="group" aria-label="Selecionar pavilhão para detalhes arquitetônicos">
             <button class="pav-row" type="button" data-pav="0" aria-pressed="true">
               <span class="pr-num">01</span>
-              <span><strong class="pr-name">Ressonância Circular</strong><span class="pr-sub">Madeira laminada · Áudio 360°</span></span>
+              <span><strong class="pr-name">Ressonância Circular</strong><span class="pr-sub">32 transdutores radiais · Áudio 360°</span></span>
               <span class="pr-num">→</span>
             </button>
             <button class="pav-row" type="button" data-pav="1" aria-pressed="false">
               <span class="pr-num">02</span>
-              <span><strong class="pr-name">Concreto &amp; Eco</strong><span class="pr-sub">Galeria subterrânea · Defletores inclinados</span></span>
+              <span><strong class="pr-name">Concreto &amp; Eco</strong><span class="pr-sub">16 defletores a 18° + 16 nós de reflexão</span></span>
               <span class="pr-num">→</span>
             </button>
             <button class="pav-row" type="button" data-pav="2" aria-pressed="false">
               <span class="pr-num">03</span>
-              <span><strong class="pr-name">Luz Sonora</strong><span class="pr-sub">Colunas ópticas reativas · Síntese modular</span></span>
+              <span><strong class="pr-name">Luz Sonora</strong><span class="pr-sub">24 colunas ópticas + 8 trilhos de fase</span></span>
               <span class="pr-num">→</span>
             </button>
           </div>
@@ -666,7 +930,7 @@
       <div class="program-head">
         <div>
           <span class="sec-kicker" style="color:var(--citrine);display:block;margin-bottom:8px;">02 · Programação Aberta</span>
-          <h2 style="margin:0;font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-0.025em;">Três dias de escuta em escala arquitetônica.</h2>
+          <h2 style="margin:0;font-size:clamp(1.85rem,3.2vw,2.8rem);letter-spacing:-0.025em;">Três dias de escuta em escala arquitetônica.</h2>
         </div>
         <div class="day-pills" role="group" aria-label="Filtrar programação por dia">
           <button class="day-btn" type="button" data-day="sex" aria-pressed="true">Sex 16 Out</button>
@@ -678,19 +942,22 @@
       <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
     </section>
 
-    <!-- ACT 4: Free Pass Reservation -->
+    <!-- ACT 4: Free Pass Demo Form -->
     <section id="ingresso" class="band-bone">
       <div class="wrap">
         <div class="pass-grid">
           <div>
-            <span class="sec-kicker" style="display:block;margin-bottom:10px;">03 · Acesso Gratuito</span>
-            <h2 style="margin:0 0 14px;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.04;letter-spacing:-0.025em;">Reserve sua janela de escuta sem filas.</h2>
-            <p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-muted);max-width:44ch;">
-              As sessões nos pavilhões operam com lotação controlada para preservar a qualidade acústica. O passe gera código de acesso para até dois acompanhantes e inclui visita guiada aos painéis sonoros.
+            <span class="sec-kicker" style="display:block;margin-bottom:10px;">03 · Reserva Demonstrativa</span>
+            <h2 style="margin:0 0 14px;font-size:clamp(1.85rem,3vw,2.7rem);line-height:1.04;letter-spacing:-0.025em;">Experimente o fluxo de reserva de janela de escuta.</h2>
+            <p style="margin:0;font-size:15.5px;line-height:1.62;color:var(--ink-muted);max-width:44ch;">
+              As sessões nos pavilhões operam com lotação controlada para preservar o silêncio entre performances. Este formulário valida os campos localmente no navegador para demonstração interativa.
             </p>
           </div>
 
           <form id="passForm" class="pass-form" novalidate>
+            <div class="sim-banner">
+              <strong>Simulação fictícia de demonstração:</strong> não envia dados para servidor e não emite ingresso real.
+            </div>
             <div class="field-2">
               <div class="field">
                 <label for="pName">Nome completo</label>
@@ -714,13 +981,13 @@
                 <label for="pPav">Pavilhão inicial</label>
                 <select id="pPav">
                   <option value="Pavilhão 01 · Ressonância">Pavilhão 01 · Ressonância</option>
-                  <option value="Pavilhão 02 · Concreto & Eco">Pavilhão 02 · Concreto &amp; Eco</option>
+                  <option value="Pavilhão 02 · Concreto &amp; Eco">Pavilhão 02 · Concreto &amp; Eco</option>
                   <option value="Pavilhão 03 · Luz Sonora">Pavilhão 03 · Luz Sonora</option>
                 </select>
               </div>
             </div>
             <p id="passFeedback" class="pass-feedback" role="status" aria-live="polite"></p>
-            <button class="btn vermilion" type="submit">Confirmar passe gratuito</button>
+            <button class="btn vermilion" type="submit">Testar confirmação (simulação)</button>
           </form>
         </div>
       </div>
@@ -728,35 +995,49 @@
   </main>
 
   <footer class="footer">
-    <span>BIENAL DE SOM &amp; ESPAÇO · SÃO PAULO 2026 (PROJETO FICTÍCIO DE VALIDAÇÃO V5)</span>
-    <span>PARQUE IBIRAPUERA · ENTRADA FRANCA · ACESSIBILIDADE EM LIBRAS E ÁUDIO DESCRIÇÃO</span>
+    <span>BIENAL DE SOM &amp; ESPAÇO · SÃO PAULO 2026 (PROJETO FICTÍCIO DE VALIDAÇÃO V5.1)</span>
+    <span>PARQUE IBIRAPUERA · DIAGRAMA ESQUEMÁTICO ARTÍSTICO · ACESSIBILIDADE EM LIBRAS E ÁUDIO DESCRIÇÃO</span>
   </footer>
+
+  <!-- Mobile-Native Fixed Pavilion & Pass Dock -->
+  <nav class="mobile-dock" aria-label="Acesso rápido aos pavilhões no celular">
+    <button class="dock-btn" type="button" data-pav="0" aria-pressed="true">01 · 32</button>
+    <button class="dock-btn" type="button" data-pav="1" aria-pressed="false">02 · 16</button>
+    <button class="dock-btn" type="button" data-pav="2" aria-pressed="false">03 · 24</button>
+    <a class="dock-btn cta" href="#ingresso">Passe</a>
+  </nav>
 
   <script>
     const PAVILIONS = [
       {
         bar: 'PAVILHÃO 01 · RESSONÂNCIA',
-        spec: 'RT60 2,4 s · 32 CANAIS',
+        spec: 'RT60 2,4 s · 32 TRANSDUTORES',
+        entities: '32 TRANSDUTORES RADIAIS · ANEL DUPLO 360°',
+        material: 'Madeira Laminada Colada · Planta Circular',
         title: 'Pavilhão 01 — Ressonância Circular',
-        desc: 'Cúpula de madeira laminada colada com 32 transdutores radiais suspensos. O público caminha livremente no centro enquanto ondas estacionárias desenham zonas de silêncio e pressão acústica sem amplificação frontal.',
+        desc: 'Cúpula em madeira laminada colada com 32 transdutores radiais suspensos em dois anéis concêntricos. O público caminha livremente no centro enquanto ondas estacionárias desenham zonas de silêncio e pressão sonora sem amplificação frontal.',
         rt: '2,4 s',
-        ch: '32 canais',
+        ch: '32 transdutores',
         cap: '180 / sessão',
       },
       {
         bar: 'PAVILHÃO 02 · CONCRETO & ECO',
-        spec: 'RT60 4,1 s · 16 DEFLETORES',
+        spec: 'RT60 4,1 s · 16 DEFLETORES + 16 NÓS',
+        entities: '16 DEFLETORES A 18° + 16 NÓS DE REFLEXÃO',
+        material: 'Galeria em Concreto Aparente · Corte Longitudinal',
         title: 'Pavilhão 02 — Concreto & Eco',
-        desc: 'Galeria longitudinal em concreto aparente com 16 placas acústicas inclinadas a 18°. Percussão mecânica e instrumentos de sopro exploram reflexões naturais de longa cauda sem reverberação digital.',
+        desc: 'Galeria longitudinal em concreto aparente com 16 placas defletoras inclinadas a 18° e 16 pontos de reflexão primária. Percussão mecânica e sopros exploram reflexões naturais de longa cauda sem reverberação digital.',
         rt: '4,1 s',
-        ch: '16 placas',
+        ch: '16 defletores',
         cap: '120 / sessão',
       },
       {
         bar: 'PAVILHÃO 03 · LUZ SONORA',
-        spec: 'RT60 0,9 s · 24 COLUNAS',
+        spec: 'RT60 0,9 s · 24 COLUNAS + 8 TRILHOS',
+        entities: '24 COLUNAS ÓPTICAS + 8 TRILHOS DE FASE',
+        material: 'Câmara de Absorção Seca · Síntese Modular',
         title: 'Pavilhão 03 — Luz Sonora',
-        desc: 'Sala tratada de absorção seca com 24 colunas luminosas acopladas diretamente à fase de sintetizadores analógicos modulares — onde cada variação harmônica redesenha o espaço arquitetônico em tempo real.',
+        desc: 'Sala tratada de absorção seca com 24 colunas luminosas acopladas à fase de sintetizadores analógicos e 8 trilhos horizontais de calibração óptica — onde cada variação harmônica redesenha o espaço em tempo real.',
         rt: '0,9 s',
         ch: '24 colunas',
         cap: '140 / sessão',
@@ -781,7 +1062,7 @@
       ],
     };
 
-    // Mobile drawer
+    // Mobile navigation drawer
     const menuBtn = document.getElementById('menuBtn');
     const mDrawer = document.getElementById('mDrawer');
     menuBtn.addEventListener('click', () => {
@@ -818,7 +1099,7 @@
     });
     renderDay('sex');
 
-    // Pass form validation
+    // Local demo pass form validation
     const passForm = document.getElementById('passForm');
     const passFb = document.getElementById('passFeedback');
     passForm.addEventListener('submit', (e) => {
@@ -826,160 +1107,482 @@
       const name = document.getElementById('pName').value.trim();
       const email = document.getElementById('pEmail').value.trim();
       if (name.length < 2) {
-        passFb.textContent = 'Informe seu nome completo para emitir o passe.';
+        passFb.textContent = 'Informe seu nome completo para testar a validação.';
         passFb.className = 'pass-feedback err';
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        passFb.textContent = 'Informe um e-mail válido para receber o código de acesso.';
+        passFb.textContent = 'Informe um e-mail válido para testar a validação.';
         passFb.className = 'pass-feedback err';
         return;
       }
-      passFb.textContent = `Passe #BSP-2048 confirmado para ${name} · ${document.getElementById('pDay').value}.`;
+      passFb.textContent = `Simulação concluída para ${name} · ${document.getElementById('pDay').value} (código fictício #DEMO-2048 — não vale como ingresso).`;
       passFb.className = 'pass-feedback ok';
     });
 
-    // Synchronized Pavilion Selection & Morphing Spatial Acoustic Canvas
-    let activePav = 0;
-    let morphCur = 0; // smoothly interpolates toward activePav (0, 1, or 2)
-    let t = 0;
-    let pointerX = 0.5, pointerY = 0.5;
+    // =========================================================================
+    // UNIFIED 32-ENTITY CONTINUOUS GEOMETRIC MORPHING ENGINE (fromPav -> toPav)
+    // Direct pair interpolation: jumping 0 -> 2 NEVER visits Pavilion 1!
+    // =========================================================================
+    const ENTITY_COUNT = 32;
+    const MORPH_DURATION = 0.72; // seconds (delta-time independent)
+    const canvas = document.getElementById('spatialCanvas');
+    const ctx = canvas.getContext('2d');
+    const phaseScrub = document.getElementById('phaseScrub');
+    const scrubVal = document.getElementById('scrubVal');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fromPav = 0;
+    let toPav = 0;
+    let morphProgress = 1; // 0..1 eased directly from startSnapshot -> targetPose(toPav)
+    let simTime = 0;
+    let focusX = 0.5;
+    let focusY = 0.5;
+    let isStageVisible = true;
+    let rafId = null;
+    let lastTimestamp = null;
+
+    function easeOutExpoCubic(x) {
+      const c = Math.max(0, Math.min(1, x));
+      return 1 - Math.pow(1 - c, 3.2);
+    }
+
+    function lerp(a, b, u) { return a + (b - a) * u; }
+
+    function lerpAngle(a, b, u) {
+      let diff = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return a + diff * u;
+    }
+
+    function mixColor(c1, c2, u) {
+      const r = Math.round(lerp(c1[0], c2[0], u));
+      const g = Math.round(lerp(c1[1], c2[1], u));
+      const b = Math.round(lerp(c1[2], c2[2], u));
+      const a = lerp(c1[3], c2[3], u);
+      return `rgba(${r},${g},${b},${a.toFixed(3)})`;
+    }
+
+    const COL_CITRINE = [235, 217, 87, 0.96];
+    const COL_VERMILION = [196, 58, 33, 0.95];
+    const COL_BONE = [245, 241, 230, 0.84];
+    const COL_CONCRETE = [214, 219, 230, 0.24];
+    const COL_RAIL = [245, 241, 230, 0.34];
+
+    // Computes deterministic target geometry for each of the 32 unified entities
+    function computePavilionPose(pavIdx, time, fx, fy) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w * (0.5 + (fx - 0.5) * 0.14);
+      const cy = h * (0.5 + (fy - 0.5) * 0.12);
+      const phaseShift = (fx - 0.5) * 3.4;
+      const entities = new Array(ENTITY_COUNT);
+
+      if (pavIdx === 0) {
+        // PAVILHÃO 01: 32 radial transducers (16 outer ring + 16 inner ring)
+        for (let i = 0; i < ENTITY_COUNT; i++) {
+          const isOuter = i < 16;
+          const idx = isOuter ? i : i - 16;
+          const baseAngle = (idx / 16) * Math.PI * 2 + (isOuter ? 0 : Math.PI / 16) + time * (isOuter ? 0.14 : -0.11) + phaseShift * 0.22;
+          const pulse = Math.sin(time * 2.0 - (isOuter ? 0.8 : 0) + idx * 0.45) * 6;
+          const dist = (isOuter ? 156 : 94) + pulse;
+          const x = cx + Math.cos(baseAngle) * dist;
+          const y = cy + Math.sin(baseAngle) * dist;
+          const accent = idx % 4 === 0;
+          entities[i] = {
+            x, y,
+            w: accent ? 11 : 7.5,
+            h: accent ? 11 : 7.5,
+            rot: baseAngle,
+            radius: 0.5, // circle
+            fill: accent ? COL_VERMILION : COL_CITRINE,
+            stroke: COL_BONE,
+            strokeW: accent ? 1.4 : 0.8,
+          };
+        }
+      } else if (pavIdx === 1) {
+        // PAVILHÃO 02: 16 angled concrete baffles (18 deg = -0.314 rad) + 16 echo reflection nodes
+        const baffleAngle = -18 * (Math.PI / 180);
+        const cols = 8;
+        for (let i = 0; i < 16; i++) {
+          const row = i < 8 ? 0 : 1;
+          const col = i % cols;
+          const x = 74 + col * 64;
+          const wave = Math.sin(time * 1.7 + col * 0.65 + phaseShift) * 9;
+          const y = (row === 0 ? 128 : 318) + wave * (row === 0 ? 1 : -1);
+          const lit = (col + row) % 3 === 0;
+          entities[i] = {
+            x, y,
+            w: 14,
+            h: 92,
+            rot: baffleAngle,
+            radius: 0.08, // architectural concrete slab
+            fill: lit ? [235, 217, 87, 0.34] : COL_CONCRETE,
+            stroke: lit ? COL_CITRINE : COL_BONE,
+            strokeW: lit ? 1.7 : 1.1,
+          };
+        }
+        // 16 reflected acoustic wave nodes along the longitudinal gallery
+        for (let j = 0; j < 16; j++) {
+          const u = (j + 0.5) / 16;
+          const x = 56 + u * (w - 112);
+          const bounce = Math.sin(u * Math.PI * 4 + time * 2.1 + phaseShift);
+          const y = h * 0.5 + bounce * 88;
+          entities[16 + j] = {
+            x, y,
+            w: j % 4 === 0 ? 9 : 6,
+            h: j % 4 === 0 ? 9 : 6,
+            rot: 0,
+            radius: 0.5,
+            fill: j % 4 === 0 ? COL_VERMILION : COL_CITRINE,
+            stroke: COL_BONE,
+            strokeW: 0.9,
+          };
+        }
+      } else {
+        // PAVILHÃO 03: 24 harmonic light columns + 8 horizontal phase calibration rails
+        const padX = 48;
+        const stepX = (w - padX * 2) / 23;
+        for (let i = 0; i < 24; i++) {
+          const x = padX + i * stepX;
+          const harmonic = 0.24 + 0.76 * Math.abs(Math.sin(time * 2.1 + i * 0.31 + phaseShift));
+          const colH = 62 + harmonic * 238;
+          const isPeak = i % 6 === 0;
+          entities[i] = {
+            x,
+            y: cy + Math.sin(i * 0.28 + time * 1.2) * 14,
+            w: isPeak ? 10 : 7,
+            h: colH,
+            rot: 0,
+            radius: 0.14,
+            fill: isPeak ? COL_VERMILION : COL_CITRINE,
+            stroke: [245, 241, 230, 0.5],
+            strokeW: 0.7,
+          };
+        }
+        // 8 horizontal phase rails calibrating the 24 columns
+        for (let r = 0; r < 8; r++) {
+          const y = 66 + r * 45;
+          const drift = Math.sin(time * 1.5 + r * 0.8 + phaseShift) * 18;
+          entities[24 + r] = {
+            x: w * 0.5 + drift,
+            y,
+            w: 440 - Math.abs(r - 3.5) * 32,
+            h: 2.2,
+            rot: 0,
+            radius: 0.05,
+            fill: COL_RAIL,
+            stroke: [235, 217, 87, 0.28],
+            strokeW: 0.5,
+          };
+        }
+      }
+      return entities;
+    }
+
+    let startSnapshot = computePavilionPose(0, 0, 0.5, 0.5);
+    let currentPose = startSnapshot;
+
+    function interpolatePoses(poseA, poseB, u) {
+      const out = new Array(ENTITY_COUNT);
+      for (let i = 0; i < ENTITY_COUNT; i++) {
+        const a = poseA[i];
+        const b = poseB[i];
+        out[i] = {
+          x: lerp(a.x, b.x, u),
+          y: lerp(a.y, b.y, u),
+          w: lerp(a.w, b.w, u),
+          h: lerp(a.h, b.h, u),
+          rot: lerpAngle(a.rot, b.rot, u),
+          radius: lerp(a.radius, b.radius, u),
+          fill: [
+            lerp(a.fill[0], b.fill[0], u),
+            lerp(a.fill[1], b.fill[1], u),
+            lerp(a.fill[2], b.fill[2], u),
+            lerp(a.fill[3], b.fill[3], u),
+          ],
+          stroke: [
+            lerp(a.stroke[0], b.stroke[0], u),
+            lerp(a.stroke[1], b.stroke[1], u),
+            lerp(a.stroke[2], b.stroke[2], u),
+            lerp(a.stroke[3], b.stroke[3], u),
+          ],
+          strokeW: lerp(a.strokeW, b.strokeW, u),
+        };
+      }
+      return out;
+    }
+
+    function drawRoundedRect(x, y, w, h, rNorm) {
+      const r = Math.min(w, h) * Math.max(0, Math.min(0.5, rNorm));
+      const x0 = -w / 2, y0 = -h / 2;
+      ctx.beginPath();
+      ctx.moveTo(x0 + r, y0);
+      ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+      ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+      ctx.arcTo(x0, y0 + h, x0, y0, r);
+      ctx.arcTo(x0, y0, x0 + w, y0, r);
+      ctx.closePath();
+    }
+
+    function drawStage() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Architectural hairlines (gallery maquette coordinates, subtle not tech-dashboard)
+      ctx.strokeStyle = 'rgba(245, 241, 230, 0.055)';
+      ctx.lineWidth = 1;
+      for (let x = 60; x < w; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 18); ctx.lineTo(x, h - 18); ctx.stroke();
+      }
+      for (let y = 56; y < h; y += 56) {
+        ctx.beginPath(); ctx.moveTo(18, y); ctx.lineTo(w - 18, y); ctx.stroke();
+      }
+
+      // Compute eased direct morph between fromPav and toPav
+      const eased = easeOutExpoCubic(morphProgress);
+      const targetPose = computePavilionPose(toPav, simTime, focusX, focusY);
+      currentPose = morphProgress >= 1 ? targetPose : interpolatePoses(startSnapshot, targetPose, eased);
+
+      // Pavilion-specific ambient field (strictly weighted by direct endpoints fromPav & toPav ONLY!)
+      const wFrom = 1 - eased;
+      const wTo = eased;
+      const weightFor = (idx) => {
+        if (fromPav === toPav) return idx === toPav ? 1 : 0;
+        if (idx === fromPav) return wFrom;
+        if (idx === toPav) return wTo;
+        return 0; // Unselected pavilion NEVER bleeds in during a 0 -> 2 jump!
+      };
+
+      const cx = w * (0.5 + (focusX - 0.5) * 0.14);
+      const cy = h * (0.5 + (focusY - 0.5) * 0.12);
+
+      // Ambient standing-wave rings for Pavilion 0
+      const a0 = weightFor(0);
+      if (a0 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = a0;
+        for (let rIdx = 1; rIdx <= 6; rIdx++) {
+          const rad = 28 * rIdx + Math.sin(simTime * 1.5 - rIdx * 0.6) * 5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = rIdx === 5 ? 'rgba(235, 217, 87, 0.55)' : 'rgba(245, 241, 230, 0.18)';
+          ctx.lineWidth = rIdx === 5 ? 1.6 : 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Ambient reflected ray path for Pavilion 1
+      const a1 = weightFor(1);
+      if (a1 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = a1;
+        ctx.strokeStyle = 'rgba(196, 58, 33, 0.72)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let j = 0; j < 16; j++) {
+          const p = currentPose[16 + j];
+          if (j === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Ambient subtle vertical horizon glow for Pavilion 2
+      const a2 = weightFor(2);
+      if (a2 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = a2 * 0.22;
+        const grad = ctx.createLinearGradient(0, cy - 130, 0, cy + 130);
+        grad.addColorStop(0, 'rgba(235, 217, 87, 0)');
+        grad.addColorStop(0.5, 'rgba(235, 217, 87, 0.45)');
+        grad.addColorStop(1, 'rgba(235, 217, 87, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(36, cy - 130, w - 72, 260);
+        ctx.restore();
+      }
+
+      // Draw all 32 unified morphed entities
+      for (let i = 0; i < ENTITY_COUNT; i++) {
+        const e = currentPose[i];
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        drawRoundedRect(0, 0, e.w, e.h, e.radius);
+        ctx.fillStyle = `rgba(${Math.round(e.fill[0])},${Math.round(e.fill[1])},${Math.round(e.fill[2])},${e.fill[3].toFixed(3)})`;
+        ctx.fill();
+        if (e.strokeW > 0.1) {
+          ctx.strokeStyle = `rgba(${Math.round(e.stroke[0])},${Math.round(e.stroke[1])},${Math.round(e.stroke[2])},${e.stroke[3].toFixed(3)})`;
+          ctx.lineWidth = e.strokeW;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Focal acoustic cursor crosshair
+      ctx.save();
+      ctx.strokeStyle = 'rgba(235, 217, 87, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+      ctx.moveTo(cx - 16, cy); ctx.lineTo(cx - 5, cy);
+      ctx.moveTo(cx + 5, cy); ctx.lineTo(cx + 16, cy);
+      ctx.moveTo(cx, cy - 16); ctx.lineTo(cx, cy - 5);
+      ctx.moveTo(cx, cy + 5); ctx.lineTo(cx, cy + 16);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     function selectPavilion(idx) {
-      activePav = idx;
-      const cfg = PAVILIONS[idx];
+      const next = Math.max(0, Math.min(2, Number(idx)));
+      if (next !== toPav) {
+        startSnapshot = currentPose.map((e) => ({
+          ...e,
+          fill: [...e.fill],
+          stroke: [...e.stroke],
+        }));
+        fromPav = toPav;
+        toPav = next;
+        morphProgress = reducedMotion ? 1 : 0;
+      }
+
+      const cfg = PAVILIONS[next];
       document.getElementById('canvasTitle').textContent = cfg.bar;
       document.getElementById('canvasSpec').textContent = cfg.spec;
+      document.getElementById('canvasEntities').textContent = cfg.entities;
+      document.getElementById('pavMaterial').textContent = cfg.material;
       document.getElementById('pavTitle').textContent = cfg.title;
       document.getElementById('pavDesc').textContent = cfg.desc;
       document.getElementById('mRt').textContent = cfg.rt;
       document.getElementById('mCh').textContent = cfg.ch;
       document.getElementById('mCap').textContent = cfg.cap;
+
       document.querySelectorAll('[data-pav]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(Number(b.dataset.pav) === idx));
+        b.setAttribute('aria-pressed', String(Number(b.dataset.pav) === next));
       });
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        morphCur = idx;
-        drawStage();
-      }
+      drawStage();
     }
 
     document.querySelectorAll('[data-pav]').forEach((b) => {
       b.addEventListener('click', () => selectPavilion(Number(b.dataset.pav)));
     });
 
-    const canvas = document.getElementById('spatialCanvas');
-    const ctx = canvas.getContext('2d');
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      canvas.addEventListener('pointermove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        pointerX = (e.clientX - r.left) / r.width;
-        pointerY = (e.clientY - r.top) / r.height;
-      });
+    // Pointer + touch drag interaction on canvas (works on desktop AND touch screens)
+    let isDragging = false;
+    function updateFocusFromClient(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      focusX = Math.max(0.05, Math.min(0.95, (clientX - r.left) / r.width));
+      focusY = Math.max(0.08, Math.min(0.92, (clientY - r.top) / r.height));
+      const pct = Math.round(focusX * 100);
+      phaseScrub.value = String(pct);
+      scrubVal.textContent = `${Math.round((focusX - 0.5) * 180)}°`;
+      if (reducedMotion || !rafId) drawStage();
     }
 
-    function drawStage() {
-      const w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      // Subtle architectural blueprint grid
-      ctx.strokeStyle = 'rgba(247, 244, 236, 0.06)';
-      ctx.lineWidth = 1;
-      for (let x = 40; x < w; x += 40) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      canvas.setPointerCapture(e.pointerId);
+      updateFocusFromClient(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (isDragging || (e.pointerType === 'mouse' && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) {
+        updateFocusFromClient(e.clientX, e.clientY);
       }
-      for (let y = 40; y < h; y += 40) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
+    });
+    canvas.addEventListener('pointerup', () => { isDragging = false; });
+    canvas.addEventListener('pointercancel', () => { isDragging = false; });
 
-      // Smooth weights across the 3 architectural pavilions
-      const w0 = Math.max(0, 1 - Math.abs(morphCur - 0));
-      const w1 = Math.max(0, 1 - Math.abs(morphCur - 1));
-      const w2 = Math.max(0, 1 - Math.abs(morphCur - 2));
-      const cx = w * (0.5 + (pointerX - 0.5) * 0.06);
-      const cy = h * (0.5 + (pointerY - 0.5) * 0.06);
+    // Accessible tactile range scrubber
+    phaseScrub.addEventListener('input', () => {
+      focusX = Number(phaseScrub.value) / 100;
+      scrubVal.textContent = `${Math.round((focusX - 0.5) * 180)}°`;
+      if (reducedMotion || !rafId) drawStage();
+    });
 
-      // Pavilion 0: Concentric circular acoustic resonance rings + radial nodes
-      if (w0 > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = w0;
-        for (let i = 1; i <= 7; i++) {
-          const r = 24 * i + Math.sin(t * 1.4 - i * 0.55) * 6;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.strokeStyle = i === 5 ? '#EBD957' : 'rgba(247, 244, 236, 0.34)';
-          ctx.lineWidth = i === 5 ? 2.2 : 1.1;
-          ctx.stroke();
-        }
-        // 16 radial transducer points
-        for (let k = 0; k < 16; k++) {
-          const a = (k / 16) * Math.PI * 2 + t * 0.12;
-          const x = cx + Math.cos(a) * 144;
-          const y = cy + Math.sin(a) * 144;
-          ctx.fillStyle = k % 4 === 0 ? '#C93B20' : '#EBD957';
-          ctx.beginPath(); ctx.arc(x, y, k % 4 === 0 ? 4.5 : 2.8, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      // Pavilion 1: Inclined concrete acoustic baffles + reflected echo beams
-      if (w1 > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = w1;
-        for (let i = 0; i < 8; i++) {
-          const x = 68 + i * 60;
-          const shift = Math.sin(t * 1.8 + i * 0.7) * 12;
-          ctx.save();
-          ctx.translate(x, h / 2 + shift);
-          ctx.rotate(-0.31); // 18 deg acoustic baffle
-          ctx.fillStyle = i % 3 === 0 ? '#EBD957' : 'rgba(247, 244, 236, 0.16)';
-          ctx.strokeStyle = i % 3 === 0 ? '#EBD957' : 'rgba(247, 244, 236, 0.55)';
-          ctx.lineWidth = 1.4;
-          ctx.fillRect(-10, -112, 20, 224);
-          ctx.strokeRect(-10, -112, 20, 224);
-          ctx.restore();
-        }
-        // Echo trajectory polyline
-        ctx.strokeStyle = '#C93B20';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(40, 120); ctx.lineTo(190, 290); ctx.lineTo(350, 110); ctx.lineTo(520, 275);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Pavilion 2: 24 harmonic light columns modulated in phase
-      if (w2 > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = w2;
-        const cols = 24;
-        const pad = 42;
-        const step = (w - pad * 2) / (cols - 1);
-        for (let i = 0; i < cols; i++) {
-          const x = pad + i * step;
-          const amp = 0.25 + 0.75 * Math.abs(Math.sin(t * 2.1 + i * 0.34));
-          const colH = amp * 280;
-          ctx.fillStyle = i % 5 === 0 ? '#C93B20' : '#EBD957';
-          ctx.fillRect(x - 4, cy - colH / 2, 8, colH);
-        }
-        ctx.restore();
+    // Delta-time animation loop gated by IntersectionObserver + Page Visibility
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        lastTimestamp = null;
       }
     }
+
+    function tick(now) {
+      if (!isStageVisible || document.hidden || reducedMotion) {
+        stopLoop();
+        return;
+      }
+      if (lastTimestamp === null) lastTimestamp = now;
+      const dt = Math.min(0.05, Math.max(0, (now - lastTimestamp) / 1000));
+      lastTimestamp = now;
+
+      simTime += dt;
+      if (morphProgress < 1) {
+        morphProgress = Math.min(1, morphProgress + dt / MORPH_DURATION);
+      }
+      drawStage();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (reducedMotion || !isStageVisible || document.hidden || rafId !== null) return;
+      lastTimestamp = null;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        isStageVisible = entries.some((entry) => entry.isIntersecting);
+        if (isStageVisible) startLoop();
+        else stopLoop();
+      }, { threshold: 0.08 });
+      obs.observe(document.getElementById('spatialStage'));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
 
     selectPavilion(0);
     drawStage();
+    startLoop();
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) {
-      function tick() {
-        t += 0.02;
-        morphCur += (activePav - morphCur) * 0.12;
-        drawStage();
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-    window.__setBienalPavilion = (idx) => { selectPavilion(idx); morphCur = idx; drawStage(); };
+    // Deterministic verification hooks
+    window.__setBienalPavilion = (idx) => {
+      fromPav = idx;
+      toPav = idx;
+      morphProgress = 1;
+      selectPavilion(idx);
+      startSnapshot = computePavilionPose(idx, simTime, focusX, focusY);
+      drawStage();
+    };
+    window.__morphBienalTo = (fromIdx, toIdx, progress) => {
+      fromPav = fromIdx;
+      toPav = toIdx;
+      startSnapshot = computePavilionPose(fromIdx, simTime, focusX, focusY);
+      morphProgress = Math.max(0, Math.min(1, progress));
+      const cfg = PAVILIONS[toIdx];
+      document.getElementById('canvasTitle').textContent = cfg.bar;
+      document.getElementById('canvasSpec').textContent = cfg.spec;
+      document.getElementById('canvasEntities').textContent = cfg.entities;
+      document.querySelectorAll('[data-pav]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.pav) === toIdx));
+      });
+      drawStage();
+    };
+    window.__bienalDebug = () => ({
+      fromPav,
+      toPav,
+      morphProgress,
+      entityCount: ENTITY_COUNT,
+      rafRunning: rafId !== null,
+      isStageVisible,
+    });
   </script>
 </body>
 </html>

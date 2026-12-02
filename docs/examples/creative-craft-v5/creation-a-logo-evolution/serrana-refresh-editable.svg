@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="SERRANA Brand Refresh (Fonte Editável)">
+  <g id="symbol-refresh">
+    
+  <!-- Open sculpted twin-ridge heritage emblem (zero app-icon tile!) -->
+  <!-- Primary bold sunlit ridge silhouette with clean negative-space shadow facets -->
+  <path fill="#181412" fill-rule="evenodd"
+        d="M 14 108 L 54 44 L 74 74 L 98 30 L 136 108 L 110 108 L 96 76 L 74 108 L 54 78 L 36 108 Z"/>
+  <!-- Crisp ground horizon rule anchoring the open ridge -->
+  <rect x="14" y="114" width="122" height="4.5" fill="#181412"/>
+  <!-- Warm roast-ochre sun poised cleanly above the ridge saddle -->
+  <circle cx="72" cy="34" r="11.5" fill="#9A3B1B"/>
+
+  </g>
+  <text x="148" y="94" font-family="'Cormorant Garamond', Georgia, serif" font-size="45" font-weight="700" fill="#181412">SERRANA</text>
+</svg>
