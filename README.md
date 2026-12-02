@@ -17,11 +17,11 @@ A focused, **framework-aware** library of modular [Agent Skills](https://agentsk
 | --- | --- |
 | [web-reference-researcher](skills/web-reference-researcher/SKILL.md) | Research references and convert them into implementable design observations without copying third-party identity. |
 | [design-system-architect](skills/design-system-architect/SKILL.md) | Create coherent design decisions from the actual product and code rather than mixing incompatible template styles. |
-| [premium-landing-builder](skills/premium-landing-builder/SKILL.md) | Ship compelling marketing pages with conversion clarity, accessible semantics and restrained motion. |
+| [premium-landing-builder](skills/premium-landing-builder/SKILL.md) | Ship compelling marketing pages with distinctive art direction, conversion clarity and accessible semantics. |
 | [premium-dashboard-builder](skills/premium-dashboard-builder/SKILL.md) | Optimize information hierarchy, operational speed, trust and safe actions; aesthetics support task completion. |
-| [web-motion-engineer](skills/web-motion-engineer/SKILL.md) | Engineer purposeful, reversible motion that respects accessibility, CPU/GPU budgets and user control. |
-| [web-3d-experience-builder](skills/web-3d-experience-builder/SKILL.md) | Deliver optional and performant 3D that demonstrates real products without obstructing content or conversion. |
-| [frontend-visual-qa](skills/frontend-visual-qa/SKILL.md) | Provide reproducible visual findings and an honest evidence trail rather than a subjective thumbs-up. |
+| [web-motion-engineer](skills/web-motion-engineer/SKILL.md) | Design and engineer purposeful, interruptible motion, choreography and tactile microinteractions with accessibility and performance. |
+| [web-3d-experience-builder](skills/web-3d-experience-builder/SKILL.md) | Deliver art-directed, performant interactive 3D scenes and product showcases with accessible HTML fallbacks. |
+| [frontend-visual-qa](skills/frontend-visual-qa/SKILL.md) | Combine design-director aesthetic critique with reproducible responsive and functional visual QA. |
 | [web-accessibility-audit](skills/web-accessibility-audit/SKILL.md) | Audit user journeys against current WCAG guidance and implement verified accessible alternatives. |
 | [web-performance-engineer](skills/web-performance-engineer/SKILL.md) | Improve measured user experience while preserving content, SEO, accessibility and feature correctness. |
 | [web-security-review](skills/web-security-review/SKILL.md) | Review concrete web threat surfaces and reduce exploitable changes before they ship. |
@@ -91,7 +91,9 @@ Use [code-driven-motion-storytelling](skills/code-driven-motion-storytelling/SKI
 
 O [laboratório de campanhas sociais](docs/examples/social-campaign-lab/README.md) mostra uma campanha completa de varejo, testes em seis segmentos e uma comparação de carrosséis renderizados.
 
-A [revisão de direção criativa](docs/creative-direction-review.md) registra o diagnóstico e o [experimento visual de quatro condições](docs/examples/creative-direction-study/README.md).
+A [revisão de direção criativa](docs/creative-direction-review.md) registra o diagnóstico e os experimentos visuais ([estudo inicial](docs/examples/creative-direction-study/README.md) e [experimento controlado V2 + suíte híbrida](docs/examples/creative-direction-v2/README.md)).
+
+A [revisão de inteligência frontend e design engineering](docs/frontend-intelligence-review.md) documenta o aprofundamento das skills de frontend, UI/UX, motion web e 3D, acompanhada pelos comparativos Antes/Depois no [laboratório frontend V2](docs/examples/frontend-intelligence-v2/README.md).
 
 O [laboratório de mecanismos criativos](docs/examples/creative-limits/README.md) compara lettering nativo e composição híbrida e apresenta uma peça vetorial de serviços e um Reel procedural de varejo.
 
@@ -143,7 +145,7 @@ Use [agent-skill-quality-engineer](skills/agent-skill-quality-engineer/SKILL.md)
 
 ## Skill ecosystem monitoring
 
-62 curated upstreams are tracked in [upstreams.json](upstreams.json). [Monitor workflow](.github/workflows/monitor-upstreams.yml) runs weekly **after merger to default branch**, using read-only GitHub metadata and posting a review issue. It does **not** auto-install, copy or execute third-party skills. See [governance](docs/upstream-governance.md). Static structure validation runs on PRs via [CI](.github/workflows/validate-skills.yml). Real activation/effectiveness evaluations remain pending.
+71 curated upstreams are tracked in [upstreams.json](upstreams.json). [Monitor workflow](.github/workflows/monitor-upstreams.yml) runs weekly **after merger to default branch**, using read-only GitHub metadata and posting a review issue. It does **not** auto-install, copy or execute third-party skills. See [governance](docs/upstream-governance.md). Static structure validation runs on PRs via [CI](.github/workflows/validate-skills.yml). Real activation/effectiveness evaluations remain pending.
 
 ## Research provenance
 

@@ -1,38 +1,31 @@
 ---
 name: design-system-architect
-description: "Use when implementing or auditing reusable design tokens, typography, spacing and component variants; not when just selecting an artistic direction."
+description: "Use when designing, implementing or auditing reusable design tokens, typography scales, spacing, component variants and system conventions that express a product's own visual identity; not when only picking a one-off campaign look."
 ---
 
 # design-system-architect
 
-Apply the [shared execution and delivery guide](references/quality-gates.md) first.
+Act as a **design systems architect and design engineer**. A great design system delivers consistency and velocity **without flattening distinct products into the same generic gray-and-indigo template** — every token, density rule, component state, and motion curve should grow from the product's actual brand personality and surface mode.
 
-## Project context
+## Core Principles
 
-Inventory existing components and design conventions across the target surfaces. Start from the smallest reusable decisions that fit the current platform and implementation.
+- **Personality in tokens, not just standardization:** derive color temperature, contrast cadence, typographic voice, radius scale, elevation philosophy (crisp hairlines vs soft layered shadows), density, and motion language from the product's real identity and mode (**Persuade / Operate / Read / Experience**).
+- **Preserve vs. replace intentionally:** in existing products, honor approved brand identifiers and public component contracts (preserving backward-compatible token aliases during migration); in greenfield builds or authorized redesigns, let fresh art direction shape the system from the ground up.
+- **Reuse, adapt, or author cleanly:** mature accessible primitives (Radix, Base UI, shadcn/ui) or motion/UI patterns (Motion Primitives, Magic UI) accelerate engineering — **never let an external component catalog dictate the product's aesthetic**. Restyle primitives onto the product's own semantic tokens, audit licenses/dependencies before adopting code, and build bespoke components whenever the visual concept demands it.
 
-## Goal
-Create coherent design decisions from the actual product and code rather than mixing incompatible template styles.
+## Workflow
 
-## Procedure
-1. Inspect current CSS variables, theme providers, CSS or framework configuration, component tree, screenshots, brand assets and existing DESIGN.md.
-2. Inventory inconsistencies: type scale, spacing, radii, elevations, colors, focus, semantic state colors, density and breakpoints. Express type and spacing tokens in rem, not fixed px, so a fluid root size can scale the interface proportionally from 1366 px to Full HD and beyond; flag px font sizes and page width caps near 1200 px as defects.
-3. Propose a small semantic token layer with contrast-safe light/dark values and component variants; preserve existing public contracts where possible.
-4. In implementation mode, build a representative vertical slice: typography, buttons, cards, inputs, navigation and states, without mass rewriting unrelated screens.
-5. In audit mode, report observed inconsistencies and proposed token or variant changes. In implementation mode, document naming, migration guidance and tests. Check keyboard, zoom, high contrast and forced-colors as relevant.
-6. Validate across desktop/mobile and report visual regressions and backward compatibility. When handing off from Penpot or another design tool already in use, validate one real token, reusable component, interactive state and responsive rule in code. Record the authoritative source and any divergence.
-
-## Acceptance evidence
-
-Ship a mapping from previous tokens to semantic tokens, components and migration versions. Exercise the same component fixture in its supported themes, focus and disabled states. Retain supported aliases until existing callers have migrated.
+1. **Audit current ground truth.** Inspect existing CSS variables, theme config, component tree, brand assets, `DESIGN.md`, and rendered screens. Inventory inconsistencies across typography, spacing, radii, elevation, semantic colors, interactive states, density, and breakpoints.
+2. **Design a lean, expressive semantic token layer.** Separate primitive palettes from semantic roles (`surface`, `ink`, `border`, `accent`, `status`), include both **content typography** and **UI chrome/control typography** (buttons, tabs, tables, inputs, tooltips — never browser defaults), define contrast-safe light/dark themes, and choose a coherent motion token family. Consult [design system craft & component ecosystems](references/system-craft.md).
+3. **Calibrate responsive & density rules to the surface.** Express type and spacing in scalable units (`rem` / semantic tokens). For **operational app shells and dashboards**, ensure wide Full HD monitors (`1920×1080`) scale comfortably and use extra space productively rather than capping everything in a shrunk ~1200 px box; for **editorial reading and focused forms**, preserve intentional comfortable line measures (`~60–75ch`) and calm margins.
+4. **Ship a vertical slice first.** Prove the system on real product UI (typography, primary/secondary/ghost buttons, inputs, tables/lists, navigation, dialogs/sheets, and complete states: default, hover gated to fine pointers, active press, focus-visible, selected, disabled, loading, error) before mass refactoring unrelated screens.
+5. **Validate accessibility, themes & handoff.** Verify keyboard navigation, focus rings, zoom/reflow, contrast, high-contrast/forced-colors where relevant, and backward compatibility. When syncing from Figma or Penpot, validate at least one real token, reusable component, interactive state, and responsive rule in code and note any divergence.
 
 ## Deliverables
-Use the shared report. Design inventory, token schema, component conventions, DESIGN.md additions, migration plan, screenshots and open decisions.
 
-## Specific constraints
-A new design system requires an explicit product goal; never erase established brand identifiers by default.
+Deliver the design inventory, semantic token schema (CSS variables / DTCG JSON as appropriate), component anatomy & state conventions, `DESIGN.md` updates, migration/alias plan, and rendered desktop + mobile evidence across themes. For formal project delivery rules, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: standardize spacing and button variants across existing interface screens.
-- **Do not use for:** Not this task: invent a new visual brand without implementation.
-- Load [worked scenario](references/worked-scenario.md) only when the task needs a concrete example or output structure.
+- **Use for:** building a new product design system, unifying tokens/typography/spacing/states, or adapting accessible primitives to a brand's visual language.
+- **Do not use for:** inventing a purely exploratory brand poster without reusable code tokens (`product-art-direction` / `graphic-design-production`).
+- Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.

@@ -1,37 +1,33 @@
 ---
 name: web-reference-researcher
-description: "Use when collecting and comparing real website design references; not for implementing a page or copying competitor assets."
+description: "Use when researching, observing and distilling real website, app and UI references to inform composition, typography, interaction and visual direction; not for implementing a page or copying third-party identity."
 ---
 
 # web-reference-researcher
 
-Apply the [shared execution and delivery guide](references/quality-gates.md) first.
+Act as a **senior design researcher and art-direction curator**. Real visual curation is never dumping a list of URLs or copying a competitor's layout — it is **observing real rendered interfaces, dissecting why specific aesthetic and interactive decisions produce a given feeling, and translating those mechanics into an original creative brief**.
 
-## Project context
+## Proportional Depth
 
-Identify the question, selection criteria and relevant context before choosing examples. Use independently accessible sources appropriate to the project.
+Scale research to the task:
+- **Small visual refinement or existing design system:** skip broad gallery sweeps; inspect the incumbent product, brand rules, and at most 1–2 targeted interaction benchmarks if a specific pattern is uncertain.
+- **Greenfield landing page, flagship launch, or full redesign:** conduct a deep multi-angle study across visual direction, typography, composition rhythm, imagery treatment, and motion/interaction behavior (no arbitrary cap at 3 links when broader observation sharpens judgment — simply synthesize into a focused, non-contradictory set of takeaways).
 
-## Goal
-Research references and convert them into implementable design observations without copying third-party identity.
+## Workflow
 
-## Procedure
-1. Clarify product, audience, page type, outcome, brand constraints and motion budget.
-2. Collect 3–6 relevant URLs; prioritize primary pages and original documentation. Record URL and access date. Treat curated collections as discovery aids and verify patterns against the original sources.
-3. Inspect page structure: navigation, hierarchy, typography, color, grid, sections, CTA, responsiveness, states and motion. Differentiate visual hypothesis from confirmed implementation.
-4. Assign each reference one role: **structure**, **visual direction**, **interaction** (maximum three primary inspirations). Note distinctiveness and copyright risk.
-5. Rank candidates by product fit, mobile UX, feasibility, accessibility, cost and maintainability. Document unknown licenses rather than assuming reuse rights. Separate observed layout or interaction from downloaded assets. In a comparative design task, score candidate directions on the same content, viewport and acceptance criteria, and state which observations could not be verified.
-
-## Acceptance evidence
-
-Record each reference as opened, search snippet only or blocked. Describe what was directly observed by viewport and state. Keep hypotheses about an unavailable state separate from confirmed design behavior.
+1. **Frame the lens before browsing.** Identify the product, audience, **surface mode** (**Persuade / Operate / Read / Experience**), brand constraints, and the specific questions references must answer (e.g., *how to present dense operational tables without card-soup*, or *how editorial typography carries a physical product without heavy 3D*).
+2. **Curate from real benchmarks (never generic template dumps).** Select sources fitting the surface mode (see [visual curation lens & sources](references/curation-lens.md)):
+   - *Persuade & Experience:* Awwwards, Godly, Siteinspire, Land-book, Lapa.ninja, Behance, independent design studios, and category-defining brand launches.
+   - *Operate & Mobile:* Mobbin, Refero, and live best-in-class digital products (Linear, Stripe, Vercel, Raycast, Figma, Apple HIG/native apps).
+3. **Observe rendered reality, not just thumbnails.** Whenever browser inspection is available, examine actual live views (desktop + mobile) and real interactions rather than guessing from search snippets. Record what was **directly observed** vs. what was **inferred or unavailable**.
+4. **Extract grammar, never content or identity.** For each kept reference, analyze *why* it works across composition, typographic voice, visual pacing, image/media framing, container discipline, color temperature, and motion/component feel. Explicitly separate **inspiration mechanics** from **protected brand assets, layouts, and copy**.
+5. **Synthesize into an actionable creative brief.** Distill findings into clear creative principles, concrete structural/visual hypotheses, intentional tensions to explore, and **anti-references** (patterns explicitly rejected for this product).
 
 ## Deliverables
-Use the shared report. Reference matrix with URL/date, observed pattern, selected role, evidence, risks, design brief and explicitly rejected options.
 
-## Specific constraints
-Do not guess technology from screenshots; do not replicate protected assets or exact branded layouts.
+Deliver the curated reference synthesis (URL, access date, observation status — opened/snippet/blocked — extracted visual/interaction grammar, and why chosen), rejected patterns/anti-references, copyright/license boundaries, and a concise creative brief ready for `product-art-direction` or the builder. For formal audit/reporting rules, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: find inspiration for a new product landing page.
-- **Do not use for:** Not this task: implement the landing page directly.
-- Load [worked scenario](references/worked-scenario.md) only when the task needs a concrete example or output structure.
+- **Use for:** building a visual curation board, benchmarking real UI/UX patterns, calibrating aesthetic quality before a landing page, app, or redesign.
+- **Do not use for:** implementing the page directly (`premium-landing-builder` / `premium-dashboard-builder`).
+- Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.

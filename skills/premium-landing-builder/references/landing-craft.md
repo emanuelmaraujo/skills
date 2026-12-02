@@ -1,0 +1,37 @@
+# Landing page craft, composition, and anti-default calibration
+
+Practical art direction and frontend craft for **Persuade** and **Experience** surfaces. Treat these as tools of judgment, not rigid rules.
+
+## 1. Visual World Before Layout
+
+Before writing HTML, commit to four coherent choices grounded in the subject:
+- **Subject vernacular:** What materials, lighting, photography, or live product artifacts belong to this business? Show the real thing (authentic photography, live interactive product UI showing a concrete domain workflow, or bespoke editorial SVG/illustration) — never generic abstract gradients or empty placeholder shapes.
+- **Hero architecture:** Open with the single most characteristic element in the subject's world. Keep one clear focal point, a specific headline (outcome + audience, zero generic hype like *"Unleash / Revolutionize / Streamline"*), restrained supporting copy, and one unmistakable primary action above the fold on a laptop (`1366×768` / `1440×900`) and phone (`390×844`).
+- **Typography as voice:** Choose typefaces deliberately (one strong family across weights, or two with unmistakable structural contrast — e.g. sculptural grotesque + high-contrast italic serif, editorial serif + clean humanist sans). Tune display line-height (`0.92–1.08`), negative tracking on large display headings, and comfortable prose line-lengths (`~55–75ch`). Set deliberate font sizes and weights on buttons, nav links, inputs, and captions rather than leaving browser defaults.
+- **Section rhythm & container discipline:** Vary tempo across the page — alternate full-bleed media, asymmetric 2-column editorial splits, clean typographic statements, dense proof tables, and generous negative space. Prefer open bands, hairline rules, and direct typography over wrapping every feature inside identical rounded cards with identical grey shadows.
+
+## 2. Empirical AI-Default Tells (Question Before Using)
+
+None of the patterns below are forbidden when the brand or brief asks for them — the problem is reaching for them reflexively when no one asked:
+
+| Reflexive default (often signals generic AI output) | Why it weakens credibility | Stronger alternative |
+| --- | --- | --- |
+| 3-column grid of rounded cards, each with a small icon in a colored box on top | The #1 tell of weak gallery pages | Show real product views, editorial bands, concrete before/after comparisons, or asymmetric feature narratives |
+| Tracked ALL-CAPS eyebrow / pill badge above every heading (`✨ INTRODUCING...`) | Visual clutter that delays the real headline | Let the headline lead cleanly; use kickers only when they carry real taxonomy or sequence |
+| Purple/indigo-to-pink gradient hero or `background-clip: text` rainbow headline | Reads as default starter template | Ground palette in the brand/subject; spend one vivid accent with restraint |
+| Generic SaaS microcopy (`Get Started`, `Learn More`, `Trusted by 100+ teams`) | Vague and interchangeable | Specific verb + outcome (`Start 14-day trial`, `Inspect live demo`) and verified proof only |
+| Identical fade-and-slide-up scroll animation on every section | Mechanical and slow | One orchestrated hero arrival + 1–2 memorable interactive or scroll moments where motion clarifies the story |
+| Pure `#000` background with `#fff` glare or uniform warm-cream + terracotta by habit | Unexamined defaults | Calibrate background temperature and contrast (`rgba(255,255,255,0.92)` on rich charcoal, crisp white `#fff` when fresh/editorial, or subject-derived grounds) |
+
+## 3. Concept-First & Hybrid Asset Workflow (Optional)
+
+For greenfield launches or major redesigns where visual impact is decisive:
+1. Optionally produce a visual direction board (live reference observations, generated concept visuals, or bespoke hero photography/illustrations with planned negative space).
+2. Extract a tight token system (ground, surface, ink, muted ink, hairline border, primary accent, display/body type scale, radii, shadow depth) before coding.
+3. Keep all UI copy, buttons, forms, navigation, and semantic structure **100% code-native**; use generated/photographic raster or custom SVG strictly for genuine visual assets (product photography, editorial scenes, textures, illustrations, brand marks) that blend seamlessly into the page's real lighting and ground color.
+
+## 4. Mobile Craft (Beyond Vertical Stacking)
+
+- Size hero media and typography intentionally for `390×844` using `min-height: 100svh` (stable against mobile URL bar collapse) and `clamp()` display scales so headlines stay dramatic without clipping or awkward word breaks.
+- Keep navigation clean (single-row bar + accessible drawer/sheet), touch targets `≥ 44×44px`, inputs `≥ 16px` (preventing iOS auto-zoom without disabling pinch-zoom), and hover transitions gated behind `@media (hover: hover) and (pointer: fine)`.
+- Test that proof, pricing, and the primary CTA remain scannable and friction-free one-handed.
