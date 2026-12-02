@@ -1,18 +1,27 @@
-# Produção de peças estáticas
+# Produção e escolha de ferramenta para peças estáticas
 
-| Entrega | Decisões de composição | Caminho de produção |
+A ferramenta serve à intenção artística, à fidelidade exigida e à necessidade de edição futura — nunca o inverso.
+
+## Escolha do caminho de produção
+
+| Intenção / Necessidade da peça | Caminho preferencial | Quando evitar ou complementar |
 | --- | --- | --- |
-| Cartaz, flyer ou capa | Ponto focal legível à distância, dados secundários em bloco, prova com maior título e menores condições | Figma, Inkscape ou editor editorial. Para impressão confirme acabamento, sangria, perfil ICC, escala, fontes e PDF exigido pela gráfica. |
-| Banner, thumbnail ou anúncio | Promessa visível no recorte, alto contraste, assinatura com espaço, oferta inseparável das condições essenciais | HTML/CSS com screenshot para texto denso, SVG para vetores, composição raster para imagem. Confirme tamanho de veiculação e bordas de corte. |
-| Infográfico ou editorial | Escolha a forma pela relação dos dados: barras para magnitude, linha para série, mapa somente para relação espacial. Inclua unidade, período e fonte. Inspecione eixos, arredondamento e ordem de leitura. | Use SVG para gráficos e HTML/PDF para texto. Para artigos, distribua imagens pelos trechos que realmente precisam de explicação ou transição. |
-| Mockup | Determine perspectiva, máscara, acabamento e contexto de uso. Preserve proporção e aparência do original. | Aplique a arte a um plano via transformação de perspectiva em editor, Pillow ou ImageMagick. Exporte também a arte plana aprovada. |
+| Tipografia expressiva + dados comerciais editáveis (preços, validades, variantes, carrosséis, Stories, banners) | **HTML/CSS/SVG + navegador headless (Playwright/Chrome)** com fontes da marca ou famílias OFL carregadas e verificadas (`document.fonts.ready`). Entrega subpixel, kerning, filtros ópticos, `mix-blend-mode` e controle exato de dimensões. | Não substitui fotografia real de SKU; combine com foto aprovada ou ativo visual em camada. |
+| Atmosfera fotográfica rica, luz direcional sob medida ou lettering artístico único integrado à cena | **Fotografia de estúdio / edição assistida / geração nativa de imagem** (via `commercial-image-production`), preservando espaço negativo planejado para o texto. | Se preços, datas ou variantes precisarem mudar, mantenha a copy factual em camada editável (HTML/SVG) sobre a imagem limpa. |
+| Objeto gráfico original, emblema, infográfico ou silhueta que interage com a tipografia | **SVG autoral ou procedural** (via código, `fontTools`/PyMuPDF, navegador, Inkscape ou Figma) — útil quando contornos, perspectiva e oclusão precisam de ajuste localizado. | Se representar produto físico real vendido, valide proporções com a referência aprovada. |
+| Recorte, normalização de lote, redimensionamento, folha de contato, conversão ICC ou prototipagem raster direta | **Pillow, Sharp ou ImageMagick**. | Quando o objetivo exigir tipografia editorial refinada, kerning óptico, filtros CSS/SVG ou camadas editáveis ricas, prefira HTML/CSS/SVG + navegador ou editor gráfico em vez de forçar layout complexo com fontes genéricas de sistema. |
+| Impressão profissional, acabamento especial ou colaboração multi-designer | **Figma, InDesign/Affinity/Inkscape** com sangria (3 mm), perfil ICC, 300 DPI efetivos e fontes licenciadas/convertidas conforme gráfica. | Sempre preserve um mestre com texto editável separado do arquivo fechado em curvas. |
+| Arte generativa/procedural ou padrões sistemáticos | **Canvas / p5.js / SVG procedural** com seed e parâmetros registrados para explorar variações e reproduzir o resultado escolhido. | — |
 
-Use contrastes de escala, peso e espaço para definir hierarquia antes de adicionar efeitos. Valide fonte com os caracteres reais e pares de cor sobre o fundo efetivo. Em sistemas editoriais, modele colunas e gutters separados dos estilos de texto. Use margens ópticas para títulos e alinhamento numérico para tabelas e preços. Para uma identidade simples, registre funções de cor, escala, grid, tratamento fotográfico, exemplos e exceções. Preserve os elementos aprovados e teste a nova direção em uma peça densa e uma econômica.
+## Decisões técnicas por formato
 
-Para capturar HTML/CSS, fixe viewport, escala e fontes locais. Aguarde carregamento de fontes e decodificação de imagens, desabilite movimento e inspecione overflow antes da captura via Playwright, Puppeteer ou navegador disponível. Preserve as fontes com licença no projeto. Pillow, Sharp e ImageMagick funcionam bem para composição raster, recorte, normalização e processamento em lote. Canvas funciona para desenho programático e arte procedural: fixe seed e parâmetros e exporte a prova. Satori pode servir a cartões repetíveis se o CSS e as fontes necessários forem suportados. Compare um caso com acentos e quebras antes de escolher.
+- **Cartaz, flyer ou capa:** ponto focal legível à distância, hierarquia clara entre título e condições, prova com o maior título e o menor texto legal. Para impressão, confirme sangria, margem de segurança, conversão CMYK/ICC e densidade efetiva (DPI real na área impressa).
+- **Banner, anúncio ou thumbnail:** promessa inteligível no recorte mais apertado, contraste medido sobre o fundo real da imagem, oferta inseparável das condições essenciais. Em formatos muito pequenos (ex.: 300×250, 728×90), renderize texto em HTML/CSS para nitidez máxima em vez de achatar texto em geração raster.
+- **Infográfico ou editorial:** escolha a forma pela relação dos dados (barras para magnitude, linha para série, mapa apenas para relação espacial), com unidade, período e fonte. Use SVG para gráficos e HTML/PDF para texto.
+- **Mockup:** alinhe perspectiva, iluminação, máscara e sombra de contato ao ambiente; exporte sempre a arte plana aprovada junto do mockup.
 
-Rasterize na dimensão de entrega. Em formatos impressos, calcule densidade efetiva da imagem na área final e verifique transparência e conversão de cor com a gráfica. SVG distribuído precisa de viewBox correto; elimine referências remotas e scripts. Preserve uma fonte editável quando o arquivo de entrega exigir texto convertido em curvas. Se o render remoto expuser imagens privadas, utilize um motor local ou aguarde autorização.
+## Higiene de exportação
 
-## Uma forma original como parte do argumento
-
-Uma peça de serviço pode usar a geometria de um objeto como imagem principal. No cartaz Catraca, o eixo, a inclinação e os dentes do pedivela deram sentido à manchete, e a oferta ficou em uma base quieta. O vetor permitiu liberar traços de letras encobertas e aproximar a textura do objeto da impressão. Para uma peça real, a ilustração precisaria respeitar as características aprovadas do componente. [Cartaz Catraca](https://github.com/emanuelmaraujo/skills/blob/main/docs/examples/creative-limits/services/oficina-catraca.png)
+- **HTML/CSS → PNG/PDF:** fixe viewport e `device_scale_factor` na resolução real de entrega (ex.: 1080×1920 para Stories, 1080×1350 para carrossel 4:5), aguarde `document.fonts.ready` e decodificação de imagens, desabilite animações na captura estática e confirme ausência de overflow.
+- **SVG distribuído:** garanta `viewBox` exato, elimine scripts e referências remotas inesperadas.
+- **Privacidade e direitos:** não envie assets confidenciais ou não autorizados a serviços externos de geração ou renderização; registre fontes, licenças e pendências de gráfica/plataforma na entrega.

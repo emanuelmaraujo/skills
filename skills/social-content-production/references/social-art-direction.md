@@ -1,28 +1,41 @@
-# Direção de arte para redes
+# Direção de arte para redes sociais
 
-## A ideia já pode estar no material
+## 1. A ideia nasce do material, não de um molde
 
-Um detalhe real pode virar a linguagem de uma campanha: a resistência de uma mola, a forma como um tecido pesa, o gesto de girar uma tampa. Trate a foto, a cena ou as palavras como material para pensar. Se “trocar o produto e o título” deixar a peça igualmente convincente, procure uma relação mais precisa com o assunto. Essa relação pode aparecer num ritmo de leitura, num recorte, numa sombra ou numa letra que ganha peso, independente do acabamento.
+Antes de posicionar qualquer elemento, leia o material disponível (foto, produto, serviço, história) em busca de uma propriedade física ou cultural concreta: a dureza de uma sombra solar, o peso de uma rocha, o gesto mecânico de girar uma tampa, a textura do papel, o contraste de temperatura.
 
-Quando houver espaço para explorar, compare duas decisões realmente diferentes sobre um único quadro: por exemplo, fotografia como presença física ou tipografia como ação. Coloque ambas na largura de consumo com o conteúdo real. Escolha pela sensação e pela informação que cada uma produz. Um esboço, uma prova fotográfica ou uma miniatura bastam. Se o briefing já resolve o conceito ou a revisão é pontual, trabalhe a direção existente.
+- **Teste de especificidade:** se você trocar o produto e o título mantendo as mesmas cores, fontes e divisões e a peça continuar "servindo", a direção ainda é um template.
+- **Gaste sua ousadia em um lugar:** escolha UM gesto visual memorável (ex.: tipografia monumental em profundidade atrás do produto; enquadramento macro extremo; assimetria radical com grande espaço negativo; contraste entre grotesca pesada e serifa itálica lírica) e deixe o restante calmo e preciso.
 
-## Repertório para interpretação
+## 2. Eixos recombináveis de direção visual
 
-- **Tipo como voz.** No The Public Theater, a justaposição de formas e pesos leva a energia da rua ao cartaz. Em outro tema, uma composição próxima e comprimida pode criar densidade, ou uma letra isolada pode fazer uma palavra soar deliberadamente lenta. Escolha a relação que faz o texto ter voz. [Pentagram, The Public Theater](https://www.pentagram.com/work/the-public-theater)
-- **Uma ideia em vários suportes.** A amplificação em Tribeca aparece na alteração de escala e posição da tipografia e no zoom das imagens. Para outra campanha, encontre o verbo da própria mensagem e experimente como ele se manifesta quando a peça muda de espaço ou ganha tempo. [Pentagram, Tribeca Festival](https://www.pentagram.com/work/tribeca-festival-2023)
-- **Um gesto com ritmo próprio.** Em Art Jeju, a forma das ondas do lugar dá comportamento à tipografia e às variantes de movimento. Em Nuits Sonores, o ritmo da música informa a dispersão e a recomposição de elementos. Observe a diferença entre traduzir um fenômeno e aplicar o mesmo efeito a toda entrada. [Ordinary People, Art Jeju](https://ordinarypeople.info/work/art-jeju-2019) · [DIA, Nuits Sonores](https://dia.tv/project/nuits-sonores/)
-- **O objeto como presença.** Estudos de still life separam a foto explicativa do objeto e a foto que constrói atmosfera. Luz rasante pode fazer o material legível, sombra recortada pode participar da composição e uma área sem elementos pode expor a textura ou dar lugar ao texto. Leia o papel da luz e da escala na imagem antes de escolher entre fotografar, recortar, gerar um ambiente ou desenhar. [Marius Persson, Still Life](https://www.mariuspersson.com/still-life)
+Em vez de cair no mesmo visual em toda campanha, combine deliberadamente quatro eixos conforme o assunto:
 
-Use os casos como observação de decisões e efeitos. Desenvolva composição, grafismos e identidade próprios. Preserve atribuição e direitos de qualquer asset levado para produção.
+| Eixo | Possibilidades (exemplos, não lista fechada) |
+| --- | --- |
+| **Protagonismo** | Herói fotográfico full-bleed · Cartaz tipográfico · Metáfora/objeto gráfico · Cena editorial atmosférica · Minimalismo de alto respiro |
+| **Meio e superfície** | Fotografia de luz dirigida · Edição híbrida (foto limpa + tipo editável) · Vetor/ilustração autoral · Estética impressa/risografia com grão sutil |
+| **Tipografia** | Display condensada de impacto · Grotesca escultural + serifa itálica de contraste · Serifa editorial de revista · Monoespaçada (somente quando o universo for técnico/instrumental) |
+| **Ritmo cromático** | Paleta extraída dos pigmentos reais da foto · Contraste complementar de alta energia · Monocromia tátil com um acento racionado · Papel quente + tinta profunda (apenas se pertencer ao assunto) |
 
-## Tradução por formato
+## 3. Repertório curado de estúdios (o porquê de cada decisão)
 
-Num carrossel, a continuidade pode vir de uma imagem que cruza a página, da linha de base ou de uma pergunta que muda de sentido ao virar. Repita a estrutura quando ela orientar o leitor. Mude escala, densidade ou enquadramento onde o argumento muda de função. Se dois slides compartilharem a mesma imagem, componha juntos, fatie na fronteira e examine também cada tela isolada.
+Estude a lógica por trás das decisões — jamais copie layouts ou assets:
+- **Tipografia como voz pública (*The Public Theater*, Pentagram):** mudança abrupta de escala, peso e ritmo transforma palavras curtas em energia física, dispensando ornamentos. [Referência](https://www.pentagram.com/work/the-public-theater)
+- **Um verbo atravessando formatos (*Tribeca*, Pentagram):** um único gesto conceitual (amplificação, corte, giro, dobra) se manifesta na escala da letra no estático, na virada de slide no carrossel e no corte de câmera no Reel. [Referência](https://www.pentagram.com/work/tribeca-festival-2023)
+- **Fenômeno físico virando ritmo (*Art Jeju*, Ordinary People; *Nuits Sonores*, DIA):** em vez de aplicar o mesmo efeito de animação a tudo, o movimento e a composição traduzem o comportamento real do assunto. [Art Jeju](https://ordinarypeople.info/work/art-jeju-2019) · [Nuits Sonores](https://dia.tv/project/nuits-sonores/)
+- **Luz e sombra como arquitetura (*Marius Persson*, still life; *Luis Barragán*):** luz rasante revela matéria; uma sombra recortada real no quadro funciona como zona natural de contraste para a oferta, eliminando caixas pretas e degradês artificiais colados no rodapé. [Marius Persson](https://www.mariuspersson.com/still-life)
+- **Fotografia dirigida para o layout (*estudo Côdea* e campanhas híbridas):** planejar onde o título e o preço vão morar *antes* de fotografar ou gerar a imagem cria integração que nenhuma colagem posterior imita.
 
-Num Story ou Reel, o corte pode revelar algo que a foto anterior só insinuava; o repouso pode ser a decisão mais expressiva depois de um movimento rápido. A oferta pode ganhar espaço próprio sem reiniciar a identidade gráfica. Reserve a área de stickers nativos e preserve texto e ações essenciais nos recortes de destino verificados. Documente a máscara quando for provisória.
+## 4. Calibração anti-clichê em peças sociais
 
-Num feed, uma imagem pode sustentar a peça com tipografia mínima, ou a própria frase pode compor o quadro. Em anúncios, ligue a atmosfera à prova e exponha oferta, unidade e condição sem exigir que o público faça inferências. Para qualquer formato, contraste, assimetria, sobreposição e sangria podem ser deliberados. A prova final mostra se a decisão guarda a mensagem, preserva o produto e continua inteligível no tamanho de uso.
+Evite estes vícios de template, salvo se a identidade do cliente os exigir:
+- **Carrosséis:** barra de progresso, numeração `01/05` gigante, seta de "arraste →" ou logo fixo no canto de *todos* os slides (assinatura discreta ou só no fechamento tem muito mais presença).
+- **Stories e anúncios:** barra/card escuro glassmórfico flutuando sobre a foto; linhas de callout com bolinhas/mira HUD apontando para partes do produto; badges em pílula `• CATEGORIA · TAG`; eyebrows em CAIXA ALTA com pontos médios; repetição do mesmo atributo em três pontos do mesmo quadro; botão neon com brilho excessivo e seta `→` automática.
+- **Escala de celular (piso prático):** numa tela de 1080 px de largura, o celular exibe a peça a ~360 px (1/3). Corpo de texto abaixo de ~36–40 px (em 1080 px) perde conforto de leitura; manchetes de capa ganham força entre 110–180 px conforme largura da família. Se o texto não cabe no piso legível, corte palavras ou divida o slide — nunca encolha até virar nota de rodapé.
 
-## Provas opcionais
+## 5. Tradução intencional por formato
 
-Em [Côdea](https://github.com/emanuelmaraujo/skills/blob/main/docs/examples/creative-limits/food/comparacao.png), a luz e a cerâmica guiaram o espaço da manchete. A arte integral produziu a letra mais expressiva, e a montagem em camadas conservou a foto e a oferta editável. Em [Sulco](https://github.com/emanuelmaraujo/skills/blob/main/docs/examples/creative-limits/retail/quadros.png), a retirada de um vinil da capa sustenta a narrativa antes de o movimento recuar para a oferta. As duas abordagens resolvem problemas diferentes: atmosfera e controle local; gesto e leitura no tempo.
+- **Carrossel (4:5 — 1080×1350):** a capa entrega uma promessa visual instantânea (que sobreviva também ao recorte 3:4 da grade do perfil). Crie continuidade por imagem cruzando a emenda, linha de base ou progressão de argumento — mas varie escala, enquadramento e densidade quando a função do slide mudar.
+- **Story estático e animado (9:16 — 1080×1920):** mantenha informações essenciais, preço e CTA livres das zonas de UI (tipicamente ~12–14% no topo e ~15–18% na base, conforme superfície atual), enquanto fotografia, luz e grafismos sangram livremente até as bordas. Reserve área limpa quando houver sticker/enquete nativa.
+- **Feed e anúncio (4:5 ou 1:1):** uma única ideia dominante por quadro; oferta, unidade e condição sempre inseparáveis do preço, sem exigir inferência do público.
