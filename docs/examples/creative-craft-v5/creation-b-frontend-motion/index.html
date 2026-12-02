@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BIENAL DE SOM &amp; ESPAÇO · São Paulo 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Chromatic Cultural Posture — verified WCAG AA/AAA ratios */
+      --indigo: #0E2144;         /* Ground: 13.8:1 vs Bone, 10.9:1 vs Citrine */
+      --indigo-deep: #091630;
+      --indigo-elev: #152D5A;
+      --citrine: #EBD957;        /* Electric sunlit architectural accent */
+      --bone: #F7F4EC;           /* Crisp paper contrast band */
+      --vermilion: #C93B20;      /* 4.92:1 vs White (AA) */
+      --ink: #0E2144;
+      --ink-muted: #42516E;
+      --bone-muted: rgba(247, 244, 236, 0.76);
+      --rule-dark: rgba(247, 244, 236, 0.18);
+      --rule-light: rgba(14, 33, 68, 0.16);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--indigo);
+      color: var(--bone);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* Sticky Cultural Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      padding: 0 clamp(16px, 3vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(14, 33, 68, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar { background: var(--indigo); backdrop-filter: none; }
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--bone);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand-bar {
+      width: 14px;
+      height: 14px;
+      background: var(--citrine);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--bone-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 140ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { color: var(--citrine); }
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 2px;
+      border: 1px solid var(--citrine);
+      background: var(--citrine);
+      color: var(--indigo);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease), transform 90ms var(--ease);
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--bone);
+      border-color: rgba(247, 244, 236, 0.42);
+    }
+    .btn.vermilion {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFFFF;
+    }
+    .btn:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover:not(.ghost):not(.vermilion) { background: var(--bone); border-color: var(--bone); }
+      .btn.ghost:hover { border-color: var(--citrine); color: var(--citrine); }
+      .btn.vermilion:hover { background: var(--indigo); border-color: var(--indigo); color: var(--citrine); }
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 2px solid var(--citrine);
+      outline-offset: 2px;
+    }
+
+    .menu-btn {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid rgba(247, 244, 236, 0.42);
+      background: transparent;
+      color: var(--bone);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 60px 0 auto 0;
+      z-index: 49;
+      background: var(--indigo-deep);
+      border-bottom: 1px solid var(--citrine);
+      padding: 16px 20px 24px;
+    }
+    .mobile-drawer.open { display: grid; gap: 6px; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      border-bottom: 1px solid var(--rule-dark);
+      text-decoration: none;
+      color: var(--bone);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    /* ACT 1: Monumental Chromatic Poster Hero + Live Spatial Acoustic Stage */
+    .hero {
+      min-height: calc(100svh - 60px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      border-bottom: 1px solid var(--rule-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(28px, 4.5vw, 64px) clamp(16px, 3vw, 44px) 32px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .edition-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--citrine);
+      margin: 0 0 18px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .hero h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--citrine);
+      letter-spacing: -0.01em;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: clamp(15.5px, 1.4vw, 18px);
+      line-height: 1.55;
+      color: var(--bone-muted);
+      max-width: 46ch;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Synchronized Spatial Canvas Frame */
+    .spatial-stage {
+      background: var(--indigo-deep);
+      border: 1px solid var(--rule-dark);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--citrine);
+    }
+    #spatialCanvas {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: block;
+      background: #081329;
+      border: 1px solid rgba(235, 217, 87, 0.22);
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pav-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 8px 10px;
+      background: transparent;
+      color: var(--bone-muted);
+      border: 1px solid var(--rule-dark);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .pav-btn strong { display: block; font-size: 10px; opacity: 0.72; }
+    .pav-btn[aria-pressed="true"] {
+      background: var(--citrine);
+      color: var(--indigo);
+      border-color: var(--citrine);
+      font-weight: 600;
+    }
+
+    /* Bottom Hero Ticker Rail */
+    .hero-strip {
+      border-top: 1px solid var(--rule-dark);
+      background: var(--indigo-deep);
+      padding: 14px clamp(16px, 3vw, 44px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+    }
+    .strip-hl { color: var(--citrine); font-weight: 600; }
+
+    /* ACT 2: Interactive Pavilion Architecture Band (Bone Paper Polarity Flip!) */
+    .band-bone {
+      background: var(--bone);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: clamp(48px, 6.5vw, 88px) clamp(16px, 3vw, 44px);
+    }
+    .sec-head {
+      display: grid;
+      grid-template-columns: 0.42fr 1fr;
+      gap: 24px;
+      align-items: baseline;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      max-width: 24ch;
+      text-wrap: balance;
+    }
+
+    .pavilion-detail {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(24px, 4vw, 56px);
+      border-top: 2px solid var(--ink);
+      padding-top: 28px;
+      align-items: start;
+    }
+    .pav-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      line-height: 1.04;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .pav-desc {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+    .acoustics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .ac-cell {
+      padding: 16px 12px 16px 0;
+    }
+    .ac-cell span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .ac-cell strong {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .pav-switcher-list {
+      display: grid;
+      border-top: 1px solid var(--rule-light);
+    }
+    .pav-row {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-light);
+      padding: 18px 14px;
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 14px;
+      align-items: baseline;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      touch-action: manipulation;
+      transition: background-color 140ms var(--ease);
+    }
+    .pav-row[aria-pressed="true"] {
+      background: var(--indigo);
+      color: var(--bone);
+    }
+    .pav-row[aria-pressed="true"] .pr-sub { color: var(--citrine); }
+    .pr-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+    .pr-name { font-size: 17px; font-weight: 600; display: block; }
+    .pr-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+    /* ACT 3: Editorial Program Timetable (Zero Card Soup) */
+    .program-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .day-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--rule-dark);
+      background: transparent;
+      color: var(--bone-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .day-btn[aria-pressed="true"] {
+      background: var(--citrine);
+      color: var(--indigo);
+      border-color: var(--citrine);
+      font-weight: 600;
+    }
+    .schedule-list {
+      border-top: 1px solid var(--citrine);
+    }
+    .sched-item {
+      display: grid;
+      grid-template-columns: 110px 1.3fr 0.9fr auto;
+      gap: 20px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .sched-time {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--citrine);
+      font-variant-numeric: tabular-nums;
+    }
+    .sched-title {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .sched-artist {
+      font-size: 13.5px;
+      color: var(--bone-muted);
+      margin: 0;
+    }
+    .sched-place {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--bone-muted);
+    }
+    .sched-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border: 1px solid rgba(235, 217, 87, 0.45);
+      color: var(--citrine);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ACT 4: Free Pass Reservation (Bone Paper Ground, Full Craft Through Footer) */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+    .pass-form {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      padding: clamp(22px, 3vw, 32px);
+      display: grid;
+      gap: 16px;
+    }
+    .field-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: grid; gap: 6px; }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .field input, .field select {
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-family: var(--font-display);
+      color: var(--ink);
+      background: var(--bone);
+      border: 1px solid rgba(14, 33, 68, 0.28);
+    }
+    .pass-feedback {
+      margin: 0;
+      min-height: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .pass-feedback.err { color: var(--vermilion); }
+    .pass-feedback.ok { color: #0D6648; }
+
+    .footer {
+      background: var(--indigo-deep);
+      color: var(--bone-muted);
+      border-top: 1px solid var(--rule-dark);
+      padding: 32px clamp(16px, 3vw, 44px) 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .topbar > .btn { display: none; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .hero-inner, .sec-head, .pavilion-detail, .pass-grid, .field-2 {
+        grid-template-columns: 1fr;
+      }
+      .sched-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .sched-tag { width: fit-content; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .pav-btn, .pav-row { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-bar" aria-hidden="true"></span>BIENAL SOM &amp; ESPAÇO</a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#pavilhoes">Pavilhões</a>
+      <a href="#programacao">Programação</a>
+      <a href="#ingresso">Ingresso Gratuito</a>
+    </nav>
+    <a class="btn" href="#ingresso">Emitir Passe</a>
+    <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mDrawer">Menu</button>
+  </header>
+
+  <nav id="mDrawer" class="mobile-drawer" aria-label="Menu mobile">
+    <a href="#pavilhoes">01 · Pavilhões Acústicos</a>
+    <a href="#programacao">02 · Programação 16–18 Out</a>
+    <a href="#ingresso">03 · Emitir Passe Gratuito</a>
+  </nav>
+
+  <main id="top">
+    <!-- ACT 1: Chromatic Cultural Hero + Synchronized Acoustic Spatial Stage -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="edition-tag">4ª Edição · Parque Ibirapuera · 16–18 Out 2026</p>
+          <h1>Arquitetura que se <em>escuta</em> no corpo inteiro.</h1>
+          <p class="hero-lead">
+            Três pavilhões de concreto, madeira laminada e luz sonora projetados para concertos espaciais, esculturas eletroacústicas e oficinas abertas em São Paulo. Entrada gratuita mediante passe numerado.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#ingresso">Emitir passe gratuito</a>
+            <a class="btn ghost" href="#programacao">Ver programação ↓</a>
+          </div>
+        </div>
+
+        <div class="spatial-stage" aria-label="Simulador espacial interativo dos pavilhões">
+          <div class="stage-bar">
+            <span id="canvasTitle">PAVILHÃO 01 · RESSONÂNCIA</span>
+            <span id="canvasSpec">RT60 2,4 s · 32 CANAIS</span>
+          </div>
+          <canvas id="spatialCanvas" width="560" height="420" role="img" aria-label="Geometria acústica cinética do pavilhão selecionado"></canvas>
+          <div class="stage-tabs" role="group" aria-label="Alternar pavilhão no palco visual">
+            <button class="pav-btn" type="button" data-pav="0" aria-pressed="true"><strong>01</strong>Ressonância</button>
+            <button class="pav-btn" type="button" data-pav="1" aria-pressed="false"><strong>02</strong>Concreto &amp; Eco</button>
+            <button class="pav-btn" type="button" data-pav="2" aria-pressed="false"><strong>03</strong>Luz Sonora</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <span><span class="strip-hl">18 OBRAS COMISSIONADAS</span> · ARQUITETURA + ARTE SONORA</span>
+        <span>CURADORIA: COLETIVO MARQUISE · SÃO PAULO, BR</span>
+      </div>
+    </section>
+
+    <!-- ACT 2: Interactive Pavilion Architecture (Bone Paper Contrast Band) -->
+    <section id="pavilhoes" class="band-bone">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">01 · Espaços &amp; Acústica</span>
+          <h2>Cada pavilhão muda a física do som e o desenho do movimento.</h2>
+        </div>
+
+        <div class="pavilion-detail">
+          <div>
+            <h3 id="pavTitle" class="pav-title">Pavilhão 01 — Ressonância Circular</h3>
+            <p id="pavDesc" class="pav-desc">
+              Cúpula de madeira laminada colada com 32 transdutores radiais suspensos. O público caminha livremente no centro enquanto ondas estacionárias desenham zonas de silêncio e pressão acústica sem amplificação frontal.
+            </p>
+            <div class="acoustics-grid">
+              <div class="ac-cell"><span>Reverberação</span><strong id="mRt">2,4 s</strong></div>
+              <div class="ac-cell"><span>Arranjo</span><strong id="mCh">32 canais</strong></div>
+              <div class="ac-cell"><span>Capacidade</span><strong id="mCap">180 / sessão</strong></div>
+            </div>
+          </div>
+
+          <div class="pav-switcher-list" role="group" aria-label="Selecionar pavilhão para detalhes acústicos">
+            <button class="pav-row" type="button" data-pav="0" aria-pressed="true">
+              <span class="pr-num">01</span>
+              <span><strong class="pr-name">Ressonância Circular</strong><span class="pr-sub">Madeira laminada · Áudio 360°</span></span>
+              <span class="pr-num">→</span>
+            </button>
+            <button class="pav-row" type="button" data-pav="1" aria-pressed="false">
+              <span class="pr-num">02</span>
+              <span><strong class="pr-name">Concreto &amp; Eco</strong><span class="pr-sub">Galeria subterrânea · Defletores inclinados</span></span>
+              <span class="pr-num">→</span>
+            </button>
+            <button class="pav-row" type="button" data-pav="2" aria-pressed="false">
+              <span class="pr-num">03</span>
+              <span><strong class="pr-name">Luz Sonora</strong><span class="pr-sub">Colunas ópticas reativas · Síntese modular</span></span>
+              <span class="pr-num">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: Editorial Program Timetable -->
+    <section id="programacao" class="wrap">
+      <div class="program-head">
+        <div>
+          <span class="sec-kicker" style="color:var(--citrine);display:block;margin-bottom:8px;">02 · Programação Aberta</span>
+          <h2 style="margin:0;font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-0.025em;">Três dias de escuta em escala arquitetônica.</h2>
+        </div>
+        <div class="day-pills" role="group" aria-label="Filtrar programação por dia">
+          <button class="day-btn" type="button" data-day="sex" aria-pressed="true">Sex 16 Out</button>
+          <button class="day-btn" type="button" data-day="sab" aria-pressed="false">Sáb 17 Out</button>
+          <button class="day-btn" type="button" data-day="dom" aria-pressed="false">Dom 18 Out</button>
+        </div>
+      </div>
+
+      <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
+    </section>
+
+    <!-- ACT 4: Free Pass Reservation -->
+    <section id="ingresso" class="band-bone">
+      <div class="wrap">
+        <div class="pass-grid">
+          <div>
+            <span class="sec-kicker" style="display:block;margin-bottom:10px;">03 · Acesso Gratuito</span>
+            <h2 style="margin:0 0 14px;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.04;letter-spacing:-0.025em;">Reserve sua janela de escuta sem filas.</h2>
+            <p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-muted);max-width:44ch;">
+              As sessões nos pavilhões operam com lotação controlada para preservar a qualidade acústica. O passe gera código de acesso para até dois acompanhantes e inclui visita guiada aos painéis sonoros.
+            </p>
+          </div>
+
+          <form id="passForm" class="pass-form" novalidate>
+            <div class="field-2">
+              <div class="field">
+                <label for="pName">Nome completo</label>
+                <input id="pName" type="text" placeholder="Ex.: Lucas Andrade" required />
+              </div>
+              <div class="field">
+                <label for="pEmail">E-mail</label>
+                <input id="pEmail" type="email" placeholder="lucas@dominio.com.br" required />
+              </div>
+            </div>
+            <div class="field-2">
+              <div class="field">
+                <label for="pDay">Dia de visita</label>
+                <select id="pDay">
+                  <option value="Sexta, 16 Out · 18h">Sexta, 16 Out · 18h</option>
+                  <option value="Sábado, 17 Out · 15h" selected>Sábado, 17 Out · 15h</option>
+                  <option value="Domingo, 18 Out · 17h">Domingo, 18 Out · 17h</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pPav">Pavilhão inicial</label>
+                <select id="pPav">
+                  <option value="Pavilhão 01 · Ressonância">Pavilhão 01 · Ressonância</option>
+                  <option value="Pavilhão 02 · Concreto & Eco">Pavilhão 02 · Concreto &amp; Eco</option>
+                  <option value="Pavilhão 03 · Luz Sonora">Pavilhão 03 · Luz Sonora</option>
+                </select>
+              </div>
+            </div>
+            <p id="passFeedback" class="pass-feedback" role="status" aria-live="polite"></p>
+            <button class="btn vermilion" type="submit">Confirmar passe gratuito</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>BIENAL DE SOM &amp; ESPAÇO · SÃO PAULO 2026 (PROJETO FICTÍCIO DE VALIDAÇÃO V5)</span>
+    <span>PARQUE IBIRAPUERA · ENTRADA FRANCA · ACESSIBILIDADE EM LIBRAS E ÁUDIO DESCRIÇÃO</span>
+  </footer>
+
+  <script>
+    const PAVILIONS = [
+      {
+        bar: 'PAVILHÃO 01 · RESSONÂNCIA',
+        spec: 'RT60 2,4 s · 32 CANAIS',
+        title: 'Pavilhão 01 — Ressonância Circular',
+        desc: 'Cúpula de madeira laminada colada com 32 transdutores radiais suspensos. O público caminha livremente no centro enquanto ondas estacionárias desenham zonas de silêncio e pressão acústica sem amplificação frontal.',
+        rt: '2,4 s',
+        ch: '32 canais',
+        cap: '180 / sessão',
+      },
+      {
+        bar: 'PAVILHÃO 02 · CONCRETO & ECO',
+        spec: 'RT60 4,1 s · 16 DEFLETORES',
+        title: 'Pavilhão 02 — Concreto & Eco',
+        desc: 'Galeria longitudinal em concreto aparente com 16 placas acústicas inclinadas a 18°. Percussão mecânica e instrumentos de sopro exploram reflexões naturais de longa cauda sem reverberação digital.',
+        rt: '4,1 s',
+        ch: '16 placas',
+        cap: '120 / sessão',
+      },
+      {
+        bar: 'PAVILHÃO 03 · LUZ SONORA',
+        spec: 'RT60 0,9 s · 24 COLUNAS',
+        title: 'Pavilhão 03 — Luz Sonora',
+        desc: 'Sala tratada de absorção seca com 24 colunas luminosas acopladas diretamente à fase de sintetizadores analógicos modulares — onde cada variação harmônica redesenha o espaço arquitetônico em tempo real.',
+        rt: '0,9 s',
+        ch: '24 colunas',
+        cap: '140 / sessão',
+      },
+    ];
+
+    const SCHEDULE = {
+      sex: [
+        { time: '18:00', title: 'Abertura: Câmara de Maré Baixa', artist: 'Beatriz Nogueira + Estúdio Taba', place: 'Pavilhão 01 · Ressonância', tag: 'Concerto 360°' },
+        { time: '19:30', title: 'O Concreto Como Caixa Acústica', artist: 'Mesa aberta com arquitetos e engenheiros de som', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Conversa' },
+        { time: '21:00', title: 'Espectro Vertical #04', artist: 'Rafael K. + Coletivo Fase', place: 'Pavilhão 03 · Luz Sonora', tag: 'Instalação viva' },
+      ],
+      sab: [
+        { time: '14:00', title: 'Oficina: Gravadores de Campo no Parque', artist: 'Sonda Laboratório Acústico', place: 'Área Externa · Marquise', tag: 'Oficina' },
+        { time: '16:30', title: 'Pêndulos de Bronze & Subgraves', artist: 'Helena Sato', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Estreia' },
+        { time: '19:00', title: 'Dueto para Órgão Modular e 24 Feixes', artist: 'Caio Ferraz & Marina Lins', place: 'Pavilhão 03 · Luz Sonora', tag: 'Performance' },
+      ],
+      dom: [
+        { time: '11:00', title: 'Escuta Silenciosa (Sessão Família)', artist: 'Mediação educativa Bienal', place: 'Pavilhão 01 · Ressonância', tag: 'Livre' },
+        { time: '15:30', title: 'Topografias do Ruído Urbano', artist: 'Arquivo Sonoro Paulista', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Exibição' },
+        { time: '18:00', title: 'Encerramento: Coro Espacial em 32 Pontos', artist: 'Conjunto Vocal Ibirapuera', place: 'Pavilhão 01 · Ressonância', tag: 'Encerramento' },
+      ],
+    };
+
+    // Mobile drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const mDrawer = document.getElementById('mDrawer');
+    menuBtn.addEventListener('click', () => {
+      const open = mDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Fechar' : 'Menu';
+    });
+    mDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      mDrawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    }));
+
+    // Schedule rendering
+    const schedEl = document.getElementById('scheduleList');
+    function renderDay(day) {
+      schedEl.innerHTML = SCHEDULE[day].map((ev) => `
+        <article class="sched-item">
+          <span class="sched-time">${ev.time}</span>
+          <div>
+            <h3 class="sched-title">${ev.title}</h3>
+            <p class="sched-artist">${ev.artist}</p>
+          </div>
+          <span class="sched-place">${ev.place}</span>
+          <span class="sched-tag">${ev.tag}</span>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('[data-day]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-day]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderDay(btn.dataset.day);
+      });
+    });
+    renderDay('sex');
+
+    // Pass form validation
+    const passForm = document.getElementById('passForm');
+    const passFb = document.getElementById('passFeedback');
+    passForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('pName').value.trim();
+      const email = document.getElementById('pEmail').value.trim();
+      if (name.length < 2) {
+        passFb.textContent = 'Informe seu nome completo para emitir o passe.';
+        passFb.className = 'pass-feedback err';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        passFb.textContent = 'Informe um e-mail válido para receber o código de acesso.';
+        passFb.className = 'pass-feedback err';
+        return;
+      }
+      passFb.textContent = `Passe #BSP-2048 confirmado para ${name} · ${document.getElementById('pDay').value}.`;
+      passFb.className = 'pass-feedback ok';
+    });
+
+    // Synchronized Pavilion Selection & Morphing Spatial Acoustic Canvas
+    let activePav = 0;
+    let morphCur = 0; // smoothly interpolates toward activePav (0, 1, or 2)
+    let t = 0;
+    let pointerX = 0.5, pointerY = 0.5;
+
+    function selectPavilion(idx) {
+      activePav = idx;
+      const cfg = PAVILIONS[idx];
+      document.getElementById('canvasTitle').textContent = cfg.bar;
+      document.getElementById('canvasSpec').textContent = cfg.spec;
+      document.getElementById('pavTitle').textContent = cfg.title;
+      document.getElementById('pavDesc').textContent = cfg.desc;
+      document.getElementById('mRt').textContent = cfg.rt;
+      document.getElementById('mCh').textContent = cfg.ch;
+      document.getElementById('mCap').textContent = cfg.cap;
+      document.querySelectorAll('[data-pav]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.pav) === idx));
+      });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        morphCur = idx;
+        drawStage();
+      }
+    }
+
+    document.querySelectorAll('[data-pav]').forEach((b) => {
+      b.addEventListener('click', () => selectPavilion(Number(b.dataset.pav)));
+    });
+
+    const canvas = document.getElementById('spatialCanvas');
+    const ctx = canvas.getContext('2d');
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        pointerX = (e.clientX - r.left) / r.width;
+        pointerY = (e.clientY - r.top) / r.height;
+      });
+    }
+
+    function drawStage() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle architectural blueprint grid
+      ctx.strokeStyle = 'rgba(247, 244, 236, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 40; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 40; y < h; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Smooth weights across the 3 architectural pavilions
+      const w0 = Math.max(0, 1 - Math.abs(morphCur - 0));
+      const w1 = Math.max(0, 1 - Math.abs(morphCur - 1));
+      const w2 = Math.max(0, 1 - Math.abs(morphCur - 2));
+      const cx = w * (0.5 + (pointerX - 0.5) * 0.06);
+      const cy = h * (0.5 + (pointerY - 0.5) * 0.06);
+
+      // Pavilion 0: Concentric circular acoustic resonance rings + radial nodes
+      if (w0 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = w0;
+        for (let i = 1; i <= 7; i++) {
+          const r = 24 * i + Math.sin(t * 1.4 - i * 0.55) * 6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = i === 5 ? '#EBD957' : 'rgba(247, 244, 236, 0.34)';
+          ctx.lineWidth = i === 5 ? 2.2 : 1.1;
+          ctx.stroke();
+        }
+        // 16 radial transducer points
+        for (let k = 0; k < 16; k++) {
+          const a = (k / 16) * Math.PI * 2 + t * 0.12;
+          const x = cx + Math.cos(a) * 144;
+          const y = cy + Math.sin(a) * 144;
+          ctx.fillStyle = k % 4 === 0 ? '#C93B20' : '#EBD957';
+          ctx.beginPath(); ctx.arc(x, y, k % 4 === 0 ? 4.5 : 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Pavilion 1: Inclined concrete acoustic baffles + reflected echo beams
+      if (w1 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = w1;
+        for (let i = 0; i < 8; i++) {
+          const x = 68 + i * 60;
+          const shift = Math.sin(t * 1.8 + i * 0.7) * 12;
+          ctx.save();
+          ctx.translate(x, h / 2 + shift);
+          ctx.rotate(-0.31); // 18 deg acoustic baffle
+          ctx.fillStyle = i % 3 === 0 ? '#EBD957' : 'rgba(247, 244, 236, 0.16)';
+          ctx.strokeStyle = i % 3 === 0 ? '#EBD957' : 'rgba(247, 244, 236, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.fillRect(-10, -112, 20, 224);
+          ctx.strokeRect(-10, -112, 20, 224);
+          ctx.restore();
+        }
+        // Echo trajectory polyline
+        ctx.strokeStyle = '#C93B20';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(40, 120); ctx.lineTo(190, 290); ctx.lineTo(350, 110); ctx.lineTo(520, 275);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Pavilion 2: 24 harmonic light columns modulated in phase
+      if (w2 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = w2;
+        const cols = 24;
+        const pad = 42;
+        const step = (w - pad * 2) / (cols - 1);
+        for (let i = 0; i < cols; i++) {
+          const x = pad + i * step;
+          const amp = 0.25 + 0.75 * Math.abs(Math.sin(t * 2.1 + i * 0.34));
+          const colH = amp * 280;
+          ctx.fillStyle = i % 5 === 0 ? '#C93B20' : '#EBD957';
+          ctx.fillRect(x - 4, cy - colH / 2, 8, colH);
+        }
+        ctx.restore();
+      }
+    }
+
+    selectPavilion(0);
+    drawStage();
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      function tick() {
+        t += 0.02;
+        morphCur += (activePav - morphCur) * 0.12;
+        drawStage();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    window.__setBienalPavilion = (idx) => { selectPavilion(idx); morphCur = idx; drawStage(); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="SERRANA Modo 3 — Brand Refresh">
+  <g id="symbol-refresh">
+    
+  <!-- Sculpted arched heritage seal with crisp negative-space twin ridges & rising sun -->
+  <path fill="#181412" fill-rule="evenodd"
+        d="M 74 20
+           C 108 20 128 40 128 74
+           L 128 110
+           L 20 110
+           L 20 74
+           C 20 40 40 20 74 20 Z
+           M 31 99
+           L 56 58
+           L 73 84
+           L 94 48
+           L 117 99 Z"/>
+  <!-- Warm roast-ochre rising sun anchored in the upper arch counter -->
+  <circle cx="71" cy="45" r="10.5" fill="#9A3B1B"/>
+  <!-- Grounded ridge base bar -->
+  <rect x="20" y="116" width="108" height="4.5" fill="#181412"/>
+
+  </g>
+  <g id="wordmark-refresh">
+    <text x="152" y="88" font-family="'Cormorant Garamond', Georgia, serif" font-size="47" font-weight="700" letter-spacing="2.2" fill="#181412">SERRANA</text>
+    <text x="154" y="114" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="500" letter-spacing="2.8" fill="#5A4D45">TORREFAÇÃO · DESDE 1978</text>
+  </g>
+</svg>

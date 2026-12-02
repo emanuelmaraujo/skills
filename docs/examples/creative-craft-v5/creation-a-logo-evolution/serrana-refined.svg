@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="SERRANA Modo 2 — Refinamento Óptico">
+  <g id="crest-refined">
+    <!-- Unified solid outer/inner crest via fill-rule="evenodd" with generous breathable gap -->
+    <path fill="#1E1815" fill-rule="evenodd"
+          d="M 18 106 L 52 46 L 73 79 L 97 36 L 132 106 Z
+             M 31 99 L 52.5 60 L 73 91 L 96.5 51 L 119 99 Z"/>
+    <!-- Inner solid ridge core with crisp breathing valley -->
+    <path fill="#1E1815" d="M 41 99 L 53 75 L 73 99 L 96 66 L 110 99 Z"/>
+    <!-- Sun optically centered in upper valley with clean air clearance -->
+    <circle cx="72" cy="36" r="10" fill="#9E3F1E"/>
+    <!-- Optically balanced single primary + subtle warm hairline -->
+    <rect x="18" y="114" width="114" height="3" rx="0.5" fill="#1E1815"/>
+  </g>
+  <g id="wordmark-refined">
+    <!-- Optically kerned S-E-R-R-A-N-A with balanced air volume between pairs -->
+    <text x="152" y="91" font-family="Georgia, 'Times New Roman', serif" font-size="38.5" font-weight="700" fill="#1E1815"><tspan>S</tspan><tspan dx="1.8">E</tspan><tspan dx="1.2">R</tspan><tspan dx="0.8">R</tspan><tspan dx="-1.4">A</tspan><tspan dx="0.4">N</tspan><tspan dx="-1.2">A</tspan></text>
+    <text x="153" y="115" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.8" fill="#5A4D45">TORREFAÇÃO · 1978</text>
+  </g>
+</svg>

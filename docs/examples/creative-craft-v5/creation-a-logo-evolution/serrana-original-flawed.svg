@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="SERRANA Original Legado (1998 scan)">
+  <defs>
+    <filter id="legacy-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="2.5" dy="2.5" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <g filter="url(#legacy-shadow)">
+    <!-- Awkward off-balance legacy crest: thin uneven strokes, pinched sun gap, wobbly ridge -->
+    <path d="M 18 106 L 52 44 L 74 79 L 97 34 L 132 106 Z" fill="none" stroke="#2B211B" stroke-width="5.5" stroke-linejoin="miter"/>
+    <path d="M 27 100 L 53 55 L 74 87 L 97 46 L 122 100 Z" fill="#2B211B"/>
+    <!-- Cramped tiny sun almost touching peaks -->
+    <circle cx="71" cy="39" r="10.5" fill="#A64B2A"/>
+    <!-- Dated thin double underline -->
+    <line x1="16" y1="115" x2="134" y2="115" stroke="#2B211B" stroke-width="2.2"/>
+    <line x1="20" y1="120" x2="130" y2="120" stroke="#A64B2A" stroke-width="1.4"/>
+    <!-- Poorly kerned legacy stock serif wordmark (notice gaps S E  RR A  N A) -->
+    <text x="150" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">S</text>
+    <text x="180" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">E</text>
+    <text x="206" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">R</text>
+    <text x="234" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">R</text>
+    <text x="268" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">A</text>
+    <text x="303" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">N</text>
+    <text x="339" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" fill="#2B211B">A</text>
+    <text x="154" y="114" font-family="Arial, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#6B5C52">TORREFAÇÃO · 1978</text>
+  </g>
+</svg>
