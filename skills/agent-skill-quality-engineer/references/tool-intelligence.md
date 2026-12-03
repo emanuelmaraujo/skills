@@ -12,6 +12,7 @@ Before complex creative, visual, motion, vector, or media production, run a **br
 - **Media & vector tools:** FFmpeg/ffprobe, ImageMagick, Inkscape, resvg/CairoSVG, FontTools, Potrace/VTracer, Blender.
 - **Motion & UI engines:** local project packages (`gsap`, `motion`, `three`, `rive`, `remotion`, `hyperframes`, `manim`, `motion-canvas`) and installed system/web fonts.
 - **Native model & host capabilities:** image generation/editing, interactive browser capture, vision inspection of rendered pixels, audio synthesis/measurement.
+- **Skill visibility:** confirm the skills the task depends on are installed where the host agent discovers them. A skill that exists in the repository but is not installed never activates; report the gap instead of assuming its guidance was applied.
 
 Keep discovery **portable**: never hardcode machine-specific absolute paths inside reusable skills, configs, or templates.
 
