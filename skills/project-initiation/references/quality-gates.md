@@ -3,8 +3,8 @@
 ## Start with the project
 
 1. Read the root and nearest applicable `AGENTS.md` before choosing tools or editing. Check the acceptance criteria and confirm documented commands in the project scripts/manifests, Makefile or CI. Record a **Project commands** field with exact commands, working directory and source. Mark a missing command as unavailable and describe any permitted substitute. Consult manifests, lockfiles, CI, installed tools, test helpers and local fixtures as relevant. For UI, check tokens, CSS breakpoints, supported devices and the approved design. For planning, check existing templates and organizational criteria, and validate important assumptions with the responsible people.
-2. First honor platform and safety limits, user scope and applicable project constraints. The specialist responsible for a decision supplies the procedure within those limits. The orchestrator assigns ownership and consolidates evidence, reusing checks performed under equivalent conditions. This guide owns shared execution rules and the report format. Generic examples and fallback values apply when the project gives no answer. If requirements conflict in a way that affects acceptance, record the conflict and clarify when necessary.
-3. Use available and permitted tools. When a suggested dependency is unavailable or prohibited, use the project runner, native APIs, manual checks or existing artifacts as appropriate. Honor explicit prohibitions, including browser dependencies such as Playwright. For example, reuse an existing browser with DevTools/CDP or a manual run if permitted. If the substitute cannot verify the same criterion, report that portion as BLOCKED and continue with the rest.
+2. Honor platform and safety limits, user scope and project constraints first. The specialist that owns a decision supplies the procedure within those limits; an orchestrator assigns owners and reuses checks run under equivalent conditions. This guide owns shared execution rules and the report format. Generic examples apply only when the project gives no answer. Record conflicts that affect acceptance and clarify them.
+3. Use available and permitted tools and honor explicit prohibitions, such as a ban on Playwright. When a suggested tool is unavailable, use the project runner, native APIs, an existing browser through DevTools/CDP or a manual run. If the substitute cannot verify the same criterion, mark that part BLOCKED and continue.
 
 ## Choose the mode
 
@@ -23,16 +23,27 @@
 
 When several skills contribute to one task, pass the decision, owner, verified revision, permitted environment, evidence pointers, unresolved items and acceptance conditions. In discovery and delivery planning, keep the baseline and measure attached to the decision. For backend, include invariants and observed persistent state. For security, preserve scope, provenance and the status of independent review. For frontend, identify route, role, fixture and capture conditions. Reopen only evidence affected by a material change and record why.
 
-## Collect evidence relevant to the task
+## Verify the delivered behavior, not the build
 
-| Area | Evidence |
-| --- | --- |
-| Functionality | Existing tests and normal entry points with realistic fixtures and roles. |
-| Responsive UI | Project viewport matrix and affected breakpoint boundaries. If none exist, pick representative phone, tablet and desktop widths and record why. Desktop coverage includes 1366×768, 1600×900 and 1920×1080 when Full HD is a supported target. For operational app shells, dashboards and data-heavy tools, avoid shrinking the workspace into a narrow ~1200 px box at Full HD — scale type/spacing cleanly (e.g., rem with proportional sizing where appropriate) and use extra width for columns, side panels or breathing room. For long-form reading, focused forms or minimalist editorial surfaces, intentional generous margins and comfortable line measures (~60–75ch) are valid design choices rather than defects. |
-| Accessibility | Keyboard, focus, names, contrast and motion as applicable. Use assistive technology when available. |
-| Security | Affected trust boundaries and evidence from inspection or authorized verification. |
-| Performance | Comparable measurements with conditions recorded. Distinguish lab data from field data. |
-| Design, licensing and privacy | Approved baseline, feedback states, rights and affected data flows as applicable. |
+An instruction counts only when the delivered artifact shows it. Compiling, passing unit tests or one screenshot prove only that much.
+
+1. **Choose the observer first.** List the tools available here that can observe the result (test runner, browser automation with device emulation, `ffprobe`/`ffmpeg`, database client, HTTP client, image diff). Choose one per acceptance criterion before you change anything. If nothing available can observe a criterion, it is BLOCKED, not PASS.
+2. **Turn each criterion into an observation:** what you will see, where, and under which conditions (route, viewport, DPR, input mode, role, tenant, data state).
+3. **Observe through the real path**, as the user or the calling system would:
+
+   | Area | Observe | Typical false pass |
+   | --- | --- | --- |
+   | Business feature, API, worker | Run the business flow end to end through the public entry point with realistic fixtures and roles. Check the persisted state and the neighbours it touches (events, webhooks, jobs, other tenants, retries). | It compiles and its unit tests pass, but the rule breaks in the integration: duplicated effect, missing reversal, wrong tenant. |
+   | Rendered UI | Render at the project's viewports and at DPR 2–3. Zoom 1:1 crops of text, icons and canvases. | A 1× canvas or raster is stretched on HiDPI screens; text collides at one width. |
+   | Interaction | Send real pointer, touch and keyboard events, for example through Playwright or CDP. | It works with `element.click()` but not with touch, focus or interruption. |
+   | Motion, video, audio | Sample frames at every transition. Capture the running interface on a controlled clock. Measure loudness, peaks and silence. | Slideshow cuts, flashes, blank frames, a silent gap. |
+   | Content shared between projects | Pin the source revision and compare content hashes. | A copy drifts silently from its source. |
+   | Responsive layout | Use the project's viewport matrix and both sides of affected breakpoints. Otherwise test phone, tablet and desktop (1366×768, 1600×900, 1920×1080 when Full HD is supported) and record why. Operational shells use extra width for columns and panels; scale type and spacing cleanly. | An operational shell shrinks into a ~1200 px box at Full HD. (Generous margins and ~60–75ch measures on reading surfaces are deliberate, not defects.) |
+   | Accessibility, security, performance | Accessibility: keyboard, focus, names, contrast and motion, plus assistive technology when available. Security: the affected trust boundaries, through inspection or authorized verification. Performance: comparable measurements with conditions, separating lab and field data. | A lab score is offered as user evidence. |
+   | Design, licensing, privacy | The approved baseline, feedback states, rights and affected data flows. | An unlicensed asset or an undisclosed data flow. |
+
+4. **Compare intent with delivery.** List every mismatch, fix it, and observe again under the same conditions. Stop when the criterion passes, or report it as FAIL or BLOCKED with the reason.
+5. **Keep evidence proportional.** A small change needs one command, crop or request per criterion. Use matrices only when risk or scope requires them.
 
 ## Final report
 

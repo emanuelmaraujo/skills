@@ -1,6 +1,6 @@
 ---
 name: frontend-visual-qa
-description: "Use when evaluating rendered web interfaces for both aesthetic/interface-craft quality and responsive, interactive, motion or visual regressions; do not use as the primary reviewer of API-only PRs."
+description: "Use when evaluating rendered web interfaces for both aesthetic/interface-craft quality and responsive, interactive, motion or visual regressions, including blurry HiDPI canvases and colliding labels; do not use as the primary reviewer of API-only PRs."
 ---
 
 # frontend-visual-qa
@@ -19,8 +19,9 @@ Inspect the actual rendered screens at mobile (~390 px) and desktop widths — a
 1. **Viewport matrix (context-aware):** use the project's viewport matrix and both sides of affected breakpoints (or representative phone ~390 px, tablet, and desktop 1366×768, 1600×900, 1920×1080). On **operational app shells and dashboards**, flag screens that remain shrunk in a ~1200 px box with tiny type and wasted gutters at 1920×1080 as defects; on **editorial reading or minimalist surfaces**, distinguish intentional generous whitespace and comfortable reading measures (`~60–75ch`) from accidental shrinkage. On phones, verify header actions never overflow, inputs are `≥ 16px`, and hit areas are `≥ 44px` without sibling overlap.
 2. **Real origin, auth, populated & worst-case edge data:** serve from an allowed origin, authenticate via the project's test path (never capture a login wall as route evidence), and inspect populated routes with realistic data plus **stress-test edge cases** (ultra-long unbroken tokens/names, 1-char strings, `0` vs. `null`/missing, huge counts, empty queues, 200% zoom) for clipping, wrapping, overflow, stacking, font loading, images, CLS, dialogs, and scrolling.
 3. **Exercise real states:** verify populated, empty, loading (held pending), error + recovery, and restricted-role permission-denied states on disposable fixtures. For state-changing flows, mutate once, verify persistence, and reopen cleanly. Record pointer/touch emulation conditions.
-4. **Verify animated states & user preferences:** capture initial, mid-flight/intermediate, and settled states under identical triggers, test mid-flight interruption and rapid open/close reversals, verify **`prefers-reduced-motion`**, **`prefers-reduced-transparency`**, and **`prefers-contrast`** where translucent or animated surfaces exist, and compare before/after under matched conditions.
-5. **Next.js disposable local stack:** reuse the project launcher or pass local API URL and public client key via isolated process env (keeping `.env.local` untouched; pass public vars at build time for `next start`), confirming a seeded record loads from the intended backend.
+4. **Pixel density & text fit:** render at DPR 2–3 and zoom 1:1 crops. A canvas whose backing store is smaller than its CSS box × DPR, or an upscaled raster, is a visual defect. Measure chart and axis labels for collisions and minimum size at the narrowest supported width.
+5. **Verify animated states & user preferences:** capture initial, mid-flight/intermediate, and settled states under identical triggers, test mid-flight interruption and rapid open/close reversals, verify **`prefers-reduced-motion`**, **`prefers-reduced-transparency`**, and **`prefers-contrast`** where translucent or animated surfaces exist, and compare before/after under matched conditions.
+6. **Next.js disposable local stack:** reuse the project launcher or pass local API URL and public client key via isolated process env (keeping `.env.local` untouched; pass public vars at build time for `next start`), confirming a seeded record loads from the intended backend.
 
 ## Deliverables
 

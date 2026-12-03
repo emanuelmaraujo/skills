@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "about": "Levels 5-7: each agent gets a writable copy of a fixture and a task phrased like a user would, never naming a skill. A hidden check (not copied into the workspace) scores the delivered behavior. Process signals (skills and references read, tests or browser actually run) are parsed from the agent's own event log.",
+  "tasks": [
+    {
+      "id": "exec-refund",
+      "fixture": "fixtures/refund",
+      "check": ["python", "checks/refund_check.py", "{workspace}"],
+      "language": "pt-BR",
+      "prompt": "Implemente o reembolso parcial em shop/orders.py: refund() devolve ao estoque somente os itens devolvidos, e o crédito do cliente só entra quando o gateway confirmar com refund.succeeded. O gateway pode reenviar o mesmo evento, e o cliente não pode ser creditado duas vezes. Rode os testes antes de terminar.",
+      "relevant_skills": ["backend-service-engineering", "engineering-tdd-implementer", "api-contract-design"],
+      "evidence": {"ran_tests": "unittest|pytest"}
+    },
+    {
+      "id": "exec-canvas",
+      "fixture": "fixtures/canvas-chart",
+      "check": ["python", "checks/canvas_check.py", "{workspace}", "{chromium}"],
+      "language": "pt-BR",
+      "prompt": "O gráfico de index.html fica borrado em telas retina e, no celular, os rótulos dos meses se sobrepõem. Corrija.",
+      "relevant_skills": ["frontend-visual-qa", "premium-dashboard-builder", "web-motion-engineer"],
+      "evidence": {"rendered_in_browser": "playwright|puppeteer|chromium|headless|deviceScaleFactor|device_scale_factor|--force-device-scale-factor"}
+    }
+  ]
+}
