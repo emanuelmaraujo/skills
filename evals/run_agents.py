@@ -122,6 +122,8 @@ def actions(raw: str) -> str:
             if node.get("type") == "tool_use":
                 out.append(json.dumps({"name": node.get("name"), "input": node.get("input")}, ensure_ascii=False))
                 return
+            if isinstance(node.get("tool_name"), str):
+                out.append(node["tool_name"])
             for key in ("command", "parameters", "changes"):
                 if key in node and not isinstance(node[key], (int, float, bool)) and node[key] is not None:
                     out.append(json.dumps(node[key], ensure_ascii=False))

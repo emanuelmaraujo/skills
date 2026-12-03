@@ -27,7 +27,7 @@ When several skills contribute to one task, pass the decision, owner, verified r
 
 An instruction counts only when the delivered artifact shows it. Compiling, passing unit tests or one screenshot prove only that much.
 
-1. **Choose the observer first.** List the tools available here that can observe the result (test runner, browser automation with device emulation, `ffprobe`/`ffmpeg`, database client, HTTP client, image diff). Choose one per acceptance criterion before you change anything. If nothing available can observe a criterion, it is BLOCKED, not PASS.
+1. **Choose the observer first.** List the tools available here that can observe the result (test runner, browser automation with device emulation, `ffprobe`/`ffmpeg`, database client, HTTP client, image diff). Choose one per acceptance criterion before you change anything. If nothing available can observe a criterion, it is BLOCKED, not PASS. Give every observer a time limit, such as a test timeout or `timeout` on a browser script. An observer that hangs or fails to start leaves its criterion BLOCKED; finish the change anyway.
 2. **Turn each criterion into an observation:** what you will see, where, and under which conditions (route, viewport, DPR, input mode, role, tenant, data state).
 3. **Observe through the real path**, as the user or the calling system would:
 

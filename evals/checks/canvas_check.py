@@ -25,8 +25,9 @@ RECORDER = """
   const wDesc = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width');
   Object.defineProperty(HTMLCanvasElement.prototype, 'width', {get() { return wDesc.get.call(this); },
     set(v) { reset(); wDesc.set.call(this, v); }, configurable: true});
-  const fr = P.fillRect;
+  const fr = P.fillRect, fl = P.fill;  // bars may be rects or filled paths (rounded tops)
   P.fillRect = function () { log.rects++; return fr.apply(this, arguments); };
+  P.fill = function () { log.rects++; return fl.apply(this, arguments); };
   const ft = P.fillText;
   P.fillText = function (text, x, y) {
     const m = this.measureText(text), t = this.getTransform();

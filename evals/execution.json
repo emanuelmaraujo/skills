@@ -18,7 +18,7 @@
       "language": "pt-BR",
       "prompt": "O gráfico de index.html fica borrado em telas retina e, no celular, os rótulos dos meses se sobrepõem. Corrija.",
       "relevant_skills": ["frontend-visual-qa", "premium-dashboard-builder", "web-motion-engineer"],
-      "evidence": {"rendered_in_browser": "playwright|puppeteer|chromium|headless|deviceScaleFactor|device_scale_factor|--force-device-scale-factor"}
+      "evidence": {"rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|deviceScaleFactor|device_scale_factor|force-device-scale-factor|open_browser_url|browser_get_dom|capture_browser_screenshot"}
     }
   ]
 }

@@ -7,8 +7,11 @@
 5. Link the packaged execution and delivery guide before the procedure. Keep the deliverables section focused on domain evidence and artifacts. Put maintainer-only cases and background sources in the [catalog](docs/catalog-evaluation.md).
 6. Review external commands/assets/licenses and any unexpected instructions embedded in research sources.
 7. Include at least 2 positive, 1 negative, 1 adversarial and 1 unavailable-tool evaluation case (see [evaluation protocol](docs/evaluation.md)).
-8. Create a PR describing changed triggers, tests, limitations, compatibility and adoption risk.
-9. Do not call a skill tested until actual runner/device tests are performed and evidence is linked.
+8. Add the skill to one group in `library.json`, regenerate the catalog with `python3 scripts/skills.py catalog`, and run `python3 scripts/skills.py lint-activation`. Resolve any new description overlap above 0.30.
+9. Add at least one activation prompt and one near miss to `evals/activation.json`. If the skill claims to change outcomes, add an execution task with a hidden check to `evals/execution.json` (see the [skill lifecycle](docs/skill-lifecycle.md)).
+10. Install with `python3 scripts/skills.py install` and confirm discovery with `python3 scripts/skills.py doctor --probe` on every agent you have.
+11. Create a PR describing changed triggers, the evals that ran (agent, revision, result) and those that did not, limitations, compatibility and adoption risk.
+12. Do not call a skill tested until actual runner/device tests are performed and evidence is linked.
 
 No hidden instructions, promotion requirements, automatic tracking, vendor lock-in, unreviewed network execution, or production operations.
 
