@@ -613,7 +613,7 @@
     .score-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .score-ink .hour { stroke: rgba(245, 241, 230, 0.07); }
     .score-ink .staff { stroke: rgba(245, 241, 230, 0.2); }
-    .score-ink text { fill: rgba(245, 241, 230, 0.5); font: 500 12px var(--font-display); font-variant-numeric: tabular-nums; }
+    .score-ink text { fill: rgba(245, 241, 230, 0.64); font: 500 12px var(--font-display); font-variant-numeric: tabular-nums; } /* 0.5 measured 4.47:1 on indigo, below AA for 12 px */
     .score-ink .work { transition: opacity 220ms var(--ease); }
     .score[data-focus] .score-ink .work { opacity: 0.32; }
     .score[data-focus] .score-ink .work.is-focus { opacity: 1; }
@@ -636,13 +636,14 @@
 
     @media (max-width: 720px) {
       .score-lede { font-size: 14.5px; margin-bottom: 18px; }
-      .staff-name { display: none; }
-      .sc-head { white-space: normal; font-size: 16px; }
-      .sc-head time { display: block; margin: 0 0 2px; }
-      .sc-meta { position: static; white-space: normal; margin-top: 4px; font-size: 13px; line-height: 1.4; }
-      .sc-go { opacity: 1; display: block; margin: 6px 0 0; }
-      .sc-ev.end { text-align: left; }
     }
+    /* Vertical score: phones, and any width where the measured labels cannot sit beside their marks without colliding */
+    .score.is-compact .staff-name { display: none; }
+    .score.is-compact .sc-head { white-space: normal; font-size: 16px; }
+    .score.is-compact .sc-head time { display: block; margin: 0 0 2px; }
+    .score.is-compact .sc-meta { position: static; white-space: normal; margin-top: 4px; font-size: 13px; line-height: 1.4; }
+    .score.is-compact .sc-go { opacity: 1; display: block; margin: 6px 0 0; }
+    .score.is-compact .sc-ev.end { text-align: left; }
 
     /* ACT 4: Free Pass Demo Form */
     .pass-grid {
@@ -1139,14 +1140,26 @@
       return out;
     }
 
-    function renderScore(day, animate) {
+    // One layout per width for every day: if any day's labels would collide beside their marks, all days use the vertical score.
+    const crowdedAt = new Map();
+    let probing = false;
+    function renderScore(day, animate, forceCompact = false) {
       const evs = SCHEDULE[day].map((ev, i) => {
         const st = STAVES.findIndex((x) => ev.place.startsWith(x.key));
         const t0 = mins(ev.time);
         return { ...ev, i, st: st < 0 ? 3 : st, t0, t1: t0 + (ev.dur || 60) };
       }).sort((a, b) => a.t0 - b.t0);
       const W = scoreEl.clientWidth;
-      const compact = compactMq.matches;
+      if (!forceCompact && !probing && !compactMq.matches) {
+        if (!crowdedAt.has(W)) {
+          probing = true;
+          crowdedAt.set(W, Object.keys(SCHEDULE).map((d) => renderScore(d, false)).includes('crowded'));
+          probing = false;
+        }
+        forceCompact = crowdedAt.get(W);
+      }
+      const compact = forceCompact || compactMq.matches;
+      scoreEl.classList.toggle('is-compact', compact);
       let ink = '', items = '', H;
 
       if (!compact) {
@@ -1196,20 +1209,35 @@
           li.style.width = `${textW}px`;
           return { li, l: li.offsetLeft, r: li.offsetLeft + textW, w: textW, st: li.dataset.st };
         });
+        let crowded = false;
+        const wrapped = [];
         spans.forEach((sp) => {
           if (sp.r <= W) return;
           const x1 = Number(sp.li.dataset.x1), l2 = x1 - sp.w;
           const clash = spans.some((o) => o !== sp && o.st === sp.st && o.l < x1 && o.r > l2);
           if (!clash) {
             sp.li.style.left = `${l2.toFixed(1)}px`; sp.li.classList.add('end'); sp.l = l2; sp.r = x1;
-          } else {
-            // no room on either side: wrap in place and lift the text clear of the mark
-            const head = sp.li.querySelector('.sc-head'), meta = sp.li.querySelector('.sc-meta');
-            sp.li.style.width = `${W - sp.l}px`; head.style.whiteSpace = 'normal'; meta.style.whiteSpace = 'normal';
-            const lift = head.offsetHeight - 21;
-            sp.li.style.top = `${sp.li.offsetTop - lift}px`; sp.li.style.height = `${108 + lift}px`; sp.r = W;
+            return;
           }
+          // no room on either side: wrap in place and lift the text clear of the mark
+          const head = sp.li.querySelector('.sc-head'), meta = sp.li.querySelector('.sc-meta');
+          sp.li.style.width = `${W - sp.l}px`; head.style.whiteSpace = 'normal'; meta.style.whiteSpace = 'normal';
+          const lift = head.offsetHeight - 21;
+          sp.li.style.top = `${sp.li.offsetTop - lift}px`; sp.li.style.height = `${108 + lift}px`; sp.r = W;
+          wrapped.push(sp.li);
         });
+        // A wrapped label must not touch the score's edge, the hour row, another label or any mark.
+        const hit = (r, o) => r.left < o.right - 1 && o.left < r.right - 1 && r.top < o.bottom - 1 && o.top < r.bottom - 1;
+        const edge = scoreEl.getBoundingClientRect().top + 2;
+        wrapped.forEach((li) => {
+          const mine = [...li.querySelectorAll('.sc-head, .sc-meta')].flatMap((e) => [...e.getClientRects()]);
+          const others = [...evList.querySelectorAll('.sc-head, .sc-meta, .staff-name')].filter((e) => !li.contains(e)).flatMap((e) => [...e.getClientRects()])
+            .concat([...inkEl.querySelectorAll('text, .work')].map((e) => e.getBoundingClientRect()));
+          if (mine.some((r) => r.top < edge || others.some((o) => hit(r, o)))) crowded = true;
+        });
+        // Measured at 768 px on Sunday: wrapping pushed the text into the hour row and onto another work.
+        // The vertical score always has room, so every day switches to it at that width.
+        if (crowded) return probing ? 'crowded' : renderScore(day, animate, true);
       }
 
       if (animate && !prefersReduced.matches) {
@@ -1261,6 +1289,8 @@
       });
     });
     let scoreW = 0;
+    // label widths change when the webfont arrives: measure again
+    document.fonts.ready.then(() => { crowdedAt.clear(); renderScore(currentDay, false); });
     new ResizeObserver(() => { if (scoreEl.clientWidth !== scoreW) { scoreW = scoreEl.clientWidth; renderScore(currentDay, false); } }).observe(scoreEl);
     if ('IntersectionObserver' in window) {
       const once = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { renderScore(currentDay, true); once.disconnect(); } }, { threshold: 0.25 });

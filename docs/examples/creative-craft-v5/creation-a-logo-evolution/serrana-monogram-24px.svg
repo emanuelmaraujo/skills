@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="SERRANA Corte Óptico 24px">
+  <!-- Optical 24px cut on its own grid: 1 px at 24 px = 4 units. Base y=76 (19 px), 1 px clean gap, 2 px horizon bar (80–88), sun 6 px (r=12) from 2 px to 8 px, ≥1.7 px clearance to both ridges, 2 px margins top and bottom. Notches 5.5 px wide so they stay open at 1x. -->
+  <path fill="#181412" d="M 4 76 L 29 28 L 48 52 L 70 22 L 92 76 L 70 76 L 62 60 L 48 76 L 34 60 L 26 76 Z"/>
+  <rect x="4" y="80" width="88" height="8" fill="#181412"/>
+  <circle cx="48" cy="20" r="12" fill="#9A3B1B"/>
+</svg>
