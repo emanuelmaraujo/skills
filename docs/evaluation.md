@@ -2,6 +2,8 @@
 
 A syntactically valid SKILL.md is necessary but **not sufficient**. Evaluate activation, instruction usefulness and final outcomes in reproducible tasks.
 
+Activation and execution runs against real agents (Claude Code, Codex, Antigravity) use `evals/run_agents.py`; see the [skill lifecycle](skill-lifecycle.md) for levels and commands.
+
 ## Test set for every skill
 
 - **Positive trigger A**: a concrete, in-scope task with normal context.

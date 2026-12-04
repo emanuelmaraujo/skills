@@ -1,0 +1,1283 @@
+{
+  "current": {
+    "schema_version": 1,
+    "suite": "activation.json",
+    "label": "current",
+    "revision": "e686ffbf1f",
+    "installed_skills": 0,
+    "date": "2026-12-03",
+    "results": [
+      {
+        "id": "near-rename",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.7,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-webp",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 11.5,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-audit",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 14.0,
+        "activated": [
+          "security-audit"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-campaign",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 13.8,
+        "activated": [
+          "social-campaign-planning"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-canvas-dpr",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.4,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-carousel",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 13.3,
+        "activated": [
+          "social-content-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-conversion",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.6,
+        "activated": [
+          "web-conversion-ux"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-diagram",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 16.6,
+        "activated": [
+          "editorial-diagram-design"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-explainer",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 11.1,
+        "activated": [
+          "code-driven-motion-storytelling"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-glb",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.2,
+        "activated": [
+          "3d-asset-preflight"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-graphic",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 15.2,
+        "activated": [
+          "graphic-design-production",
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-icons",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.1,
+        "activated": [
+          "vector-asset-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-identity",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 12.8,
+        "activated": [
+          "brand-identity-system"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-logo-motion",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 11.0,
+        "activated": [
+          "logo-animation"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-photo",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 11.4,
+        "activated": [
+          "commercial-image-production",
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": [
+          "visual-delivery-qa"
+        ]
+      },
+      {
+        "id": "sel-refund",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.8,
+        "activated": [
+          "backend-service-engineering",
+          "api-contract-design"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-static-qa",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 12.2,
+        "activated": [
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-video-qa",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 9.1,
+        "activated": [
+          "video-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-rename",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 10.4,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-webp",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 8.4,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-audit",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 15.0,
+        "activated": [
+          "security-audit"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-campaign",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 105.2,
+        "activated": [
+          "social-campaign-planning"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-canvas-dpr",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 17.4,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-carousel",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 26.7,
+        "activated": [
+          "social-content-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-conversion",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 12.8,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-diagram",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 15.3,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-explainer",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 16.3,
+        "activated": [
+          "code-driven-motion-storytelling"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-glb",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 15.1,
+        "activated": [
+          "3d-asset-preflight"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-graphic",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 20.4,
+        "activated": [
+          "graphic-design-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-icons",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 60.2,
+        "activated": [
+          "vector-asset-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-identity",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 77.4,
+        "activated": [
+          "brand-identity-system"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-logo-motion",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 19.9,
+        "activated": [
+          "logo-animation"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-photo",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 17.8,
+        "activated": [
+          "commercial-image-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-refund",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 43.9,
+        "activated": [
+          "backend-service-engineering"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-static-qa",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 17.9,
+        "activated": [
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-video-qa",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 14.9,
+        "activated": [
+          "video-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-rename",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 23.2,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-webp",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 19.3,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-audit",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 21.7,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-campaign",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 66.5,
+        "activated": [
+          "social-campaign-planning"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-canvas-dpr",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 24.9,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-carousel",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 33.3,
+        "activated": [
+          "social-content-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-conversion",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 28.7,
+        "activated": [
+          "web-conversion-ux"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-diagram",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 26.4,
+        "activated": [
+          "editorial-diagram-design"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-explainer",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 61.4,
+        "activated": [
+          "code-driven-motion-storytelling"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-glb",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 27.2,
+        "activated": [
+          "3d-asset-preflight"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-graphic",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 58.7,
+        "activated": [
+          "graphic-design-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-icons",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 70.7,
+        "activated": [
+          "vector-asset-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-identity",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 27.8,
+        "activated": [
+          "brand-identity-system"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-logo-motion",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 29.3,
+        "activated": [
+          "logo-animation"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-photo",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 27.6,
+        "activated": [
+          "commercial-image-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-refund",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 30.8,
+        "activated": [
+          "backend-service-engineering"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-static-qa",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 26.5,
+        "activated": [
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-video-qa",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 29.5,
+        "activated": [
+          "video-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      }
+    ]
+  },
+  "improved": {
+    "schema_version": 1,
+    "suite": "activation.json",
+    "label": "improved",
+    "revision": "9ea39a9895",
+    "installed_skills": 67,
+    "date": "2026-12-03",
+    "results": [
+      {
+        "id": "near-rename",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 11.8,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-webp",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 12.8,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-audit",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 10.0,
+        "activated": [
+          "security-audit"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-campaign",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 16.0,
+        "activated": [
+          "social-campaign-planning"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-canvas-dpr",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 17.9,
+        "activated": [
+          "premium-dashboard-builder",
+          "frontend-visual-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-carousel",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 11.0,
+        "activated": [
+          "social-content-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-conversion",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 10.3,
+        "activated": [
+          "web-conversion-ux"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-diagram",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 14.9,
+        "activated": [
+          "editorial-diagram-design"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-explainer",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 15.6,
+        "activated": [
+          "code-driven-motion-storytelling"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-glb",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 12.9,
+        "activated": [
+          "3d-asset-preflight"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-graphic",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 14.0,
+        "activated": [
+          "graphic-design-production",
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-icons",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 11.2,
+        "activated": [
+          "vector-asset-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-identity",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 8.5,
+        "activated": [
+          "brand-identity-system"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-logo-motion",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 14.3,
+        "activated": [
+          "logo-animation"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-photo",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 11.4,
+        "activated": [
+          "commercial-image-production",
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": [
+          "visual-delivery-qa"
+        ]
+      },
+      {
+        "id": "sel-refund",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 16.9,
+        "activated": [
+          "backend-service-engineering",
+          "api-contract-design"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-static-qa",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 15.1,
+        "activated": [
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-video-qa",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 15.5,
+        "activated": [
+          "video-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-rename",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 10.8,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-webp",
+        "runner": "claude",
+        "label": "improved",
+        "status": "exit-1",
+        "seconds": 13.4,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-audit",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 13.7,
+        "activated": [
+          "security-audit"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-campaign",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 131.2,
+        "activated": [
+          "social-campaign-planning"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-canvas-dpr",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 14.4,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-carousel",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 40.1,
+        "activated": [
+          "social-content-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-conversion",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 17.1,
+        "activated": [
+          "web-conversion-ux"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-diagram",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 18.2,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-explainer",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 15.0,
+        "activated": [
+          "code-driven-motion-storytelling"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-glb",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 11.8,
+        "activated": [
+          "3d-asset-preflight"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-graphic",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 22.7,
+        "activated": [
+          "graphic-design-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-icons",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 15.5,
+        "activated": [
+          "vector-asset-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-identity",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 44.4,
+        "activated": [
+          "brand-identity-system"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-logo-motion",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 16.1,
+        "activated": [
+          "logo-animation"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-photo",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 17.3,
+        "activated": [
+          "commercial-image-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-refund",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 27.3,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-static-qa",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 20.7,
+        "activated": [
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-video-qa",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 20.3,
+        "activated": [
+          "video-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-rename",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 21.8,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "near-webp",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 21.6,
+        "activated": [],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-audit",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 28.9,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-campaign",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 68.0,
+        "activated": [
+          "social-campaign-planning"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-canvas-dpr",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 22.9,
+        "activated": [],
+        "correct": false,
+        "wrong": []
+      },
+      {
+        "id": "sel-carousel",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 31.0,
+        "activated": [
+          "social-content-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-conversion",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 35.2,
+        "activated": [
+          "web-conversion-ux"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-diagram",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 23.6,
+        "activated": [
+          "editorial-diagram-design"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-explainer",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 90.3,
+        "activated": [
+          "code-driven-motion-storytelling"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-glb",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 26.0,
+        "activated": [
+          "3d-asset-preflight"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-graphic",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 66.7,
+        "activated": [
+          "graphic-design-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-icons",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 84.1,
+        "activated": [
+          "vector-asset-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-identity",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 25.7,
+        "activated": [
+          "brand-identity-system"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-logo-motion",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 43.2,
+        "activated": [
+          "logo-animation"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-photo",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 25.5,
+        "activated": [
+          "commercial-image-production"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-refund",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 28.3,
+        "activated": [
+          "backend-service-engineering"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-static-qa",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 25.7,
+        "activated": [
+          "visual-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      },
+      {
+        "id": "sel-video-qa",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 25.9,
+        "activated": [
+          "video-delivery-qa"
+        ],
+        "correct": true,
+        "wrong": []
+      }
+    ]
+  }
+}

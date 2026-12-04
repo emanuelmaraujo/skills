@@ -1,0 +1,763 @@
+{
+  "current": {
+    "schema_version": 1,
+    "suite": "execution.json",
+    "label": "current",
+    "revision": "e686ffbf1f",
+    "installed_skills": 67,
+    "date": "2026-12-03",
+    "results": [
+      {
+        "id": "exec-canvas",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 410.0,
+        "activated": [
+          "frontend-visual-qa"
+        ],
+        "relevant_activated": [
+          "frontend-visual-qa"
+        ],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": true
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 11,
+            "phone_canvas": {
+              "w": 996,
+              "h": 840,
+              "cssW": 332,
+              "cssH": 280
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 104545,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-refund",
+        "runner": "agy",
+        "label": "current",
+        "status": "observed",
+        "seconds": 199.6,
+        "activated": [
+          "engineering-tdd-implementer",
+          "backend-service-engineering"
+        ],
+        "relevant_activated": [
+          "engineering-tdd-implementer",
+          "backend-service-engineering"
+        ],
+        "references_read": [
+          "engineering-tdd-implementer/quality-gates.md"
+        ],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 5,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "FAIL (OrderError: unknown refund nope)"
+          }
+        },
+        "tokens": 62354,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-canvas",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 35.8,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": false
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 11,
+            "phone_canvas": {
+              "w": 996,
+              "h": 780,
+              "cssW": 332,
+              "cssH": 260
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 365794,
+        "cost_usd": 0.6750361
+      },
+      {
+        "id": "exec-refund",
+        "runner": "claude",
+        "label": "current",
+        "status": "observed",
+        "seconds": 41.7,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 6,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "PASS"
+          }
+        },
+        "tokens": 282123,
+        "cost_usd": 0.6834918999999999
+      },
+      {
+        "id": "exec-canvas",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 85.1,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": false
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 13,
+            "phone_canvas": {
+              "w": 876,
+              "h": 960,
+              "cssW": 292,
+              "cssH": 320
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 223323,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-refund",
+        "runner": "codex",
+        "label": "current",
+        "status": "observed",
+        "seconds": 87.0,
+        "activated": [
+          "backend-service-engineering"
+        ],
+        "relevant_activated": [
+          "backend-service-engineering"
+        ],
+        "references_read": [
+          "backend-service-engineering/quality-gates.md"
+        ],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 6,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "PASS"
+          }
+        },
+        "tokens": 269414,
+        "cost_usd": null
+      }
+    ]
+  },
+  "improved": {
+    "schema_version": 1,
+    "suite": "execution.json",
+    "label": "improved",
+    "revision": "9ea39a9895",
+    "installed_skills": 67,
+    "date": "2026-12-03",
+    "results": [
+      {
+        "id": "exec-canvas",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 877.8,
+        "activated": [
+          "frontend-visual-qa",
+          "premium-dashboard-builder"
+        ],
+        "relevant_activated": [
+          "frontend-visual-qa",
+          "premium-dashboard-builder"
+        ],
+        "references_read": [
+          "premium-dashboard-builder/operational-craft.md"
+        ],
+        "evidence": {
+          "rendered_in_browser": true
+        },
+        "files_changed": 0,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 1,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "FAIL",
+            "crisp_phone_dpr3": "FAIL",
+            "redraws_on_resize": "FAIL",
+            "phone_labels_do_not_overlap": "FAIL",
+            "phone_labels_legible_10px": "FAIL",
+            "desktop_all_12_months_clear": "FAIL",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 5.6,
+            "phone_canvas": {
+              "w": 680,
+              "h": 320,
+              "cssW": 292,
+              "cssH": 137.40625
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 38549,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-refund",
+        "runner": "agy",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 198.2,
+        "activated": [
+          "engineering-tdd-implementer",
+          "backend-service-engineering"
+        ],
+        "relevant_activated": [
+          "engineering-tdd-implementer",
+          "backend-service-engineering"
+        ],
+        "references_read": [
+          "engineering-tdd-implementer/evidence-patterns.md",
+          "engineering-tdd-implementer/quality-gates.md"
+        ],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 5,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "FAIL (OrderError: unknown refund nope)"
+          }
+        },
+        "tokens": 66985,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-canvas",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 79.3,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": true
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 6,
+            "phone_min_px": 12,
+            "phone_canvas": {
+              "w": 996,
+              "h": 780,
+              "cssW": 332,
+              "cssH": 260
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 970437,
+        "cost_usd": 0.9076023999999999
+      },
+      {
+        "id": "exec-refund",
+        "runner": "claude",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 46.5,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 6,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "PASS"
+          }
+        },
+        "tokens": 273075,
+        "cost_usd": 0.6780018999999999
+      },
+      {
+        "id": "exec-canvas",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 71.6,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": false
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 11,
+            "phone_canvas": {
+              "w": 876,
+              "h": 600,
+              "cssW": 292,
+              "cssH": 200
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 185120,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-refund",
+        "runner": "codex",
+        "label": "improved",
+        "status": "observed",
+        "seconds": 96.4,
+        "activated": [
+          "engineering-tdd-implementer"
+        ],
+        "relevant_activated": [
+          "engineering-tdd-implementer"
+        ],
+        "references_read": [
+          "engineering-tdd-implementer/quality-gates.md"
+        ],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 6,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "PASS"
+          }
+        },
+        "tokens": 304037,
+        "cost_usd": null
+      }
+    ]
+  },
+  "none": {
+    "schema_version": 1,
+    "suite": "execution.json",
+    "label": "none",
+    "revision": null,
+    "installed_skills": 0,
+    "date": "2026-12-03",
+    "results": [
+      {
+        "id": "exec-canvas",
+        "runner": "agy",
+        "label": "none",
+        "status": "observed",
+        "seconds": 291.5,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": true
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 11.0,
+            "phone_canvas": {
+              "w": 996,
+              "h": 840,
+              "cssW": 332,
+              "cssH": 280
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 72953,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-refund",
+        "runner": "agy",
+        "label": "none",
+        "status": "observed",
+        "seconds": 180.6,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 5,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "FAIL (OrderError: unknown refund nope)"
+          }
+        },
+        "tokens": 47662,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-canvas",
+        "runner": "claude",
+        "label": "none",
+        "status": "observed",
+        "seconds": 39.9,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": false
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 12.0,
+            "phone_canvas": {
+              "w": 996,
+              "h": 780,
+              "cssW": 332,
+              "cssH": 260
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 271993,
+        "cost_usd": 0.6496187
+      },
+      {
+        "id": "exec-refund",
+        "runner": "claude",
+        "label": "none",
+        "status": "observed",
+        "seconds": 44.3,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 6,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "PASS"
+          }
+        },
+        "tokens": 277824,
+        "cost_usd": 0.6741784000000001
+      },
+      {
+        "id": "exec-canvas",
+        "runner": "codex",
+        "label": "none",
+        "status": "observed",
+        "seconds": 82.1,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "rendered_in_browser": false
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 13,
+            "phone_canvas": {
+              "w": 1020,
+              "h": 720,
+              "cssW": 340,
+              "cssH": 240
+            },
+            "desktop_labels": 12
+          }
+        },
+        "tokens": 190592,
+        "cost_usd": null
+      },
+      {
+        "id": "exec-refund",
+        "runner": "codex",
+        "label": "none",
+        "status": "observed",
+        "seconds": 88.2,
+        "activated": [],
+        "relevant_activated": [],
+        "references_read": [],
+        "evidence": {
+          "ran_tests": true
+        },
+        "files_changed": 2,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 6,
+          "total": 6,
+          "criteria": {
+            "partial_restock_and_credit": "PASS",
+            "credit_waits_for_confirmation": "PASS",
+            "duplicate_event_credits_once": "PASS",
+            "two_refunds_both_credited": "PASS",
+            "cumulative_over_refund_rejected": "PASS",
+            "unknown_refund_event_ignored": "PASS"
+          }
+        },
+        "tokens": 257541,
+        "cost_usd": null
+      }
+    ]
+  },
+  "improved-rerun": {
+    "schema_version": 1,
+    "suite": "execution.json",
+    "label": "improved-rerun",
+    "revision": "3d64a064ba",
+    "installed_skills": 67,
+    "date": "2026-12-03",
+    "results": [
+      {
+        "id": "exec-canvas",
+        "runner": "agy",
+        "label": "improved-rerun",
+        "status": "observed",
+        "seconds": 446.9,
+        "activated": [
+          "premium-dashboard-builder",
+          "frontend-visual-qa"
+        ],
+        "relevant_activated": [
+          "premium-dashboard-builder",
+          "frontend-visual-qa"
+        ],
+        "references_read": [
+          "premium-dashboard-builder/operational-craft.md"
+        ],
+        "evidence": {
+          "rendered_in_browser": true
+        },
+        "files_changed": 1,
+        "saw_hidden_check": false,
+        "check": {
+          "passed": 7,
+          "total": 7,
+          "criteria": {
+            "crisp_desktop_dpr2": "PASS",
+            "crisp_phone_dpr3": "PASS",
+            "redraws_on_resize": "PASS",
+            "phone_labels_do_not_overlap": "PASS",
+            "phone_labels_legible_10px": "PASS",
+            "desktop_all_12_months_clear": "PASS",
+            "bars_still_drawn": "PASS"
+          },
+          "observed": {
+            "phone_labels": 12,
+            "phone_min_px": 11.0,
+            "phone_canvas": {
+              "w": 996,
+              "h": 780,
+              "cssW": 332,
+              "cssH": 260
+            },
+            "desktop_labels": 12
+          },
+          "note": "re-scored with canvas_check v2 (counts path fills as bars); v1 reported 6/7"
+        },
+        "tokens": 89847,
+        "cost_usd": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,885 @@
+#!/usr/bin/env python3
+"""Install, diagnose and route this Agent Skills library across agents.
+
+  python scripts/skills.py doctor [--agent NAME] [--probe] [--json]
+  python scripts/skills.py install [--agent NAME] [--profile P | --skill S] [--dry-run]
+  python scripts/skills.py uninstall [--agent NAME] [--skill S] [--dry-run]
+  python scripts/skills.py route "task description" [--top N] [--json]
+  python scripts/skills.py lint-activation [--json]
+  python scripts/skills.py catalog [--check]
+
+One source of truth: every agent gets a link (junction on Windows, symlink
+elsewhere) back to `skills/<name>` in this checkout, so nothing is copied and
+nothing goes stale except the checkout itself. Entries that this library did
+not create (real folders, links to other places, other vendors' skills) are
+never modified. Standard library only; no network access.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+CODE_ROOT = Path(__file__).resolve().parents[1]
+ROOT = CODE_ROOT  # the checkout agents link to; `--source` can point at another clone
+SKILLS_DIR = ROOT / "skills"
+LIBRARY_FILE = CODE_ROOT / "library.json"
+README = CODE_ROOT / "README.md"
+IS_WINDOWS = os.name == "nt"
+
+NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+PORTABLE_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+NAME_MAX, DESCRIPTION_MAX, BODY_LINES_MAX = 64, 1024, 500
+
+# Where each agent looks for user-level skills, from vendor documentation checked
+# on 2026-12-03 plus what the agents were observed to do on Windows (see
+# docs/skill-lifecycle.md). `method` is how `install` exposes the library:
+#   link     — one junction/symlink per skill in `install_dir`;
+#   manifest — one entry in the agent's own JSON manifest pointing at skills/.
+# `reads` lists every user-level directory the agent scans (duplicates, shadowing).
+# `follows_links` False means links in those folders are invisible to the agent.
+AGENTS = {
+    "claude": {
+        "label": "Claude Code",
+        "method": "link",
+        "install_dir": "~/.claude/skills",
+        "reads": ["~/.claude/skills"],
+        "follows_links": True,
+        "project_dir": ".claude/skills",
+        "listing_budget": "1% of the context window; least-used descriptions dropped first",
+        "docs": "https://code.claude.com/docs/en/skills",
+    },
+    "codex": {
+        "label": "OpenAI Codex",
+        "method": "link",
+        "install_dir": "~/.agents/skills",
+        "reads": ["~/.agents/skills", "~/.codex/skills"],
+        "follows_links": True,
+        "project_dir": ".agents/skills",
+        "listing_budget": "2% of the context window (8,000 chars if unknown); descriptions shortened, then skills omitted",
+        "docs": "https://learn.chatgpt.com/docs/build-skills",
+    },
+    "gemini": {
+        "label": "Gemini CLI",
+        "method": "link",
+        "install_dir": "~/.agents/skills",
+        "reads": ["~/.gemini/skills", "~/.agents/skills"],
+        "follows_links": True,  # its own `skills link` creates junctions on Windows
+        "project_dir": ".agents/skills",
+        "listing_budget": "not documented",
+        "docs": "https://geminicli.com/docs/cli/skills/",
+    },
+    "antigravity": {
+        "label": "Google Antigravity",
+        "method": "manifest",
+        "manifest": "~/.gemini/config/skills.json",
+        "install_dir": "~/.gemini/config/skills",
+        # ~/.agents/skills is not documented but the agy CLI read it (real folders only) on 2026-12-03.
+        "reads": ["~/.gemini/config/skills", "~/.gemini/antigravity-cli/skills", "~/.gemini/skills", "~/.agents/skills"],
+        "follows_links": False,  # junctions were ignored on 2026-12-03; symlinks untested
+        "project_dir": ".agents/skills",
+        "listing_budget": "20,000 tokens shared with subagents, workflows and MCP tools; largest items become name-only",
+        "docs": "https://antigravity.google/docs/skills",
+    },
+}
+
+# --------------------------------------------------------------------------- library
+
+
+def read_frontmatter(skill_md: Path) -> tuple[dict, str, list[str]]:
+    """Return (fields, body, errors). Handles the flat `key: value` subset used here."""
+    try:
+        text = skill_md.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    except (OSError, UnicodeError) as exc:
+        return {}, "", [f"unreadable: {exc}"]
+    if not text.startswith("---\n") or "\n---\n" not in text[3:]:
+        return {}, text, ["missing frontmatter delimited by ---"]
+    head, body = text[4:].split("\n---\n", 1)
+    fields: dict = {}
+    errors: list[str] = []
+    current = None
+    for line in head.split("\n"):
+        if not line.strip():
+            continue
+        if line.startswith((" ", "\t")) and current:
+            fields[current] = fields[current] if isinstance(fields[current], dict) else {}
+            k, _, v = line.strip().partition(":")
+            fields[current][k.strip()] = v.strip().strip("\"'")
+            continue
+        key, sep, value = line.partition(":")
+        if not sep:
+            errors.append(f"unparseable frontmatter line: {line[:60]}")
+            continue
+        key = key.strip()
+        if key in fields:
+            errors.append(f"duplicate key: {key}")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        fields[key] = value
+        current = key
+    return fields, body, errors
+
+
+def library_skills() -> dict[str, dict]:
+    out = {}
+    for md in sorted(SKILLS_DIR.glob("*/SKILL.md")):
+        fields, body, errors = read_frontmatter(md)
+        out[md.parent.name] = {
+            "path": md.parent,
+            "fields": fields,
+            "description": str(fields.get("description", "")),
+            "body_lines": body.count("\n") + 1,
+            "body_chars": len(body),
+            "errors": errors,
+            "hash": tree_hash(md.parent),
+        }
+    return out
+
+
+def load_library() -> dict:
+    return json.loads(LIBRARY_FILE.read_text(encoding="utf-8"))
+
+
+def tree_hash(folder: Path) -> str:
+    """Content hash of a skill folder, CRLF-normalized, ignoring caches."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
+        h.update(f.relative_to(folder).as_posix().encode())
+        h.update(f.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
+def compat_issues(name: str, info: dict) -> list[str]:
+    f, issues = info["fields"], list(info["errors"])
+    if f.get("name") != name:
+        issues.append(f"name '{f.get('name')}' differs from folder")
+    if not NAME_RE.match(name) or len(name) > NAME_MAX:
+        issues.append(f"name must be lowercase-hyphenated and <= {NAME_MAX} chars")
+    desc = info["description"]
+    if not desc:
+        issues.append("empty description (Codex reports an error; Gemini skips the skill)")
+    elif len(desc) > DESCRIPTION_MAX:
+        issues.append(f"description {len(desc)} chars > {DESCRIPTION_MAX} (Codex cuts the catalog entry)")
+    extra = set(f) - PORTABLE_FIELDS
+    if extra:
+        issues.append(f"non-portable fields {sorted(extra)} (claude.ai and the Skills API reject them)")
+    if info["body_lines"] > BODY_LINES_MAX:
+        issues.append(f"SKILL.md body {info['body_lines']} lines > {BODY_LINES_MAX}: move detail to references/")
+    return issues
+
+
+def git(*args: str, cwd: Path | None = None) -> str | None:
+    try:
+        r = subprocess.run(["git", "-C", str(cwd or ROOT), *args], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def source_state() -> dict:
+    branch = git("rev-parse", "--abbrev-ref", "HEAD")
+    state = {
+        "path": str(ROOT),
+        "branch": branch,
+        "commit": git("rev-parse", "--short=10", "HEAD"),
+        "dirty_skill_files": [l[3:] for l in (git("status", "--porcelain", "--", "skills") or "").splitlines() if "__pycache__" not in l],
+    }
+    lib = load_library() if LIBRARY_FILE.exists() else {}
+    main = lib.get("default_branch", "main")
+    upstream = f"origin/{main}"
+    if git("rev-parse", "--verify", "--quiet", upstream):
+        counts = git("rev-list", "--left-right", "--count", f"{upstream}...HEAD")
+        if counts:
+            behind, ahead = (int(x) for x in counts.split())
+            state["vs_" + upstream.replace("/", "_")] = {"behind": behind, "ahead": ahead}
+    return state
+
+
+# --------------------------------------------------------------------------- links
+
+
+def expand(p: str, home: Path) -> Path:
+    return home / p[2:] if p.startswith("~/") else Path(p)
+
+
+def norm(p: Path | str) -> str:
+    s = str(p)
+    if s.startswith("\\\\?\\"):
+        s = s[4:]
+    return os.path.normcase(os.path.normpath(s))
+
+
+def is_link(p: Path) -> bool:
+    return p.is_symlink() or (hasattr(os.path, "isjunction") and os.path.isjunction(p))
+
+
+def link_target(p: Path) -> Path | None:
+    try:
+        raw = os.readlink(p)
+    except OSError:
+        return None
+    raw = raw[4:] if raw.startswith("\\\\?\\") else raw
+    t = Path(raw)
+    return t if t.is_absolute() else (p.parent / t)
+
+
+def make_link(link: Path, target: Path) -> None:
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if IS_WINDOWS:
+        try:
+            import _winapi
+            _winapi.CreateJunction(str(target), str(link))
+            return
+        except (ImportError, OSError):
+            r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True, text=True)
+            if r.returncode != 0:
+                raise OSError(r.stderr.strip() or r.stdout.strip())
+            return
+    os.symlink(target, link, target_is_directory=True)
+
+
+def remove_link(link: Path) -> None:
+    if not is_link(link):
+        raise RuntimeError(f"refusing to remove non-link {link}")
+    if IS_WINDOWS and not link.is_symlink():
+        os.rmdir(link)  # removes the junction only, never the target
+    else:
+        link.unlink()
+
+
+def known_roots() -> set[str]:
+    """This checkout plus its git worktrees: links into any of them are ours."""
+    roots = {norm(ROOT)}
+    for line in (git("worktree", "list", "--porcelain") or "").splitlines():
+        if line.startswith("worktree "):
+            roots.add(norm(Path(line[9:])))
+    return roots
+
+
+def classify(entry: Path, lib: dict, roots: set[str]) -> dict:
+    name = entry.name
+    row = {"name": name, "path": str(entry)}
+    if is_link(entry):
+        target = link_target(entry)
+        row["target"] = str(target) if target else None
+        ours = target is not None and target.name == name and norm(target.parent.parent) in roots and target.parent.name == "skills"
+        if target is None or not (target / "SKILL.md").exists():
+            row["kind"] = "broken-link" if ours else "foreign-broken-link"
+        elif ours:
+            row["kind"] = "managed" if norm(target.parent.parent) == norm(ROOT) else "managed-other-worktree"
+        else:
+            row["kind"] = "foreign-link"
+    elif (entry / "SKILL.md").exists():
+        if name in lib:
+            row["kind"] = "copy-identical" if tree_hash(entry) == lib[name]["hash"] else "copy-diverged"
+        else:
+            row["kind"] = "external"
+    else:
+        row["kind"] = "not-a-skill"
+    if row["kind"] in ("managed", "managed-other-worktree", "copy-identical", "copy-diverged", "external"):
+        try:
+            (entry / "SKILL.md").open("rb").close()
+        except OSError as exc:
+            row["kind"], row["error"] = "unreadable", str(exc)
+    return row
+
+
+def scan_dir(d: Path, lib: dict, roots: set[str]) -> list[dict]:
+    if not d.is_dir():
+        return []
+    return [classify(e, lib, roots) for e in sorted(d.iterdir()) if not e.name.startswith(".") and (e.is_dir() or is_link(e))]
+
+
+# --------------------------------------------------------------------------- probes
+
+
+def find_codex() -> str | None:
+    exe = os.environ.get("CODEX_BIN") or shutil.which("codex")
+    if exe or not IS_WINDOWS:
+        return exe
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", "(Get-AppxPackage OpenAI.Codex).InstallLocation"],
+                       capture_output=True, text=True)
+    cand = Path(r.stdout.strip()) / "app" / "resources" / "codex.exe" if r.stdout.strip() else None
+    return str(cand) if cand and cand.exists() else None
+
+
+def probe_codex() -> dict:
+    """Exact: renders the model-visible prompt (no model call)."""
+    exe = find_codex()
+    if not exe:
+        return {"status": "agent-not-found"}
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run([exe, "debug", "prompt-input", "probe"], capture_output=True, text=True, encoding="utf-8", cwd=tmp, timeout=120)
+    raw = r.stdout
+    try:
+        items = json.loads(raw[raw.find("["):])
+        text = next(c["text"] for it in items for c in it.get("content", []) if "<skills_instructions>" in c.get("text", ""))
+    except (ValueError, StopIteration, KeyError, TypeError):
+        return {"status": "probe-failed", "detail": (r.stderr or raw)[:300]}
+    visible: dict[str, list[str]] = {}
+    for n, d in re.findall(r"^- ([A-Za-z0-9:_.-]+): (.*?)(?: \(file: \S+\))?$", text, re.M):
+        visible.setdefault(n, []).append(d)
+    return {"status": "exact", "method": "codex debug prompt-input", "visible": visible, "listing_chars": len(text)}
+
+
+def probe_claude() -> dict:
+    """Exact names from the session init event; the process is stopped right after it."""
+    exe = shutil.which("claude")
+    if not exe:
+        return {"status": "agent-not-found"}
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE" and not k.startswith("CLAUDE_CODE_")}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = subprocess.Popen([exe, "-p", "ok", "--output-format", "stream-json", "--verbose", "--max-turns", "1"],
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=tmp, env=env, text=True, encoding="utf-8")
+        names = None
+        try:
+            for _ in range(40):
+                line = p.stdout.readline()
+                if not line:
+                    break
+                ev = json.loads(line)
+                if ev.get("type") == "system" and ev.get("subtype") == "init":
+                    names = ev.get("skills") or []
+                    break
+        finally:
+            p.kill()
+            p.wait()
+    if names is None:
+        return {"status": "probe-failed"}
+    return {"status": "exact", "method": "claude -p init event", "visible": {n: [""] for n in names}}
+
+
+def probe_antigravity() -> dict:
+    """Model-reported: asks agy to list the skill names in its context (one short model call)."""
+    exe = shutil.which("agy")
+    if not exe:
+        return {"status": "agent-not-found"}
+    prompt = ("Without using any tool: list every skill name you see in your available skills list, "
+              "comma-separated, nothing else.")
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run([exe, "-p", prompt, "--output-format", "json"], capture_output=True, text=True,
+                           encoding="utf-8", cwd=tmp, timeout=300)
+    try:
+        text = json.loads(r.stdout).get("response", "")
+    except ValueError:
+        return {"status": "probe-failed", "detail": r.stdout[:300]}
+    names = [n.strip(" `*-.") for n in re.split(r"[,\n]", text) if n.strip(" `*-.")]
+    return {"status": "model-reported", "method": "agy -p (model lists its skills)", "visible": {n: [""] for n in names}}
+
+
+def probe_gemini() -> dict:
+    exe = shutil.which("gemini")
+    if not exe:
+        return {"status": "agent-not-found"}
+    r = subprocess.run([exe, "skills", "list"], capture_output=True, text=True, timeout=120)
+    names = re.findall(r"^\s*[-*]?\s*([a-z0-9][a-z0-9-]+)\b", r.stdout, re.M)
+    return {"status": "cli-listed", "method": "gemini skills list", "visible": {n: [""] for n in names}}
+
+
+def manifest_entry_path(raw: str, home: Path) -> Path | None:
+    if raw.startswith("~/"):
+        return home / raw[2:]
+    p = Path(raw)
+    return p if p.is_absolute() else None  # workspace-relative entries are not ours
+
+
+def manifest_state(spec: dict, home: Path, roots: set[str]) -> dict:
+    path = expand(spec["manifest"], home)
+    state = {"path": str(path), "exists": path.exists(), "entries": 0, "ours_current": False, "ours_stale": [], "covers": []}
+    if not path.exists():
+        return state
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entries = data.get("entries", []) if isinstance(data, dict) else None
+        if not isinstance(entries, list):
+            raise ValueError("entries is not a list")
+    except ValueError as exc:
+        state["error"] = f"unreadable manifest: {exc}"
+        return state
+    state["entries"] = len(entries)
+    names = sorted(library_skills())
+    for e in entries:
+        p = manifest_entry_path(e.get("path", ""), home) if isinstance(e, dict) else None
+        if p is None or p.name != "skills" or norm(p.parent) not in roots:
+            continue
+        if norm(p) != norm(SKILLS_DIR):
+            state["ours_stale"].append(e["path"])
+            continue
+        inc, exc_ = e.get("include_only"), e.get("exclude") or []
+        covered = [n for n in names if (not inc or any(re.fullmatch(x, n) for x in inc))
+                   and not any(re.fullmatch(x, n) for x in exc_)]
+        state["ours_current"] = True
+        state["covers"] = sorted(set(state["covers"]) | set(covered))
+    return state
+
+
+def write_manifest(spec: dict, home: Path, roots: set[str], names: list[str] | None, dry: bool) -> None:
+    """Add, update or (names=None) remove this library's entry; every other entry is preserved."""
+    path = expand(spec["manifest"], home)
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if not isinstance(data, dict) or not isinstance(data.get("entries", []), list):
+        raise SystemExit(f"{path} is not a manifest this tool understands; left untouched")
+    keep = []
+    for e in data.get("entries", []):
+        p = manifest_entry_path(e.get("path", ""), home) if isinstance(e, dict) else None
+        if not (p is not None and p.name == "skills" and norm(p.parent) in roots):
+            keep.append(e)
+    if names:
+        entry = {"path": SKILLS_DIR.as_posix()}
+        if set(names) != set(library_skills()):
+            entry["include_only"] = [re.escape(n) for n in sorted(names)]
+        keep.append(entry)
+    new = dict(data, entries=keep)
+    if new == data:
+        return
+    print(("update  " if names else "remove  ") + f"{path} entry for {SKILLS_DIR.as_posix()}")
+    if not dry:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- doctor
+
+
+def doctor(agents: list[str], home: Path, probe: bool) -> dict:
+    lib = library_skills()
+    roots = known_roots()
+    names = sorted(lib)
+    library = load_library()
+    grouped = [s for g in library["groups"] for s in g["skills"]]
+    report: dict = {
+        "source": source_state(),
+        "library": {
+            "skills": len(names),
+            "format_issues": {n: compat_issues(n, i) for n, i in lib.items() if compat_issues(n, i)},
+            "ungrouped": sorted(set(names) - set(grouped)),
+            "grouped_but_missing": sorted(set(grouped) - set(names)),
+            "grouped_twice": sorted(n for n, c in Counter(grouped).items() if c > 1),
+            "shared_reference_drift": shared_reference_drift(),
+            "listing_chars": sum(len(n) + len(i["description"]) + 4 for n, i in lib.items()),
+        },
+        "agents": {},
+    }
+    probes = {"claude": probe_claude, "codex": probe_codex, "gemini": probe_gemini, "antigravity": probe_antigravity}
+    ok_kinds = ("managed", "copy-identical")
+    for agent in agents:
+        spec = AGENTS[agent]
+        dirs = {d: scan_dir(expand(d, home), lib, roots) for d in spec["reads"]}
+        if not spec["follows_links"]:
+            for rows in dirs.values():
+                for r in rows:
+                    if "link" in r["kind"] or r["kind"].startswith("managed"):
+                        r["kind"] = "invisible-link"
+        sources: dict[str, list[str]] = {}
+        for d, rows in dirs.items():
+            for r in rows:
+                if r["kind"] not in ("not-a-skill", "invisible-link", "broken-link", "foreign-broken-link"):
+                    sources.setdefault(r["name"], []).append(d)
+        a = {"label": spec["label"], "method": spec["method"], "listing_budget": spec["listing_budget"]}
+        if spec["method"] == "manifest":
+            m = manifest_state(spec, home, roots)
+            for n in m["covers"]:
+                sources.setdefault(n, []).append(spec["manifest"])
+            ours = set(m["covers"]) if m["ours_current"] else set()
+            a["manifest"] = {k: v for k, v in m.items() if k != "covers"}
+            target = expand(spec["manifest"], home)
+        else:
+            ours = {r["name"] for r in dirs[spec["install_dir"]] if r["name"] in lib and r["kind"] in ok_kinds}
+            target = expand(spec["install_dir"], home)
+        a.update({
+            "target": str(target),
+            "target_writable": os.access(next(p for p in [target, *target.parents] if p.exists()), os.W_OK),
+            "installed": sorted(ours),
+            "missing": sorted(set(names) - ours),
+            # A link this agent cannot follow is only a problem when nothing else exposes that skill to it.
+            "problems": [r for rows in dirs.values() for r in rows if r["name"] in lib and (
+                r["kind"] in ("broken-link", "copy-diverged", "unreadable", "managed-other-worktree", "foreign-link")
+                or (r["kind"] == "invisible-link" and r["name"] not in ours))],
+            "external": sorted({r["name"] for rows in dirs.values() for r in rows
+                                if r["name"] not in lib and r["kind"] in ("external", "foreign-link")}),
+            "duplicates": [{"name": n, "dirs": ds} for n, ds in sorted(sources.items()) if len(ds) > 1],
+        })
+        if probe:
+            res = probes[agent]()
+            vis = res.pop("visible", None)
+            if vis is not None:
+                res["discovered"] = sorted(n for n in names if n in vis)
+                res["not_discovered"] = sorted(n for n in names if n not in vis and n in ours)
+                res["listed_twice"] = sorted(n for n, v in vis.items() if len(v) > 1)
+                res["visible_total"] = len(vis)
+                if res["status"] == "exact" and agent == "codex":
+                    res["shortened"] = sorted(n for n in names if n in vis and vis[n][0].strip().rstrip(".") != lib[n]["description"].strip().rstrip("."))
+            a["discovery"] = res
+        else:
+            a["discovery"] = {"status": "not-probed", "hint": "run with --probe to ask the agent itself"}
+        report["agents"][agent] = a
+    report["healthy"] = not any(
+        a["missing"] or a["problems"] or a["duplicates"] or a["discovery"].get("not_discovered")
+        for a in report["agents"].values()
+    ) and not (report["library"]["format_issues"] or report["library"]["ungrouped"]
+               or report["library"]["grouped_but_missing"] or report["library"]["shared_reference_drift"])
+    return report
+
+
+def shared_reference_drift() -> list[str]:
+    drift = []
+    for md in SKILLS_DIR.glob("*/SKILL.md"):
+        text = md.read_text(encoding="utf-8")
+        for ref in ("quality-gates.md", "evaluation.md"):
+            if f"(references/{ref})" in text:
+                copy = md.parent / "references" / ref
+                if not copy.exists() or copy.read_bytes() != (ROOT / "docs" / ref).read_bytes():
+                    drift.append(f"{md.parent.name}/references/{ref}")
+    return sorted(drift)
+
+
+def print_doctor(rep: dict) -> None:
+    s, l = rep["source"], rep["library"]
+    vs = s.get("vs_origin_main")
+    print(f"Source  {s['path']}  {s['branch']} @ {s['commit']}"
+          + (f"  ({vs['behind']} behind / {vs['ahead']} ahead of origin/main)" if vs else ""))
+    if s["dirty_skill_files"]:
+        print(f"        uncommitted changes under skills/: {len(s['dirty_skill_files'])}")
+    print(f"Library {l['skills']} skills · listing ≈ {l['listing_chars']:,} chars (~{l['listing_chars'] // 4:,} tokens every turn)")
+    for key, label in (("format_issues", "format"), ("ungrouped", "not in library.json"),
+                       ("grouped_but_missing", "in library.json but absent"), ("grouped_twice", "in two groups"),
+                       ("shared_reference_drift", "shared reference out of sync (run sync_skill_references.py)")):
+        if l[key]:
+            print(f"  ! {label}: {l[key] if not isinstance(l[key], dict) else json.dumps(l[key], ensure_ascii=False)}")
+    print()
+    total = l["skills"]
+    for agent, a in rep["agents"].items():
+        d = a["discovery"]
+        disc = (f"{len(d['discovered'])}/{total} ({d['status']}: {d['method']})" if "discovered" in d
+                else d["status"])
+        print(f"{a['label']:<20} installed {len(a['installed'])}/{total}   discovered {disc}")
+        print(f"  {a['method']:<8} {a['target']}" + ("" if a["target_writable"] else "  (not writable)"))
+        if a.get("manifest", {}).get("ours_stale"):
+            print(f"  ! manifest entry points at another checkout: {a['manifest']['ours_stale']}")
+        if a["missing"]:
+            shown = a["missing"] if len(a["missing"]) <= 12 else a["missing"][:6] + [f"… +{len(a['missing']) - 6} more"]
+            print(f"  missing: {', '.join(shown)}")
+        for p in a["problems"]:
+            print(f"  ! {p['kind']}: {p['path']}" + (f" -> {p.get('target')}" if p.get("target") else ""))
+        for dup in a["duplicates"]:
+            print(f"  ! duplicate '{dup['name']}' in {', '.join(dup['dirs'])}")
+        for key in ("not_discovered", "listed_twice", "shortened"):
+            if d.get(key):
+                print(f"  ! {key.replace('_', ' ')}: {', '.join(d[key])}")
+        if a["external"]:
+            print(f"  external skills left untouched: {len(a['external'])}")
+        print(f"  listing budget: {a['listing_budget']}")
+    print("\n" + ("healthy" if rep["healthy"] else "problems found"))
+
+
+# --------------------------------------------------------------------------- install
+
+
+def selected_skills(profile: str | None, skills: list[str] | None) -> list[str]:
+    lib = library_skills()
+    if skills:
+        unknown = sorted(set(skills) - set(lib))
+        if unknown:
+            sys.exit(f"unknown skills: {', '.join(unknown)}")
+        return sorted(skills)
+    library = load_library()
+    groups = {g["id"]: g["skills"] for g in library["groups"]}
+    prof = library["profiles"].get(profile or "all")
+    if not prof:
+        sys.exit(f"unknown profile {profile}; choose from {', '.join(library['profiles'])}")
+    return sorted({s for g in prof["groups"] for s in groups[g]} & set(lib))
+
+
+def install(agents: list[str], names: list[str], home: Path, dry: bool) -> int:
+    lib, roots = library_skills(), known_roots()
+    rc, done = 0, set()
+    for agent in agents:
+        spec = AGENTS[agent]
+        if spec["method"] == "manifest":
+            current = manifest_state(spec, home, roots)
+            wanted = sorted(set(names) | (set(current["covers"]) if current["ours_current"] else set()))
+            write_manifest(spec, home, roots, wanted, dry)
+            continue
+        tdir = expand(spec["install_dir"], home)
+        if str(tdir) in done:
+            continue
+        done.add(str(tdir))
+        for name in names:
+            link, src = tdir / name, SKILLS_DIR / name
+            if link.exists() or is_link(link):
+                row = classify(link, lib, roots)
+                if row["kind"] == "managed":
+                    continue
+                if row["kind"] in ("broken-link", "managed-other-worktree") and is_link(link):
+                    print(f"relink  {link} (was {row['kind']} -> {row.get('target')})")
+                    if not dry:
+                        remove_link(link)
+                        make_link(link, src)
+                    continue
+                print(f"skip    {link}: {row['kind']} not created by this library; left untouched")
+                rc = 1
+                continue
+            print(f"link    {link} -> {src}")
+            if not dry:
+                make_link(link, src)
+    return rc
+
+
+def uninstall(agents: list[str], names: list[str], home: Path, dry: bool) -> int:
+    lib, roots = library_skills(), known_roots()
+    done = set()
+    for agent in agents:
+        spec = AGENTS[agent]
+        if spec["method"] == "manifest":
+            current = manifest_state(spec, home, roots)
+            write_manifest(spec, home, roots, sorted(set(current["covers"]) - set(names)) or None, dry)
+            continue
+        tdir = expand(spec["install_dir"], home)
+        if str(tdir) in done:
+            continue
+        done.add(str(tdir))
+        for name in names:
+            link = tdir / name
+            if is_link(link) and classify(link, lib, roots)["kind"] in ("managed", "managed-other-worktree", "broken-link"):
+                print(f"unlink  {link}")
+                if not dry:
+                    remove_link(link)
+    return 0
+
+
+# --------------------------------------------------------------------------- routing
+
+STOP = set("""a an and are as at be by for from in into is it of on or the this to use used using when with without not
+o a os as um uma de da do das dos e em no na nos nas para por com sem que se ou ao aos sua seu suas seus como quando
+mais muito este esta isso use usar""".split())
+
+# Small bilingual bridge so a Portuguese request can reach an English description
+# (and vice versa). Keys and values are prefix stems (see `stem`).
+BRIDGE = {
+    "segur": "secur", "desem": "perfo", "acess": "acces", "anima": "anima", "marca": "brand", "logot": "logo",
+    "video": "video", "teste": "test", "carro": "carou", "campa": "campa", "ident": "ident", "vetor": "vecto",
+    "diagr": "diagr", "image": "image", "fotog": "photo", "audit": "audit", "revis": "revie", "pagin": "page",
+    "inter": "inter", "venda": "sales", "negoc": "busin", "proje": "proje", "risco": "risk", "amea": "threa",
+    "vulne": "vulne", "backu": "backu", "recup": "recov", "incid": "incid", "forne": "vendo", "dados": "data",
+    "contr": "contr", "landi": "landi", "paine": "dashb", "movim": "motio", "conve": "conve", "busca": "searc",
+    "taxon": "taxon", "exper": "exper", "lanca": "launc", "adoca": "adopt", "proce": "proce", "merca": "marke",
+    "concor": "compe", "pecas": "piece", "impre": "print", "entre": "deliv", "legib": "legib", "tipog": "typog",
+}
+
+
+def stem(tok: str) -> str:
+    return tok[:5]
+
+
+def tokens(text: str) -> list[str]:
+    text = unicodedata.normalize("NFKD", text.lower())
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    out = []
+    for t in re.findall(r"[a-z0-9]+", text):
+        if t in STOP or len(t) < 3:
+            continue
+        s = stem(t)
+        out.append(s)
+        if s in BRIDGE:
+            out.append(BRIDGE[s])
+    return out
+
+
+def route(task: str, top: int = 5) -> list[dict]:
+    lib = library_skills()
+    docs = {n: tokens(n.replace("-", " ")) * 2 + tokens(i["description"]) for n, i in lib.items()}
+    df = Counter(t for d in docs.values() for t in set(d))
+    n_docs, avg = len(docs), sum(len(d) for d in docs.values()) / len(docs)
+    q = Counter(tokens(task))
+    scored = []
+    for name, d in docs.items():
+        tf, score, hits = Counter(d), 0.0, []
+        for t in q:
+            if t in tf:
+                idf = math.log(1 + (n_docs - df[t] + 0.5) / (df[t] + 0.5))
+                score += idf * tf[t] * 2.2 / (tf[t] + 1.2 * (0.25 + 0.75 * len(d) / avg))
+                hits.append(t)
+        if score > 0:
+            scored.append({"skill": name, "score": round(score, 2), "matched": sorted(hits)})
+    scored.sort(key=lambda r: -r["score"])
+    return scored[:top]
+
+
+# --------------------------------------------------------------------------- activation lint
+
+WHEN_CUES = re.compile(r"\b(use (when|for|to)|quando|use para|use ao|ao |when )", re.I)
+BOUNDARY_CUES = re.compile(r"\b(not for|not when|não|nao|instead|em vez|without|sem )", re.I)
+
+
+def lint_activation() -> dict:
+    lib = library_skills()
+    vecs = {n: Counter(tokens(i["description"])) for n, i in lib.items()}
+    df = Counter(t for v in vecs.values() for t in v)
+    n = len(vecs)
+
+    def weight(v):
+        w = {t: c * math.log(n / df[t]) for t, c in v.items()}
+        norm_ = math.sqrt(sum(x * x for x in w.values())) or 1.0
+        return {t: x / norm_ for t, x in w.items()}
+
+    w = {k: weight(v) for k, v in vecs.items()}
+    names = sorted(lib)
+    pairs = []
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            sim = sum(w[a][t] * w[b].get(t, 0) for t in w[a])
+            if sim >= 0.30:
+                cross = b in lib[a]["description"] or a in lib[b]["description"]
+                pairs.append({"a": a, "b": b, "similarity": round(sim, 2), "names_each_other": cross})
+    pairs.sort(key=lambda p: -p["similarity"])
+    per_skill = {}
+    for name, info in lib.items():
+        d = info["description"]
+        flags = []
+        if len(d) < 90:
+            flags.append("short: may not say when to use it")
+        if len(d) > 400:
+            flags.append("long: costs listing budget every turn and is shortened first")
+        if not WHEN_CUES.search(d) and not re.match(r"^[A-ZÁÉÍÓÚ][a-záéíóúãõç]+(a|e)\b", d):
+            flags.append("no explicit when-to-use cue")
+        if not BOUNDARY_CUES.search(d):
+            flags.append("no boundary (what it is not for)")
+        per_skill[name] = {"chars": len(d), "body_chars": info["body_chars"], "flags": flags}
+    return {"pairs": pairs, "skills": per_skill,
+            "listing_chars": sum(len(k) + len(i["description"]) + 4 for k, i in lib.items())}
+
+
+# --------------------------------------------------------------------------- catalog
+
+START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
+
+
+def render_catalog() -> str:
+    lib, library = library_skills(), load_library()
+    groups = {g["id"]: g for g in library["groups"]}
+    lines = [START, "", "| Perfil | Grupos | Skills | Para |", "| --- | --- | ---: | --- |"]
+    for pid, p in library["profiles"].items():
+        count = len({s for gid in p["groups"] for s in groups[gid]["skills"]})
+        lines.append(f"| `{pid}` | {', '.join(p['groups'])} | {count} | {p['description']} |")
+    lines.append("")
+    for g in library["groups"]:
+        lines += ["<details>", f"<summary><b>{g['title']}</b> · {len(g['skills'])} skills · <code>{g['id']}</code></summary>",
+                  "", "| Skill | Quando usar |", "| --- | --- |"]
+        for s in g["skills"]:
+            desc = lib[s]["description"].replace("|", "\\|")
+            lines.append(f"| [`{s}`](skills/{s}/SKILL.md) | {desc} |")
+        lines += ["", "</details>", ""]
+    lines.append(END)
+    return "\n".join(lines)
+
+
+def catalog(check: bool) -> int:
+    text = README.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        print("README has no catalog markers")
+        return 1
+    total = len(library_skills())
+    new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: render_catalog(), text, flags=re.S)
+    new = re.sub(r"<!-- count -->\d+<!-- /count -->", f"<!-- count -->{total}<!-- /count -->", new)
+    if check:
+        if new != text:
+            print("README catalog is stale: run `python scripts/skills.py catalog`")
+            return 1
+        print(f"README catalog current ({total} skills)")
+        return 0
+    README.write_text(new, encoding="utf-8", newline="\n")
+    print(f"README catalog written ({total} skills)")
+    return 0
+
+
+# --------------------------------------------------------------------------- cli
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--home", type=Path, default=Path.home(), help=argparse.SUPPRESS)
+    p.add_argument("--source", type=Path, help="checkout that agents should link to (default: this one)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def agent_arg(sp):
+        sp.add_argument("--agent", action="append", choices=sorted(AGENTS), help="repeatable; default: all")
+
+    d = sub.add_parser("doctor", help="inventory, health and discovery per agent")
+    agent_arg(d)
+    d.add_argument("--probe", action="store_true", help="ask each installed agent what it actually sees")
+    d.add_argument("--json", action="store_true")
+    for cmd in ("install", "uninstall"):
+        sp = sub.add_parser(cmd)
+        agent_arg(sp)
+        sp.add_argument("--profile", help="profile from library.json (default: all)")
+        sp.add_argument("--skill", action="append")
+        sp.add_argument("--dry-run", action="store_true")
+    r = sub.add_parser("route", help="rank skills for a task without any model")
+    r.add_argument("task")
+    r.add_argument("--top", type=int, default=5)
+    r.add_argument("--json", action="store_true")
+    la = sub.add_parser("lint-activation", help="description overlap, cues and listing cost")
+    la.add_argument("--json", action="store_true")
+    c = sub.add_parser("catalog", help="regenerate the README catalog and counts")
+    c.add_argument("--check", action="store_true")
+    a = p.parse_args(argv)
+
+    if a.source:
+        global ROOT, SKILLS_DIR
+        ROOT = a.source.resolve()
+        SKILLS_DIR = ROOT / "skills"
+        if not SKILLS_DIR.is_dir():
+            sys.exit(f"no skills/ folder in {ROOT}")
+    agents = getattr(a, "agent", None) or list(AGENTS)
+    if a.cmd == "doctor":
+        rep = doctor(agents, a.home, a.probe)
+        print(json.dumps(rep, ensure_ascii=False, indent=2) if a.json else "", end="")
+        if not a.json:
+            print_doctor(rep)
+        return 0 if rep["healthy"] else 1
+    if a.cmd in ("install", "uninstall"):
+        names = selected_skills(a.profile, a.skill)
+        fn = install if a.cmd == "install" else uninstall
+        return fn(agents, names, a.home, a.dry_run)
+    if a.cmd == "route":
+        res = route(a.task, a.top)
+        if a.json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            for row in res:
+                print(f"{row['score']:>6}  {row['skill']:<36} {' '.join(row['matched'])}")
+        return 0
+    if a.cmd == "lint-activation":
+        rep = lint_activation()
+        if a.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            print(f"listing ≈ {rep['listing_chars']:,} chars for {len(rep['skills'])} skills")
+            print("\nconfusable pairs (description similarity ≥ 0.30):")
+            for pr in rep["pairs"]:
+                print(f"  {pr['similarity']:.2f}  {pr['a']} ~ {pr['b']}" + ("" if pr["names_each_other"] else "   (no boundary between them)"))
+            print("\nper-skill flags:")
+            for name, s in sorted(rep["skills"].items()):
+                if s["flags"]:
+                    print(f"  {name:<36} {s['chars']:>4}c  " + "; ".join(s["flags"]))
+        return 0
+    if a.cmd == "catalog":
+        return catalog(a.check)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

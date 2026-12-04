@@ -607,34 +607,43 @@
       border-color: var(--citrine);
       font-weight: 600;
     }
-    .schedule-list { border-top: 1px solid var(--citrine); }
-    .sched-item {
-      display: grid;
-      grid-template-columns: 100px 1.35fr 0.9fr auto;
-      gap: 20px;
-      align-items: baseline;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--rule-dark);
+    /* Graphic score: one staff per space; each work drawn with its pavilion's geometry */
+    .score-lede { max-width: 62ch; color: var(--bone-muted); font-size: 15.5px; line-height: 1.55; margin: -6px 0 26px; }
+    .score { position: relative; border-top: 1px solid rgba(235, 217, 87, 0.55); }
+    .score-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .score-ink .hour { stroke: rgba(245, 241, 230, 0.07); }
+    .score-ink .staff { stroke: rgba(245, 241, 230, 0.2); }
+    .score-ink text { fill: rgba(245, 241, 230, 0.64); font: 500 12px var(--font-display); font-variant-numeric: tabular-nums; } /* 0.5 measured 4.47:1 on indigo, below AA for 12 px */
+    .score-ink .work { transition: opacity 220ms var(--ease); }
+    .score[data-focus] .score-ink .work { opacity: 0.32; }
+    .score[data-focus] .score-ink .work.is-focus { opacity: 1; }
+    .staff-name { position: absolute; left: 0; width: 150px; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--bone); }
+    .staff-name small { display: block; font-size: 12.5px; font-weight: 400; color: var(--bone-muted); margin-top: 3px; }
+    .score-events { list-style: none; margin: 0; padding: 0; }
+    .sc-ev { position: absolute; }
+    .sc-ev button, .sc-ev .sc-static {
+      appearance: none; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: inherit;
+      text-align: inherit; font: inherit; cursor: pointer; touch-action: manipulation;
     }
-    .sched-time {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--citrine);
-      font-variant-numeric: tabular-nums;
+    .sc-ev .sc-static { cursor: default; }
+    .sc-ev button:focus-visible { outline: 2px solid var(--citrine); outline-offset: 4px; border-radius: 2px; }
+    .sc-head { display: block; font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; }
+    .sc-head time { color: var(--citrine); font-variant-numeric: tabular-nums; font-weight: 500; margin-right: 8px; }
+    .sc-meta { position: absolute; left: 0; right: 0; bottom: 0; display: block; font-size: 13px; color: var(--bone-muted); white-space: nowrap; }
+    .sc-go { color: var(--citrine); opacity: 0; transition: opacity 160ms var(--ease); margin-left: 6px; }
+    .sc-ev button:hover .sc-go, .sc-ev button:focus-visible .sc-go { opacity: 1; }
+    .sc-ev.end { text-align: right; }
+
+    @media (max-width: 720px) {
+      .score-lede { font-size: 14.5px; margin-bottom: 18px; }
     }
-    .sched-title { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
-    .sched-artist { font-size: 13.5px; color: var(--bone-muted); margin: 0; }
-    .sched-place { font-family: var(--font-mono); font-size: 11.5px; color: var(--bone-muted); }
-    .sched-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 4px 9px;
-      border: 1px solid rgba(235, 217, 87, 0.45);
-      color: var(--citrine);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+    /* Vertical score: phones, and any width where the measured labels cannot sit beside their marks without colliding */
+    .score.is-compact .staff-name { display: none; }
+    .score.is-compact .sc-head { white-space: normal; font-size: 16px; }
+    .score.is-compact .sc-head time { display: block; margin: 0 0 2px; }
+    .score.is-compact .sc-meta { position: static; white-space: normal; margin-top: 4px; font-size: 13px; line-height: 1.4; }
+    .score.is-compact .sc-go { opacity: 1; display: block; margin: 6px 0 0; }
+    .score.is-compact .sc-ev.end { text-align: left; }
 
     /* ACT 4: Free Pass Demo Form */
     .pass-grid {
@@ -744,12 +753,6 @@
         scroll-snap-type: x mandatory;
       }
       .day-btn { scroll-snap-align: start; }
-      .sched-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 16px 0;
-      }
-      .sched-tag { width: fit-content; }
       .acoustics-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .ac-cell strong { font-size: 16px; }
       .footer { padding-bottom: 92px; }
@@ -929,7 +932,7 @@
     <section id="programacao" class="wrap">
       <div class="program-head">
         <div>
-          <span class="sec-kicker" style="color:var(--citrine);display:block;margin-bottom:8px;">02 · Programação Aberta</span>
+          <span class="score-kicker" style="color:var(--citrine);display:block;margin-bottom:10px;font-size:15px;font-weight:600;">Programação aberta</span>
           <h2 style="margin:0;font-size:clamp(1.85rem,3.2vw,2.8rem);letter-spacing:-0.025em;">Três dias de escuta em escala arquitetônica.</h2>
         </div>
         <div class="day-pills" role="group" aria-label="Filtrar programação por dia">
@@ -939,7 +942,11 @@
         </div>
       </div>
 
-      <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
+      <p class="score-lede">Uma partitura gráfica em vez de tabela: cada linha é um espaço do parque, o comprimento é a duração e o desenho de cada obra vem da geometria do pavilhão onde ela acontece. Escolha uma obra para ver o pavilhão se reconfigurar no palco.</p>
+      <div id="score" class="score" aria-live="polite">
+        <svg class="score-ink" aria-hidden="true"></svg>
+        <ol class="score-events" aria-label="Obras do dia, em ordem de horário"></ol>
+      </div>
     </section>
 
     <!-- ACT 4: Free Pass Demo Form -->
@@ -1046,19 +1053,19 @@
 
     const SCHEDULE = {
       sex: [
-        { time: '18:00', title: 'Abertura: Câmara de Maré Baixa', artist: 'Beatriz Nogueira + Estúdio Taba', place: 'Pavilhão 01 · Ressonância', tag: 'Concerto 360°' },
-        { time: '19:30', title: 'O Concreto Como Caixa Acústica', artist: 'Mesa aberta com arquitetos e engenheiros de som', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Conversa' },
-        { time: '21:00', title: 'Espectro Vertical #04', artist: 'Rafael K. + Coletivo Fase', place: 'Pavilhão 03 · Luz Sonora', tag: 'Instalação viva' },
+        { time: '18:00', title: 'Abertura: Câmara de Maré Baixa', dur: 60, artist: 'Beatriz Nogueira + Estúdio Taba', place: 'Pavilhão 01 · Ressonância', tag: 'Concerto 360°' },
+        { time: '19:30', title: 'O Concreto Como Caixa Acústica', dur: 75, artist: 'Mesa aberta com arquitetos e engenheiros de som', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Conversa' },
+        { time: '21:00', title: 'Espectro Vertical #04', dur: 90, artist: 'Rafael K. + Coletivo Fase', place: 'Pavilhão 03 · Luz Sonora', tag: 'Instalação viva' },
       ],
       sab: [
-        { time: '14:00', title: 'Oficina: Gravadores de Campo no Parque', artist: 'Sonda Laboratório Acústico', place: 'Área Externa · Marquise', tag: 'Oficina' },
-        { time: '16:30', title: 'Pêndulos de Bronze & Subgraves', artist: 'Helena Sato', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Estreia' },
-        { time: '19:00', title: 'Dueto para Órgão Modular e 24 Feixes', artist: 'Caio Ferraz & Marina Lins', place: 'Pavilhão 03 · Luz Sonora', tag: 'Performance' },
+        { time: '14:00', title: 'Oficina: Gravadores de Campo no Parque', dur: 120, artist: 'Sonda Laboratório Acústico', place: 'Área Externa · Marquise', tag: 'Oficina' },
+        { time: '16:30', title: 'Pêndulos de Bronze & Subgraves', dur: 50, artist: 'Helena Sato', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Estreia' },
+        { time: '19:00', title: 'Dueto para Órgão Modular e 24 Feixes', dur: 60, artist: 'Caio Ferraz & Marina Lins', place: 'Pavilhão 03 · Luz Sonora', tag: 'Performance' },
       ],
       dom: [
-        { time: '11:00', title: 'Escuta Silenciosa (Sessão Família)', artist: 'Mediação educativa Bienal', place: 'Pavilhão 01 · Ressonância', tag: 'Livre' },
-        { time: '15:30', title: 'Topografias do Ruído Urbano', artist: 'Arquivo Sonoro Paulista', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Exibição' },
-        { time: '18:00', title: 'Encerramento: Coro Espacial em 32 Pontos', artist: 'Conjunto Vocal Ibirapuera', place: 'Pavilhão 01 · Ressonância', tag: 'Encerramento' },
+        { time: '11:00', title: 'Escuta Silenciosa (Sessão Família)', dur: 45, artist: 'Mediação educativa Bienal', place: 'Pavilhão 01 · Ressonância', tag: 'Livre' },
+        { time: '15:30', title: 'Topografias do Ruído Urbano', dur: 90, artist: 'Arquivo Sonoro Paulista', place: 'Pavilhão 02 · Concreto & Eco', tag: 'Exibição' },
+        { time: '18:00', title: 'Encerramento: Coro Espacial em 32 Pontos', dur: 70, artist: 'Conjunto Vocal Ibirapuera', place: 'Pavilhão 01 · Ressonância', tag: 'Encerramento' },
       ],
     };
 
@@ -1076,28 +1083,219 @@
       menuBtn.textContent = 'Menu';
     }));
 
-    // Schedule rendering
-    const schedEl = document.getElementById('scheduleList');
-    function renderDay(day) {
-      schedEl.innerHTML = SCHEDULE[day].map((ev) => `
-        <article class="sched-item">
-          <span class="sched-time">${ev.time}</span>
-          <div>
-            <h3 class="sched-title">${ev.title}</h3>
-            <p class="sched-artist">${ev.artist}</p>
-          </div>
-          <span class="sched-place">${ev.place}</span>
-          <span class="sched-tag">${ev.tag}</span>
-        </article>
-      `).join('');
+    // Programme as a graphic score. Marks reuse each pavilion's spatial language from the stage above.
+    const STAVES = [
+      { key: 'Pavilhão 01', pav: 0, name: 'Ressonância', sub: 'madeira, anel de 32' },
+      { key: 'Pavilhão 02', pav: 1, name: 'Concreto & Eco', sub: 'defletores a 18°' },
+      { key: 'Pavilhão 03', pav: 2, name: 'Luz Sonora', sub: 'colunas e trilhos' },
+      { key: 'Área Externa', pav: null, name: 'Marquise', sub: 'área externa' },
+    ];
+    const scoreEl = document.getElementById('score');
+    const inkEl = scoreEl.querySelector('.score-ink');
+    const evList = scoreEl.querySelector('.score-events');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compactMq = window.matchMedia('(max-width: 720px)');
+    let currentDay = 'sex';
+    const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const fmt = (m) => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    // Each mark is drawn along a local axis from 0..len, centred on y = 0.
+    function markFor(pav, len, seed) {
+      let out = '';
+      if (pav === 0) {
+        const n = Math.max(2, Math.round(len / 22));
+        for (let i = 0; i < n; i++) {
+          const x = (i + 0.5) * len / n, accent = (i + seed) % 4 === 0;
+          out += `<circle cx="${x.toFixed(1)}" cy="0" r="${accent ? 6.5 : 4}" fill="${accent ? '#C43A21' : '#EBD957'}"/>`;
+          if (i % 2 === 0) out += `<circle cx="${x.toFixed(1)}" cy="0" r="${accent ? 13 : 10}" fill="none" stroke="rgba(245,241,230,0.42)" stroke-width="1"/>`;
+        }
+      } else if (pav === 1) {
+        const n = Math.max(2, Math.round(len / 13));
+        const tops = [];
+        for (let i = 0; i < n; i++) {
+          const x = (i + 0.5) * len / n, lit = (i + seed) % 3 === 0;
+          out += `<rect x="${(x - 2.5).toFixed(1)}" y="-18" width="5" height="36" transform="rotate(-18 ${x.toFixed(1)} 0)" fill="${lit ? 'rgba(235,217,87,0.55)' : 'rgba(214,219,230,0.32)'}" stroke="rgba(245,241,230,0.55)" stroke-width="0.8"/>`;
+          tops.push(`${x.toFixed(1)},${(i % 2 ? 14 : -14)}`);
+        }
+        out += `<polyline points="${tops.join(' ')}" fill="none" stroke="#C43A21" stroke-width="1.6" stroke-linejoin="round"/>`;
+      } else if (pav === 2) {
+        const n = Math.max(3, Math.round(len / 7));
+        for (let i = 0; i < n; i++) {
+          const x = (i + 0.5) * len / n, hgt = 8 + 32 * Math.abs(Math.sin(i * 0.52 + seed)), peak = i % 6 === 0;
+          out += `<rect x="${(x - 1.6).toFixed(1)}" y="${(-hgt / 2).toFixed(1)}" width="3.2" height="${hgt.toFixed(1)}" rx="1" fill="${peak ? '#C43A21' : '#EBD957'}"/>`;
+        }
+        out += `<line x1="0" x2="${len.toFixed(1)}" y1="0" y2="0" stroke="rgba(245,241,230,0.35)" stroke-width="1"/>`;
+      } else {
+        // the park's free-form canopy: one continuous undulating line
+        const lobes = Math.max(2, Math.round(len / 70));
+        let d = 'M0,6';
+        for (let i = 0; i < lobes; i++) {
+          const x0 = i * len / lobes, x1 = (i + 1) * len / lobes, k = (x1 - x0);
+          d += ` C${(x0 + k * 0.3).toFixed(1)},${i % 2 ? 22 : -20} ${(x0 + k * 0.7).toFixed(1)},${i % 2 ? -18 : 20} ${x1.toFixed(1)},${i % 2 ? -4 : 6}`;
+        }
+        out += `<path d="${d}" fill="none" stroke="#EBD957" stroke-width="2.4" stroke-linecap="round"/>`;
+        out += `<path d="${d}" fill="none" stroke="rgba(245,241,230,0.25)" stroke-width="9" stroke-linecap="round" transform="translate(0 7)"/>`;
+      }
+      return out;
     }
+
+    // One layout per width for every day: if any day's labels would collide beside their marks, all days use the vertical score.
+    const crowdedAt = new Map();
+    let probing = false;
+    function renderScore(day, animate, forceCompact = false) {
+      const evs = SCHEDULE[day].map((ev, i) => {
+        const st = STAVES.findIndex((x) => ev.place.startsWith(x.key));
+        const t0 = mins(ev.time);
+        return { ...ev, i, st: st < 0 ? 3 : st, t0, t1: t0 + (ev.dur || 60) };
+      }).sort((a, b) => a.t0 - b.t0);
+      const W = scoreEl.clientWidth;
+      if (!forceCompact && !probing && !compactMq.matches) {
+        if (!crowdedAt.has(W)) {
+          probing = true;
+          crowdedAt.set(W, Object.keys(SCHEDULE).map((d) => renderScore(d, false)).includes('crowded'));
+          probing = false;
+        }
+        forceCompact = crowdedAt.get(W);
+      }
+      const compact = forceCompact || compactMq.matches;
+      scoreEl.classList.toggle('is-compact', compact);
+      let ink = '', items = '', H;
+
+      if (!compact) {
+        const ROW = 132, LEFT = 170, TOP = 34, h0 = 10 * 60, h1 = 23 * 60;
+        H = TOP + ROW * STAVES.length + 8;
+        const x = (m) => LEFT + (m - h0) * (W - LEFT) / (h1 - h0);
+        for (let hr = 10; hr <= 23; hr++) {
+          const xx = x(hr * 60);
+          ink += `<line class="hour" x1="${xx}" x2="${xx}" y1="${TOP - 6}" y2="${H}"/>`;
+          if (hr < 23) ink += `<text x="${xx + 4}" y="20">${hr}h</text>`;
+        }
+        STAVES.forEach((st, k) => {
+          const yc = TOP + ROW * k + ROW / 2;
+          ink += `<line class="staff" x1="${LEFT}" x2="${W}" y1="${yc}" y2="${yc}"/>`;
+          items += `<li class="staff-name" style="top:${yc - 20}px" aria-hidden="true">${esc(st.name)}<small>${esc(st.sub)}</small></li>`;
+        });
+        evs.forEach((ev, n) => {
+          const yc = TOP + ROW * ev.st + ROW / 2, x0 = x(ev.t0), x1 = x(ev.t1);
+          ink += `<g class="work" data-ev="${n}" transform="translate(${x0.toFixed(1)} ${yc})">${markFor(STAVES[ev.st].pav, x1 - x0, ev.i)}</g>`;
+          items += eventItem(ev, n, `left:${x0.toFixed(1)}px;top:${yc - 54}px;height:108px;width:${Math.min(560, W - LEFT)}px;`, false).replace('<li ', `<li data-x1="${x1.toFixed(1)}" data-st="${ev.st}" `);
+        });
+      } else {
+        const PXH = 100, LEFT = 46, MARK = 46;
+        const h0 = Math.floor(evs[0].t0 / 60) * 60, h1 = Math.ceil(Math.max(...evs.map((e) => e.t1)) / 60) * 60;
+        const y = (m) => 18 + (m - h0) * PXH / 60;
+        H = y(h1) + 30;
+        for (let m = h0; m <= h1; m += 60) {
+          ink += `<line class="hour" x1="0" x2="${W}" y1="${y(m)}" y2="${y(m)}"/><text x="0" y="${y(m) - 5}">${m / 60}h</text>`;
+        }
+        evs.forEach((ev, n) => {
+          const y0 = y(ev.t0), y1 = y(ev.t1);
+          ink += `<g class="work" data-ev="${n}" transform="translate(${LEFT + MARK / 2} ${y0.toFixed(1)}) rotate(90)">${markFor(STAVES[ev.st].pav, y1 - y0, ev.i)}</g>`;
+          items += eventItem(ev, n, `left:${LEFT + MARK + 14}px;right:0;top:${(y0 - 2).toFixed(1)}px;`, false);
+        });
+      }
+      scoreEl.style.height = `${H}px`;
+      inkEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      inkEl.innerHTML = ink;
+      evList.innerHTML = items;
+      scoreEl.removeAttribute('data-focus');
+      if (!compact) {
+        // anchor a work to its end when its measured text would run past the score
+        const lis = [...evList.querySelectorAll('.sc-ev[data-x1]')];
+        const spans = lis.map((li) => {
+          li.style.width = 'max-content';
+          const textW = Math.ceil(Math.max(li.querySelector('.sc-head').getBoundingClientRect().width, li.querySelector('.sc-meta').scrollWidth)) + 4;
+          li.style.width = `${textW}px`;
+          return { li, l: li.offsetLeft, r: li.offsetLeft + textW, w: textW, st: li.dataset.st };
+        });
+        let crowded = false;
+        const wrapped = [];
+        spans.forEach((sp) => {
+          if (sp.r <= W) return;
+          const x1 = Number(sp.li.dataset.x1), l2 = x1 - sp.w;
+          const clash = spans.some((o) => o !== sp && o.st === sp.st && o.l < x1 && o.r > l2);
+          if (!clash) {
+            sp.li.style.left = `${l2.toFixed(1)}px`; sp.li.classList.add('end'); sp.l = l2; sp.r = x1;
+            return;
+          }
+          // no room on either side: wrap in place and lift the text clear of the mark
+          const head = sp.li.querySelector('.sc-head'), meta = sp.li.querySelector('.sc-meta');
+          sp.li.style.width = `${W - sp.l}px`; head.style.whiteSpace = 'normal'; meta.style.whiteSpace = 'normal';
+          const lift = head.offsetHeight - 21;
+          sp.li.style.top = `${sp.li.offsetTop - lift}px`; sp.li.style.height = `${108 + lift}px`; sp.r = W;
+          wrapped.push(sp.li);
+        });
+        // A wrapped label must not touch the score's edge, the hour row, another label or any mark.
+        const hit = (r, o) => r.left < o.right - 1 && o.left < r.right - 1 && r.top < o.bottom - 1 && o.top < r.bottom - 1;
+        const edge = scoreEl.getBoundingClientRect().top + 2;
+        wrapped.forEach((li) => {
+          const mine = [...li.querySelectorAll('.sc-head, .sc-meta')].flatMap((e) => [...e.getClientRects()]);
+          const others = [...evList.querySelectorAll('.sc-head, .sc-meta, .staff-name')].filter((e) => !li.contains(e)).flatMap((e) => [...e.getClientRects()])
+            .concat([...inkEl.querySelectorAll('text, .work')].map((e) => e.getBoundingClientRect()));
+          if (mine.some((r) => r.top < edge || others.some((o) => hit(r, o)))) crowded = true;
+        });
+        // Measured at 768 px on Sunday: wrapping pushed the text into the hour row and onto another work.
+        // The vertical score always has room, so every day switches to it at that width.
+        if (crowded) return probing ? 'crowded' : renderScore(day, animate, true);
+      }
+
+      if (animate && !prefersReduced.matches) {
+        inkEl.querySelectorAll('.work').forEach((g, k) => {
+          g.animate([{ clipPath: compact ? 'inset(0 0 100% 0)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }],
+            { duration: 640, delay: 70 * k, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+        });
+        evList.querySelectorAll('.sc-ev').forEach((li, k) => {
+          li.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 420, delay: 120 + 70 * k, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+        });
+      }
+    }
+
+    function eventItem(ev, n, style, end) {
+      const st = STAVES[ev.st];
+      const when = `${fmt(ev.t0)}–${fmt(ev.t1)}`;
+      const head = `<span class="sc-head"><time>${when}</time>${esc(ev.title)}</span>`;
+      const meta = `<span class="sc-meta">${esc(ev.artist)} · ${esc(ev.tag)}${st.pav === null ? '' : '<span class="sc-go" aria-hidden="true">ver pavilhão ↑</span>'}</span>`;
+      const label = `${when}, ${ev.title}, ${ev.artist}, ${ev.place}, ${ev.tag}${st.pav === null ? '' : '. Ver o pavilhão no palco'}`;
+      const inner = st.pav === null
+        ? `<div class="sc-static" aria-label="${esc(label)}">${head}${meta}</div>`
+        : `<button type="button" data-score-pav="${st.pav}" data-ev="${n}" aria-label="${esc(label)}">${head}${meta}</button>`;
+      return `<li class="sc-ev${end ? ' end' : ''}" style="${style}">${inner}</li>`;
+    }
+
+    evList.addEventListener('pointerover', (e) => focusWork(e.target.closest('[data-ev]')));
+    evList.addEventListener('focusin', (e) => focusWork(e.target.closest('[data-ev]')));
+    evList.addEventListener('pointerleave', () => scoreEl.removeAttribute('data-focus'));
+    evList.addEventListener('focusout', () => scoreEl.removeAttribute('data-focus'));
+    function focusWork(btn) {
+      if (!btn) return;
+      scoreEl.setAttribute('data-focus', btn.dataset.ev);
+      inkEl.querySelectorAll('.work').forEach((g) => g.classList.toggle('is-focus', g.dataset.ev === btn.dataset.ev));
+    }
+    // Causal link: choosing a work reconfigures the stage; the morph plays as the stage comes into view.
+    evList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-score-pav]');
+      if (!btn) return;
+      selectPavilion(Number(btn.dataset.scorePav));
+      document.getElementById('spatialStage').scrollIntoView({ behavior: prefersReduced.matches ? 'auto' : 'smooth', block: 'center' });
+    });
+
     document.querySelectorAll('[data-day]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-day]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        renderDay(btn.dataset.day);
+        currentDay = btn.dataset.day;
+        renderScore(currentDay, true);
       });
     });
-    renderDay('sex');
+    let scoreW = 0;
+    // label widths change when the webfont arrives: measure again
+    document.fonts.ready.then(() => { crowdedAt.clear(); renderScore(currentDay, false); });
+    new ResizeObserver(() => { if (scoreEl.clientWidth !== scoreW) { scoreW = scoreEl.clientWidth; renderScore(currentDay, false); } }).observe(scoreEl);
+    if ('IntersectionObserver' in window) {
+      const once = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { renderScore(currentDay, true); once.disconnect(); } }, { threshold: 0.25 });
+      once.observe(scoreEl);
+    }
 
     // Local demo pass form validation
     const passForm = document.getElementById('passForm');
@@ -1128,6 +1326,15 @@
     const MORPH_DURATION = 0.72; // seconds (delta-time independent)
     const canvas = document.getElementById('spatialCanvas');
     const ctx = canvas.getContext('2d');
+    const LW = 600, LH = 450; // logical drawing space; backing store follows CSS size x devicePixelRatio
+    function fitCanvas() {
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const bw = Math.max(1, Math.round((r.width || LW) * dpr)), bh = Math.max(1, Math.round((r.height || LH) * dpr));
+      if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+      ctx.setTransform(bw / LW, 0, 0, bh / LH, 0, 0);
+    }
+    fitCanvas();
+    window.addEventListener('resize', () => { fitCanvas(); if (typeof drawStage === 'function') drawStage(); });
     const phaseScrub = document.getElementById('phaseScrub');
     const scrubVal = document.getElementById('scrubVal');
 
@@ -1171,8 +1378,8 @@
 
     // Computes deterministic target geometry for each of the 32 unified entities
     function computePavilionPose(pavIdx, time, fx, fy) {
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = LW;
+      const h = LH;
       const cx = w * (0.5 + (fx - 0.5) * 0.14);
       const cy = h * (0.5 + (fy - 0.5) * 0.12);
       const phaseShift = (fx - 0.5) * 3.4;
@@ -1326,8 +1533,8 @@
     }
 
     function drawStage() {
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = LW;
+      const h = LH;
       ctx.clearRect(0, 0, w, h);
 
       // Architectural hairlines (gallery maquette coordinates, subtle not tech-dashboard)

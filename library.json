@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "repository": "emanuelmaraujo/skills",
+  "default_branch": "main",
+  "groups": [
+    {
+      "id": "web-build",
+      "title": "Web: direção, construção e motion",
+      "skills": ["web-design-orchestrator", "web-reference-researcher", "design-system-architect", "premium-landing-builder", "premium-dashboard-builder", "web-motion-engineer", "web-3d-experience-builder", "web-conversion-ux"]
+    },
+    {
+      "id": "web-quality",
+      "title": "Web: qualidade verificável",
+      "skills": ["frontend-visual-qa", "web-accessibility-audit", "web-performance-engineer", "web-security-review"]
+    },
+    {
+      "id": "brand-visual",
+      "title": "Marca, identidade e produção visual",
+      "skills": ["product-art-direction", "brand-identity-system", "logo-design", "logo-animation", "graphic-design-production", "editorial-diagram-design", "vector-asset-production", "commercial-image-production", "visual-delivery-qa"]
+    },
+    {
+      "id": "motion-media",
+      "title": "Motion, vídeo e 3D",
+      "skills": ["code-driven-motion-storytelling", "video-delivery-qa", "3d-asset-preflight"]
+    },
+    {
+      "id": "social-growth",
+      "title": "Conteúdo, campanhas e crescimento",
+      "skills": ["social-campaign-planning", "social-content-production", "launch-and-adoption-planning", "growth-experiment-designer", "marketing-analytics-engineer"]
+    },
+    {
+      "id": "seo",
+      "title": "SEO e busca por IA",
+      "skills": ["seo-technical-auditor", "seo-structured-data-engineer", "seo-ai-search-visibility", "seo-programmatic-architecture", "seo-content-strategy"]
+    },
+    {
+      "id": "engineering",
+      "title": "Engenharia de software, backend e operação",
+      "skills": ["engineering-tdd-implementer", "engineering-independent-review", "backend-service-engineering", "api-contract-design", "service-reliability-observability", "backup-recovery-assurance"]
+    },
+    {
+      "id": "appsec",
+      "title": "Segurança de aplicações e entrega",
+      "skills": ["secure-coding-baseline", "api-security-review", "threat-modeling", "security-audit", "vulnerability-triage-remediation", "devsecops-pipeline-hardening", "pentest-governance-remediation"]
+    },
+    {
+      "id": "infosec",
+      "title": "Segurança da informação e governança",
+      "skills": ["cybersecurity-baseline", "information-security-risk-management", "security-control-assurance", "security-incident-response", "identity-access-governance", "system-hardening", "third-party-security-assessment", "data-protection-engineering"]
+    },
+    {
+      "id": "ai",
+      "title": "IA, agentes e skills",
+      "skills": ["ai-solution-design", "ai-evaluation", "ai-governance", "ai-agent-hardening", "agent-skill-quality-engineer"]
+    },
+    {
+      "id": "business",
+      "title": "Negócio e projetos",
+      "skills": ["business-opportunity-discovery", "market-competitive-research", "business-model-design", "business-case-investment", "project-initiation", "project-delivery-planning", "business-process-design"]
+    }
+  ],
+  "profiles": {
+    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business"]},
+    "web": {"description": "Produto web do conceito à verificação.", "groups": ["web-build", "web-quality", "seo"]},
+    "creative": {"description": "Marca, peças, motion e campanhas.", "groups": ["brand-visual", "motion-media", "social-growth"]},
+    "engineering": {"description": "Backend, APIs, SaaS e segurança de aplicação.", "groups": ["engineering", "appsec", "ai"]},
+    "security": {"description": "Segurança de aplicações e da organização.", "groups": ["appsec", "infosec"]},
+    "business": {"description": "Descoberta, investimento e entrega de projetos.", "groups": ["business", "social-growth"]}
+  }
+}

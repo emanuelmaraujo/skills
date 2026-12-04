@@ -9,6 +9,7 @@ Record trigger, intent, logical state, visual state, easing, duration, owner, in
 | Reduced motion on initial load or toggled during a session | Replace nonessential travel/scale with an equivalent outcome. Verify navigation, visibility, focus, and controls independently. |
 | Dense list, touch or slower device | Use representative data and actual input conditions. Compare long tasks, layout/paint, frame stability and loading overhead on the same route and fixture. |
 | Scroll or drag choreography | Confirm native scroll, keyboard alternative, interruptibility and targets under the applicable pointer modes. |
+| Canvas on a high-density screen | The backing store must equal CSS size × `devicePixelRatio`, recomputed on resize, with drawing kept in logical units via `setTransform`. Compare `canvas.width` with the rendered width × DPR at DPR 2–3 and zoom a crop. A 1× store stretched by CSS looks soft even when the motion is correct. Two lab prototypes, SONDA and Bienal, shipped with this defect. |
 
 Use CSS/WAAPI for bounded native interactions if supported. Use the project's approved engine for layout, orchestration or gestures when it simplifies the implementation and meets the budget. In audit mode, capture a trace and compare against the same task conditions before proposing engine changes. [Motion reduced-motion API](https://motion.dev/docs/react-use-reduced-motion) · [Animation performance reference](https://github.com/emilkowalski/skills/tree/main/skills/animation-performance)
 

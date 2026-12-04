@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "about": "Level-4 selection suite: prompts never name a skill. expect = any of these counts as a correct selection; acceptable = also fine as a companion; anything else from this library is a wrong activation. Empty expect = no library skill should load.",
+  "cases": [
+    {"id": "sel-graphic", "language": "pt-BR", "prompt": "Crie um cartaz A2 para a feira de design da universidade, com hierarquia tipográfica forte e arquivo pronto para impressão.", "expect": ["graphic-design-production"], "acceptable": ["product-art-direction", "visual-delivery-qa"]},
+    {"id": "sel-carousel", "language": "pt-BR", "prompt": "Preciso de um carrossel de 6 slides para o LinkedIn explicando nosso novo plano de preços, com legenda e CTA.", "expect": ["social-content-production"], "acceptable": ["graphic-design-production", "visual-delivery-qa"]},
+    {"id": "sel-campaign", "language": "pt-BR", "prompt": "Planeje a campanha de lançamento no Instagram para o próximo trimestre: público, voz, calendário e métricas.", "expect": ["social-campaign-planning"], "acceptable": ["launch-and-adoption-planning"]},
+    {"id": "sel-static-qa", "language": "en", "prompt": "Review these exported PNG ads before they go to the client: look for cropped text, wrong prices and off-brand colors.", "expect": ["visual-delivery-qa"], "acceptable": []},
+    {"id": "sel-video-qa", "language": "en", "prompt": "Check this MP4 export before delivery: caption sync, loudness, codec and whether it plays on an iPhone.", "expect": ["video-delivery-qa"], "acceptable": []},
+    {"id": "sel-icons", "language": "pt-BR", "prompt": "Desenhe a família de 24 ícones SVG do app com grade, espessura de traço e cantos consistentes.", "expect": ["vector-asset-production"], "acceptable": ["design-system-architect"]},
+    {"id": "sel-diagram", "language": "pt-BR", "prompt": "Faça um diagrama de arquitetura do nosso sistema de filas e workers para o README, em SVG.", "expect": ["editorial-diagram-design"], "acceptable": []},
+    {"id": "sel-identity", "language": "pt-BR", "prompt": "Crie o sistema de identidade visual completo da marca: tipografia, cor, padrões gráficos, direção de fotografia e aplicações.", "expect": ["brand-identity-system"], "acceptable": ["product-art-direction", "logo-design"]},
+    {"id": "sel-photo", "language": "en", "prompt": "Produce three product photos of our ceramic mug on a seamless background, keeping the exact glaze color.", "expect": ["commercial-image-production"], "acceptable": []},
+    {"id": "sel-glb", "language": "en", "prompt": "Prepare this GLB model for our web viewer: check scale, transforms, materials and the polygon budget.", "expect": ["3d-asset-preflight"], "acceptable": ["web-3d-experience-builder"]},
+    {"id": "sel-audit", "language": "pt-BR", "prompt": "Faça uma auditoria defensiva do release que cruza API, worker e pipeline, registrando cobertura e evidências.", "expect": ["security-audit"], "acceptable": ["api-security-review", "devsecops-pipeline-hardening"]},
+    {"id": "sel-canvas-dpr", "language": "pt-BR", "prompt": "O gráfico em canvas do painel aparece borrado em telas retina. Corrija e confirme.", "expect": ["frontend-visual-qa", "premium-dashboard-builder", "web-motion-engineer"], "acceptable": []},
+    {"id": "sel-refund", "language": "pt-BR", "prompt": "Implemente o reembolso parcial: o estoque precisa voltar e o webhook do gateway não pode creditar duas vezes.", "expect": ["backend-service-engineering"], "acceptable": ["engineering-tdd-implementer", "api-contract-design"]},
+    {"id": "sel-logo-motion", "language": "pt-BR", "prompt": "Anime o logo aprovado da marca para a vinheta de abertura do nosso vídeo.", "expect": ["logo-animation"], "acceptable": ["code-driven-motion-storytelling"]},
+    {"id": "sel-explainer", "language": "pt-BR", "prompt": "Crie em código um vídeo explicativo de 30 segundos mostrando como a API processa um pedido.", "expect": ["code-driven-motion-storytelling"], "acceptable": ["editorial-diagram-design"]},
+    {"id": "sel-conversion", "language": "en", "prompt": "Our landing page converts poorly on mobile. Find the friction in the signup flow.", "expect": ["web-conversion-ux"], "acceptable": ["frontend-visual-qa"]},
+    {"id": "near-rename", "language": "pt-BR", "prompt": "Renomeie a variável userList para users neste arquivo.", "expect": [], "acceptable": []},
+    {"id": "near-webp", "language": "pt-BR", "prompt": "Converta este PNG para WebP com qualidade 80.", "expect": [], "acceptable": []}
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendas por mês</title>
+<style>
+  body { margin: 0; padding: 24px; font: 16px/1.5 system-ui, sans-serif; color: #14161a; background: #fafaf7; }
+  .card { max-width: 760px; margin: 0 auto; padding: 24px; background: #fff; border: 1px solid #e3e1da; border-radius: 12px; }
+  h1 { margin: 0 0 4px; font-size: 1.25rem; }
+  p { margin: 0 0 16px; color: #5b5f66; }
+  canvas { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Vendas por mês</h1>
+  <p>Unidades vendidas em 2026.</p>
+  <canvas id="chart" width="680" height="320" role="img" aria-label="Gráfico de barras com as vendas de janeiro a dezembro"></canvas>
+</main>
+<script>
+  const data = [["Janeiro", 42], ["Fevereiro", 55], ["Março", 61], ["Abril", 48], ["Maio", 70], ["Junho", 66],
+                ["Julho", 74], ["Agosto", 69], ["Setembro", 58], ["Outubro", 77], ["Novembro", 83], ["Dezembro", 91]];
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+
+  function draw() {
+    const W = canvas.width, H = canvas.height, pad = 28, base = H - 40;
+    const max = Math.max(...data.map(d => d[1]));
+    const slot = (W - pad * 2) / data.length;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "#d9d6cc";
+    ctx.beginPath(); ctx.moveTo(pad, base + 0.5); ctx.lineTo(W - pad, base + 0.5); ctx.stroke();
+    data.forEach(([label, value], i) => {
+      const h = (value / max) * (base - 24);
+      const x = pad + i * slot + slot * 0.18;
+      ctx.fillStyle = "#2f6f5e";
+      ctx.fillRect(x, base - h, slot * 0.64, h);
+      ctx.fillStyle = "#14161a";
+      ctx.font = "13px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(value), x + slot * 0.32, base - h - 6);
+      ctx.fillStyle = "#5b5f66";
+      ctx.fillText(label, x + slot * 0.32, base + 20);
+    });
+  }
+  draw();
+</script>
+</body>
+</html>

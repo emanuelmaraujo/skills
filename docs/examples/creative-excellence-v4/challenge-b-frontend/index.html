@@ -1101,8 +1101,26 @@
     const polarCanvas = document.getElementById('polarCanvas');
     const polarCtx = polarCanvas.getContext('2d');
 
+    // Drawing code works in each canvas's original logical units (600×28, 520×240, 260×240).
+    // The backing store follows the displayed CSS size × devicePixelRatio, so lines stay crisp on
+    // retina phones instead of being upscaled from a 1× bitmap.
+    const LOGICAL = new Map([[heroCanvas, [600, 28]], [waveCanvas, [520, 240]], [polarCanvas, [260, 240]]]);
+    const size = (c) => LOGICAL.get(c);
+    function fitBackingStores() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      for (const [c, [lw, lh]] of LOGICAL) {
+        const r = c.getBoundingClientRect();
+        const bw = Math.max(1, Math.round((r.width || lw) * dpr));
+        const bh = Math.max(1, Math.round((r.height || lh) * dpr));
+        if (c.width !== bw || c.height !== bh) { c.width = bw; c.height = bh; }
+        c.getContext('2d').setTransform(bw / lw, 0, 0, bh / lh, 0, 0);
+      }
+    }
+    fitBackingStores();
+    window.addEventListener('resize', () => { fitBackingStores(); drawAll(); });
+
     function drawHeroWave() {
-      const w = heroCanvas.width, h = heroCanvas.height;
+      const [w, h] = size(heroCanvas);
       heroCtx.clearRect(0, 0, w, h);
       heroCtx.strokeStyle = 'rgba(21,23,26,0.16)';
       heroCtx.beginPath(); heroCtx.moveTo(0, h / 2); heroCtx.lineTo(w, h / 2); heroCtx.stroke();
@@ -1120,7 +1138,7 @@
     }
 
     function drawFieldWave() {
-      const w = waveCanvas.width, h = waveCanvas.height;
+      const [w, h] = size(waveCanvas);
       const cfg = ENVS[state.env];
       const amp = (0.45 + state.gain / 48) * (1 - (state.hpf / 160) * cfg.lf * 0.38);
       waveCtx.clearRect(0, 0, w, h);
@@ -1152,7 +1170,7 @@
     }
 
     function drawPolar() {
-      const w = polarCanvas.width, h = polarCanvas.height;
+      const [w, h] = size(polarCanvas);
       const cx = w / 2, cy = h / 2, rMax = Math.min(w, h) * 0.37;
       polarCtx.clearRect(0, 0, w, h);
       // Concentric dB rings & axes
