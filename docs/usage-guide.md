@@ -50,6 +50,27 @@ Nenhum agente roda sozinho: cada um só entra quando você pede pelo nome.
 | `creative-director` (experimental) | No começo de um trabalho criativo, ou quando o resultado parece genérico | Para construir a página: ele só dirige |
 | `principal-architect` (experimental) | Antes de mudanças difíceis de reverter, que cruzam serviços, dados ou contratos | Para implementar |
 | `research-intelligence` (experimental) | Para escolher tecnologia, checar o que uma plataforma faz, comparar ferramentas ou checar fatos | Para decidir por você |
+| `strategic-advisor` (experimental) | Para defender investimentos, revisar roadmaps/portfólio de TI, comparar trade-offs executivos ou fazer red team de propostas antes da diretoria | Para editar arquivos, programar ou substituir parecer jurídico |
+| `chief-of-staff` (experimental) | Para consolidar múltiplas frentes/atas, preparar reuniões executivas, filtrar prioridades e rastrear compromissos e bloqueios | Para enviar mensagens, alterar agendas ou agir em sistemas externos |
+| `business-analyst` (experimental) | Para diagnosticar processos AS-IS/TO-BE, investigar queda de KPIs, especificar requisitos e escolher entre processo, low-code, API ou IA | Para implementar código ou alterar planilhas diretamente |
+| `leadership-coach` (experimental) | Para preparar feedbacks difíceis (SBI), delegação situacional, 1:1s, PDIs e mediação de conflitos mantendo o julgamento humano | Para diagnósticos clínicos/psicológicos ou decisões formais de RH/jurídico |
+
+### Perfis e combinações corporativas recomendadas
+
+Para economizar contexto em rotinas gerenciais e administrativas, instale um perfil corporativo em vez da biblioteca inteira:
+
+```
+python scripts/skills.py install --profile executive      # 20 skills: negócio, TI, liderança, BI, automação e documentos
+python scripts/skills.py install --profile it-leadership  # 23 skills: gestão de TI, ITSM, liderança, negócio e InfoSec
+python scripts/skills.py install --profile productivity   #  8 skills: documentos, planilhas, slides, BI, comunicação e liderança
+```
+
+As skills se combinam naturalmente pela tarefa (sem orquestrador rígido):
+- **Proposta à diretoria:** `strategic-it-management` + `business-case-investment` + `executive-communication` + `executive-presentation-design` (ou peça revisão prévia ao `strategic-advisor`).
+- **Transformação digital e automação:** `business-process-design` + `enterprise-automation-design` + `project-delivery-planning` + `organizational-change-management`.
+- **Operação de TI e indicadores:** `it-service-management` + `business-intelligence-analysis` + `service-reliability-observability`.
+- **Liderança e conversas sensíveis:** `team-leadership-management` + `executive-communication` + `negotiation-decision-support` (ou ensaie com o `leadership-coach`).
+- **Contratação e renovação de fornecedores:** `market-competitive-research` + `vendor-contract-management` + `third-party-security-assessment` + `business-case-investment`.
 
 ## 4. Como pedir em cada plataforma
 
