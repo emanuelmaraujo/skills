@@ -37,6 +37,12 @@
     {"id": "sel-productivity", "language": "pt-BR", "prompt": "Consolide estas quatro atas e anotações de reuniões em um resumo com decisões, compromissos com dono e prazo, conflitos encontrados e organize minhas prioridades da semana.", "expect": ["professional-productivity-management"], "acceptable": []},
     {"id": "near-typo-msg", "language": "pt-BR", "prompt": "Corrija apenas os dois erros de português nesta frase curta de aviso: 'A reuniao foi remarcada para as 15h'.", "expect": [], "acceptable": []},
     {"id": "near-simple-math", "language": "pt-BR", "prompt": "Quanto é 12% de desconto sobre R$ 1.850,00?", "expect": [], "acceptable": []},
-    {"id": "near-timezone", "language": "en", "prompt": "What time is 14:00 BRT in UTC?", "expect": [], "acceptable": []}
+    {"id": "near-timezone", "language": "en", "prompt": "What time is 14:00 BRT in UTC?", "expect": [], "acceptable": []},
+    {"id": "sel-adaptive-tutor", "language": "pt-BR", "prompt": "Estou travado tentando entender níveis de isolamento em bancos de dados: diagnostique o que me falta, explique com um exemplo resolvido e depois me teste com recuperação ativa e transferência.", "expect": ["adaptive-learning-tutor"], "acceptable": []},
+    {"id": "sel-exam-prep", "language": "pt-BR", "prompt": "Analise este edital e a retificação do concurso de TI, monte uma matriz rastreável do conteúdo programático, um cronograma adaptativo e um simulado cronometrado sem pistas.", "expect": ["exam-preparation"], "acceptable": ["adaptive-learning-tutor"]},
+    {"id": "sel-instructional-design", "language": "pt-BR", "prompt": "Estruture um treinamento interno de 12 horas em segurança da informação para analistas de diferentes níveis com Backward Design, objetivos mensuráveis na taxonomia de Bloom, atividades práticas e avaliação de transferência.", "expect": ["instructional-design"], "acceptable": ["corporate-document-production", "executive-presentation-design"]},
+    {"id": "sel-academic-research", "language": "pt-BR", "prompt": "Formule a pergunta de pesquisa, documente uma busca bibliográfica reproduzível, avalie vieses, confundidores, tamanho de efeito e intervalos de confiança destes ensaios controlados e verifique os DOIs das referências.", "expect": ["academic-evidence-research"], "acceptable": ["business-intelligence-analysis"]},
+    {"id": "near-quick-def", "language": "pt-BR", "prompt": "O que significa a sigla HTTP?", "expect": [], "acceptable": []},
+    {"id": "near-flashcard-format", "language": "en", "prompt": "Convert these 3 key-value pairs into a two-column CSV string.", "expect": [], "acceptable": []}
   ]
 }
