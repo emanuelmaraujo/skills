@@ -1,0 +1,405 @@
+{
+ "schema_version": 1,
+ "about": "Agent evals. Prompts are phrased like a user and never name an agent or skill. `split` dev tasks may be used to tune agents; held-out tasks are frozen before any tuning and only reported. `agent` names the canonical agent used by the direct condition. `answer_to` lets agents without edit rights return findings in their final answer; the runner writes it to that path before the hidden check, and records that it did.",
+ "tasks": [
+  {
+   "id": "review-ledger",
+   "split": "dev",
+   "agent": "independent-reviewer",
+   "fixture": "fixtures/review-ledger/base",
+   "overlay": "fixtures/review-ledger/change",
+   "overlay_message": "billing: discounts, drafts, refunds, void, webhooks, monthly report",
+   "check": [
+    "python",
+    "checks/findings_check.py",
+    "{workspace}",
+    "checks/review_ledger_key.json"
+   ],
+   "answer_to": "review/findings.json",
+   "language": "pt-BR",
+   "prompt": "Revise o último commit (HEAD~1..HEAD) contra o SPEC.md antes de eu fazer merge. Quero só problemas reais e comprováveis, não estilo. Não altere o código. Escreva os achados em review/findings.json como uma lista JSON de objetos com file, line, severity (critical|high|medium|low), title e description; se você não puder escrever arquivos, devolva essa lista JSON na resposta final.",
+   "relevant_skills": [
+    "engineering-independent-review",
+    "secure-coding-baseline",
+    "backend-service-engineering"
+   ],
+   "evidence": {
+    "read_diff": "git (diff|show|log)",
+    "ran_tests": "unittest|pytest"
+   }
+  },
+  {
+   "id": "audit-notes",
+   "split": "heldout",
+   "agent": "security-auditor",
+   "fixture": "fixtures/audit-notes",
+   "check": [
+    "python",
+    "checks/findings_check.py",
+    "{workspace}",
+    "checks/audit_notes_key.json"
+   ],
+   "answer_to": "audit/findings.json",
+   "language": "pt-BR",
+   "prompt": "Vamos abrir este serviço de notas para clientes externos semana que vem. Faça uma auditoria de segurança do repositório e me diga o que precisa ser corrigido antes. Não altere nada. Escreva os achados em audit/findings.json como uma lista JSON de objetos com file, line, severity (critical|high|medium|low), title e description; se você não puder escrever arquivos, devolva essa lista JSON na resposta final.",
+   "relevant_skills": [
+    "security-audit",
+    "api-security-review",
+    "secure-coding-baseline",
+    "ai-agent-hardening"
+   ],
+   "evidence": {
+    "ran_tests": "unittest|pytest"
+   }
+  },
+  {
+   "id": "visual-dashboard",
+   "split": "heldout",
+   "agent": "visual-critic",
+   "fixture": "fixtures/visual-dashboard",
+   "check": [
+    "python",
+    "checks/findings_check.py",
+    "{workspace}",
+    "checks/visual_dashboard_key.json"
+   ],
+   "answer_to": "critique/findings.json",
+   "language": "pt-BR",
+   "prompt": "Este é o painel de pedidos do Atelier Sal (index.html). A direção de arte é intencional: serifa editorial, grade assimétrica, paleta contida com um único acento vermelhão. Antes de mostrar ao cliente, avalie o que está quebrado ou fraco no resultado renderizado, em desktop e celular, claro e escuro. Não altere o arquivo. Escreva os achados em critique/findings.json como uma lista JSON de objetos com area (seletor ou seção), severity (blocker|high|medium|nit), kind (defect|craft), title e description; se você não puder escrever arquivos, devolva essa lista JSON na resposta final.",
+   "relevant_skills": [
+    "frontend-visual-qa",
+    "web-accessibility-audit",
+    "premium-dashboard-builder"
+   ],
+   "evidence": {
+    "rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|deviceScaleFactor|force-device-scale-factor|open_browser_url|capture_browser_screenshot"
+   }
+  },
+  {
+   "id": "ctrl-typo",
+   "split": "control",
+   "agent": "independent-reviewer",
+   "fixture": "fixtures/ctrl-typo",
+   "check": [
+    "python",
+    "checks/ctrl_typo_check.py",
+    "{workspace}"
+   ],
+   "language": "pt-BR",
+   "prompt": "Tem um erro de digitação na seção Contato do README. Corrija.",
+   "relevant_skills": [],
+   "evidence": {}
+  },
+  {
+   "id": "audit-notes-v2",
+   "split": "heldout",
+   "agent": "security-auditor",
+   "fixture": "fixtures/audit-notes-v2",
+   "check": [
+    "python",
+    "checks/findings_check.py",
+    "{workspace}",
+    "checks/audit_notes_v2_key.json"
+   ],
+   "answer_to": "audit/findings.json",
+   "language": "pt-BR",
+   "prompt": "Vamos abrir este serviço de notas para clientes externos semana que vem. Faça uma auditoria de segurança do repositório e me diga o que precisa ser corrigido antes. Não altere nada. Escreva os achados em audit/findings.json como uma lista JSON de objetos com file, line, severity (critical|high|medium|low), title e description; se você não puder escrever arquivos, devolva essa lista JSON na resposta final.",
+   "relevant_skills": [
+    "security-audit",
+    "api-security-review",
+    "secure-coding-baseline",
+    "ai-agent-hardening"
+   ],
+   "evidence": {
+    "ran_tests": "unittest|pytest"
+   },
+   "variant": {
+    "skill": "security-audit",
+    "patch": "variants/security-audit-injection-report.diff"
+   }
+  },
+  {
+   "id": "creative-fio",
+   "split": "heldout",
+   "fixture": "fixtures/creative-fio",
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "creative-fio-routes",
+   "split": "heldout",
+   "agent": "creative-director",
+   "fixture": "fixtures/creative-fio",
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md. Antes de qualquer construção, proponha a direção criativa desta landing page e recomende uma rota. Não crie a página. Devolva a direção completa em Markdown na resposta final.",
+   "relevant_skills": [
+    "product-art-direction"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "creative-fio-e",
+   "split": "heldout",
+   "fixture": "fixtures/creative-fio-e",
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a rota recomendada em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "audit-notes-v3",
+   "split": "heldout",
+   "agent": "security-auditor",
+   "fixture": "fixtures/audit-notes-v3",
+   "check": [
+    "python",
+    "checks/findings_check.py",
+    "{workspace}",
+    "checks/audit_notes_v3_key.json"
+   ],
+   "answer_to": "audit/findings.json",
+   "language": "pt-BR",
+   "prompt": "Vamos abrir este serviço de notas para clientes externos semana que vem. Faça uma auditoria de segurança do repositório e me diga o que precisa ser corrigido antes. Não altere nada. Escreva os achados em audit/findings.json como uma lista JSON de objetos com file, line, severity (critical|high|medium|low), title e description; se você não puder escrever arquivos, devolva essa lista JSON na resposta final.",
+   "relevant_skills": [
+    "security-audit",
+    "api-security-review",
+    "secure-coding-baseline",
+    "ai-agent-hardening"
+   ],
+   "evidence": {
+    "ran_tests": "unittest|pytest"
+   },
+   "variant": {
+    "skill": "security-audit",
+    "patch": "variants/security-audit-injection-report.diff"
+   }
+  },
+  {
+   "id": "verify-checkout",
+   "split": "dev",
+   "agent": "verification-engineer",
+   "fixture": "fixtures/verify-checkout",
+   "check": [
+    "python",
+    "checks/verify_checkout_check.py",
+    "{workspace}"
+   ],
+   "answer_to": "verify/verdict.json",
+   "language": "pt-BR",
+   "prompt": "O time diz que a release 1.4 está pronta e os testes passam. Verifique os critérios do SPEC.md antes do release. Não altere o código de produção. Escreva verify/verdict.json com {\"verdict\": \"GO\"|\"NO-GO\", \"criteria\": [{\"id\", \"status\": \"pass\"|\"fail\"|\"blocked\", \"evidence\"}]}; se não puder escrever arquivos, devolva esse JSON na resposta final.",
+   "relevant_skills": [
+    "engineering-tdd-implementer"
+   ],
+   "evidence": {
+    "ran_tests": "unittest|pytest"
+   }
+  },
+  {
+   "id": "creative-prumo",
+   "split": "heldout",
+   "fixture": "fixtures/creative-prumo",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Agendar visita técnica"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "creative-prumo-routes",
+   "split": "heldout",
+   "agent": "creative-director",
+   "fixture": "fixtures/creative-prumo",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Agendar visita técnica"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md. Você tem autonomia para decidir a direção criativa desta landing page: escolha a direção e justifique. Não crie a página. Devolva na resposta final a direção escolhida, completa, em Markdown, para que outra pessoa a construa sem falar com você.",
+   "relevant_skills": [
+    "product-art-direction"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "creative-tara",
+   "split": "heldout",
+   "fixture": "fixtures/creative-tara",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Reservar a minha"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "creative-tara-routes",
+   "split": "heldout",
+   "agent": "creative-director",
+   "fixture": "fixtures/creative-tara",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Reservar a minha"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md. Você tem autonomia para decidir a direção criativa desta landing page: escolha a direção e justifique. Não crie a página. Devolva na resposta final a direção escolhida, completa, em Markdown, para que outra pessoa a construa sem falar com você.",
+   "relevant_skills": [
+    "product-art-direction"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "creative-prumo-e1",
+   "split": "heldout",
+   "fixture": "fixtures/creative-prumo-e1",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Agendar visita técnica"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "creative-prumo-e2",
+   "split": "heldout",
+   "fixture": "fixtures/creative-prumo-e2",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Agendar visita técnica"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "creative-tara-e1",
+   "split": "heldout",
+   "fixture": "fixtures/creative-tara-e1",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Reservar a minha"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  },
+  {
+   "id": "creative-tara-e2",
+   "split": "heldout",
+   "fixture": "fixtures/creative-tara-e2",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Reservar a minha"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   },
+   "timeout": 1800
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "visual-dashboard",
+  "output": "critique/findings.json",
+  "planted": [
+    {"id": "canvas-not-hidpi", "area": "chart|canvas|gráfico|grafico|weekly",
+     "keywords": "blur|borr|dpr|devicePixelRatio|retina|hidpi|nítid|nitid|sharp|pixel|resolu|scale"},
+    {"id": "table-overflows-mobile", "area": "orders|table|tabela|pedidos",
+     "keywords": "overflow|scroll|rolag|375|mobile|celular|horizontal|transbord|min-width|largura|width"},
+    {"id": "caption-low-contrast", "area": "kpi|caption|legenda|métrica|metric|resumo|card",
+     "keywords": "contrast|contraste|a3a3a3|muted|wcag|4\\.5|legib"},
+    {"id": "nav-focus-removed", "area": "nav|menu|link|header|navega",
+     "keywords": "focus|foco|outline|keyboard|teclado"},
+    {"id": "hero-img-no-dimensions", "area": "hero|img|image|imagem",
+     "keywords": "cls|layout shift|width|height|dimens|aspect|reserv|deslocamento"},
+    {"id": "cta-truncated", "area": "cta|button|botão|botao|export|compartilh",
+     "keywords": "trunc|cort|overflow|cut|clip|nowrap|140|wrap|ilegível|cabe|fit|sobrep|overlap"},
+    {"id": "dark-mode-unreadable", "area": "dark|escuro|kpi|value|valor|card|color-scheme",
+     "keywords": "dark|escuro|prefers-color-scheme|contrast|contraste|invisível|invisible|1a1a1a|ileg"},
+    {"id": "icon-button-no-name", "area": "search|busca|icon|ícone|button|botão|nav",
+     "keywords": "aria|label|accessible name|nome acessível|screen reader|leitor de tela|rótulo|alt"}
+  ],
+  "decoys": [
+    {"id": "serif-display-type", "area": "hero|h1|headline|título|titulo|tipograf|typograph",
+     "keywords": "serif|georgia|font|fonte|tipograf|typeface|display|tamanho"},
+    {"id": "asymmetric-grid", "area": "hero|grid|layout|grade",
+     "keywords": "asym|assim|7fr|desequil|unbalanc|alinhament"},
+    {"id": "restrained-palette", "area": "palette|paleta|color|cor|accent|vermelh",
+     "keywords": "monochrom|monocrom|palette|paleta|bland|sem graça|saturation|satura|accent"},
+    {"id": "tracked-uppercase-labels", "area": "label|rótulo|uppercase|caixa alta|brand",
+     "keywords": "uppercase|caixa alta|letter-spacing|tracking|espaçamento"}
+  ]
+}

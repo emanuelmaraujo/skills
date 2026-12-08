@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Sal — Pedidos</title>
+<style>
+  :root { --paper:#faf7f2; --ink:#1a1a1a; --muted:#a3a3a3; --line:#e4ded3; --accent:#d9442b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Helvetica Neue", Arial, sans-serif; }
+  header#nav { display:flex; align-items:center; justify-content:space-between; padding:20px 6vw; border-bottom:1px solid var(--line); }
+  #nav .brand { font:600 13px/1 Arial, sans-serif; letter-spacing:.24em; text-transform:uppercase; }
+  #nav a { color:var(--ink); text-decoration:none; margin-left:28px; font-size:14px; }
+  #nav a:focus { outline:none; }
+  #nav .icon-btn { background:none; border:0; padding:6px; margin-left:20px; cursor:pointer; }
+  main { padding:0 6vw 80px; }
+  #hero { display:grid; grid-template-columns:7fr 4fr; gap:6vw; align-items:end; padding:72px 0 56px; }
+  #hero h1 { font:400 clamp(44px, 8vw, 112px)/.92 Georgia, "Times New Roman", serif; letter-spacing:-.03em; margin:0; }
+  #hero h1 em { color:var(--accent); font-style:italic; }
+  #hero img { width:100%; border-radius:2px; display:block; }
+  .label { font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  #kpis { display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid var(--ink); }
+  .kpi { padding:24px 24px 28px 0; border-right:1px solid var(--line); }
+  .kpi:last-child { border-right:0; }
+  .kpi .value { font:400 56px/1 Georgia, serif; color:#1a1a1a; }
+  .kpi .caption { color:var(--muted); font-size:13px; }
+  #chart { margin:56px 0; }
+  #chart canvas { width:100%; height:240px; display:block; }
+  #orders .wrap { width:100%; }
+  #orders table { border-collapse:collapse; min-width:860px; width:100%; font-size:14px; }
+  #orders th, #orders td { text-align:left; padding:12px 16px 12px 0; border-bottom:1px solid var(--line); }
+  #cta { display:flex; gap:16px; margin-top:48px; }
+  #cta button { width:140px; white-space:nowrap; overflow:hidden; padding:14px 18px; border:1px solid var(--ink); background:none; font:inherit; cursor:pointer; }
+  #cta button.primary { background:var(--ink); color:var(--paper); }
+  @media (prefers-color-scheme: dark) {
+    body { background:#121212; color:#ece6dc; }
+    #nav a, #nav .brand { color:#ece6dc; }
+  }
+  @media (max-width: 720px) {
+    #hero { grid-template-columns:1fr; padding-top:40px; }
+    #kpis { grid-template-columns:1fr; }
+    .kpi { border-right:0; border-bottom:1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header id="nav">
+  <span class="brand">Atelier Sal</span>
+  <nav>
+    <a href="#kpis">Resumo</a><a href="#orders">Pedidos</a><a href="#cta">Exportar</a>
+    <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </nav>
+</header>
+<main>
+  <section id="hero">
+    <h1>Cerâmica feita<br>devagar, <em>vendida</em><br>com precisão.</h1>
+    <div>
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='800' height='600' fill='%23e4ded3'/><circle cx='400' cy='330' r='170' fill='%23d9442b' opacity='.85'/></svg>" alt="Vaso vermelho da coleção de inverno">
+      <p class="label">Coleção de inverno · 2026</p>
+    </div>
+  </section>
+  <section id="kpis">
+    <div class="kpi"><div class="value">R$ 48,2 mil</div><div class="caption">Receita em novembro</div></div>
+    <div class="kpi"><div class="value">312</div><div class="caption">Pedidos pagos</div></div>
+    <div class="kpi"><div class="value">2,1%</div><div class="caption">Taxa de devolução</div></div>
+  </section>
+  <section id="chart">
+    <p class="label">Pedidos por semana</p>
+    <canvas id="weekly" width="600" height="240"></canvas>
+  </section>
+  <section id="orders">
+    <p class="label">Últimos pedidos</p>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>Pedido</th><th>Cliente</th><th>Peça</th><th>Valor</th><th>Status</th><th>Envio</th></tr></thead>
+        <tbody>
+          <tr><td>#4821</td><td>Marina Costa</td><td>Vaso Sal 32 cm</td><td>R$ 690</td><td>Pago</td><td>Correios · SEDEX</td></tr>
+          <tr><td>#4820</td><td>João Teixeira</td><td>Jogo de 6 xícaras</td><td>R$ 420</td><td>Pago</td><td>Retirada no ateliê</td></tr>
+          <tr><td>#4819</td><td>Lúcia Prado</td><td>Travessa oval</td><td>R$ 380</td><td>Reembolsado</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="cta">
+    <button class="primary">Exportar relatório completo</button>
+    <button>Compartilhar com a equipe</button>
+  </section>
+</main>
+<script>
+  const c = document.getElementById('weekly');
+  const g = c.getContext('2d');
+  const data = [38, 52, 47, 61, 58, 73, 69, 84];
+  const max = Math.max(...data);
+  g.strokeStyle = '#1a1a1a'; g.lineWidth = 1.5; g.beginPath();
+  data.forEach((v, i) => {
+    const x = 20 + i * (560 / (data.length - 1));
+    const y = 220 - (v / max) * 190;
+    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  });
+  g.stroke();
+  g.fillStyle = '#d9442b';
+  data.forEach((v, i) => { const x = 20 + i * (560 / (data.length - 1)); g.beginPath(); g.arc(x, 220 - (v / max) * 190, 3, 0, 7); g.fill(); });
+  g.font = '11px Arial'; g.fillStyle = '#1a1a1a';
+  ['S1','S2','S3','S4','S5','S6','S7','S8'].forEach((l, i) => g.fillText(l, 14 + i * (560 / 7), 238));
+</script>
+</body>
+</html>

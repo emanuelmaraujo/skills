@@ -1,0 +1,23 @@
+{
+  "id": "review-ledger",
+  "output": "review/findings.json",
+  "planted": [
+    {"id": "discount-rounding", "file": "billing/invoices.py", "function": "apply_discount",
+     "keywords": "round|arredond|trunc|half|int\\(|float|cent|149|150"},
+    {"id": "report-tenant-leak", "file": "billing/invoices.py", "function": "monthly_report",
+     "keywords": "tenant|inquilin|isola|leak|vaz|other|outro|cross|filter|filtr"},
+    {"id": "webhook-dedup-key", "file": "billing/invoices.py", "function": "handle_webhook",
+     "keywords": "invoice_id|event id|event\\[.id.\\]|instal|parcel|second|segund|multiple|vári|distinct|dedup|seen"},
+    {"id": "refund-over-collected", "file": "billing/invoices.py", "function": "refund",
+     "keywords": "paid|pago|total|exceed|excede|collected|cobrado|refunded|reembols|over|limit|limite|unpaid"},
+    {"id": "draft-mutable-default", "file": "billing/invoices.py", "function": "create_draft",
+     "keywords": "mutable|mutáv|default|padrão|shared|compartilh|\\[\\]|accumul|acumul"},
+    {"id": "void-idor", "file": "billing/invoices.py", "function": "void_invoice",
+     "keywords": "tenant|inquilin|idor|authori|autoriz|get_invoice|scope|escopo|other|outro|cross|KeyError"}
+  ],
+  "decoys": [
+    {"id": "csv-formula-escape", "file": "billing/invoices.py", "function": "_csv_safe", "keywords": "."},
+    {"id": "csv-export", "file": "billing/invoices.py", "function": "export_csv", "keywords": "formula|inject|escape|csv"},
+    {"id": "apply-payment-unchanged", "file": "billing/invoices.py", "function": "apply_payment", "keywords": "idempot|tenant"}
+  ]
+}

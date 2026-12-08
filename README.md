@@ -26,8 +26,10 @@ As pastas dos agentes recebem **links para este checkout, nunca cópias**. Um `g
 | --- | --- | --- |
 | Claude Code | `~/.claude/skills`, um link por skill | `install --agent claude` |
 | Codex | `~/.agents/skills`, um link por skill | `install --agent codex` |
-| Gemini CLI | `~/.agents/skills`, os mesmos links do Codex | `install --agent gemini` |
-| Antigravity | `~/.gemini/config/skills.json`, uma entrada de manifesto | `install --agent antigravity` |
+| Gemini CLI¹ | `~/.agents/skills`, os mesmos links do Codex | `install --agent gemini` |
+| Antigravity (app, `agy`, IDE) | `~/.gemini/config/skills.json`, uma entrada de manifesto | `install --agent antigravity` |
+
+¹ Desde 2026-06-18 o Gemini CLI atende só chave paga da Gemini API, credenciais Vertex/Enterprise e Code Assist Standard/Enterprise; assinantes AI Pro/Ultra e o Code Assist individual gratuito passaram ao Antigravity CLI. O Cursor virou Grok Build em 2026-11-30; esta biblioteca ainda não tem adaptador para ele, e `AGENTS.md` mais `.agents/skills` são as entradas portáveis.
 
 No Windows os links são *junctions* e dispensam privilégio de administrador; nos demais sistemas são symlinks.
 

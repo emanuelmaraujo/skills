@@ -6,6 +6,7 @@ Instructions for any agent or person changing this repository. The [skill lifecy
 
 - `skills/` is the only source of skill content. Never copy a skill into an agent folder. Install with `python scripts/skills.py install`, which links Claude Code, Codex and Gemini CLI, and adds a manifest entry for Antigravity.
 - The installer touches only links that point into this repository and its own manifest entry. It never touches a real folder, a foreign link or another entry. Keep that rule in any change to `scripts/skills.py`.
+- Agents (`agents/`) are installed separately with `python scripts/agents.py install`, under the same rule: it writes and removes only files carrying its own marker for this checkout. Installed agents run only when the user asks for them by name. See [agents/README.md](agents/README.md) for maturity and limits.
 - After any install, rename or move, run `python scripts/skills.py doctor --probe` and read every agent's *discovered* line. Installed is not the same as discovered.
 - `library.json` assigns each skill to exactly one competency group and defines the install profiles. `README.md` between the catalog markers is generated: run `python scripts/skills.py catalog`, never edit it by hand.
 - Shared guidance is edited in `docs/` and copied into each package with `python scripts/sync_skill_references.py`, because installers copy single skill folders.
