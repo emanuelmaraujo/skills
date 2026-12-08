@@ -5,7 +5,7 @@ role: investigate
 capabilities: [read, web]
 model_tier: strong
 skills_preload: [api-contract-design, backend-service-engineering]
-skills_on_demand: [threat-modeling, service-reliability-observability, ai-solution-design, data-protection-engineering, backup-recovery-assurance, premium-dashboard-builder]
+skills_on_demand: [threat-modeling, service-reliability-observability, ai-solution-design, data-protection-engineering, backup-recovery-assurance, premium-dashboard-builder, strategic-it-management, enterprise-automation-design]
 isolation: none
 max_turns: 60
 schema_version: 1

@@ -15,6 +15,12 @@ Nenhum agente tem eficácia comprovada em geral. Os números são de n = 2 ou 3 
 | `creative-director` | cria | leitura, web; não constrói | `product-art-direction` | **Experimental** | No Fio, aumentou a diversidade entre as rotas, mas diversidade não é excelência. Em Prumo e Tara, os diretores independentes convergiram para o mesmo conceito em cada brief, e a avaliação estética ainda não foi feita |
 | `principal-architect` | investiga | leitura, web; não implementa | `api-contract-design`, `backend-service-engineering` | **Experimental, não avaliado** | Nenhuma execução avaliada |
 | `research-intelligence` | investiga | leitura, web; não decide | — | **Experimental, não avaliado** | Nenhuma execução avaliada |
+| `strategic-advisor` | investiga | leitura, web; nunca edita nem age externamente | `strategic-it-management`, `negotiation-decision-support` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+| `chief-of-staff` | investiga | somente leitura; nunca envia mensagens ou altera agendas | `professional-productivity-management`, `executive-communication` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+| `business-analyst` | investiga | leitura, web; nunca edita nem altera sistemas | `business-process-design`, `business-intelligence-analysis` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+| `leadership-coach` | investiga | somente leitura; apoio reflexivo, sem diagnóstico clínico | `team-leadership-management`, `executive-communication` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+
+Candidatos descartados como agentes autônomos (`it-service-manager`, `executive-communication-advisor`, `corporate-document-specialist`, `data-intelligence-analyst`, `automation-architect` e personas individuais de C-suite): suas responsabilidades já são cobertas pelas skills correspondentes e pelos agentes acima sem justificar separação adicional de permissões ou contexto. Ver [evolução de inteligência corporativa](../docs/corporate-intelligence-evolution.md).
 
 Todos rodam só quando você pede: a instalação acrescenta à descrição "Run only when the user asks for this agent by name". Nenhum hook, memória ou gatilho inicia um agente sozinho.
 
@@ -28,12 +34,12 @@ python scripts/agents.py uninstall
 
 O instalador grava uma linha de autoria em cada arquivo e só sobrescreve ou remove os arquivos que têm essa linha com a origem neste checkout. Um arquivo com o mesmo nome escrito por outra pessoa fica intocado e aparece como `foreign`. Depois de um `git pull`, rode `install` de novo para regenerar.
 
-## Limites por plataforma
+## Limites por plataforma (permissões declaradas vs. efetivamente aplicadas)
 
-| Plataforma | Onde | O que vale |
+| Plataforma | Onde | O que é aplicado de fato |
 | --- | --- | --- |
-| Claude Code | `~/.claude/agents/<nome>.md` | A lista de ferramentas é aplicada; o shell ainda pode escrever arquivos. Descoberta verificada em 2026-12-08: os 7 agentes aparecem no evento inicial da sessão |
-| Codex | `~/.codex/agents/<nome>.toml` | Não há lista de ferramentas por agente. "Somente leitura" só é garantido rodando a sessão com `--sandbox read-only`. Descoberta verificada em 2026-12-08: os 7 agentes aparecem no prompt renderizado por `codex debug prompt-input`, sem chamada ao modelo |
-| Antigravity | `~/.gemini/config/agents/<nome>.md` | Lista de ferramentas própria. A pasta segue a raiz de customização do Antigravity (`~/.gemini/config/`), mas `agy agents` não lista agentes sem sessão, então a descoberta não foi verificada |
+| Claude Code | `~/.claude/agents/<nome>.md` | **Declarado = aplicado para `tools`/`disallowedTools`:** agentes somente leitura (incluindo os 4 novos corporativos) não recebem `Edit`/`Write`/`Bash`. Quando `shell` está habilitado, o shell ainda pode escrever arquivos. Descoberta dos 7 agentes anteriores verificada em 2026-12-08 no evento inicial da sessão (sem chamada ao modelo) |
+| Codex | `~/.codex/agents/<nome>.toml` | **Declarado ≠ aplicado automaticamente:** não há lista de ferramentas por agente. "Somente leitura" nos agentes de auditoria, revisão e nos 4 novos agentes corporativos é apenas comportamental, a menos que a sessão pai rode com `--sandbox read-only`. Descoberta verificável sem chamada ao modelo via `codex debug prompt-input` |
+| Antigravity | `~/.gemini/config/agents/<nome>.md` | **Declarado = aplicado para ferramentas e shell:** lista explícita de ferramentas e `commandExecutionPolicy: off` nos agentes sem `shell`. A pasta segue `~/.gemini/config/`, mas `agy agents` não lista agentes sem abrir sessão (descoberta não verificável sem sessão/chamada ao modelo) |
 
 `python scripts/agents.py matrix` mostra o que cada capacidade vira em cada plataforma.

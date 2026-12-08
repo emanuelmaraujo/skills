@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy": "observe-and-open-issues-only",
-  "curated_at": "2026-12-06",
+  "curated_at": "2026-12-08",
   "sources": [
     {
       "repository": "coreyhaines31/marketingskills",
@@ -40,17 +40,17 @@
     },
     {
       "repository": "openai/plugins",
-      "purpose": "Current Codex plugin/skill pattern",
+      "purpose": "Current Codex plugin/skill pattern, data analytics (KPI design, metric diagnostics) and report/slide automation",
       "classification": "reference",
       "automatic_import": false,
-      "notes": "Review source content, licensing, executable files and quality before adoption"
+      "notes": "No root SPDX license declared on GitHub — review per-plugin terms before copying any code. Reviewed at 981b02c0c440 (2026-12-08); distilled conceptual patterns (source access guardrail, KPI selection vs. targets, mix-shift diagnostics) without copying files."
     },
     {
       "repository": "anthropics/skills",
-      "purpose": "Skill authoring, activation tests, matched evaluations, visual design and local web testing patterns",
+      "purpose": "Skill authoring, activation tests, matched evaluations, visual design, document/spreadsheet/presentation engineering and local web testing patterns",
       "classification": "reference",
       "automatic_import": false,
-      "notes": "Review source content, licensing, executable files and quality before adoption"
+      "notes": "No root SPDX; per-skill LICENSE.txt verified Apache-2.0 for docx, xlsx, pptx, pdf and internal-comms at c82f95bc9d46 (2026-12-08). Distilled OOXML, formula recalculation, structured deck and 3-stage co-authoring principles into original skills; no third-party scripts copied."
     },
     {
       "repository": "elayadesign/ai-design-skills",
@@ -618,6 +618,104 @@
       "classification": "reference",
       "automatic_import": false,
       "notes": "MIT; acquired by OpenAI in 2026-03. Optional dev-only reference for regression assertions. Not installed."
+    },
+    {
+      "repository": "anthropics/knowledge-work-plugins",
+      "purpose": "Enterprise knowledge-work skills across operations, data/statistics, HR, support triage, finance, legal and enterprise search",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Apache-2.0. Reviewed at dd766e19e97d (2026-12-08). Distilled TCO with exit costs, capacity utilization bounds, CAB/rollback, P1-P4 triage, statistical pitfalls and conflict-preserving synthesis; rejected automatic TASKS.md/CLAUDE.md memory capture."
+    },
+    {
+      "repository": "alirezarezvani/claude-skills",
+      "purpose": "Executive advisory, vendor/procurement optimization, change management, internal narrative and project operations",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 40b19f35dbeb (2026-12-08). Distilled adversarial board prep, cross-audience contradiction checks, vendor scorecards/SLA credits, Pareto/ToC procurement with Tier-1 break-glass and ADKAR barrier diagnosis; rejected splitting into 15 separate C-suite persona skills."
+    },
+    {
+      "repository": "deanpeters/Product-Manager-Skills",
+      "purpose": "Product management decision-rights (RACI/DACI), contextual prioritization selection and strategic framing",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Custom/NOASSERTION license on GitHub — review exact terms before any reuse; reviewed at 837706eb4496 (2026-12-08). Concept inspiration only (single-decider rule and non-dogmatic framework selection); no files copied."
+    },
+    {
+      "repository": "phuryn/pm-skills",
+      "purpose": "Strategy red-teaming (steelman + kill criteria), pre-mortems (Tigers/Paper Tigers/Elephants), discovery and execution",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 9af7bfd0bc47 (2026-12-08). Distilled steelman red-teaming vs. pre-mortem separation into negotiation-decision-support and project-delivery-planning."
+    },
+    {
+      "repository": "msitarzewski/agency-agents",
+      "purpose": "Multi-domain specialist agent prompts including chief of staff, business strategist, change management and finance",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at dca2ec4dfad6 (2026-12-08). Distilled executive escalation filter, document dependency cascades and 60-90d change sustainment; rejected persona theatrics and fabricated memory statements."
+    },
+    {
+      "repository": "wshobson/agents",
+      "purpose": "Cross-platform agent/plugin catalog including spec-first PPTX deck creation, operating kits and analytics",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at e66c24f24d47 (2026-12-08). Distilled spec-first native PPTX discipline and source_ref lineage into executive-presentation-design; rejected capability-list persona patterns (e.g. business-analyst.md)."
+    },
+    {
+      "repository": "ashutoshsrivastava17/skill-library",
+      "purpose": "Broad role-based enterprise skill catalog across 31 domains (AI ops, governance, analytics, communications)",
+      "classification": "discovery",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at f23b0e8a0dbd (2026-12-08). Tracked for domain taxonomy discovery only; uneven per-skill depth requires selective inspection."
+    },
+    {
+      "repository": "blader/humanizer",
+      "purpose": "Structural detection and removal of AI-generated writing tells while preserving facts and author voice",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at a32f24407364 (2026-12-08). Adapted structural anti-AI-writing diagnostics (staged contrasts, empty closers, forced triads) to Brazilian Portuguese corporate prose inside executive-communication without importing English-only word bans."
+    },
+    {
+      "repository": "microsoft/power-platform-skills",
+      "purpose": "Official Microsoft Power Platform skills for Power Automate, Canvas/Model/Code Apps, Dataverse and M365 connectors",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 92d6b2c003b2 (2026-12-08). Distilled portable flow safety rules (explicit Approve/Reject branches, UpdateOnly vs. Upsert, connection verification, destructive confirmations) into enterprise-automation-design without locking to FlowAgent MCP."
+    },
+    {
+      "repository": "microsoft/power-cat-skills",
+      "purpose": "Microsoft Power CAT architecture advisor, governance, ALM and legacy-to-Power-Platform migration patterns",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at aefc419f1cb9 (2026-12-08). Distilled composed enterprise solution thinking, plain-language explanation and deployment/user/data-residency region separation."
+    },
+    {
+      "repository": "microsoft/skills-for-fabric",
+      "purpose": "Official Microsoft Fabric and Power BI semantic model authoring, DAX, TMDL, medallion architecture and cost estimation",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 648d30851e74 (2026-12-08). Distilled semantic-model vs. report separation, star schema, DAX/RLS verification and query folding into business-intelligence-analysis."
+    },
+    {
+      "repository": "microsoft/skills",
+      "purpose": "Official Microsoft SDK, Azure Advisor and cloud operations skills and agents",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 47eb3888eb42 (2026-12-08). Tracked for Azure cost optimization and operational troubleshooting patterns."
+    },
+    {
+      "repository": "MicrosoftDocs/Agent-Skills",
+      "purpose": "Microsoft Learn documentation-grounded agent skills for Microsoft and Azure services",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "CC-BY-4.0. Reviewed at 9b16b5c7c771 (2026-12-08). Tracked for official Microsoft documentation grounding; observe CC-BY-4.0 attribution if ever adapting text."
+    },
+    {
+      "repository": "mvanhorn/last30days-skill",
+      "purpose": "Recency-focused multi-source research across communities and public signals from the last 30 days",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 7b4eb89f7497 (2026-12-08). Distilled recency/freshness verification principle into market-competitive-research without adopting paid third-party scraping API dependencies."
     }
   ]
 }

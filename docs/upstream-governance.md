@@ -1,6 +1,6 @@
 # External skill ecosystem — monitored sources
 
-This repository monitors **88 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
+This repository monitors **102 upstream references** using `upstreams.json` and a weekly read-only GitHub Action.
 
 ## Ground rules
 
@@ -44,3 +44,7 @@ The minimal GitHub-only process is specified in [workflow-skill-evolution.md](wo
 ## Agent-engineering references (2026-12)
 
 `affaan-m/ECC` was reviewed at `4adeee6732a12d1540f49a4d50a38ce8c97f9a53` for agents, hooks, memory and continuous learning. The decision record, with what was adopted as concept and what was rejected as implementation, is in [the phase 1 proposal](proposals/2026-12-agent-ecosystem-phase1.md) and [the phase 1 results](proposals/2026-12-agent-ecosystem-phase1-results.md). `UKGovernmentBEIS/inspect_ai` and `promptfoo/promptfoo` are tracked as evaluation references only; neither is installed.
+
+## Corporate intelligence, management and productivity references (2026-12)
+
+Fourteen additional sources covering executive management, leadership, ITSM, procurement, change management, natural prose, Power Platform/Fabric automation, BI and recency research were inspected on 2026-12-08 and added with `automatic_import: false`. The full file-level audit, license notes and adopt/reject decisions are documented in [corporate-intelligence-evolution.md](corporate-intelligence-evolution.md).
