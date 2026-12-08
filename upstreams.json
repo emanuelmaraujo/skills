@@ -40,17 +40,17 @@
     },
     {
       "repository": "openai/plugins",
-      "purpose": "Current Codex plugin/skill pattern",
+      "purpose": "Current Codex plugin/skill pattern, data analytics (KPI design, metric diagnostics) and report/slide automation",
       "classification": "reference",
       "automatic_import": false,
-      "notes": "Review source content, licensing, executable files and quality before adoption"
+      "notes": "No root SPDX license declared on GitHub — review per-plugin terms before copying any code. Reviewed at 981b02c0c440 (2026-12-08); distilled conceptual patterns (source access guardrail, KPI selection vs. targets, mix-shift diagnostics) without copying files."
     },
     {
       "repository": "anthropics/skills",
-      "purpose": "Skill authoring, activation tests, matched evaluations, visual design and local web testing patterns",
+      "purpose": "Skill authoring, activation tests, matched evaluations, visual design, document/spreadsheet/presentation engineering and local web testing patterns",
       "classification": "reference",
       "automatic_import": false,
-      "notes": "Review source content, licensing, executable files and quality before adoption"
+      "notes": "No root SPDX; per-skill LICENSE.txt verified Apache-2.0 for docx, xlsx, pptx, pdf and internal-comms at c82f95bc9d46 (2026-12-08). Distilled OOXML, formula recalculation, structured deck and 3-stage co-authoring principles into original skills; no third-party scripts copied."
     },
     {
       "repository": "elayadesign/ai-design-skills",

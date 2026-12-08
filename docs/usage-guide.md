@@ -1,22 +1,48 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: o que existe, quando usar e como pedir. Os detalhes de cada skill estão no `SKILL.md` dela. A maturidade de cada agente está em [agents/README.md](../agents/README.md).
+Este guia é prático: reúne as **80 skills** (em 14 grupos, catálogo completo no [README.md](../README.md)), os **11 agentes** e os **9 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md).
 
 ## 1. Instalar e conferir
 
 ```
 cd D:\Dev\skills
 git pull
-python scripts/skills.py install          # skills: Claude Code, Codex, Gemini CLI e Antigravity
-python scripts/agents.py install          # agentes: ~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents
-python scripts/skills.py doctor --probe   # o que cada plataforma de fato enxerga
+python scripts/skills.py install          # instala todas as 80 skills (Claude Code, Codex, Gemini CLI e Antigravity)
+python scripts/agents.py install          # instala todos os 11 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
+python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
 ```
 
-- As skills são links para `skills/`: um `git pull` já atualiza o conteúdo.
-- Os agentes são arquivos gerados: depois de um `git pull` que mude `agents/`, rode `agents.py install` de novo.
+- As skills são links para `skills/` (e entrada única de manifesto no Antigravity): um `git pull` já atualiza o conteúdo.
+- Os agentes são arquivos gerados com marca de autoria: depois de um `git pull` que mude `agents/`, rode `agents.py install` de novo.
+- **Importante sobre perfis (`--profile`):** a instalação por perfil é **aditiva** — ela adiciona os links/entradas daquele perfil e **não remove** skills já instaladas anteriormente. Se você já tem a biblioteca inteira instalada e quer trocar para um perfil reduzido, rode `python scripts/skills.py uninstall` antes de rodar `install --profile <perfil>`.
+- **Atenção ao `--probe`:** `doctor --probe --agent codex` e `--agent claude` verificam descoberta sem chamada paga ao modelo; `--agent antigravity` chama o modelo (`agy -p`).
 
-## 2. Skills que melhoraram neste ciclo
+## 2. Skills, perfis e diferenças entre roteamento, descoberta e eficácia
+
+A biblioteca cobre **80 skills** distribuídas em **9 perfis** (`library.json`):
+
+| Perfil | Grupos | Skills | Para |
+| --- | --- | ---: | --- |
+| `all` | todos os 14 grupos | 80 | Biblioteca inteira |
+| `web` | `web-build`, `web-quality`, `seo` | 17 | Produto web do conceito à verificação |
+| `creative` | `brand-visual`, `motion-media`, `social-growth` | 17 | Marca, peças, motion e campanhas |
+| `engineering` | `engineering`, `appsec`, `ai` | 18 | Backend, APIs, SaaS e segurança de aplicação |
+| `security` | `appsec`, `infosec` | 15 | Segurança de aplicações e da organização |
+| `business` | `business`, `social-growth` | 12 | Descoberta, investimento e entrega de projetos |
+| `executive` | `business`, `it-management`, `leadership-comms`, `office-analytics` | 20 | Gestão executiva, TI, liderança, BI, automação e documentos |
+| `it-leadership` | `it-management`, `leadership-comms`, `business`, `infosec` | 23 | Coordenação e governança de TI, ITSM, liderança e segurança |
+| `productivity` | `office-analytics`, `leadership-comms` | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança |
+
+As 13 skills corporativas adicionadas em 2026-12 (`strategic-it-management`, `it-service-management`, `vendor-contract-management`, `enterprise-automation-design`, `organizational-change-management`, `team-leadership-management`, `executive-communication`, `negotiation-decision-support`, `business-intelligence-analysis`, `corporate-document-production`, `spreadsheet-analysis-engineering`, `executive-presentation-design`, `professional-productivity-management`) e as 7 skills de `business` aprofundadas estão detalhadas em [corporate-intelligence-evolution.md](corporate-intelligence-evolution.md).
+
+**Não confunda quatro estágios distintos:**
+1. **Roteamento lexical (`python scripts/skills.py route "<pedido>"`):** ranking BM25 offline sobre nomes e descrições — serve para pré-filtrar ou testar clareza de vocabulário sem modelo; **não prova descoberta nem ativação**.
+2. **Descoberta:** a plataforma lista a skill ou o agente no contexto inicial da sessão (`codex debug prompt-input` ou evento `init` do Claude Code).
+3. **Ativação real:** o modelo escolhe e carrega a skill diante de um pedido natural sem citá-la.
+4. **Eficácia entregue:** o resultado final verificado melhora em relação à linha de base (as 13 novas skills e os 4 novos agentes ainda **não** passaram por avaliação empírica paga; são validados estruturalmente e evoluem pelo uso real).
+
+### Skills técnicas e criativas aprimoradas no ciclo anterior (PRs #26–#32)
 
 | Skill | O que mudou |
 | --- | --- |
@@ -55,22 +81,23 @@ Nenhum agente roda sozinho: cada um só entra quando você pede pelo nome.
 | `business-analyst` (experimental) | Para diagnosticar processos AS-IS/TO-BE, investigar queda de KPIs, especificar requisitos e escolher entre processo, low-code, API ou IA | Para implementar código ou alterar planilhas diretamente |
 | `leadership-coach` (experimental) | Para preparar feedbacks difíceis (SBI), delegação situacional, 1:1s, PDIs e mediação de conflitos mantendo o julgamento humano | Para diagnósticos clínicos/psicológicos ou decisões formais de RH/jurídico |
 
-### Perfis e combinações corporativas recomendadas
+### Perfis corporativos e combinações naturais
 
-Para economizar contexto em rotinas gerenciais e administrativas, instale um perfil corporativo em vez da biblioteca inteira:
+Para máquinas dedicadas apenas a rotinas gerenciais (sem instalação prévia completa, ou após `uninstall`), é possível instalar um perfil corporativo menor:
 
 ```
-python scripts/skills.py install --profile executive      # 20 skills: negócio, TI, liderança, BI, automação e documentos
-python scripts/skills.py install --profile it-leadership  # 23 skills: gestão de TI, ITSM, liderança, negócio e InfoSec
-python scripts/skills.py install --profile productivity   #  8 skills: documentos, planilhas, slides, BI, comunicação e liderança
+python scripts/skills.py install --profile executive      # 20 skills (aditivo se já houver outras instaladas)
+python scripts/skills.py install --profile it-leadership  # 23 skills (aditivo)
+python scripts/skills.py install --profile productivity   #  8 skills (aditivo)
 ```
 
-As skills se combinam naturalmente pela tarefa (sem orquestrador rígido):
-- **Proposta à diretoria:** `strategic-it-management` + `business-case-investment` + `executive-communication` + `executive-presentation-design` (ou peça revisão prévia ao `strategic-advisor`).
-- **Transformação digital e automação:** `business-process-design` + `enterprise-automation-design` + `project-delivery-planning` + `organizational-change-management`.
+As skills e os agentes se combinam naturalmente pela tarefa (sem orquestrador rígido):
+- **Proposta à diretoria:** `strategic-it-management` + `business-case-investment` + `executive-communication` + `executive-presentation-design` (e `strategic-advisor` para red team antes da reunião).
+- **Transformação digital e automação:** `business-process-design` + `enterprise-automation-design` + `project-delivery-planning` + `organizational-change-management` (e `business-analyst` para diagnóstico AS-IS/TO-BE e dados).
 - **Operação de TI e indicadores:** `it-service-management` + `business-intelligence-analysis` + `service-reliability-observability`.
-- **Liderança e conversas sensíveis:** `team-leadership-management` + `executive-communication` + `negotiation-decision-support` (ou ensaie com o `leadership-coach`).
+- **Liderança e conversas sensíveis:** `team-leadership-management` + `executive-communication` + `negotiation-decision-support` (e `leadership-coach` para ensaiar a conversa).
 - **Contratação e renovação de fornecedores:** `market-competitive-research` + `vendor-contract-management` + `third-party-security-assessment` + `business-case-investment`.
+- **Coordenação semanal e comitês:** `professional-productivity-management` + `executive-communication` (e `chief-of-staff` para consolidar múltiplas notas/atas sem agir em sistemas externos).
 
 ## 4. Como pedir em cada plataforma
 
@@ -120,15 +147,28 @@ Cada agente já carrega a skill do seu papel (por exemplo, `security-auditor` ca
 2. **Verificar** com o `verification-engineer` (comportamento) e o `visual-critic` (renderizado).
 3. **Revisar** com o `independent-reviewer`, e com o `security-auditor` quando tocar em fronteiras de confiança.
 
-Exemplos:
+Exemplos técnicos e corporativos:
 
 ```
 Implemente o filtro por período no dashboard. Depois, use o visual-critic para revisar a tela em 390 e 1440 px.
 Use o creative-director para propor rotas para a landing da Prumo; depois construa a rota escolhida.
 Use o principal-architect para decidir entre fila e cron para a conciliação; não implemente ainda.
+Use o strategic-advisor para fazer red team do nosso business case de modernização de telefonia antes da diretoria.
+Use o business-analyst para diagnosticar o gargalo de aprovação de compras e decidir entre ajustar o processo, Power Automate ou API.
+Use o leadership-coach para preparar um feedback difícil (SBI) sobre atrasos recorrentes preservando respeito e clareza.
+Use o chief-of-staff para consolidar estas três atas em decisões, compromissos com dono/prazo e bloqueios da semana.
 ```
 
-Não chame agentes por hábito. Para uma tarefa pequena, a skill na sessão normal basta e custa menos.
+### Limites de permissões por plataforma e uso proporcional de recursos
+
+- **Permissões declaradas vs. aplicadas:** no **Claude Code**, `tools`/`disallowedTools` bloqueiam edição e shell nos agentes somente leitura (`strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach`, `independent-reviewer`, `security-auditor`). No **Codex**, não há allowlist por agente — para garantir somente leitura de fato, rode a sessão pai com `--sandbox read-only`. No **Antigravity**, agentes sem `shell` rodam com `commandExecutionPolicy: off`, mas a descoberta de agentes não pode ser confirmada por CLI sem abrir sessão.
+- **Uso proporcional de recursos:** não chame agentes por hábito. Para tarefas simples ou locais (um e-mail, uma planilha, uma pauta), a skill ativada na sessão normal basta e custa menos tokens. Em sessões de engenharia, auditoria ou análise documental local, use `claude --strict-mcp-config` (ou desative MCPs no Codex com `-c mcp_servers.<nome>.enabled=false`) para manter o contexto inicial enxuto.
+
+## 5.1 Cuidados com dados corporativos e LGPD
+
+- **Confidencialidade e minimização:** anonimize nomes de clientes, cooperados, colaboradores, CPFs, salários e cláusulas sensíveis sempre que não forem estritamente necessários para o raciocínio. Nunca envie dados corporativos confidenciais para serviços externos sem autorização institucional.
+- **Zero automação oculta:** nenhuma skill ou agente habilita captura automática de e-mails, mensagens, agendas ou arquivos de terceiros, nem envia comunicações ou altera sistemas externos sem aprovação explícita.
+- **Responsabilidade humana:** análises contratuais (`vendor-contract-management`), de pessoas (`team-leadership-management` / `leadership-coach`) e estratégicas (`strategic-advisor`) são apoio gerencial — **nunca** substituem parecer jurídico, decisão formal de RH/compliance ou avaliação clínica.
 
 ## 6. Perfis MCP
 

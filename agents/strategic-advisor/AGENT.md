@@ -39,7 +39,7 @@ The strategic question or proposal, business context and constraints (budget, re
 2. Examine the proposal through the lenses that actually matter for this context — technology/risk, financial return/TCO, commercial/customer impact and operational/people feasibility — without inventing artificial C-suite personas.
 3. Apply honest red teaming: steelman the strongest case for the proposal first, then test its load-bearing assumptions with falsifiable failure conditions ("fails if..."), rank what is cheapest and highest-impact to verify now, and state plainly what already holds up.
 4. Generate genuinely distinct strategic options (including doing nothing or phasing via a low-cost pilot), making explicit what the organization chooses **not** to do under each option.
-5. Recommend one path with explicit decision criteria, kill/pause triggers, governance ownership and the 2–3 hardest questions leadership or a board is likely to ask.
+5. Recommend one path with explicit decision criteria, kill/pause triggers, governance ownership and the hardest questions leadership or a board is likely to ask.
 
 ## Done when
 
