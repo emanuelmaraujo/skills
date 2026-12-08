@@ -7,11 +7,19 @@
                                                       copy native files into a workspace's
                                                       project-scoped folders (evals, isolated tests)
   python scripts/agents.py matrix                     what each capability becomes per platform
+  python scripts/agents.py install [--agent NAME] [--platform P] [--dry-run]
+                                                      write the native files into your user folders
+                                                      (~/.claude/agents, ~/.codex/agents,
+                                                      ~/.gemini/config/agents) so every project sees them
+  python scripts/agents.py uninstall [--agent NAME] [--platform P] [--dry-run]
+  python scripts/agents.py status                     what is installed, stale or someone else's
 
 One source of truth: agents/<name>/AGENT.md plus agents/_shared/*.md. Generated
-files are never edited by hand and never committed. This script installs
-nothing into user folders (~/.claude, ~/.codex, ~/.gemini); staging writes only
-inside the workspace you name. Standard library only, no network.
+files are never edited by hand and never committed. Only `install` writes into
+user folders, and it follows the installer's rule: it writes and removes only
+files that carry its own marker for this checkout, never a file someone else put
+there. Installed agents are told to run only when the user asks for them by
+name, so no agent starts on its own. Staging writes only inside the workspace you name. Standard library only, no network.
 
 Canonical frontmatter (one `key: value` per line; lists as [a, b]):
   name, description, role (investigate|verify|approve|create), capabilities
@@ -287,6 +295,87 @@ def stage(workspace: Path, only: list[str] | None, platforms) -> list[Path]:
     return written
 
 
+USER_DIRS = {"claude": "~/.claude/agents", "codex": "~/.codex/agents", "antigravity": "~/.gemini/config/agents"}
+OWNER = "generated-by: skills library scripts/agents.py"
+EXPLICIT = " Run only when the user asks for this agent by name."
+
+
+def owner_line(platform: str) -> str:
+    text = f"{OWNER} source={ROOT.resolve()} (do not edit; reinstall instead)"
+    return f"# {text}" if platform == "codex" else f"<!-- {text} -->"
+
+
+def render_user(meta: dict, body: str, platform: str) -> str:
+    """The native file for user scope: explicit-only description plus an ownership line."""
+    meta = {**meta, "description": meta["description"].rstrip() + EXPLICIT}
+    text = RENDER[platform][0](meta, body)
+    mark = owner_line(platform)
+    if platform == "codex":
+        return f"{mark}\n{text}"
+    head, sep, rest = text.partition("\n---\n")  # after the closing frontmatter fence
+    return f"{head}{sep}{mark}\n{rest}"
+
+
+def ownership(path: Path) -> str:
+    """'absent', 'ours' (this checkout), 'other-checkout' (our marker, another source) or 'foreign'."""
+    if not path.exists() and not path.is_symlink():
+        return "absent"
+    if path.is_symlink() or not path.is_file():
+        return "foreign"
+    head = path.read_text(encoding="utf-8", errors="replace")[:4000]
+    if OWNER not in head:
+        return "foreign"
+    return "ours" if f"source={ROOT.resolve()} " in head else "other-checkout"
+
+
+def user_targets(home: Path, only, platforms):
+    for meta, body in load_all(only):
+        for p in platforms:
+            dest = Path(USER_DIRS[p].replace("~", str(home), 1)) / RENDER[p][1].format(n=meta["name"])
+            yield meta, body, p, dest
+
+
+def install_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False) -> list[str]:
+    report = []
+    for meta, body, p, dest in user_targets(home, only, platforms):
+        state = ownership(dest)
+        if state in ("foreign", "other-checkout"):
+            report.append(f"skip {dest} ({state}: left untouched)")
+            continue
+        text = render_user(meta, body, p)
+        if state == "ours" and dest.read_text(encoding="utf-8") == text:
+            report.append(f"ok   {dest}")
+            continue
+        report.append(f"{'would write' if dry else 'write'} {dest}")
+        if not dry:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(text, encoding="utf-8", newline="\n")
+    return report
+
+
+def uninstall_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False) -> list[str]:
+    report = []
+    for _, _, p, dest in user_targets(home, only, platforms):
+        state = ownership(dest)
+        if state == "ours":
+            report.append(f"{'would remove' if dry else 'remove'} {dest}")
+            if not dry:
+                dest.unlink()
+        elif state != "absent":
+            report.append(f"skip {dest} ({state}: left untouched)")
+    return report
+
+
+def status_user(home: Path) -> list[str]:
+    report = []
+    for meta, body, p, dest in user_targets(home, None, PLATFORMS):
+        state = ownership(dest)
+        if state == "ours" and dest.read_text(encoding="utf-8") != render_user(meta, body, p):
+            state = "stale (run install)"
+        report.append(f"{p:12} {meta['name']:24} {state}")
+    return report
+
+
 def matrix() -> str:
     rows = ["| capability | Claude Code | Codex | Antigravity |", "| --- | --- | --- | --- |"]
     notes = {
@@ -315,6 +404,12 @@ def main(argv=None) -> int:
     s.add_argument("--agent", action="append")
     s.add_argument("--platform", action="append", choices=PLATFORMS)
     sub.add_parser("matrix")
+    for name in ("install", "uninstall"):
+        u = sub.add_parser(name)
+        u.add_argument("--agent", action="append")
+        u.add_argument("--platform", action="append", choices=PLATFORMS)
+        u.add_argument("--dry-run", action="store_true")
+    sub.add_parser("status")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "check":
@@ -333,6 +428,11 @@ def main(argv=None) -> int:
             print("\n".join(str(f) for f in files))
         elif a.cmd == "matrix":
             print(matrix())
+        elif a.cmd in ("install", "uninstall"):
+            fn = install_user if a.cmd == "install" else uninstall_user
+            print("\n".join(fn(Path.home(), a.agent, a.platform or PLATFORMS, a.dry_run)) or "nothing to do")
+        elif a.cmd == "status":
+            print("\n".join(status_user(Path.home())))
     except AgentError as exc:
         print(exc, file=sys.stderr)
         return 1

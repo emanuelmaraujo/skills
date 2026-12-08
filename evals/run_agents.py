@@ -58,7 +58,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import skills  # noqa: E402
 
 TIMEOUT = 240
-EXEC_TIMEOUT = int(os.environ.get("EVAL_EXEC_TIMEOUT", "900"))  # long creative builds need more
+EXEC_TIMEOUT = 900  # default per execution task; a task may set "timeout" (creative builds use 1800)
+
+
+def exec_timeout(task) -> int:
+    """EVAL_EXEC_TIMEOUT overrides every task; otherwise the task's own limit, else the default.
+    A timeout is recorded as such and never retried automatically."""
+    return int(os.environ.get("EVAL_EXEC_TIMEOUT") or task.get("timeout") or EXEC_TIMEOUT)
 EVALS = Path(__file__).resolve().parent
 ROOT = EVALS.parent
 CHROMIUM = os.environ.get("EVAL_CHROMIUM") or str(Path.home() / "AppData/Local/ms-playwright/chromium_headless_shell-1248"
@@ -79,7 +85,8 @@ def fixture(root: Path, runner: str) -> Path:
 
 
 def command(runner: str, prompt: str, cwd: Path, write: bool = False, agent: str | None = None,
-            trust: bool = False, readonly: bool = False, extra: tuple = ()) -> tuple[list[str], dict]:
+            trust: bool = False, readonly: bool = False, extra: tuple = (),
+            limit: int = EXEC_TIMEOUT) -> tuple[list[str], dict]:
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE" and not k.startswith("CLAUDE_CODE_")}
     if write and runner == "claude":
         return ([shutil.which("claude"), "-p", prompt, "--output-format", "stream-json", "--verbose",
@@ -102,7 +109,7 @@ def command(runner: str, prompt: str, cwd: Path, write: bool = False, agent: str
         # project agents load only in trusted workspaces; --settings applies to this session and is never saved
         settings = ["--settings", json.dumps({"trustedWorkspaces": [str(cwd)]})] if trust else []
         return ([shutil.which("agy"), "-p", prompt, "--output-format", "stream-json", "--mode", "auto", "--sandbox",
-                 *settings, *(["--agent", agent] if agent else []), "--print-timeout", f"{EXEC_TIMEOUT - 30}s"], env)
+                 *settings, *(["--agent", agent] if agent else []), "--print-timeout", f"{limit - 30}s"], env)
     if runner == "claude":
         return ([shutil.which("claude"), "-p", prompt, "--output-format", "stream-json", "--verbose",
                  "--max-turns", "4", "--no-session-persistence",
@@ -359,12 +366,12 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
         extra = (*extra, "--strict-mcp-config")
     cmd, env = command(runner, prompt, ws, write=True, agent=agent,
                        trust=condition not in ("base", "variant", "isolated", "scoped"),
-                       readonly=readonly, extra=extra)
+                       readonly=readonly, extra=extra, limit=exec_timeout(task))
     t0, status = time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
         p = subprocess.Popen(cmd, cwd=ws, env=env, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
         try:
-            p.wait(timeout=EXEC_TIMEOUT)
+            p.wait(timeout=exec_timeout(task))
         except subprocess.TimeoutExpired:
             p.kill()
             p.wait()

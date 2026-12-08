@@ -19,6 +19,8 @@
     {"id": "sel-explainer", "language": "pt-BR", "prompt": "Crie em código um vídeo explicativo de 30 segundos mostrando como a API processa um pedido.", "expect": ["code-driven-motion-storytelling"], "acceptable": ["editorial-diagram-design"]},
     {"id": "sel-conversion", "language": "en", "prompt": "Our landing page converts poorly on mobile. Find the friction in the signup flow.", "expect": ["web-conversion-ux"], "acceptable": ["frontend-visual-qa"]},
     {"id": "near-rename", "language": "pt-BR", "prompt": "Renomeie a variável userList para users neste arquivo.", "expect": [], "acceptable": []},
-    {"id": "near-webp", "language": "pt-BR", "prompt": "Converta este PNG para WebP com qualidade 80.", "expect": [], "acceptable": []}
+    {"id": "near-webp", "language": "pt-BR", "prompt": "Converta este PNG para WebP com qualidade 80.", "expect": [], "acceptable": []},
+    {"id": "sel-layout-jump", "language": "pt-BR", "prompt": "Na tela de pedidos do KDS a lista pula quando chegam pedidos novos e o cozinheiro acaba tocando no botão errado. Descubra a causa e confirme a correção.", "expect": ["frontend-visual-qa", "premium-dashboard-builder"], "acceptable": ["web-performance-engineer"]},
+    {"id": "near-smooth-transition", "language": "pt-BR", "prompt": "Deixe mais suave a transição quando o card do projeto abre o estudo de caso no portfólio.", "expect": ["web-motion-engineer"], "acceptable": ["premium-landing-builder"]}
   ]
 }
