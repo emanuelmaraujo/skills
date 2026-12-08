@@ -12,10 +12,10 @@
     },
     {
       "repository": "mattpocock/skills",
-      "purpose": "Engineering, specs, TDD and review",
+      "purpose": "Engineering, specs, TDD, review and stateful teaching workspace (productivity/teach)",
       "classification": "reference",
       "automatic_import": false,
-      "notes": "Review source content, licensing, executable files and quality before adoption"
+      "notes": "MIT. Reviewed skills/productivity/teach/SKILL.md at 9169c92c5e53 (2026-12-08); distilled vetted-resource grounding and durable learning-record workspace concepts without copying files or locking to HTML-only slash commands."
     },
     {
       "repository": "AgriciDaniel/claude-seo",
@@ -716,6 +716,55 @@
       "classification": "reference",
       "automatic_import": false,
       "notes": "MIT. Reviewed at 7b4eb89f7497 (2026-12-08). Distilled recency/freshness verification principle into market-competitive-research without adopting paid third-party scraping API dependencies."
+    },
+    {
+      "repository": "GarethManning/education-agent-skills",
+      "purpose": "Evidence-based teaching, curriculum and student-learning skill taxonomy (165 skills across 20 domains)",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "CC-BY-SA-4.0 (ShareAlike confirmed in LICENSE; GitHub API reports NOASSERTION). Reviewed at 17b648edd3ae (2026-12-08). Concept-only taxonomy observation — NEVER copy or remix text/code due to ShareAlike terms; also rejected splitting into 165 micro-skills with 8 routers."
+    },
+    {
+      "repository": "mordor-forge/study-skill",
+      "purpose": "Interactive study workspace with FSRS-6 spaced repetition, single study home ADR and capped-review recovery",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "No LICENSE file (all rights reserved by default). Reviewed at 4a2ae45945a4 (2026-12-08). Concept-only observation (one study home, capped reviews, guilt-free break/resume); NEVER copy text/code; rejected custom Go CLI, local .fsrs state and session-start hooks."
+    },
+    {
+      "repository": "toddward/the-learning-skill",
+      "purpose": "Portable study coach skill with reference pack, Anki TSV/HTML artifact scripts and eval workspace",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 764f77764e9a (2026-12-08). Observed anti-illusion-of-competence framing and Anki TSV export idea; rejected bundling Feynman alongside high-utility evidence without nuance, monolithic trigger scope and automatic stuff_to_learn/ generation."
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "purpose": "Scientific research skills (literature-review, peer-review, hypothesis-generation plus 170+ domain science skills)",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 06ce43d05936 (2026-12-08). Distilled methodological boundaries (observation/hypothesis/mechanism separation, PRISMA 2020 reconciliation, non-fabrication, confidentiality and ranked-web-search caveats) into academic-evidence-research; rejected 177-skill bloat and paid API dependencies."
+    },
+    {
+      "repository": "michalstrnadel/source-to-skill",
+      "purpose": "Distilling videos, podcasts, papers, books and docs into grounded reference packs with timestamp links and study quizzes",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 9b6c741f3675 (2026-12-08). Distilled source provenance, exact timestamp citations and source-grounded quizzing into agent-skill-quality-engineer/references/source-to-reference-distillation.md; explicitly rejected auto-converting arbitrary media into standalone global skills."
+    },
+    {
+      "repository": "dymchenkko/claude-study-agent",
+      "purpose": "Local-first course study tutor with grounded citations, mistake log and strict no-hint mock exams",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 0ba05fdecb6e (2026-12-08). Observed strict no-hint mock exam lock, readiness verdicts and mistake-log structure; rejected Claude-Code-only CLI, local embeddings/vector DB, whisper.cpp coupling and automatic per-turn memory mutation."
+    },
+    {
+      "repository": "phanthanhdieulinh/study-atlas",
+      "purpose": "Offline HTML study-app generator with high-craft MCQ item-writing guide",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Reviewed at 5e7de8f0ffe6 (2026-12-08). Observed strong psychometric item-writing principles in writing-guide.md (standalone stems, matched-length plausible distractors, no involuntary cues, honest flagging of source errors); rejected monolithic HTML-app build scripts."
     }
   ]
 }
