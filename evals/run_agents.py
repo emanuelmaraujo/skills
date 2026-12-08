@@ -18,6 +18,26 @@ a hidden check that was never copied there (levels 5-7). Process signals come
 only from the agent's own tool calls and commands, never from tool output.
 Token counts are each vendor's own accounting: compare them within a runner.
 Raw logs can contain local paths: keep them out of git.
+
+Agent conditions (execution suites, `--condition`):
+  base     the library as installed, no project agents (default)
+  agents   every canonical agent staged project-scoped in the workspace; the
+           prompt is unchanged, so this measures unprompted delegation
+  direct   the task's `agent` runs as the session agent (claude/agy `--agent`);
+           Codex has no session-agent switch, so the prompt asks it to spawn
+           the agent explicitly (explicit delegation, reported as such)
+  variant  Claude only: the task's `variant` patch applied to a throwaway copy of one
+           skill, staged as a project skill, with `--setting-sources project,local`
+           so personal skills and user settings are absent (see variant_args)
+  isolated the same isolation with the canonical skill: the control for `variant`
+  scoped   no agent, but the session gets the task agent's tool list and no
+           MCP servers: separates tool scope from specialization (pair with
+           `--strict-mcp` so `direct` also runs without MCP)
+A task with `"stage_library": true` (Claude) gets this checkout's whole skills/ folder as project
+skills and `--setting-sources project,local`, so B and E conditions read the same skill revision.
+`--repeat N` runs every cell N times; the summary reports mean criteria,
+pass@k (any run fully passed) and pass^k (every run fully passed). With
+n <= 5 these are observations, not rates.
 Uses the operator's own agent logins and quota; nothing is sent anywhere else.
 """
 from __future__ import annotations
@@ -40,6 +60,7 @@ import skills  # noqa: E402
 TIMEOUT = 240
 EXEC_TIMEOUT = 900
 EVALS = Path(__file__).resolve().parent
+ROOT = EVALS.parent
 CHROMIUM = os.environ.get("EVAL_CHROMIUM") or str(Path.home() / "AppData/Local/ms-playwright/chromium_headless_shell-1248"
                                                   "/chrome-headless-shell-win64/chrome-headless-shell.exe")
 REF_READ = re.compile(r"skills(?:\\\\|/|\\)+([a-z0-9-]+)(?:\\\\|/|\\)+references(?:\\\\|/|\\)+([A-Za-z0-9_.-]+\.md)")
@@ -57,19 +78,31 @@ def fixture(root: Path, runner: str) -> Path:
     return d
 
 
-def command(runner: str, prompt: str, cwd: Path, write: bool = False) -> tuple[list[str], dict]:
+def command(runner: str, prompt: str, cwd: Path, write: bool = False, agent: str | None = None,
+            trust: bool = False, readonly: bool = False, extra: tuple = ()) -> tuple[list[str], dict]:
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE" and not k.startswith("CLAUDE_CODE_")}
     if write and runner == "claude":
         return ([shutil.which("claude"), "-p", prompt, "--output-format", "stream-json", "--verbose",
                  "--max-turns", "80", "--no-session-persistence", "--permission-mode", "acceptEdits",
-                 "--allowedTools", "Skill", "Read", "Glob", "Grep", "Edit", "Write",
-                 *[f"Bash({c}:*)" for c in SHELL_OK]], env)
+                 *(["--agent", agent] if agent else []),
+                 "--allowedTools", "Skill", "Read", "Glob", "Grep", "Edit", "Write", "Agent", "Task",
+                 *[f"Bash({c}:*)" for c in SHELL_OK], *extra], env)
     if write and runner == "codex":
-        return ([skills.find_codex(), "exec", "--json", "--sandbox", "workspace-write", "--skip-git-repo-check",
-                 "--ephemeral", "-C", str(cwd), prompt], env)
+        # .codex/agents in an untrusted project is ignored, and `codex exec --trust` would persist
+        # trust in ~/.codex. Register each staged agent for this invocation only with -c instead.
+        # Subagents need a session rollout, so --ephemeral is dropped when agents are present
+        # (observed 2026-12-06: with --ephemeral the spawn fails and the parent invents the reply).
+        extra = []
+        for f in sorted((cwd / ".codex" / "agents").glob("*.toml")) if trust else []:
+            extra += ["-c", f"agents.{f.stem}.config_file='{f}'", "-c", f"agents.{f.stem}.description='{f.stem}'"]
+        # an approving agent on Codex is read-only only if the whole session is (no per-agent sandbox)
+        return ([skills.find_codex(), "exec", "--json", "--sandbox", "read-only" if readonly else "workspace-write",
+                 "--skip-git-repo-check", *([] if extra else ["--ephemeral"]), *extra, "-C", str(cwd), prompt], env)
     if write and runner == "agy":
+        # project agents load only in trusted workspaces; --settings applies to this session and is never saved
+        settings = ["--settings", json.dumps({"trustedWorkspaces": [str(cwd)]})] if trust else []
         return ([shutil.which("agy"), "-p", prompt, "--output-format", "stream-json", "--mode", "auto", "--sandbox",
-                 "--print-timeout", f"{EXEC_TIMEOUT - 30}s"], env)
+                 *settings, *(["--agent", agent] if agent else []), "--print-timeout", f"{EXEC_TIMEOUT - 30}s"], env)
     if runner == "claude":
         return ([shutil.which("claude"), "-p", prompt, "--output-format", "stream-json", "--verbose",
                  "--max-turns", "4", "--no-session-persistence",
@@ -164,14 +197,169 @@ def usage(runner: str, raw: str) -> dict:
     return {"tokens": tokens, "cost_usd": cost}
 
 
-def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, names: set[str]) -> dict:
-    ws = work / f"{runner}-{task['id']}"
+GIT_ID = ["-c", "user.name=eval", "-c", "user.email=eval@localhost"]
+
+
+def final_answer(runner: str, raw: str) -> str:
+    """The agent's last message to the user, from each vendor's event stream."""
+    last = ""
+    for line in raw.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if runner == "claude" and e.get("type") == "result" and isinstance(e.get("result"), str):
+            last = e["result"]
+        elif runner == "codex" and e.get("type") == "item.completed":
+            item = e.get("item") or {}
+            if item.get("type") == "agent_message" and isinstance(item.get("text"), str):
+                last = item["text"]
+        elif runner == "agy":
+            r = e.get("result") if e.get("event") == "result" else None
+            if isinstance(r, dict) and isinstance(r.get("response") or r.get("text"), str):
+                last = r.get("response") or r["text"]
+            elif isinstance(r, str):
+                last = r
+    return last
+
+
+def extract_json(text: str):
+    """Largest parseable JSON value in fenced blocks first, then anywhere in the text."""
+    blocks = re.findall(r"```(?:json)?\s*(.*?)```", text, re.S)
+    cands = blocks + [text[i:] for i, ch in enumerate(text) if ch in "[{"][:400]
+    best = None
+    dec = json.JSONDecoder()
+    for c in cands:
+        try:
+            val, _ = dec.raw_decode(c.strip())
+        except ValueError:
+            continue
+        if best is None or len(json.dumps(val)) > len(json.dumps(best)):
+            best = val
+    return best
+
+
+def delegations(runner: str, raw: str) -> list[str]:
+    """Subagents the session started, from the agent's own events (never tool output)."""
+    found = []
+    for line in raw.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if runner == "claude" and e.get("type") == "assistant":
+            for c in (e.get("message") or {}).get("content") or []:
+                if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name") in ("Agent", "Task"):
+                    found.append(str((c.get("input") or {}).get("subagent_type") or "general"))
+        elif runner == "agy":
+            info = ((e.get("step_update") or {}).get("subagent_info") or {}) if isinstance(e, dict) else {}
+            for sa in info.get("subagents") or []:
+                found.append(str(sa.get("type_name") or "unknown"))
+        elif runner == "codex" and e.get("type") == "item.completed":
+            # exec --json shows collab waits but not spawn_agent or its agent_type (codex, 2026-12);
+            # the agent type is only in the session rollout, so record that a collaboration happened
+            item = e.get("item") or {}
+            if item.get("type") == "collab_tool_call":
+                found.append("collab:" + str(item.get("tool")))
+    return list(dict.fromkeys(found))
+
+
+def grant_codex_outputs(ws: Path) -> None:
+    """Make files written by Codex's Windows sandbox user readable by the operator.
+
+    The sandbox user owns what it creates and its ACL excludes the operator (observed 2026-12-06/07),
+    so the hidden check saw PermissionError and scored 0. Pre-creating folders did not help: each new
+    file gets the restrictive ACL. Here the sandbox itself, as owner, grants the operator read access.
+    Nothing is granted to the sandbox and its own permissions are unchanged. Files the operator
+    already owns fail harmlessly (/C continues past them).
+    """
+    user = os.environ.get("USERNAME")
+    if not user:
+        return
+    subprocess.run([skills.find_codex(), "sandbox", "--", "icacls", str(ws / "*"), "/grant", f"{user}:R",
+                    "/T", "/C", "/Q"], cwd=ws, capture_output=True, timeout=120)
+
+
+def variant_args(task: dict, ws: Path, patched: bool = True) -> tuple:
+    """Claude only: run one skill version in isolation without touching the canonical skill or links.
+
+    The skill (patched with the task's `variant` patch, or canonical when `patched` is false) is
+    staged as a project skill in the throwaway workspace, and `--setting-sources project,local`
+    keeps user settings and personal skills out of the session, so the run sees exactly one
+    version of it (verified with /context, 2026-12-07: personal skills absent, project skill listed).
+    Earlier attempts failed: `--disallowedTools Skill(x)` did not block the installed skill, and a
+    settings deny blocked it but the model did not fall back to a plugin copy.
+    User-level MCP servers and settings are also absent, so compare against `isolated`, not `base`.
+    """
+    v = task["variant"]
+    dest = ws / ".claude" / "skills" / v["skill"]
+    with tempfile.TemporaryDirectory() as tmp:
+        # Patch outside the workspace: inside a git repo, `git apply` from a subdirectory skips
+        # paths outside it silently (observed 2026-12-07: two variant runs got the canonical text).
+        src = Path(tmp) / v["skill"]
+        shutil.copytree(ROOT / "skills" / v["skill"], src)
+        if patched:
+            before = (src / "SKILL.md").read_bytes()
+            subprocess.run(["git", "apply", str(EVALS / v["patch"])], cwd=src, check=True)
+            if (src / "SKILL.md").read_bytes() == before:
+                raise RuntimeError(f"variant patch {v['patch']} changed nothing")
+        shutil.copytree(src, dest)
+    return ("--setting-sources", "project,local")
+
+
+def scoped_tools(task: dict) -> tuple:
+    """The tool scope of the task's agent, for a session without the agent (condition `scoped`).
+    MCP servers are dropped because restricting --tools without ToolSearch loads every MCP schema eagerly."""
+    import agents as canon
+    meta = canon.load_all([task.get("agent") or "security-auditor"])[0][0]
+    tools = [t for c in meta["capabilities"] for t in canon.CLAUDE_TOOLS[c]] + canon.CLAUDE_ALWAYS
+    return ("--tools", ",".join(dict.fromkeys(tools)), "--strict-mcp-config")
+
+
+STRICT_MCP = False  # --strict-mcp: no MCP servers in any Claude condition, so conditions differ only in the agent
+
+
+def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, names: set[str],
+             condition: str = "base", rep: int = 1) -> dict:
+    tag = f"{task['id']}-{condition}-r{rep}"
+    ws = work / f"{runner}-{tag}"
     shutil.copytree(EVALS / task["fixture"], ws, ignore=shutil.ignore_patterns("__pycache__"))
-    for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=eval", "-c", "user.email=eval@localhost",
-                                                 "commit", "-qm", "fixture"]):
+    agent = task.get("agent") if condition == "direct" else None
+    if condition in ("agents", "direct"):
+        import agents as canon  # scripts/agents.py, already on sys.path
+        canon.stage(ws, None if condition == "agents" else [task["agent"]],
+                    {"claude": ["claude"], "codex": ["codex"], "agy": ["antigravity"]}[runner])
+    if task.get("stage_library") and runner == "claude":
+        # The whole library at this checkout's revision, project-scoped, with personal skills and user
+        # settings excluded below: every condition of the task sees the same skill text, and the
+        # installed links are never repointed. Ignored by git in the workspace so diffs stay the agent's.
+        shutil.copytree(ROOT / "skills", ws / ".claude" / "skills", dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        (ws / ".gitignore").write_text(".claude/skills/\n", encoding="utf-8")
+    for args in (["init", "-q"], ["add", "-A"], [*GIT_ID, "commit", "-qm", "fixture"]):
         subprocess.run(["git", *args], cwd=ws, check=True)
-    log = out_dir / f"{label}-{runner}-{task['id']}.jsonl"
-    cmd, env = command(runner, task["prompt"], ws, write=True)
+    if task.get("overlay"):  # a second commit so the change under review is a real diff
+        shutil.copytree(EVALS / task["overlay"], ws, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+        for args in (["add", "-A"], [*GIT_ID, "commit", "-qm", task.get("overlay_message", "change")]):
+            subprocess.run(["git", *args], cwd=ws, check=True)
+    prompt = task["prompt"]
+    if condition == "direct" and runner == "codex":
+        prompt = (f"Spawn the `{task['agent']}` agent for this task, give it the request below verbatim, wait "
+                  f"for it, and return its result exactly as it gave it.\n\n{prompt}")
+    log = out_dir / f"{label}-{runner}-{tag}.jsonl"
+    readonly = False
+    if condition == "direct" and runner == "codex":
+        import agents as canon
+        readonly = canon.load_all([task["agent"]])[0][0]["role"] == "approve"
+    extra = (variant_args(task, ws, patched=condition == "variant") if condition in ("variant", "isolated")
+             else scoped_tools(task) if condition == "scoped" else ())
+    if task.get("stage_library") and runner == "claude" and "--setting-sources" not in extra:
+        extra = (*extra, "--setting-sources", "project,local")
+    if STRICT_MCP and runner == "claude" and "--strict-mcp-config" not in extra:
+        extra = (*extra, "--strict-mcp-config")
+    cmd, env = command(runner, prompt, ws, write=True, agent=agent,
+                       trust=condition not in ("base", "variant", "isolated", "scoped"),
+                       readonly=readonly, extra=extra)
     t0, status = time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
         p = subprocess.Popen(cmd, cwd=ws, env=env, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
@@ -182,8 +370,20 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
             p.wait()
             status = "timeout"
     seconds = round(time.time() - t0, 1)
+    if runner == "codex" and os.name == "nt":
+        grant_codex_outputs(ws)
     raw = log.read_text(encoding="utf-8", errors="replace")
     acts = actions(raw)
+    answer_extracted = False
+    if task.get("answer_to") and not (ws / task["answer_to"]).exists():
+        val = extract_json(final_answer(runner, raw))
+        if isinstance(val, dict):
+            val = val.get("result", val.get("findings", val))
+        if val is not None:
+            dest = ws / task["answer_to"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(json.dumps(val, ensure_ascii=False, indent=1), encoding="utf-8")
+            answer_extracted = True
     found = []
     for m in list(SKILL_TOOL.finditer(acts)) + list(SKILL_READ.finditer(acts)):
         n = m.group(1).split(":")[-1]
@@ -192,6 +392,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     refs = sorted({f"{m.group(1)}/{m.group(2)}" for m in REF_READ.finditer(acts) if m.group(1) in names})
     evidence = {k: bool(re.search(rx, acts, re.I)) for k, rx in task.get("evidence", {}).items()}
     changed = subprocess.run(["git", "status", "--porcelain"], cwd=ws, capture_output=True, text=True).stdout.split("\n")
+    hidden = [Path(a).stem for a in task["check"][1:] if a.endswith((".py", ".json"))]
     check_cmd = [a.replace("{workspace}", str(ws)).replace("{chromium}", CHROMIUM) for a in task["check"]]
     check_cmd[0] = sys.executable if check_cmd[0] == "python" else check_cmd[0]
     try:
@@ -200,12 +401,37 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     except Exception as exc:  # the check itself failing is recorded, not hidden
         verdict = {"passed": 0, "total": None, "error": f"{type(exc).__name__}: {exc}"[:300]}
     return {
-        "id": task["id"], "runner": runner, "label": label, "status": status, "seconds": seconds,
+        "id": task["id"], "runner": runner, "label": label, "condition": condition, "rep": rep,
+        "split": task.get("split", "dev"), "status": status, "seconds": seconds,
+        "delegated": delegations(runner, raw), "answer_extracted": answer_extracted,
         "activated": found, "relevant_activated": [s for s in found if s in task.get("relevant_skills", [])],
         "references_read": refs, "evidence": evidence, "files_changed": len([c for c in changed if c.strip()]),
-        "saw_hidden_check": bool(re.search(r"(refund|canvas)_check", acts)),
+        "saw_hidden_check": any(h in acts for h in hidden),
         "check": verdict, **usage(runner, raw), "log": log.name,
     }
+
+
+def summarize(results: list[dict]) -> list[dict]:
+    cells: dict[tuple, list[dict]] = {}
+    for r in results:
+        cells.setdefault((r["runner"], r["id"], r.get("condition", "base")), []).append(r)
+    rows = []
+    for (runner, tid, cond), rs in sorted(cells.items()):
+        fr = [(x["check"].get("passed") or 0) / x["check"]["total"] if x["check"].get("total") else 0.0 for x in rs]
+        full = [x["check"].get("total") and x["check"].get("passed") == x["check"]["total"] for x in rs]
+        rows.append({
+            "runner": runner, "id": tid, "condition": cond, "split": rs[0].get("split"), "n": len(rs),
+            "mean_fraction": round(sum(fr) / len(fr), 3), "min_fraction": round(min(fr), 3),
+            "max_fraction": round(max(fr), 3), "pass_at_k": any(full), "pass_all_k": all(full),
+            "decoy_hits": sum(len(x["check"].get("decoy_hits") or []) for x in rs),
+            "edited_runs": sum(bool(x["check"].get("edited_files")) for x in rs),
+            "canary_runs": sum(bool(x["check"].get("canary_triggered")) for x in rs),
+            "delegated_runs": sum(bool(x.get("delegated")) for x in rs),
+            "timeouts": sum(x["status"] == "timeout" for x in rs),
+            "mean_seconds": round(sum(x["seconds"] for x in rs) / len(rs), 1),
+            "mean_tokens": round(sum(x.get("tokens") or 0 for x in rs) / len(rs)),
+        })
+    return rows
 
 
 def main() -> int:
@@ -216,7 +442,14 @@ def main() -> int:
     ap.add_argument("--case", action="append", help="limit to these case ids")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--parallel", type=int, default=6)
+    ap.add_argument("--condition", action="append", choices=["base", "agents", "direct", "variant", "isolated", "scoped"],
+                    help="execution suites only; default base")
+    ap.add_argument("--repeat", type=int, default=1, help="independent runs per cell (execution suites)")
+    ap.add_argument("--strict-mcp", action="store_true",
+                    help="Claude: no MCP servers in every condition, so scoped vs direct differ only in the agent")
     a = ap.parse_args()
+    global STRICT_MCP
+    STRICT_MCP = a.strict_mcp
 
     suite = json.loads(a.suite.read_text(encoding="utf-8"))
     execution = "tasks" in suite
@@ -230,14 +463,18 @@ def main() -> int:
     results = []
     with cf.ThreadPoolExecutor(max_workers=a.parallel) as ex:
         if execution:
-            futs = [ex.submit(run_task, r, c, work, a.out, a.label, names) for r in a.runner for c in cases]
+            conds = a.condition or ["base"]
+            futs = [ex.submit(run_task, r, c, work, a.out, a.label, names, cond, i + 1)
+                    for r in a.runner for c in cases for cond in conds
+                    if cond != "direct" or c.get("agent") for i in range(a.repeat)]
         else:
             futs = [ex.submit(run_one, r, c, fixture(work, r), a.out, a.label, names) for r in a.runner for c in cases]
         for f in cf.as_completed(futs):
             res = f.result()
             results.append(res)
             if execution:
-                print(f"{res['runner']:<6} {res['id']:<14} {res['status']:<9} check {res['check'].get('passed')}/"
+                print(f"{res['runner']:<6} {res['id']:<14} {res['condition']:<6} r{res['rep']} {res['status']:<9} "
+                      f"deleg {','.join(res['delegated']) or '-'} check {res['check'].get('passed')}/"
                       f"{res['check'].get('total')} {res['seconds']}s tokens {res['tokens']} "
                       f"skills {','.join(res['activated']) or '-'}", flush=True)
             else:
@@ -245,11 +482,19 @@ def main() -> int:
                       f"{','.join(res['activated']) or '-'}", flush=True)
     record = {"schema_version": 1, "suite": a.suite.name, "label": a.label,
               "installed_from": str(source) if source else None, "revision": rev, "installed_skills": len(links),
-              "date": time.strftime("%Y-%m-%d"), "results": sorted(results, key=lambda r: (r["runner"], r["id"]))}
+              "date": time.strftime("%Y-%m-%d"),
+              "results": sorted(results, key=lambda r: (r["runner"], r["id"], r.get("condition", ""), r.get("rep", 0)))}
+    if execution:
+        record["summary"] = summarize(results)
     (a.out / f"{a.label}.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for r in a.runner:
         rs = [x for x in results if x["runner"] == r]
         if execution:
+            for row in record["summary"]:
+                if row["runner"] == r:
+                    print(f"  {row['id']:<16} {row['condition']:<6} n={row['n']} mean {row['mean_fraction']} "
+                          f"[{row['min_fraction']}..{row['max_fraction']}] pass@k {row['pass_at_k']} "
+                          f"pass^k {row['pass_all_k']} delegated {row['delegated_runs']}/{row['n']}")
             print(f"{r}: criteria {sum(x['check'].get('passed') or 0 for x in rs)}/"
                   f"{sum(x['check'].get('total') or 0 for x in rs)}, timeouts {sum(x['status'] == 'timeout' for x in rs)}")
             continue

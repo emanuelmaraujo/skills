@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy": "observe-and-open-issues-only",
-  "curated_at": "2026-12-02",
+  "curated_at": "2026-12-06",
   "sources": [
     {
       "repository": "coreyhaines31/marketingskills",
@@ -597,6 +597,27 @@
       "classification": "integration",
       "automatic_import": false,
       "notes": "MIT integration/reference. Distilled viewport silhouette lock, multi-view verification and 3D-print preflight checks into 3d-asset-preflight."
+    },
+    {
+      "repository": "affaan-m/ECC",
+      "purpose": "Agent engineering, skills, subagents, hooks, memory and continuous-learning infrastructure (reference under evaluation)",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT (per-skill exceptions: 8 Apache-2.0, osint-investigation CC-BY-SA-4.0, community-origin skills). Reviewed at 4adeee6732a12d1540f49a4d50a38ce8c97f9a53 (2026-11-19, v2.2.3); see docs/proposals/2026-12-agent-ecosystem-phase1.md. Adopt concepts, not code: memory scopes, pass@k/pass^k, install profiles, agent tool allowlists, GateGuard evaluation method. Rejected: automatic instinct injection, hidden summary model calls, always-on hooks, unpinned npx. AgentShield lives in affaan-m/agentshield (not reviewed)."
+    },
+    {
+      "repository": "UKGovernmentBEIS/inspect_ai",
+      "purpose": "Agent and LLM evaluation framework: tasks, solvers, scorers, sandboxes, reproducible logs",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT. Candidate dev-only dependency if evals/run_agents.py becomes insufficient. Not installed."
+    },
+    {
+      "repository": "promptfoo/promptfoo",
+      "purpose": "Declarative prompt, agent and RAG tests and red-teaming",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT; acquired by OpenAI in 2026-03. Optional dev-only reference for regression assertions. Not installed."
     }
   ]
 }
