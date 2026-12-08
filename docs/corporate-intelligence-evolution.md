@@ -73,14 +73,30 @@ A análise examinou diretamente `SKILL.md`, definições de agentes, licenças e
 | Agentes canônicos (`agents/`) | 7 | **11** (+`strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach`) |
 | Casos em `evals/activation.json` | 20 | **36** (+13 positivos + 3 negativos near-miss) |
 
-## 5. Limitações conhecidas e validação realizada
+## 5. Limitações conhecidas, permissões por plataforma e validação realizada
 
-- **Validação realizada (determinística e estática, custo zero de API):**
-  - Validação estrutural e de links de todos os 80 pacotes (`scripts/validate_skills.py`).
-  - Linter de ativação e sobreposição de descrições (`scripts/skills.py lint-activation`).
-  - Roteamento lexical BM25 sobre os 13 cenários representativos (`scripts/skills.py route`).
-  - Verificação do catálogo `README.md` (`scripts/skills.py catalog --check`), referências sincronizadas (`scripts/sync_skill_references.py`), contrato de agentes multiplataforma (`scripts/agents.py check` e `build`) e suíte `unittest`.
-- **O que NÃO foi executado (por diretriz explícita de controle de recursos):**
-  - **SKIP — Benchmarks pagos com LLMs / painéis cegos / rodadas de ativação ao vivo (`evals/run_agents.py`)**: nenhuma afirmação de ganho empírico medido em modelo é feita para as 13 novas skills ou os 4 novos agentes. Eles entram como **estruturalmente validados / não avaliados em campo** até uso real e eventual avaliação sob demanda.
-  - **SKIP — Instalação global (`skills.py install` / `agents.py install`) e `doctor --probe` pós-instalação**: aguardam revisão e merge das PRs na `main`, conforme restrição explícita da missão.
-  - **Restrições de ambiente em entregas futuras:** verificações visuais de `.docx`/`.pptx`/`.pdf` e recálculo automático de `.xlsx` dependem da disponibilidade de LibreOffice (`soffice`), Poppler (`pdftoppm`) ou navegador headless na máquina de execução; quando ausentes, as skills instruem marcar a checagem visual/recálculo como **BLOCKED**.
+### Distinção entre roteamento lexical, descoberta, ativação real e eficácia
+- **Roteamento lexical (`scripts/skills.py route`):** ranking BM25 offline sobre nomes e descrições — útil apenas como teste estático de clareza léxica e pré-filtragem sem modelo; **não mede descoberta nem ativação real**.
+- **Descoberta (`scripts/skills.py doctor --probe` / inspeção nativa):** confirma se a plataforma lista a skill ou o agente no contexto inicial da sessão (exato sem chamada paga no Codex via `codex debug prompt-input` e no evento `init` do Claude Code; no Antigravity exige sessão/chamada ao modelo).
+- **Ativação real (`evals/activation.json` via `evals/run_agents.py`):** mede se um modelo real carrega a skill certa diante de um pedido natural que nunca cita o nome dela — **não executado** nesta consolidação (orçamento zero).
+- **Eficácia entregue (níveis 5–7 / checagens ocultas):** mede se a skill melhora o resultado final verificável — **não executada** para as 13 novas skills nem para os 4 novos agentes, que permanecem classificados como **experimentais / não avaliados em campo**.
+
+### Permissões declaradas vs. efetivamente aplicadas por plataforma
+- **Claude Code:** aplica `tools` e `disallowedTools` por agente (`strategic-advisor`, `chief-of-staff`, `business-analyst` e `leadership-coach` não têm `Edit`/`Write`/`Bash`); quando um agente declara `shell`, o shell ainda pode escrever arquivos.
+- **Codex:** **não existe lista de ferramentas por agente**. A restrição "somente leitura" nos 4 novos agentes é apenas comportamental, a menos que a sessão pai seja iniciada com `--sandbox read-only`.
+- **Antigravity:** aplica lista explícita de ferramentas e `commandExecutionPolicy: off` para agentes sem `shell`; a descoberta de agentes sem abrir sessão não é verificável por CLI.
+
+### Comportamento aditivo de perfis
+- `python scripts/skills.py install --profile <perfil>` é **aditivo**: cria links/inclui entradas no manifesto do perfil escolhido e **não remove** skills já instaladas anteriormente. Para reduzir de uma instalação completa para um perfil menor, rode `python scripts/skills.py uninstall` antes de instalar o perfil desejado.
+
+### Validações executadas vs. omitidas (orçamento zero de API)
+- **Executadas (determinísticas e estáticas):**
+  - Validação estrutural e de links de 80 pacotes (`scripts/validate_skills.py`): **PASS** (0 erros).
+  - Linter de ativação (`scripts/skills.py lint-activation`): **PASS** (0 novos pares ≥ 0,30; total reduzido de 7 para 5; 0 flags nas 13 novas e 12 aprimoradas).
+  - Roteamento lexical BM25 (`scripts/skills.py route`, 13 cenários pt-BR): **PASS** (13/13 top-1 — sinal léxico apenas).
+  - Catálogo `README.md` (`scripts/skills.py catalog --check`), referências sincronizadas (`scripts/sync_skill_references.py`), contratos de eval (`scripts/check_skill_evals.py`: 48 casos) e agentes (`scripts/agents.py check`): **PASS**.
+  - Suíte `unittest`: na PR #33 **59 coletados** (`53 aprovados`, `6 pulados` por ausência de Playwright Chromium); com a PR #34 **64 coletados** (`58 aprovados`, `6 pulados`).
+- **Omitidas (SKIP intencional — orçamento zero para experimentos pagos):**
+  - Rodadas pagas com modelos (`evals/run_agents.py`) e painéis comparativos.
+  - Verificação de descoberta no Antigravity via `agy -p` (exige chamada ao modelo).
+- **Restrições de ambiente em entregas futuras:** verificações visuais de `.docx`/`.pptx`/`.pdf` e recálculo automático de `.xlsx` dependem de LibreOffice (`soffice`), Poppler (`pdftoppm`) ou navegador headless na máquina de execução; quando ausentes, as skills instruem marcar a checagem visual/recálculo como **BLOCKED**.

@@ -16,7 +16,7 @@ Separe explicitamente três papéis que pessoas confundem:
 
 ## 2. Mapeie apenas as decisões que geram atrito
 
-Não burocratize mapeando 40 decisões triviais. Concentre a matriz nas 5–8 decisões onde projetos realmente travam:
+Não burocratize mapeando decisões triviais. Concentre a matriz nas decisões críticas onde o projeto realmente costuma travar:
 - Alteração de escopo ou inclusão de demanda fora do combinado.
 - Mudança de prazo ou contingência orçamentária.
 - Aprovação de fornecedor ou exceção de arquitetura/segurança.

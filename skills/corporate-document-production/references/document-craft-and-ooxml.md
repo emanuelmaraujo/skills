@@ -15,9 +15,9 @@ Referência sob demanda para `corporate-document-production`.
 
 ## 2. Coautoria em 3 etapas (para documentos de alto impacto)
 
-1. **Coleta de contexto:** permita que o autor despeje contexto bruto (anotações, atas, e-mails, números), identifique apenas as 3–6 lacunas que realmente mudam o documento e alinhe estrutura antes de escrever páginas inteiras.
+1. **Coleta de contexto:** permita que o autor despeje contexto bruto (anotações, atas, e-mails, números), identifique apenas as lacunas que realmente mudam o documento e alinhe estrutura antes de escrever páginas inteiras.
 2. **Refinamento iterativo por seção:** valide a espinha dorsal (títulos + tese de cada seção) antes de detalhar texto longo; preserve terminologia e convenções da organização.
-3. **Teste do leitor frio (Blind-spot check):** releia o documento pronto como alguém que não participou da discussão — verifique se as 5 perguntas mais prováveis do leitor estão respondidas sem ambiguidade, se toda tabela tem unidade e fonte e se não há contradição entre o resumo e os detalhes.
+3. **Teste do leitor frio (Blind-spot check):** releia o documento pronto como alguém que não participou da discussão — verifique se as perguntas mais prováveis do leitor estão respondidas sem ambiguidade, se toda tabela tem unidade e fonte e se não há contradição entre o resumo e os detalhes.
 
 ## 3. Boas práticas técnicas de `.docx` (OOXML) e `.pdf`
 

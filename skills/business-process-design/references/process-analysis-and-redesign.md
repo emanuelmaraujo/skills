@@ -7,7 +7,7 @@ Referência sob demanda para `business-process-design`. Escolha apenas as lentes
 Antes de detalhar caixinhas, fixe as fronteiras para evitar expansão de escopo:
 - **Suppliers (Fornecedores):** quem entrega dados, pedidos ou insumos que disparam o processo.
 - **Inputs (Entradas):** informações mínimas obrigatórias para começar sem retrabalho ("qualidade na entrada").
-- **Process (Macroetapas):** 4–7 blocos de alto nível do início ao fim.
+- **Process (Macroetapas):** blocos essenciais de alto nível do início ao fim, no nível de detalhe que esclarece o fluxo.
 - **Outputs (Saídas):** artefato, decisão ou serviço entregue.
 - **Customers (Clientes):** quem consome a saída e define o que é "bom".
 

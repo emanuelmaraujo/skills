@@ -29,7 +29,7 @@ Priorize testar primeiro as premissas de **alto impacto se estiverem erradas** e
 
 1. **Inspeção de registros existentes** (chamados, retrabalho, logs, planilhas, cancelamentos): horas, sem incomodar usuários.
 2. **Observação direta (shadowing) + entrevista do último caso:** 1–3 dias; revela gambiarras invisíveis em relatórios.
-3. **Teste manual / concierge (executar o serviço "na mão" para 3–5 casos reais):** prova se o resultado resolve a dor antes de construir software ou automação.
+3. **Teste manual / concierge (executar o serviço "na mão" para um pequeno lote de casos reais):** prova se o resultado resolve a dor antes de construir software ou automação.
 4. **Protótipo clicável ou formulário piloto com grupo restrito:** mede fricção real com limiar explícito de sucesso/falha.
 
 ## 5. Critérios objetivos de decisão (Avançar / Ajustar / Encerrar)

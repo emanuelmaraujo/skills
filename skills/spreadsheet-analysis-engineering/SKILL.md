@@ -24,7 +24,7 @@ Identifique objetivo da planilha (orçamento, fluxo de caixa, comparativo de for
 3. **Formate para leitura imediata, validação de entrada e zero ambiguidade.** Aplique formatos numéricos explícitos em toda célula nova (moeda com unidade clara no cabeçalho, percentual armazenado como fração `0.15` → `15,0%`, datas formatadas, anos como texto ou inteiro sem separador de milhar), diferenciação visual clara entre entradas editáveis, fórmulas e links entre abas, validação de dados (listas suspensas/intervalos) e, em planilhas para preenchimento por terceiros, legenda de uso + 1 linha de exemplo sintético.
 4. **Recalcule e audite sintaxe + lógica + aparência antes de entregar.**
    - Quando gerar `.xlsx` via `openpyxl`, lembre que as células de fórmula ficam sem valor em cache até recalcular (via LibreOffice headless ou Excel). Recalcule e confirme **zero erros de fórmula**.
-   - **Recálculo verde não prova lógica certa:** verifique manualmente 2–3 linhas representativas, valide totais de controle (soma das partes = total geral; conciliação de saldos) e teste casos extremos (zero, negativo, célula vazia).
+   - **Recálculo verde não prova lógica certa:** verifique manualmente amostras representativas, valide totais de controle (soma das partes = total geral; conciliação de saldos) e teste casos extremos (zero, negativo, célula vazia).
    - Converta para PDF/imagens quando disponível para inspecionar larguras de coluna (`###`), quebras de impressão e gráficos (evitando sobreposição de título/legenda). Se LibreOffice/renderizador estiver ausente, reporte a verificação de recálculo/visual como **BLOCKED** e audite as fórmulas estaticamente.
 
 ## Limites inegociáveis
