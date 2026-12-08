@@ -58,7 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import skills  # noqa: E402
 
 TIMEOUT = 240
-EXEC_TIMEOUT = 900
+EXEC_TIMEOUT = int(os.environ.get("EVAL_EXEC_TIMEOUT", "900"))  # long creative builds need more
 EVALS = Path(__file__).resolve().parent
 ROOT = EVALS.parent
 CHROMIUM = os.environ.get("EVAL_CHROMIUM") or str(Path.home() / "AppData/Local/ms-playwright/chromium_headless_shell-1248"
