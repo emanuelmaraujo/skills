@@ -42,6 +42,8 @@ python scripts/skills.py route "auditar WCAG do checkout"  # pré-seleção lexi
 
 O `doctor` separa quatro estados que costumam se confundir: **no repositório**, **instalada**, **descoberta** (o agente lista a skill) e **ativada** (uma execução real a carregou). Ele também aponta skills ausentes, duplicadas, desatualizadas ou com conteúdo divergente, links quebrados, problemas de permissão e de formato. O tamanho da listagem que cada sessão paga também aparece.
 
+**Agentes especializados** (revisor, auditor de segurança, verificação, crítica visual e outros) são instalados à parte, com `python scripts/agents.py install`. Eles só rodam quando você pede pelo nome. A maturidade de cada um está em [agents/README.md](agents/README.md), e o [guia de uso](docs/usage-guide.md) mostra como pedir cada um no Claude Code, no Codex e no Antigravity.
+
 ## Como funciona
 
 <picture>
