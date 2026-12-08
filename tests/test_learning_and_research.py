@@ -133,7 +133,9 @@ class ResearchIntelligenceAgentUpdateTests(unittest.TestCase):
 class LearningUpstreamsTests(unittest.TestCase):
     def test_all_eight_reviewed_upstreams_are_tracked_with_auto_import_false(self):
         data = json.loads((ROOT / "upstreams.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(data["sources"]), 109)
         by_repo = {src["repository"].lower(): src for src in data["sources"]}
+        self.assertEqual(len(by_repo), len(data["sources"]))
         for repo in sorted(NEW_UPSTREAMS):
             self.assertIn(repo, by_repo, f"missing upstream {repo}")
             self.assertIs(by_repo[repo].get("automatic_import"), False, repo)

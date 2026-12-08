@@ -4,7 +4,7 @@ Registro objetivo da pesquisa em fontes externas, fundamentação científica, c
 
 ## 1. Diagnóstico do estado base (`main` em `325da11`)
 
-- **Inventário base:** 80 skills em 14 grupos (`library.json`), 11 agentes canônicos (`agents/`), 9 perfis de instalação e 87 upstreams monitorados (`upstreams.json`, todos com `automatic_import: false`).
+- **Inventário base:** 80 skills em 14 grupos (`library.json`), 11 agentes canônicos (`agents/`), 9 perfis de instalação e **102** upstreams monitorados (`upstreams.json`, todos com `automatic_import: false`).
 - **Lacunas identificadas no domínio de aprendizagem, avaliações e pesquisa científica:**
   1. Inexistia uma especialização em **ciência da aprendizagem e tutoria adaptativa** capaz de calibrar explicação direta, exemplos resolvidos, recuperação ativa, espaçamento, diagnóstico de erros conceituais e retirada gradual de suporte (*fading*) sem cair em "teatro socrático" nem gerar efeito muleta.
   2. Inexistia especialização para **preparação para concursos, certificações e provas** com rastreabilidade estrita a editais/retificações/syllabuses, engenharia de questões com proveniência obrigatória (`OFICIAL` / `ADAPTADA` / `INÉDITA`), simulados sem pistas e caderno de erros.
@@ -37,18 +37,18 @@ Todos os 8 repositórios indicados foram verificados diretamente via API do GitH
 
 ## 3. Fundamentação científica incorporada (e fronteiras de evidência)
 
-- **Evidência consolidada (alta utilidade):** recuperação ativa / efeito de testagem (Roediger & Karpicke, 2006; Dunlosky et al., 2013), prática distribuída e espaçamento ótimo escalado pelo intervalo de retenção (Cepeda et al., 2006, 2008), Teoria da Carga Cognitiva, efeito *worked-example* e *expertise reversal* (Sweller; Kalyuga et al., 2003), instrução explícita orientada para iniciantes (Kirschner, Sweller & Clark, 2006), feedback formativo explicativo (Hattie & Timperley, 2007; Shute, 2008) e prática deliberada (Ericsson et al., 1993).
+- **Evidência consolidada (alta utilidade — proveniência verificada):** recuperação ativa / efeito de testagem (Roediger & Karpicke, 2006, DOI `10.1111/j.1467-9280.2006.01693.x`; Dunlosky et al., 2013, DOI `10.1177/1529100612453266`), prática distribuída e espaçamento escalado pelo intervalo de retenção (Cepeda et al., 2006, DOI `10.1037/0033-2909.132.3.354`; Cepeda et al., 2008, DOI `10.1111/j.1467-9280.2008.02209.x`), Teoria da Carga Cognitiva, efeito *worked-example* e *expertise reversal* (Kalyuga, Ayres, Chandler & Sweller, 2003, DOI `10.1207/S15326985EP3801_4`), instrução explícita orientada para iniciantes (Kirschner, Sweller & Clark, 2006, DOI `10.1207/s15326985ep4102_1`), feedback formativo explicativo (Hattie & Timperley, 2007, DOI `10.3102/003465430298487`; Shute, 2008, DOI `10.3102/0034654307313795`) e prática deliberada (Ericsson, Krampe & Tesch-Römer, 1993, DOI `10.1037/0033-295X.100.3.363`).
 - **Evidência moderada / condicional:** *interleaving* (após fluência básica nos componentes), autoexplicação e interrogação elaborativa (com pré-requisitos presentes), falha produtiva (apenas com consolidação explícita posterior).
 - **Evidência recente sobre tutores de IA:**
-  - **Bastani et al. (Wharton/UPenn, RCT com ~1.000 estudantes de matemática):** acesso sem guardrails ao GPT-4 elevou o desempenho assistido (+48%), mas **reduziu em 17% o desempenho na prova independente sem IA** (efeito muleta). O tutor com guardrails pedagógicos neutralizou o prejuízo.
-  - **Kestin, Miller, Klales, Milbourne & Ponti (Harvard, *Scientific Reports*, 2025):** RCT em física universitária mostrou que um tutor de IA explicitamente projetado com ciência da aprendizagem superou aula presencial de aprendizagem ativa em menos tempo — demonstrando que o ganho vem do **desenho pedagógico explícito**, não do modelo bruto.
-- **Mitos e métodos populares tratados com ceticismo honesto:** estilos de aprendizagem VARK (refutados: Pashler et al., 2008), pirâmide de retenção (percentuais fabricados), releitura/grifo/resumo passivo (baixa utilidade e ilusão de fluência), técnica Feynman (útil apenas como *teach-back* verificado contra a fonte, não método universal) e Pomodoro (auxiliar opcional de foco, não lei de aprendizagem).
+  - **Bastani et al. (*PNAS*, 2025, DOI `10.1073/pnas.2422633122`; RCT com ~1.000 estudantes de matemática):** acesso sem guardrails ao GPT-4 elevou o desempenho assistido (+48%), mas **reduziu em 17% o desempenho na prova independente sem IA** (efeito muleta). O tutor com guardrails pedagógicos neutralizou o prejuízo.
+  - **Kestin, Miller, Klales, Milbourne & Ponti (Harvard, *Scientific Reports*, 2025, DOI `10.1038/s41598-025-97652-6`):** RCT em física universitária mostrou que um tutor de IA explicitamente projetado com ciência da aprendizagem superou aula presencial de aprendizagem ativa em menos tempo — demonstrando que o ganho vem do **desenho pedagógico explícito**, não do modelo bruto.
+- **Mitos e métodos populares tratados com ceticismo honesto:** estilos de aprendizagem VARK (refutados: Pashler et al., 2008/2009, DOI `10.1111/j.1539-6053.2009.01038.x`), pirâmide de retenção (percentuais fabricados), releitura/grifo/resumo passivo (baixa utilidade e ilusão de fluência), técnica Feynman (útil apenas como *teach-back* verificado contra a fonte, não método universal) e Pomodoro (auxiliar opcional de foco, não lei de aprendizagem).
 
 ## 4. Confronto com as 80 skills e 11 agentes existentes
 
 | Item analisado | Decisão | Justificativa e escopo |
 | --- | --- | --- |
-| `adaptive-learning-tutor` | **Nova skill** (`learning-research`) | Cobre pedagogia adaptativa, ciência da aprendizagem, diagnóstico de erros, escada de pistas e progressão em 5 níveis de domínio (N1–N5). |
+| `adaptive-learning-tutor` | **Nova skill** (`learning-research`) | Cobre pedagogia adaptativa, ciência da aprendizagem, reutilização de evidências recentes, explicação direta sob demanda, diagnóstico de erros, escada de pistas e distinção entre estágios N1–N4, retenção posterior e transferência. |
 | `exam-preparation` | **Nova skill** (`learning-research`) | Cobre análise rastreável de editais/retificações/syllabuses, planejamento adaptativo pós-atraso, engenharia de questões com proveniência (`OFICIAL`/`ADAPTADA`/`INÉDITA`), 6 modos (incluindo simulado com trava) e caderno de erros. |
 | `instructional-design` | **Nova skill** (`learning-research`) | Cobre Backward Design, ADDIE iterativo, Bloom, andragogia, acessibilidade educacional, roteiros multimodais/áudio e avaliação de efetividade (Kirkpatrick/LTEM), orquestrando as skills existentes de arquivos. |
 | `academic-evidence-research` | **Nova skill** (`learning-research`) | Cobre perguntas de pesquisa (PICO/PCC/SPIDER/CIMO), busca reproduzível, revisões narrativas/escopo/sistemáticas (PRISMA 2020), vieses, validade, tamanho de efeito, IC, causalidade e verificação de DOIs sem fabricação. |
@@ -71,16 +71,16 @@ Todos os 8 repositórios indicados foram verificados diretamente via API do GitH
 | Grupos de competência (`library.json`) | 14 | **15** (+`learning-research`) |
 | Perfis de instalação (`library.json`) | 9 | **10** (+`education`: `learning-research` + `office-analytics`, 9 skills) |
 | Agentes canônicos (`agents/`) | 11 | **11** (0 novos; `research-intelligence` aprimorado) |
-| Upstreams monitorados (`upstreams.json`) | 87 | **94** (+7 novos + `mattpocock/skills` atualizado; todos `automatic_import: false`) |
+| Upstreams monitorados (`upstreams.json`) | 102 | **109** (+7 novos + `mattpocock/skills` atualizado; todos `automatic_import: false`) |
 
 ## 6. Critérios de avaliação durante os estudos reais (não confundir resposta bonita com aprendizagem)
 
 Nenhuma das 4 novas skills passou por benchmark pago nesta entrega (orçamento zero). A validação real de eficácia ocorrerá durante o uso prático (começando pela preparação para o concurso de TI da Rede Sarah), medindo **aprendizagem do estudante**, nunca apenas fluência aparente do modelo:
 
-1. **Retenção após intervalos:** percentual de acerto independente em tópicos retestados após 7, 14 e 30 dias sem consulta prévia imediata.
+1. **Retenção após intervalos:** percentual de acerto independente em tópicos já estudados e retestados após intervalos adaptáveis (ex.: dias ou semanas) sem consulta prévia imediata — registrado separadamente de transferência.
 2. **Compreensão conceitual:** capacidade de explicar o mecanismo e distinguir conceitos confundíveis sem erro conceitual (nível N2).
-3. **Resolução independente (sem IA):** taxa de acerto em baterias e simulados resolvidos integralmente sem pistas, sem consulta e sob limite de tempo (nível N4).
-4. **Transferência para problemas inéditos:** desempenho em casos situacionais novos ou combinações intercaladas (*interleaving*) não vistos durante a explicação (nível N5).
+3. **Resolução independente (sem IA):** taxa de acerto em baterias e simulados resolvidos integralmente sem pistas, sem consulta, sem gabarito acessível durante a prova e sob limite de tempo (nível N4).
+4. **Transferência para problemas inéditos:** desempenho em casos situacionais novos ou combinações intercaladas (*interleaving*) não vistos durante a explicação — registrado separadamente de retenção.
 5. **Desempenho em questões oficiais:** evolução de acertos em provas oficiais reais da banca/área (separado de questões inéditas geradas por IA).
 6. **Eficiência (tempo até domínio):** horas líquidas necessárias para sair de N1/N2 até N4 por disciplina/bloco do edital.
 7. **Redução de erros recorrentes:** queda na reincidência dos mesmos padrões no `05-caderno-de-erros.md` ao longo de ciclos quinzenais.

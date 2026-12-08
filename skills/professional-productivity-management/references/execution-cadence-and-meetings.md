@@ -38,7 +38,7 @@ Uma vez por semana ou quinzena, passe o pente fino nos itens abertos:
 ## 4. Rotina de estudos, organização de materiais e replanejamento sustentável
 
 Quando a rotina semanal incluir estudos contínuos (concursos, certificações, pós-graduação ou desenvolvimento técnico), aplique a mesma disciplina leve de blocos protegidos:
-- **Proteja blocos curtos e consistentes em vez de maratonas raras:** distribua estudo e revisão ao longo da semana dentro da carga horária *real* (planeje 80–85% do tempo livre, preservando margem para imprevistos).
+- **Proteja blocos curtos e consistentes em vez de maratonas raras:** distribua estudo e revisão ao longo da semana dentro da carga horária *real* — **o tempo de revisão integra a carga planejada** (como hipótese inicial adaptável, planejar ~80–85% do tempo livre preserva margem para imprevistos).
 - **Separe janelas por tipo cognitivo:** reserve blocos de maior energia para conteúdo novo e resolução de problemas difíceis, e janelas menores para revisão espaçada, caderno de erros ou estudo em áudio.
 - **Organização simples de materiais:** mantenha pasta/workspace privado único por objetivo com separação clara entre fontes oficiais/primárias, materiais de estudo, exercícios e registro de revisões — nunca misture notas pessoais com repositórios públicos.
 - **Replanejamento sem culpa após dias perdidos:** não acumule tarefas vencidas em efeito bola de neve. Rebalanceie a semana retomando primeiro revisões críticas e prioridades de maior impacto, e adie ou corte o excedente de baixo retorno. Para pedagogia ativa use `adaptive-learning-tutor`; para editais, pesos e simulados use `exam-preparation`.

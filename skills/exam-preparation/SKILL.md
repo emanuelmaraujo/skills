@@ -20,14 +20,14 @@ Identifique o exame-alvo (concurso público, certificação profissional, vestib
    Consulte [análise de fontes oficiais, planejamento adaptativo e workspace portátil](references/official-source-and-adaptive-planning.md).
 2. **Monte e recalibre um planejamento adaptativo realista.**
    - Priorize conteúdos por **relevância/peso no edital × lacuna real do candidato × ordem de pré-requisitos**.
-   - Combine teoria direcionada, bateria de exercícios, revisão espaçada protegida (reservando ~20–30% do tempo para revisão) e simulados periódicos, respeitando a disponibilidade real de horas.
+   - Combine teoria direcionada, bateria de exercícios, revisão espaçada protegida e simulados periódicos, respeitando a disponibilidade real de horas. **O tempo reservado para revisão integra a carga de estudos planejada** (não é tempo extra somado por fora). Trate percentuais de distribuição (ex.: ~20–30% para revisão), intervalos de espaçamento e metas quantitativas como **hipóteses iniciais adaptáveis**, nunca regras universais.
    - **Protocolo para dias perdidos:** nunca acumule tarefas atrasadas em bola de neve. Ao replanejar após faltas ou resultados fracos, recupere primeiro revisões críticas e tópicos de maior peso/pré-requisito, dilua ou corte o excesso de baixo retorno e recalcule metas semanais realistas.
 3. **Opere no modo explícito solicitado (sem misturar regras de treino com regras de simulado).**
    - **Estudo guiado:** combine com `adaptive-learning-tutor` para construir base conceitual e exemplos resolvidos antes das baterias.
    - **Revisão:** priorize itens vencidos, caderno de erros e tópicos com maior queda de acerto.
    - **Treinamento por assunto:** bateria focada em 1 tópico (ou 2–3 tópicos confundíveis em *interleaving*) com feedback formativo item a item ou por bloco.
-   - **Simulado:** prova cumulativa no formato e tempo reais. **Durante o simulado, não forneça pistas, validações parciais nem respostas antes da conclusão**, salvo solicitação explícita do estudante para encerrar ou abandonar o modo de avaliação.
-   - **Avaliação independente:** diagnóstico frio sem ajuda nem consulta para medir prontidão real (*Não pronto / Limítrofe / Pronto*) por disciplina.
+   - **Simulado:** prova cumulativa no formato e tempo reais. **Durante o simulado, mantenha o gabarito e as justificativas inacessíveis ao estudante até a entrega das respostas — não forneça pistas, validações parciais nem respostas junto das questões**, salvo solicitação explícita do estudante para encerrar ou abandonar o modo de avaliação.
+   - **Avaliação independente:** diagnóstico frio sem ajuda nem consulta, igualmente sem expor gabarito ou justificativas antes da entrega, para medir prontidão real (*Não pronto / Limítrofe / Pronto*) por disciplina.
    - **Análise de erros:** autópsia do desempenho após correção, classificando cada erro por causa raiz e alimentando o caderno de erros.
 4. **Aplique engenharia rigorosa de questões e proveniência explícita.**
    - Classifique **toda questão apresentada** com rótulo visível obrigatório:
@@ -41,12 +41,12 @@ Identifique o exame-alvo (concurso público, certificação profissional, vestib
 ## Limites inegociáveis
 
 - **Zero fabricação de regras ou questões oficiais:** jamais invente artigos de lei, normas, pesos de edital, estatísticas de incidência da banca ou questões atribuídas falsamente a provas reais.
-- **Integridade do simulado:** em modo simulado ou avaliação independente, preserve o silêncio avaliativo até a entrega final das respostas, a menos que o usuário peça explicitamente para sair do modo simulado.
+- **Integridade do simulado:** em modo simulado ou avaliação independente, mantenha gabarito e justificativas inacessíveis até a entrega final das respostas — nunca apresente respostas ou comentários junto das questões, a menos que o usuário peça explicitamente para sair do modo de avaliação.
 - **Privacidade:** nunca grave progresso pessoal, notas ou cadernos de erros dentro de repositórios públicos.
 
 ## Deliverables
 
-Entregue o artefato adequado à etapa: matriz rastreável do edital/syllabus, plano de estudos adaptativo (ou replanejamento pós-atraso), bateria de questões com proveniência explícita e gabarito comentado, simulado completo no formato oficial (gabarito separado ao final) ou relatório de análise de erros com plano de revisão direcionado. Para protocolo operacional de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).
+Entregue o artefato adequado à etapa: matriz rastreável do edital/syllabus, plano de estudos adaptativo (ou replanejamento pós-atraso), bateria de questões com proveniência explícita e gabarito comentado (no modo treino), simulado completo no formato oficial (apenas caderno de questões, tempo e critérios — gabarito e justificativas mantidos inacessíveis até a entrega das respostas) ou relatório de análise de erros com plano de revisão direcionado. Para protocolo operacional de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).
 
 ## Fronteira de ativação
 - **Use para:** concursos públicos, certificações técnicas e provas acadêmicas — análise de edital/retificações/syllabus, matriz de conteúdo, cronograma adaptativo, engenharia de questões, simulados cronometrados, caderno de erros e acompanhamento de prontidão.

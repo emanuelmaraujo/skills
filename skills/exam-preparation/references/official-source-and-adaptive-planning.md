@@ -26,17 +26,18 @@ Ordene os tópicos combinando quatro variáveis observáveis:
 3. **Dependência de pré-requisitos:** tópicos que destravam vários outros entram primeiro.
 4. **Custo-benefício no prazo restante:** quanto mais perto da prova, maior o peso de consolidar tópicos centrais, revisar erros recorrentes e simular — em vez de abrir dezenas de temas periféricos novos.
 
-### Distribuição equilibrada da semana
-- **Capacidade real:** planeje sobre **80–85%** das horas declaradas como disponíveis, deixando margem explícita para imprevistos e recuperação.
-- **Mix recomendado (ajustável por fase):**
-  - *Fase inicial (construção de base):* ~45% estudo ativo/teoria + exemplos resolvidos, ~35% exercícios direcionados, ~20% revisão espaçada.
-  - *Fase intermediária (consolidação):* ~25% teoria focada em lacunas, ~45% exercícios mistos (*interleaving*) + simulados parciais, ~30% revisão espaçada e caderno de erros.
-  - *Fase final (reta de prova):* ~10% ajustes pontuais de lacunas, ~50% simulados completos/provas anteriores cronometradas + autópsia de erros, ~40% revisão ativa de alta frequência.
+### Distribuição equilibrada da semana (hipóteses iniciais adaptáveis)
+Todos os percentuais abaixo são **hipóteses iniciais adaptáveis** ao prazo, nível prévio e desempenho observado — nunca regras fixas universais. **O tempo reservado à revisão integra a carga horária de estudos planejada** (nunca é adicionado por fora como hora extra não orçada):
+- **Capacidade real:** como ponto de partida adaptável, planeje cerca de **80–85%** das horas declaradas como disponíveis, deixando margem explícita para imprevistos e recuperação.
+- **Mix inicial sugerido (soma = 100% da carga planejada, ajustável por fase e desempenho):**
+  - *Fase inicial (construção de base):* hipótese ~45% estudo ativo/teoria + exemplos resolvidos, ~35% exercícios direcionados, ~20% revisão espaçada.
+  - *Fase intermediária (consolidação):* hipótese ~25% teoria focada em lacunas, ~45% exercícios mistos (*interleaving*) + simulados parciais, ~30% revisão espaçada e caderno de erros.
+  - *Fase final (reta de prova):* hipótese ~10% ajustes pontuais de lacunas, ~50% simulados completos/provas anteriores cronometradas + autópsia de erros, ~40% revisão ativa de alta frequência.
 
 ### Replanejamento após dias perdidos (sem bola de neve)
 Quando o estudante perder 1 a 7+ dias por trabalho, saúde ou imprevistos:
 1. **Pare de empilhar atrasos:** não transfira mecanicamente 5 dias perdidos para o sábado seguinte.
-2. **Estabilize revisões críticas:** limite a fila diária de revisão a um teto sustentável (ex.: 20–30% do bloco do dia), priorizando itens com erro recorrente e maior peso no edital.
+2. **Estabilize revisões críticas:** limite a fila diária de revisão a um teto sustentável dentro da carga planejada (ex.: hipótese inicial de 20–30% do bloco do dia, ajustável conforme o acúmulo), priorizando itens com erro recorrente e maior peso no edital.
 3. **Reclassifique o restante do backlog:** empurre a trilha para frente quando houver folga no calendário, ou aplique triagem **Essencial / Desejável / Cortar** se o prazo for fixo.
 4. **Retome com bloco curto de vitória rápida:** comece o retorno com 1 revisão curta + 1 bateria pequena para reconstruir ritmo sem sobrecarga cognitiva.
 
@@ -47,9 +48,9 @@ Para dar continuidade entre sessões sem armazenar dados pessoais no repositóri
 ```text
 estudos/<nome-do-exame>/
 ├── 00-fontes-oficiais/        # edital, retificações, syllabus, provas e gabaritos oficiais
-├── 01-matriz-edital.md        # tabela rastreável: ID edital, disciplina, tópico, peso, pré-req, fonte, nível (N1-N5)
-├── 02-objetivos-e-plano.md    # horizonte, horas reais/semana, fases, prioridades e replanejamentos datados
-├── 03-progresso.md            # estado por tópico (estudado, compreendido, aplicado indep., retenção, evidência)
+├── 01-matriz-edital.md        # tabela rastreável: ID edital, disciplina, tópico, peso, pré-req, fonte, estágio (N0–N4) + retenção/transferência
+├── 02-objetivos-e-plano.md    # horizonte, horas reais/semana (incluindo revisão), fases, prioridades e replanejamentos datados
+├── 03-progresso.md            # estado por tópico (estudado, compreendido, aplicado indep., retenção posterior e transferência separadas)
 ├── 04-historico-exercicios.csv# data, topico_id, proveniencia, acertos, total, tempo_min, modo, confianca
 ├── 05-caderno-de-erros.md     # erros recorrentes com causa raiz, contraexemplo, fonte e data de reteste
 ├── 06-revisoes-pendentes.md   # fila simples ordenada por data-alvo e prioridade (compatível com exportação)

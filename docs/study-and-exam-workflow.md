@@ -11,9 +11,9 @@ Crie uma pasta privada por objetivo (ex.: `D:\Estudos\rede-sarah-ti\` ou `~/estu
 ```text
 <workspace-privado-de-estudos>/
 ├── 00-fontes-oficiais/           # edital vigente, retificações, provas anteriores e gabaritos definitivos
-├── 01-matriz-edital.md           # conteúdo programático rastreável ao item oficial + nível de domínio (N1–N5)
-├── 02-objetivos-e-plano.md       # data-alvo, horas reais/semana, prioridades e histórico de replanejamentos
-├── 03-progresso.md               # síntese do estado por disciplina (estudado, compreendido, independente, retenção)
+├── 01-matriz-edital.md           # conteúdo programático rastreável ao item oficial + estágio (N0–N4) e evidências de retenção/transferência
+├── 02-objetivos-e-plano.md       # data-alvo, horas reais/semana (já incluindo revisão), prioridades e histórico de replanejamentos
+├── 03-progresso.md               # síntese por disciplina (estudado, compreendido, independente, retenção posterior e transferência separadas)
 ├── 04-historico-exercicios.csv   # registro objetivo de baterias e simulados
 ├── 05-caderno-de-erros.md        # autópsia de erros recorrentes com causa raiz, fonte e data de reteste
 ├── 06-revisoes-pendentes.md      # fila simples de revisões ordenadas por data-alvo e prioridade
@@ -21,24 +21,27 @@ Crie uma pasta privada por objetivo (ex.: `D:\Estudos\rede-sarah-ti\` ou `~/estu
 └── 08-materiais/                 # aulas geradas, roteiros para áudio/NotebookLM, decks TSV para Anki/FSRS
 ```
 
-### Escala de domínio (evita ilusão de competência)
+### Escala de domínio e evidências separadas (evita ilusão de competência)
 
-| Nível | Estado | Critério verificável |
+Trate quaisquer intervalos de revisão ou metas quantitativas como **hipóteses adaptáveis ao tema e ao desempenho observado**, não como regras universais. Registre **Retenção posterior** e **Transferência** como evidências distintas:
+
+| Estágio / Evidência | Estado | Critério verificável (adaptável) |
 | --- | --- | --- |
 | **N0** | Não iniciado | Ainda não estudado nem diagnosticado. |
 | **N1** | Exposição | Leu ou assistiu ao conteúdo; ainda sem recuperação ativa. |
 | **N2** | Compreensão | Explica com palavras próprias e diferencia conceitos vizinhos sem erro conceitual. |
 | **N3** | Aplicação assistida | Resolve questões/casos com pistas progressivas ou consulta. |
 | **N4** | Aplicação independente | Resolve sem ajuda, sem pistas e no tempo adequado. |
-| **N5** | Retenção e transferência | Mantém acerto independente após intervalo (≥ 7–14 dias) em cenário inédito. |
+| **Retenção posterior** | Estabilidade ao longo do tempo | Mantém recuperação e acerto independente após intervalo adaptável (ex.: dias ou semanas) em conteúdo já estudado. |
+| **Transferência** | Generalização para o inédito | Aplica o conceito corretamente em problema inédito, caso situacional novo ou combinação intercalada (*interleaving*). |
 
 ### Templates mínimos para copiar no workspace privado
 
 **`01-matriz-edital.md`**
 ```markdown
-| ID | Disciplina | Tópico do edital (referência exata) | Peso / Relevância | Pré-requisitos | Fonte confiável | Nível (N0–N5) | Próxima revisão |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| TI-01 | [Disciplina do edital] | [Item exato do edital/retificação] | [Conforme edital] | [IDs] | [Doc oficial / livro / norma] | N0 | — |
+| ID | Disciplina | Tópico do edital (referência exata) | Peso / Relevância | Pré-requisitos | Fonte confiável | Estágio (N0–N4) | Retenção | Transferência | Próxima revisão |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TI-01 | [Disciplina do edital] | [Item exato do edital/retificação] | [Conforme edital] | [IDs] | [Doc oficial / livro / norma] | N0 | Pendente | Pendente | — |
 ```
 
 **`04-historico-exercicios.csv`**
@@ -54,7 +57,7 @@ data,topico_id,modo,proveniencia,questoes,acertos,tempo_min,confianca_media,obse
 - **Causa raiz:** `LACUNA_TEORICA` | `ESQUECIMENTO` | `ERRO_CONCEITUAL` | `LEITURA_PEGADINHA` | `GESTAO_TEMPO` | `CHUTE_INCERTEZA`
 - **O que me induziu ao erro:** ...
 - **Regra corretiva + fonte verificada:** ...
-- **Reteste independente:** [AAAA-MM-DD] (saída da lista após 2 acertos independentes em datas distintas)
+- **Reteste independente:** [AAAA-MM-DD] (critério inicial adaptável: ex. 2 acertos independentes em datas distintas)
 ```
 
 ## 2. Integrações opcionais (sem recriar plataformas)
@@ -78,11 +81,11 @@ data,topico_id,modo,proveniencia,questoes,acertos,tempo_min,confianca_media,obse
 2. Quando precisar verificar normas atualizadas, versões ou literatura de referência, invoque `research-intelligence` (com `academic-evidence-research` sob demanda) para validar datas, versões e referências sem invenções.
 
 ### Fase 3 — Diagnóstico inicial e prioridades (`adaptive-learning-tutor` + `exam-preparation`)
-1. Peça um diagnóstico enxuto por bloco do edital (questões conceituais e aplicadas curtas, sem consulta) para classificar cada tópico entre `N0` e `N4` com evidência real — evitando perder semanas revisando o que você já domina ou subestimando lacunas silenciosas.
-2. Gere `02-objetivos-e-plano.md` cruzando **peso oficial × lacuna diagnosticada × pré-requisitos × suas horas reais disponíveis na semana** (planejando 80–85% da carga real e reservando 20–30% para revisão espaçada).
+1. Peça um diagnóstico enxuto por bloco do edital (reaproveitando evidências recentes já documentadas quando existirem, ou usando questões conceituais e aplicadas curtas sem consulta onde o nível ainda for desconhecido) para classificar cada tópico entre `N0` e `N4` — evitando perder semanas revisando o que você já domina ou subestimando lacunas silenciosas.
+2. Gere `02-objetivos-e-plano.md` cruzando **peso oficial × lacuna diagnosticada × pré-requisitos × suas horas reais disponíveis na semana**. **O tempo reservado à revisão espaçada integra a carga horária planejada** (como hipótese inicial adaptável, ~80–85% das horas livres e ~20–30% desse total alocados a revisão, sempre ajustáveis ao desempenho).
 
 ### Fase 4 — Estudo guiado, aulas e materiais complementares (`adaptive-learning-tutor` + `instructional-design`)
-- **Estudo ativo de tópico novo:** peça uma sessão guiada com `adaptive-learning-tutor` (explicação direta concisa → exemplo resolvido → tentativa guiada → tentativa independente sem consulta).
+- **Estudo ativo de tópico novo:** peça uma sessão guiada com `adaptive-learning-tutor` (explicação direta concisa — sempre preservada quando você pedir — → exemplo resolvido → tentativa guiada → tentativa independente sem consulta).
 - **Aulas e materiais sob medida:** use `instructional-design` para estruturar aulas por nível (iniciante/intermediário/avançado) e, quando quiser artefatos polidos, combine com:
   - `corporate-document-production` → apostila ou caderno de exercícios em `.docx`/PDF;
   - `editorial-diagram-design` → diagramas arquiteturais/conceituais limpos em SVG;
@@ -91,11 +94,11 @@ data,topico_id,modo,proveniencia,questoes,acertos,tempo_min,confianca_media,obse
 
 ### Fase 5 — Treinamento por assunto, simulados e autópsia de erros (`exam-preparation`)
 - **Treinamento por assunto:** solicite baterias focadas ou intercaladas (*interleaving*) sempre exigindo rótulo explícito `[OFICIAL]`, `[ADAPTADA]` ou `[INÉDITA — gerada por IA]` e justificativa para a correta e para cada distrator.
-- **Simulados cronometrados:** solicite explicitamente o **modo simulado** (formato e tempo proporcionais ao edital). O modelo manterá trava avaliativa estrita (zero pistas e zero respostas até você encerrar e enviar seu gabarito).
+- **Simulados cronometrados:** solicite explicitamente o **modo simulado** (formato e tempo proporcionais ao edital). O modelo entregará apenas enunciados, tempo e regras — mantendo **gabarito e justificativas inacessíveis** (zero respostas junto das questões e zero pistas) até você enviar seu gabarito final.
 - **Análise de erros:** após cada bateria ou simulado, faça a autópsia dos erros e acertos por chute, atualize (com sua autorização) `04-historico-exercicios.csv`, `05-caderno-de-erros.md` e `06-revisoes-pendentes.md`, e exporte cartões críticos para Anki/FSRS se desejar.
 
 ### Fase 6 — Rotina semanal, replanejamento após dias perdidos e acompanhamento (`professional-productivity-management` + `exam-preparation`)
-- Uma vez por semana (15 min), revise blocos reais da próxima semana, fila de revisões vencidas e evolução de níveis (`N1 → N5`) em `03-progresso.md`.
+- Uma vez por semana (15 min), revise blocos reais da próxima semana, fila de revisões vencidas e evolução de estágios (`N0–N4`) mais evidências separadas de **Retenção posterior** e **Transferência** em `03-progresso.md`.
 - Se perder dias por imprevistos, peça explicitamente um **replanejamento sem bola de neve**: priorizar revisões críticas e itens de maior peso/pré-requisito, diluir excesso e retomar com bloco curto verificável.
 
 ## 4. Instalação recomendada quando a PR for aprovada e revisada

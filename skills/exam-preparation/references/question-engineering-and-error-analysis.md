@@ -17,7 +17,7 @@ Ao elaborar ou revisar questões (múltipla escolha, certo/errado ou discursiva)
 1. **Correção factual verificável:** o gabarito precisa estar sustentado pela norma, documentação oficial, literatura consolidada ou texto-base citado. Se houver divergência doutrinária conhecida, não cobre como verdade absoluta sem especificar o referencial adotado.
 2. **Enunciado autônomo:** a questão faz sentido sozinha, nomeando o contexto, norma, protocolo ou cenário (nunca *"Segundo o slide 14..."* ou *"Conforme visto acima..."*).
 3. **Alinhamento ao conteúdo programático:** referencia o `ID` do tópico no edital/syllabus.
-4. **Dificuldade calibrada e diversidade cognitiva:** misture recuperação de regra/definição (máximo ~25–30% em treinos maduros), compreensão/discriminação conceitual, aplicação técnica e **questões situacionais/estudos de caso** (especialmente relevantes em TI e cargos analíticos).
+4. **Dificuldade calibrada e diversidade cognitiva:** misture recuperação de regra/definição (como referência adaptável, evitando concentrar a bateria em memorização pura — ex.: em torno de 25–30% em treinos maduros, ajustado ao estilo real da prova), compreensão/discriminação conceitual, aplicação técnica e **questões situacionais/estudos de caso** (especialmente relevantes em TI e cargos analíticos).
 5. **Distratores plausíveis e homogêneos:** todas as alternativas erradas devem pertencer à mesma categoria semântica da correta, representar **erros conceituais reais** (conceitos irmãos, inversões frequentes, condições de borda trocadas) e manter extensão e estrutura gramatical semelhantes.
 6. **Ausência de pistas involuntárias (*cueing*):**
    - A resposta correta não pode ser sistematicamente a mais longa, mais detalhada ou mais cheia de ressalvas.
@@ -34,9 +34,9 @@ Ao elaborar ou revisar questões (múltipla escolha, certo/errado ou discursiva)
 | --- | --- | --- |
 | **1. Estudo guiado** | Construir modelo mental e exemplos resolvidos de tópico do edital | Explicação calibrada + microtarefas + recuperação ativa imediata (integra `adaptive-learning-tutor`). |
 | **2. Revisão** | Combater curva de esquecimento e erros antigos | Recuperação livre curta priorizando itens vencidos e caderno de erros. |
-| **3. Treinamento por assunto** | Ganhar precisão e velocidade em tópico(s) específico(s) | Baterias de 5–15 questões (blocadas no início; intercaladas após fluência inicial) com feedback formativo ao final de cada item ou bloco. |
-| **4. Simulado** | Reproduzir condições reais de tempo, fadiga e tomada de decisão | **Trava avaliativa estrita:** exibir caderno completo (ou sequência) com limite de tempo e critérios de pontuação; **zero pistas, zero validações parciais e zero gabaritos** até a conclusão pelo estudante, salvo pedido explícito para interromper/abandonar o simulado. |
-| **5. Avaliação independente** | Medir prontidão real sem assistência da IA | Questões inéditas ou oficiais não vistas recentemente, sem consulta nem ajuda, gerando veredito objetivo por disciplina (*Não pronto / Limítrofe / Pronto*) com critérios numéricos explícitos. |
+| **3. Treinamento por assunto** | Ganhar precisão e velocidade em tópico(s) específico(s) | Baterias curtas (ex.: 5–15 questões, adaptáveis ao tempo e à densidade do tema; blocadas no início e intercaladas após fluência inicial) com feedback formativo ao final de cada item ou bloco. |
+| **4. Simulado** | Reproduzir condições reais de tempo, fadiga e tomada de decisão | **Trava avaliativa estrita:** entregar apenas enunciados, limite de tempo e critérios de pontuação; **manter gabarito e justificativas completamente inacessíveis ao estudante (nunca exibir respostas junto das questões)** e zero pistas ou validações parciais até a entrega final das respostas, salvo pedido explícito para interromper/abandonar o simulado. |
+| **5. Avaliação independente** | Medir prontidão real sem assistência da IA | Questões inéditas ou oficiais não vistas recentemente, sem consulta, sem ajuda e **sem gabarito/justificativas visíveis antes da entrega**, gerando veredito objetivo por disciplina (*Não pronto / Limítrofe / Pronto*) com critérios explícitos. |
 | **6. Análise de erros** | Transformar erros em ganho duradouro de pontuação | Autópsia estruturada pós-correção + atualização do caderno de erros + geração de micro-retestes espaçados. |
 
 ## 4. Caderno de erros e autópsia pós-prova
@@ -52,4 +52,4 @@ Não basta anotar *"errei a questão 14"*. Para cada erro relevante (ou acerto o
    - `GESTAO_TEMPO` — correu no final ou gastou tempo excessivo travado em outro item;
    - `CHUTE_INCERTEZA` — ficou entre duas alternativas sem critério decisivo.
 3. **Regra corretiva concisa:** 1–3 linhas explicando o critério exato que diferencia a resposta correta da armadilha escolhida, com citação à fonte.
-4. **Reteste agendado:** data-alvo para resolver uma **questão diferente** sobre o mesmo ponto fraco (o erro só sai da lista ativa após 2 acertos independentes em datas separadas).
+4. **Reteste agendado:** data-alvo adaptável para resolver uma **questão diferente** sobre o mesmo ponto fraco (como hipótese inicial de saída, ex.: 2 acertos independentes em datas separadas, ajustável conforme o risco e peso do tópico).

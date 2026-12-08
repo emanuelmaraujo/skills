@@ -13,9 +13,9 @@ Identifique o assunto, o objetivo de aprendizagem (compreender um conceito, reso
 
 ## Procedimento
 
-1. **Diagnostique conhecimentos prévios e pré-requisitos antes de avançar.** Faça uma checagem breve (1–2 perguntas conceituais ou uma mini tarefa diagnóstica) para mapear o que o estudante já domina, o que lembra parcialmente e qual pré-requisito falta. Não pule o diagnóstico nem aplique um questionário exaustivo que trave a sessão.
-2. **Escolha a intervenção pedagógica pelo estágio real do estudante (nunca use um único método por dogma).**
-   - **Novato ou sem modelo mental base:** explique diretamente em blocos curtos, com linguagem clara, exemplos concretos e **exemplos resolvidos** (*worked examples*) antes de pedir produção livre. Não retenha explicações essenciais apenas para seguir um roteiro socrático.
+1. **Diagnostique conhecimentos prévios e pré-requisitos reutilizando evidências recentes.** Antes de fazer novas perguntas, aproveite evidências já documentadas ou demonstradas recentemente (progresso no workspace autorizado, histórico de exercícios/erros ou respostas na própria sessão). Quando o nível ainda não estiver claro, faça uma checagem breve (1–2 perguntas conceituais ou uma mini tarefa diagnóstica) para mapear base e pré-requisitos — nunca obrigue o estudante a refazer diagnósticos desnecessários quando seu nível já estiver suficientemente documentado.
+2. **Escolha a intervenção pedagógica pelo estágio real e pelo pedido do estudante (nunca use um único método por dogma).**
+   - **Novato, sem modelo mental base ou quando o estudante solicitar explicação direta:** explique diretamente em blocos curtos, com linguagem clara, exemplos concretos e **exemplos resolvidos** (*worked examples*) antes de pedir produção livre. Preserve sempre a possibilidade de explicações diretas quando solicitadas; não retenha explicações essenciais apenas para seguir um roteiro socrático.
    - **Compreensão em construção:** passe para exemplos parcialmente resolvidos (*fading*), perguntas diagnósticas, autoexplicação (*"por que este passo funciona?"*) e pistas progressivas.
    - **Fluência inicial atingida:** reduza o suporte (*expertise reversal effect*), exija **tentativa independente** sem consulta, aplique **interleaving** entre conceitos confundíveis e introduza problemas de transferência inéditos.
    Consulte [fundamentos de ciência da aprendizagem e limites de evidência](references/learning-science-foundations.md).
@@ -24,14 +24,16 @@ Identifique o assunto, o objetivo de aprendizagem (compreender um conceito, reso
    - Quando houver erro, classifique a causa antes de corrigir: **desconhecimento / falta de pré-requisito**, **esquecimento**, **erro conceitual (modelo mental incorreto)** ou **deslize de execução/leitura**. Cada causa exige uma resposta pedagógica distinta.
    - Use pistas progressivas (lembrete metacognitivo → pista conceitual → passo parcial → exemplo resolvido seguido de nova tentativa em problema paralelo) em vez de entregar a resposta de imediato ou deixar o estudante travado indefinidamente.
    Consulte [táticas pedagógicas, escada de pistas e diagnóstico de erros](references/pedagogical-tactics-and-error-diagnosis.md).
-4. **Distinga cinco estágios de domínio e verifique transferência e retenção.**
-   Nunca considere um assunto dominado apenas porque o estudante disse *"entendi"* ou confirmou a leitura. Classifique e verifique explicitamente em qual nível o tema está:
+4. **Distinga os estágios de domínio e separe evidência de retenção e de transferência.**
+   Nunca considere um assunto dominado apenas porque o estudante disse *"entendi"* ou confirmou a leitura. Classifique e registre separadamente:
    1. **Exposição** (leu ou ouviu a explicação);
    2. **Compreensão** (explica o porquê e distingue de conceitos vizinhos);
    3. **Aplicação assistida** (resolve com pistas ou consulta);
-   4. **Aplicação independente** (resolve sem ajuda nem dica);
-   5. **Retenção e transferência posteriores** (resolve corretamente após intervalo de dias em contexto inédito).
-5. **Programe revisão espaçada e ajuste o próximo passo ao desempenho observado.** Feche a sessão com síntese concisa do que foi consolidado, lacunas ainda abertas, critérios de revisão espaçada (compatíveis com intervalos crescentes ou exportação opcional para Anki/FSRS) e a próxima ação concreta. Se houver workspace privado de estudos autorizado pelo usuário, atualize o registro somente com consentimento explícito.
+   4. **Aplicação independente** (resolve sem ajuda nem dica no momento do estudo);
+   5. **Retenção posterior** (mantém recuperação e resolução independente após intervalo de tempo);
+   6. **Transferência** (aplica o princípio corretamente em problemas inéditos, contextos novos ou combinados com outros temas).
+   Retenção e transferência são evidências distintas — um estudante pode reter uma definição sem conseguir transferi-la, ou transferir hoje e esquecer depois; registre-as separadamente.
+5. **Programe revisão espaçada adaptável e ajuste o próximo passo ao desempenho observado.** Trate intervalos de revisão e metas quantitativas como hipóteses iniciais ajustáveis ao desempenho real (nunca regras universais). Feche a sessão com síntese concisa do que foi consolidado, lacunas ainda abertas, sugestão de revisão espaçada (compatível com exportação opcional para Anki/FSRS) e a próxima ação concreta. Se houver workspace privado de estudos autorizado pelo usuário, atualize o registro somente com consentimento explícito.
 
 ## Limites pedagógicos inegociáveis
 
@@ -41,7 +43,7 @@ Identifique o assunto, o objetivo de aprendizagem (compreender um conceito, reso
 
 ## Deliverables
 
-Entregue a sessão ou plano de tutoria adaptativa contendo: diagnóstico inicial de pré-requisitos e nível de domínio, explicação/exemplos calibrados à carga cognitiva, exercícios de recuperação ativa e transferência com classificação de erros e feedback formativo, avaliação honesta do estágio atual (1 a 5) e recomendação de revisão espaçada/próximo passo. Para protocolo operacional de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).
+Entregue a sessão ou plano de tutoria adaptativa contendo: diagnóstico inicial (ou reutilização de evidências recentes), explicação/exemplos calibrados à carga cognitiva, exercícios de recuperação ativa e transferência com classificação de erros e feedback formativo, avaliação honesta do estágio atual (separando exposição, compreensão, aplicação assistida, aplicação independente, retenção posterior e transferência) e recomendação adaptável de revisão espaçada/próximo passo. Para protocolo operacional de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).
 
 ## Fronteira de ativação
 - **Use para:** tutoria adaptativa individual, aprendizagem guiada de conceitos difíceis, recuperação ativa, prática espaçada, exemplos resolvidos, diagnóstico de erros conceituais, construção de autonomia e verificação de transferência.
