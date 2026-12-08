@@ -32,8 +32,8 @@ O instalador grava uma linha de autoria em cada arquivo e só sobrescreve ou rem
 
 | Plataforma | Onde | O que vale |
 | --- | --- | --- |
-| Claude Code | `~/.claude/agents/<nome>.md` | A lista de ferramentas é aplicada; o shell ainda pode escrever arquivos |
-| Codex | `~/.codex/agents/<nome>.toml` | Não há lista de ferramentas por agente. "Somente leitura" só é garantido rodando a sessão com `--sandbox read-only`. A descoberta no nível do usuário não foi verificada sem uma chamada ao modelo |
+| Claude Code | `~/.claude/agents/<nome>.md` | A lista de ferramentas é aplicada; o shell ainda pode escrever arquivos. Descoberta verificada em 2026-12-08: os 7 agentes aparecem no evento inicial da sessão |
+| Codex | `~/.codex/agents/<nome>.toml` | Não há lista de ferramentas por agente. "Somente leitura" só é garantido rodando a sessão com `--sandbox read-only`. Descoberta verificada em 2026-12-08: os 7 agentes aparecem no prompt renderizado por `codex debug prompt-input`, sem chamada ao modelo |
 | Antigravity | `~/.gemini/config/agents/<nome>.md` | Lista de ferramentas própria. A pasta segue a raiz de customização do Antigravity (`~/.gemini/config/`), mas `agy agents` não lista agentes sem sessão, então a descoberta não foi verificada |
 
 `python scripts/agents.py matrix` mostra o que cada capacidade vira em cada plataforma.
