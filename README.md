@@ -18,7 +18,7 @@ Uma **skill** é uma pasta com instruções de especialista: quando usar, o que 
 
 > **Exemplo.** Você pede *"revise a acessibilidade do checkout"*. O agente reconhece o pedido, abre `web-accessibility-audit` e segue o roteiro dela: teclado, leitor de tela, foco e contraste, com evidência de cada critério. Você não precisou citar a skill.
 
-| | |
+| Por que funciona | Na prática |
 | --- | --- |
 | **Uma fonte só** | Os agentes recebem links para este checkout, nunca cópias. Um `git pull` atualiza todos de uma vez. |
 | **Leve** | Cada sessão carrega só a lista de nomes e descrições. O conteúdo entra quando a skill é usada. |
@@ -195,20 +195,20 @@ O que isso mostra, e o que não mostra:
 
 ### Perfis de instalação
 
-Um perfil instala só as áreas de que você precisa e deixa a listagem de cada sessão menor.
+Um perfil instala só as áreas de que você precisa e deixa a listagem de cada sessão menor: `python scripts/skills.py install --profile <perfil>`.
 
-| Perfil | Para quem | Skills | Instalar |
-| --- | --- | ---: | --- |
-| **all** | Biblioteca inteira. | 84 | `install --profile all` |
-| **web** | Produto web do conceito à verificação. | 17 | `install --profile web` |
-| **creative** | Marca, peças, motion e campanhas. | 17 | `install --profile creative` |
-| **engineering** | Backend, APIs, SaaS e segurança de aplicação. | 18 | `install --profile engineering` |
-| **security** | Segurança de aplicações e da organização. | 15 | `install --profile security` |
-| **business** | Descoberta, investimento e entrega de projetos. | 12 | `install --profile business` |
-| **executive** | Gestão executiva, TI, liderança, BI, automação e documentos. | 20 | `install --profile executive` |
-| **it-leadership** | Coordenação e governança de TI, ITSM, liderança e segurança. | 23 | `install --profile it-leadership` |
-| **productivity** | Documentos, planilhas, apresentações, BI, comunicação e liderança. | 8 | `install --profile productivity` |
-| **education** | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. | 9 | `install --profile education` |
+| Perfil | Para quem | Skills |
+| --- | --- | ---: |
+| `all` | Biblioteca inteira. | 84 |
+| `web` | Produto web do conceito à verificação. | 17 |
+| `creative` | Marca, peças, motion e campanhas. | 17 |
+| `engineering` | Backend, APIs, SaaS e segurança de aplicação. | 18 |
+| `security` | Segurança de aplicações e da organização. | 15 |
+| `business` | Descoberta, investimento e entrega de projetos. | 12 |
+| `executive` | Gestão executiva, TI, liderança, BI, automação e documentos. | 20 |
+| `it-leadership` | Coordenação e governança de TI, ITSM, liderança e segurança. | 23 |
+| `productivity` | Documentos, planilhas, apresentações, BI, comunicação e liderança. | 8 |
+| `education` | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. | 9 |
 
 ### Skills por área
 

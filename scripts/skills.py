@@ -769,11 +769,12 @@ def render_catalog() -> str:
     lib, library = library_skills(), load_library()
     groups = {g["id"]: g for g in library["groups"]}
     lines = [START, "", "### Perfis de instalação", "",
-             "Um perfil instala só as áreas de que você precisa e deixa a listagem de cada sessão menor.", "",
-             "| Perfil | Para quem | Skills | Instalar |", "| --- | --- | ---: | --- |"]
+             "Um perfil instala só as áreas de que você precisa e deixa a listagem de cada sessão menor: "
+             "`python scripts/skills.py install --profile <perfil>`.", "",
+             "| Perfil | Para quem | Skills |", "| --- | --- | ---: |"]
     for pid, p in library["profiles"].items():
         count = len({s for gid in p["groups"] for s in groups[gid]["skills"]})
-        lines.append(f"| **{pid}** | {p['description']} | {count} | `install --profile {pid}` |")
+        lines.append(f"| `{pid}` | {p['description']} | {count} |")
     lines += ["", "### Skills por área", "",
               "Clique numa área para ver as skills. A coluna da direita é a descrição que o agente lê para decidir "
               "quando usar cada skill; por isso está em inglês e diz também para o que ela não serve.", ""]
