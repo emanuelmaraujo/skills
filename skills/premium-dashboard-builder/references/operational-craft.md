@@ -19,6 +19,7 @@ Passing functional tests and adding clean CSS variables still yields an ordinary
   - Hover highlight gated to `@media (hover: hover) and (pointer: fine)` + unmistakable selected-row state + fast keyboard navigation (`/`, `j`/`k` or arrows, `Enter`, `Esc`) for rapid queue triage.
   - Safe truncation (`text-overflow: ellipsis` + full value on detail inspector or accessible tooltip) tested against 60-char unbroken tokens and 1-char names.
   - Contextual inline actions or clean floating bulk-action bar appearing smoothly only when rows are selected (`popLayout` / zero jumpy layout shifts).
+- **Live data without reflow:** polling, sockets and refetches must not move what the operator is reading or about to tap. Keep previous data on screen while refetching, fix column widths, reserve digits for growing counts, and surface new rows as a "N new" control or below the reading position instead of inserting above it. Verify across at least two refresh intervals with `frontend-visual-qa` measuring shifts after load, not only at first paint.
 - **Filter bars, popovers, tooltips & drawers:**
   - Keep active filters visible as removable chips with one-click reset and URL query sync where bookmarking/sharing views matters.
   - Anchor popovers/menus to their trigger (`transform-origin`), warm up toolbar tooltips once so sibling hover is instant, and keep high-frequency keyboard/filter actions snappy (no sluggish entrance delays blocking typing or rapid selection; concise confirmation feedback is welcome when it clarifies state without slowing down).
