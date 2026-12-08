@@ -18,6 +18,7 @@ git clone https://github.com/emanuelmaraujo/skills.git
 cd skills
 python scripts/skills.py install           # vincula em todos os agentes
 python scripts/skills.py doctor --probe    # mostra o que cada agente realmente lista
+python scripts/agents.py install           # opcional: agentes especializados, só rodam quando pedidos
 ```
 
 As pastas dos agentes recebem **links para este checkout, nunca cópias**. Um `git pull` atualiza todos os agentes de uma vez, e o `doctor` mostra o commit em uso. O instalador não altera pastas reais, links de terceiros nem entradas de manifesto que não criou. Quando existe um conflito, ele avisa e deixa o item intacto.
@@ -42,7 +43,15 @@ python scripts/skills.py route "auditar WCAG do checkout"  # pré-seleção lexi
 
 O `doctor` separa quatro estados que costumam se confundir: **no repositório**, **instalada**, **descoberta** (o agente lista a skill) e **ativada** (uma execução real a carregou). Ele também aponta skills ausentes, duplicadas, desatualizadas ou com conteúdo divergente, links quebrados, problemas de permissão e de formato. O tamanho da listagem que cada sessão paga também aparece.
 
-**Agentes especializados** (revisor, auditor de segurança, verificação, crítica visual e outros) são instalados à parte, com `python scripts/agents.py install`. Eles só rodam quando você pede pelo nome. A maturidade de cada um está em [agents/README.md](agents/README.md), e o [guia de uso](docs/usage-guide.md) mostra como pedir cada um no Claude Code, no Codex e no Antigravity.
+**Agentes especializados.** São 11, instalados à parte com `python scripts/agents.py install` em `~/.claude/agents`, `~/.codex/agents` e `~/.gemini/config/agents`. Eles só rodam quando você pede pelo nome.
+
+| Área | Agentes |
+| --- | --- |
+| Engenharia e qualidade | `independent-reviewer`, `security-auditor`, `verification-engineer`, `visual-critic`, `principal-architect` |
+| Criação e pesquisa | `creative-director`, `research-intelligence` |
+| Gestão e negócio | `strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach` |
+
+A maturidade de cada um está em [agents/README.md](agents/README.md): quatro foram avaliados (dois com ganho preliminar, dois sem ganho medido) e os outros sete são experimentais. O [guia de uso](docs/usage-guide.md) mostra quando usar cada um e como pedi-lo no Claude Code, no Codex e no Antigravity.
 
 ## Como funciona
 
@@ -66,7 +75,7 @@ O [ciclo de vida das skills](docs/skill-lifecycle.md) traz as fontes oficiais de
 ## Metodologia
 
 - **A descrição faz o roteamento.** Ela abre com as palavras que o usuário usaria, assume uma única responsabilidade e diz para o que a skill não serve. `lint-activation` aponta pares sobrepostos e descrições sem limite.
-- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 13.700 caracteres (~3.400 tokens) para as 67 skills, ou de 550 a 1.200 tokens com um perfil. O corpo da skill (mediana de ~2.100 caracteres) entra quando ela é ativada. As referências, que somam cerca de 700 KB, entram no passo que precisa delas.
+- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 19.000 caracteres (~4.700 tokens) para as 84 skills, ou de 530 a 1.220 tokens com um perfil. O corpo da skill (mediana de ~3.300 caracteres) entra quando ela é ativada. As referências, que somam cerca de 1,2 MB, entram no passo que precisa delas.
 - **Verificar o que foi entregue, não o build.** Antes de mudar qualquer coisa, a skill escolhe quem vai observar cada critério:
   - interfaces em DPR 2–3, com recortes 1:1;
   - motion quadro a quadro nas transições;
@@ -105,7 +114,7 @@ Medições de 2026-12-03 no Windows 11, com uma execução por célula (n=1): s�
 <!-- evidence:end -->
 
 O que isso mostra, e o que não mostra:
-- **Instalação e descoberta mudaram de fato.** Antes, 11 skills não estavam vinculadas em nenhum agente e o Antigravity não via nenhuma das 67. Hoje os três agentes medidos listam as 67, e o `doctor` mostra a diferença entre instalada e descoberta.
+- **Instalação e descoberta mudaram de fato.** Antes, 11 skills não estavam vinculadas em nenhum agente e o Antigravity não via nenhuma das 67 da época. Na medição, os três agentes listaram as 67. Hoje as 84 estão instaladas nos quatro agentes, e o `doctor` mostra a diferença entre instalada e descoberta.
 - **Seleção.** As descrições reconhecem as tarefas: 15 a 18 acertos em 18, sem ativações indevidas fora de uma skill de QA chamada como companheira. As falhas restantes vêm, na maioria, de agentes que inspecionam a pasta vazia e param antes de escolher. A descrição ajustada para canvas em HiDPI passou a ser escolhida pelo Antigravity. No Claude Code, dois casos sem mudança de descrição trocaram de resultado em sentidos opostos, o que dá a medida do ruído.
 - **Execução.** As duas tarefas ficaram no teto com e sem a biblioteca. Elas não demonstram ganho de resultado, e este README não afirma que existe. O Claude Code não carregou nenhuma skill da biblioteca nas tarefas de execução. O Antigravity carregou as skills certas e gastou mais tokens. Tarefas mais difíceis, em que o conhecimento da skill decida o resultado, são o próximo passo de avaliação.
 
