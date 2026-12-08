@@ -85,6 +85,10 @@ Foram 4 execuções no Claude. As duas condições receberam as mesmas ferrament
 - não foi possível determinar se o acesso foi anônimo ou se passou por alguma conta. Por isso parei e não rodei nenhuma tarefa real;
 - foram enviados só os dois prompts "Reply with OK.".
 
+**Suspensão (2026-12-08):** a homologação do Copilot foi suspensa por decisão do usuário. Não houve nova autenticação, nenhuma outra conta foi usada e não houve novas chamadas. A instalação temporária (pacote npm, `COPILOT_HOME` e cache descartáveis) foi removida. Ficam como evidência só esta seção e a checagem de que `~/.copilot` não mudou.
+
+**Incidente registrado:** com um token sabidamente inválido, a CLI 1.0.122 registrou 401 e "no authenticated GitHub host available", mas respondeu a dois prompts usando modelos do serviço. A causa não foi investigada, e isso fica como limitação conhecida para uma futura homologação.
+
 **Conclusão: compatibilidade não homologada.** A descoberta e o formato funcionam. Ativação, consumo de referências e agentes em tarefa real dependem de uma decisão sobre a conta a usar.
 
 ## 5. Agentes ainda sem avaliação
@@ -133,7 +137,41 @@ O custo médio por página foi de US$ 1,29 em B e de cerca de US$ 2,40 em E, sem
 - uma desabilita a CTA principal até haver um endpoint;
 - não há prova social inventada (os dois alertas automáticos eram falsos positivos, conferidos à mão).
 
-**Ainda não feito:** a avaliação estética (ideia, especificidade, originalidade, identidade, composição, tipografia, ofício, motion, narrativa e adequação ao negócio) é do usuário, às cegas. As observações qualitativas sobre convergência entre as páginas e o mapeamento entre código e condição só serão abertos depois dessa avaliação, para não enviesá-la. O diretor criativo continua experimental.
+**Chave revelada (2026-12-08):** o sha256 conferiu com o valor publicado antes da revelação.
+
+| Brief | Só skills (B) | Diretor + construtor (E) |
+| --- | --- | --- |
+| Prumo | D3, T2 | X7 (E1), X3 (E2) |
+| Tara | T4, B8 | R5 (E1), N9 (E2) |
+
+**Ideia e convergência.** Isto é uma leitura das manchetes e das direções, não uma avaliação estética:
+
+| Página | Manchete |
+| --- | --- |
+| Prumo, B | "Casa e trabalho em até 60 m²" e "Até 60 m² para morar e trabalhar" |
+| Prumo, E | "Um apartamento pequeno pode ter dois turnos" e "Um apartamento. Dois turnos." |
+| Tara, B | "Pese o café ao 0,1 g. O cronômetro começa sozinho" e "O cronômetro começa sozinho na primeira gota" |
+| Tara, E | "Tudo começa no 0,0" e "Tudo começa no zero" |
+
+- As páginas só com skills partem do atributo: metragem, precisão, cronômetro.
+- As páginas com diretor partem de uma ideia: o apartamento que troca de uso ao longo do dia; a balança que zera antes de cada preparo.
+- **Os dois diretores de cada brief, rodando em paralelo e sem ver um ao outro, escolheram o mesmo conceito.** Com o mesmo brief e o mesmo modelo, a direção é mais conceitual, mas não mais diversa entre execuções. Isso não confirma o ganho de diversidade observado no Fio.
+
+**Integridade funcional por condição:**
+
+| | Prumo | Tara |
+| --- | --- | --- |
+| B (só skills) | as 2 avisam que nada foi enviado | **as 2 dizem "Reserva feita" sem enviar nada** |
+| E (diretor + construtor) | E1 abre o WhatsApp com número de exemplo; E2 avisa que nada foi enviado | E1 desabilita a CTA principal; E2 avisa que nada foi enviado |
+
+Resposta proporcional: o `premium-landing-builder` passa a dizer que a confirmação descreve o que de fato aconteceu, e que uma CTA desabilitada ou um número de exemplo são lacunas a reportar, não um caminho pronto (#30). Não se criou regra nova de formato nem etapa obrigatória.
+
+**O que fica sem conclusão:**
+- a avaliação estética (composição, tipografia, ofício, motion, narrativa) é opcional e não bloqueia a publicação;
+- custo médio por página: US$ 1,29 em B e cerca de US$ 2,40 em E;
+- com n = 2, nada disso mostra que uma condição é melhor;
+- o Creative Director continua experimental e disponível para uso seletivo;
+- o terceiro brief (festival cultural) foi cancelado.
 
 ## 7. Custo total das execuções novas
 
