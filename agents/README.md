@@ -15,6 +15,12 @@ Nenhum agente tem eficácia comprovada em geral. Os números são de n = 2 ou 3 
 | `creative-director` | cria | leitura, web; não constrói | `product-art-direction` | **Experimental** | No Fio, aumentou a diversidade entre as rotas, mas diversidade não é excelência. Em Prumo e Tara, os diretores independentes convergiram para o mesmo conceito em cada brief, e a avaliação estética ainda não foi feita |
 | `principal-architect` | investiga | leitura, web; não implementa | `api-contract-design`, `backend-service-engineering` | **Experimental, não avaliado** | Nenhuma execução avaliada |
 | `research-intelligence` | investiga | leitura, web; não decide | — | **Experimental, não avaliado** | Nenhuma execução avaliada |
+| `strategic-advisor` | investiga | leitura, web; nunca edita nem age externamente | `strategic-it-management`, `negotiation-decision-support` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+| `chief-of-staff` | investiga | somente leitura; nunca envia mensagens ou altera agendas | `professional-productivity-management`, `executive-communication` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+| `business-analyst` | investiga | leitura, web; nunca edita nem altera sistemas | `business-process-design`, `business-intelligence-analysis` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+| `leadership-coach` | investiga | somente leitura; apoio reflexivo, sem diagnóstico clínico | `team-leadership-management`, `executive-communication` | **Experimental, não avaliado** | Validação estrutural e de adaptadores apenas (sem rodadas pagas de modelo) |
+
+Candidatos descartados como agentes autônomos (`it-service-manager`, `executive-communication-advisor`, `corporate-document-specialist`, `data-intelligence-analyst`, `automation-architect` e personas individuais de C-suite): suas responsabilidades já são cobertas pelas skills correspondentes e pelos agentes acima sem justificar separação adicional de permissões ou contexto. Ver [evolução de inteligência corporativa](../docs/corporate-intelligence-evolution.md).
 
 Todos rodam só quando você pede: a instalação acrescenta à descrição "Run only when the user asks for this agent by name". Nenhum hook, memória ou gatilho inicia um agente sozinho.
 

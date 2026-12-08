@@ -5,7 +5,7 @@ role: investigate
 capabilities: [read, web]
 model_tier: strong
 skills_preload: []
-skills_on_demand: [market-competitive-research, web-reference-researcher, ai-solution-design, third-party-security-assessment]
+skills_on_demand: [market-competitive-research, web-reference-researcher, ai-solution-design, third-party-security-assessment, vendor-contract-management, business-intelligence-analysis]
 isolation: none
 max_turns: 80
 schema_version: 1
