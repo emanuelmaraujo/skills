@@ -1,6 +1,6 @@
 ---
 name: ai-solution-design
-description: "Planeja e implementa soluções de IA com modelos, ferramentas, RAG ou workflows conforme o caso e os critérios de qualidade do projeto."
+description: "Use ao arquitetar aplicações com LLMs, RAG, embeddings, prompts, ferramentas e agentes de IA conforme custo do erro; não para automação determinística low-code/RPA nem suítes de benchmark."
 ---
 
 # ai-solution-design

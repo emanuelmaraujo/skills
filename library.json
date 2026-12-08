@@ -55,16 +55,34 @@
     },
     {
       "id": "business",
-      "title": "Negócio e projetos",
+      "title": "Negócio, estratégia e projetos",
       "skills": ["business-opportunity-discovery", "market-competitive-research", "business-model-design", "business-case-investment", "project-initiation", "project-delivery-planning", "business-process-design"]
+    },
+    {
+      "id": "it-management",
+      "title": "Gestão estratégica, ITSM e automação corporativa",
+      "skills": ["strategic-it-management", "it-service-management", "vendor-contract-management", "enterprise-automation-design", "organizational-change-management"]
+    },
+    {
+      "id": "leadership-comms",
+      "title": "Liderança, comunicação executiva e decisão",
+      "skills": ["team-leadership-management", "executive-communication", "negotiation-decision-support"]
+    },
+    {
+      "id": "office-analytics",
+      "title": "Inteligência de negócio, documentos e produtividade",
+      "skills": ["business-intelligence-analysis", "corporate-document-production", "spreadsheet-analysis-engineering", "executive-presentation-design", "professional-productivity-management"]
     }
   ],
   "profiles": {
-    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business"]},
+    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics"]},
     "web": {"description": "Produto web do conceito à verificação.", "groups": ["web-build", "web-quality", "seo"]},
     "creative": {"description": "Marca, peças, motion e campanhas.", "groups": ["brand-visual", "motion-media", "social-growth"]},
     "engineering": {"description": "Backend, APIs, SaaS e segurança de aplicação.", "groups": ["engineering", "appsec", "ai"]},
     "security": {"description": "Segurança de aplicações e da organização.", "groups": ["appsec", "infosec"]},
-    "business": {"description": "Descoberta, investimento e entrega de projetos.", "groups": ["business", "social-growth"]}
+    "business": {"description": "Descoberta, investimento e entrega de projetos.", "groups": ["business", "social-growth"]},
+    "executive": {"description": "Gestão executiva, TI, liderança, BI, automação e documentos.", "groups": ["business", "it-management", "leadership-comms", "office-analytics"]},
+    "it-leadership": {"description": "Coordenação e governança de TI, ITSM, liderança e segurança.", "groups": ["it-management", "leadership-comms", "business", "infosec"]},
+    "productivity": {"description": "Documentos, planilhas, apresentações, BI, comunicação e liderança.", "groups": ["office-analytics", "leadership-comms"]}
   }
 }

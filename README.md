@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->67<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA e negócio. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
+Biblioteca de **<!-- count -->80<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa e produtividade. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -115,12 +115,15 @@ O que isso mostra, e o que não mostra:
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, ai, business | 67 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, ai, business, it-management, leadership-comms, office-analytics | 80 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
 | `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
 | `security` | appsec, infosec | 15 | Segurança de aplicações e da organização. |
 | `business` | business, social-growth | 12 | Descoberta, investimento e entrega de projetos. |
+| `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
+| `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
+| `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
 
 <details>
 <summary><b>Web: direção, construção e motion</b> · 8 skills · <code>web-build</code></summary>
@@ -131,7 +134,7 @@ O que isso mostra, e o que não mostra:
 | [`web-reference-researcher`](skills/web-reference-researcher/SKILL.md) | Use when researching, observing and distilling real website, app and UI references to inform composition, typography, interaction and visual direction; not for implementing a page or copying third-party identity. |
 | [`design-system-architect`](skills/design-system-architect/SKILL.md) | Use when designing, implementing or auditing reusable design tokens, typography scales, spacing, optical interface craft, iconography, component variants and system conventions that express a product's own visual identity; not when only picking a one-off campaign look. |
 | [`premium-landing-builder`](skills/premium-landing-builder/SKILL.md) | Use when designing and implementing a responsive marketing landing page, commercial website, interactive product showcase, editorial launch or pricing page with distinctive art direction and creative development; use web-conversion-ux separately when only diagnosing funnel friction. |
-| [`premium-dashboard-builder`](skills/premium-dashboard-builder/SKILL.md) | Use when designing and implementing data-heavy administrative dashboards, SaaS workspaces, tables, charts and data visualizations (SVG or canvas, sharp on HiDPI), workflows and operational interfaces; not for marketing landing pages. |
+| [`premium-dashboard-builder`](skills/premium-dashboard-builder/SKILL.md) | Use when designing and implementing data-heavy web administrative dashboards, SaaS workspaces, tables, SVG/canvas charts and operational UI workflows; not for marketing landing pages (premium-landing-builder) or corporate BI metrics/statistical/semantic modeling (business-intelligence-analysis). |
 | [`web-motion-engineer`](skills/web-motion-engineer/SKILL.md) | Use when designing, implementing, choreographing or debugging interactive web animations, microinteractions, gesture physics, scroll storytelling, Rive/SVG/Canvas motion or UI polish; not for exporting standalone video files. |
 | [`web-3d-experience-builder`](skills/web-3d-experience-builder/SKILL.md) | Use when designing and implementing interactive 3D web experiences, creative coding canvases, WebGL/WebGPU/TSL shaders, product showcases or spatial storytelling; not for offline 3D rendering only. |
 | [`web-conversion-ux`](skills/web-conversion-ux/SKILL.md) | Use to diagnose low conversion and friction in public or internal web journeys, sharpen value-proposition copy, and design ethical conversion improvements; not for statistical experiment sizing or full visual builds. |
@@ -185,7 +188,7 @@ O que isso mostra, e o que não mostra:
 | --- | --- |
 | [`social-campaign-planning`](skills/social-campaign-planning/SKILL.md) | Planeja campanhas e calendários de conteúdo social com público, posicionamento, voz, distribuição, hipótese de criativo e métricas. Use para estratégia de várias peças ou canais. |
 | [`social-content-production`](skills/social-content-production/SKILL.md) | Escreve e produz peças para redes sociais, como carrosséis, feed, Stories, capas de Reels, thumbnails e criativos publicitários. Inclui hooks, legendas, CTAs e roteiros curtos. |
-| [`launch-and-adoption-planning`](skills/launch-and-adoption-planning/SKILL.md) | Planeja o lançamento, adoção, developer marketing e crescimento open source de produtos, ferramentas técnicas, serviços ou mudanças internas — cobrindo posicionamento, quickstarts, demonstrações reproduzíveis, distribuição em comunidades, onboarding e medição honesta. |
+| [`launch-and-adoption-planning`](skills/launch-and-adoption-planning/SKILL.md) | Use ao planejar lançamento de produtos, ferramentas técnicas ou projetos open source, developer marketing, quickstarts, demos, distribuição em comunidades e medição honesta de adoção; não para gestão interna de mudança organizacional e ADKAR (organizational-change-management). |
 | [`growth-experiment-designer`](skills/growth-experiment-designer/SKILL.md) | Use for A/B test design, randomization, sample planning, guardrails and statistical decision rules; not for a general usability review. |
 | [`marketing-analytics-engineer`](skills/marketing-analytics-engineer/SKILL.md) | Use when implementing or auditing web analytics, event taxonomies, attribution identifiers and funnel instrumentation; not for interpreting an A/B test alone. |
 
@@ -213,7 +216,7 @@ O que isso mostra, e o que não mostra:
 | [`engineering-independent-review`](skills/engineering-independent-review/SKILL.md) | Use to review a diff or pull request against its specification and coding standards independently; not as the primary implementer of a new feature. |
 | [`backend-service-engineering`](skills/backend-service-engineering/SKILL.md) | Implementa ou audita serviços backend, workers e fluxos de dados com concorrência, transações, filas, migrações, coexistência de clientes ou desempenho de banco. |
 | [`api-contract-design`](skills/api-contract-design/SKILL.md) | Define e revisa contratos de APIs e integrações quando a tarefa envolve esquemas, erros, paginação, idempotência ou compatibilidade. |
-| [`service-reliability-observability`](skills/service-reliability-observability/SKILL.md) | Melhora a operação de APIs, workers e serviços quando a tarefa envolve SLOs, métricas, alertas, traces ou saúde de filas. |
+| [`service-reliability-observability`](skills/service-reliability-observability/SKILL.md) | Use ao melhorar a confiabilidade de APIs, workers e serviços de software com SLIs, SLOs, orçamento de erro, métricas, alertas, traces ou saúde de filas; não para gestão corporativa de service desk, ITIL, CMDB ou CAB (it-service-management). |
 | [`backup-recovery-assurance`](skills/backup-recovery-assurance/SKILL.md) | Planeja e verifica backup, recuperação de serviço e continuidade quando a tarefa envolve RPO, RTO ou testes de restauração. |
 
 </details>
@@ -244,7 +247,7 @@ O que isso mostra, e o que não mostra:
 | [`security-incident-response`](skills/security-incident-response/SKILL.md) | Organiza preparação e resposta defensiva a incidentes de segurança com triagem, preservação de evidência, contenção aprovada e recuperação. |
 | [`identity-access-governance`](skills/identity-access-governance/SKILL.md) | Revisa ou estrutura governança de identidades quando a tarefa envolve concessões, privilégios, revisão periódica, contas de serviço ou desligamento. |
 | [`system-hardening`](skills/system-hardening/SKILL.md) | Planeja e valida hardening defensivo de sistemas operacionais, servidores, contêineres e serviços gerenciados. |
-| [`third-party-security-assessment`](skills/third-party-security-assessment/SKILL.md) | Avalia segurança e resiliência de fornecedores, SaaS e integrações antes da contratação e em revisões periódicas. |
+| [`third-party-security-assessment`](skills/third-party-security-assessment/SKILL.md) | Use ao auditar postura de cibersegurança, privacidade, controles e resiliência técnica de terceiros, SaaS e suboperadores; não para cotações comerciais nem negociação de preços. |
 | [`data-protection-engineering`](skills/data-protection-engineering/SKILL.md) | Implementa ou revisa proteção de dados em produtos, integrações, pipelines e aplicações de IA. |
 
 </details>
@@ -254,7 +257,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`ai-solution-design`](skills/ai-solution-design/SKILL.md) | Planeja e implementa soluções de IA com modelos, ferramentas, RAG ou workflows conforme o caso e os critérios de qualidade do projeto. |
+| [`ai-solution-design`](skills/ai-solution-design/SKILL.md) | Use ao arquitetar aplicações com LLMs, RAG, embeddings, prompts, ferramentas e agentes de IA conforme custo do erro; não para automação determinística low-code/RPA nem suítes de benchmark. |
 | [`ai-evaluation`](skills/ai-evaluation/SKILL.md) | Projeta e executa avaliações de aplicações de IA, RAG e agentes para comparar qualidade, custo, latência, segurança e regressões. |
 | [`ai-governance`](skills/ai-governance/SKILL.md) | Estrutura governança de IA para inventário, aprovação, supervisão, gestão de riscos e revisão contínua de casos de uso. |
 | [`ai-agent-hardening`](skills/ai-agent-hardening/SKILL.md) | Revisa e reforça defensivamente os limites de confiança de agentes de IA, ferramentas MCP, conectores e pipelines RAG. |
@@ -263,17 +266,54 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Negócio e projetos</b> · 7 skills · <code>business</code></summary>
+<summary><b>Negócio, estratégia e projetos</b> · 7 skills · <code>business</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
-| [`business-opportunity-discovery`](skills/business-opportunity-discovery/SKILL.md) | Investiga problemas, necessidades e oportunidades de negócio para decidir se uma ideia de produto, serviço ou melhoria interna merece um piloto. |
-| [`market-competitive-research`](skills/market-competitive-research/SKILL.md) | Pesquisa mercado, alternativas e concorrência para definir segmentos, diferenciação e estimativas fundamentadas. |
-| [`business-model-design`](skills/business-model-design/SKILL.md) | Desenha e revisa modelos de negócio e de operação, conectando proposta de valor, canais, receitas ou benefícios, custos e capacidade de execução. |
-| [`business-case-investment`](skills/business-case-investment/SKILL.md) | Prepara ou revisa business cases para comparar alternativas de investimento, incluindo custos, benefícios, riscos e critérios de decisão. |
-| [`project-initiation`](skills/project-initiation/SKILL.md) | Transforma uma ideia aprovada ou em avaliação em termo de abertura, com objetivo, escopo, resultados, papéis e critérios de sucesso. |
-| [`project-delivery-planning`](skills/project-delivery-planning/SKILL.md) | Planeja e acompanha execução de projetos com entregas, dependências, capacidade, riscos, mudanças e acompanhamento de benefícios. |
-| [`business-process-design`](skills/business-process-design/SKILL.md) | Mapeia e melhora processos de negócio, com fluxo atual e futuro, responsáveis, controles, exceções e indicadores. |
+| [`business-opportunity-discovery`](skills/business-opportunity-discovery/SKILL.md) | Use ao investigar dores de clientes ou áreas, hipóteses, JTBD, entrevistas e testes baratos para validar se uma ideia merece piloto; não para calcular ROI nem desenhar fluxos AS-IS. |
+| [`market-competitive-research`](skills/market-competitive-research/SKILL.md) | Use ao pesquisar mercado, concorrentes, substitutos, preços públicos, TAM/SAM/SOM, Porter e PESTEL com fontes datadas; não para conduzir cotações comerciais nem modelar margem interna. |
+| [`business-model-design`](skills/business-model-design/SKILL.md) | Use ao desenhar modelos de negócio e operação, proposta de valor, precificação, canais, margem de contribuição e unit economics; não para pesquisa competitiva nem aprovações isoladas. |
+| [`business-case-investment`](skills/business-case-investment/SKILL.md) | Use ao preparar ou revisar business cases, ROI, VPL, payback, CAPEX/OPEX e sensibilidade financeira para aprovar investimentos; não para gestão contínua de contratos nem execução de projetos. |
+| [`project-initiation`](skills/project-initiation/SKILL.md) | Use ao redigir o termo de abertura (project charter), definir escopo, exclusões, patrocinador, matriz RACI/DACI e critérios de sucesso; não para cronogramas detalhados nem modelagem de ROI. |
+| [`project-delivery-planning`](skills/project-delivery-planning/SKILL.md) | Use ao planejar e acompanhar entregas, cronogramas, caminho crítico, capacidade da equipe, frentes paralelas e riscos de execução; não para abertura inicial nem fila de chamados. |
+| [`business-process-design`](skills/business-process-design/SKILL.md) | Use ao mapear e redesenhar fluxos operacionais (AS-IS/TO-BE), SIPOC, gargalos, retrabalho, controles, exceções e SOPs; não para implementar RPA/low-code nem gerir adoção cultural. |
+
+</details>
+
+<details>
+<summary><b>Gestão estratégica, ITSM e automação corporativa</b> · 5 skills · <code>it-management</code></summary>
+
+| Skill | Quando usar |
+| --- | --- |
+| [`strategic-it-management`](skills/strategic-it-management/SKILL.md) | Use ao estruturar planejamento estratégico de TI, governança (COBIT/ITIL), portfólio Run/Grow/Transform, roadmaps tecnológicos, FinOps, modernização de legado e dívida técnica; não para cronogramas de entregas nem chamados diários. |
+| [`it-service-management`](skills/it-service-management/SKILL.md) | Use ao estruturar operações de ITSM e service desk: triagem P1-P4, problemas/RCA, KEDB, mudanças CAB, catálogo de serviços, SLA/OLA, CMDB e ITAM; não para telemetria de APIs nem contenção forense cibernética. |
+| [`vendor-contract-management`](skills/vendor-contract-management/SKILL.md) | Use ao conduzir RFI/RFP/RFQ, comparar propostas técnicas e comerciais, analisar TCO/lock-in, gerir SLAs, licenças, renovações e saída de fornecedores; não para parecer jurídico formal nem auditoria técnica de cibersegurança. |
+| [`enterprise-automation-design`](skills/enterprise-automation-design/SKILL.md) | Use ao priorizar e arquitetar automações corporativas (Power Automate, Power Apps, Dataverse, SharePoint, n8n, RPA, webhooks, scripts ou OCR/IDP) com exceções, HITL e governança; não para apenas mapear fluxos humanos nem arquitetura pura de LLMs. |
+| [`organizational-change-management`](skills/organizational-change-management/SKILL.md) | Use ao conduzir gestão de mudanças organizacionais internas (migração de ERP, reestruturação, cultura) com ADKAR, Kotter, patrocínio, diagnóstico de resistência, capacitação e sustentação 30-60-90d; não para lançamento externo de produtos nem janela técnica CAB. |
+
+</details>
+
+<details>
+<summary><b>Liderança, comunicação executiva e decisão</b> · 3 skills · <code>leadership-comms</code></summary>
+
+| Skill | Quando usar |
+| --- | --- |
+| [`team-leadership-management`](skills/team-leadership-management/SKILL.md) | Use ao liderar equipes e pessoas: liderança situacional, delegação, feedback SBI/Radical Candor, 1:1s, coaching GROW, PDI, matriz de habilidades, conflitos e sucessão; não para comunicados amplos à diretoria nem diagnóstico clínico. |
+| [`executive-communication`](skills/executive-communication/SKILL.md) | Use ao redigir comunicações executivas e delicadas (diretoria, clientes, equipes): BLUF, Pirâmide, SCQA, más notícias, discordância, Q&A e escrita natural em português sem clichês de IA; não para layout de slides nem formatação Word/PDF. |
+| [`negotiation-decision-support`](skills/negotiation-decision-support/SKILL.md) | Use ao preparar negociações (interesses, BATNA, ZOPA, concessões, impasses) ou decisões sob incerteza (reversibilidade Tipo 1/2, multicritério, vieses, red team steelman, pensamento sistêmico e decision log); não para redação de e-mails nem TCO de compras. |
+
+</details>
+
+<details>
+<summary><b>Inteligência de negócio, documentos e produtividade</b> · 5 skills · <code>office-analytics</code></summary>
+
+| Skill | Quando usar |
+| --- | --- |
+| [`business-intelligence-analysis`](skills/business-intelligence-analysis/SKILL.md) | Use ao estruturar BI, KPIs/OKRs/BSC, estatística aplicada, diagnóstico de variação/mix-shift, reconciliação e modelagem dimensional/semântica (Power BI, DAX, SQL, Python); não para UI web de dashboards nem fórmulas de planilhas. |
+| [`corporate-document-production`](skills/corporate-document-production/SKILL.md) | Use ao coautorar, formatar, revisar ou editar documentos corporativos (Word .docx, PDF, relatórios, pareceres, políticas, manuais, atas e propostas comerciais) com verificação visual; não para planilhas, slides nem e-mails curtos. |
+| [`spreadsheet-analysis-engineering`](skills/spreadsheet-analysis-engineering/SKILL.md) | Use ao criar, estruturar ou auditar planilhas (Excel .xlsx/.xlsm, Google Sheets, CSV), orçamentos, conciliações, tabelas dinâmicas, Power Query e fórmulas com recálculo; não para modelos DAX em Power BI nem relatórios narrativos. |
+| [`executive-presentation-design`](skills/executive-presentation-design/SKILL.md) | Use ao estruturar, desenhar ou revisar apresentações executivas, comerciais e de diretoria (PowerPoint .pptx, Google Slides, decks HTML) com títulos de ação, objetos nativos editáveis e QA visual; não para relatórios Word/PDF nem peças sociais. |
+| [`professional-productivity-management`](skills/professional-productivity-management/SKILL.md) | Use ao organizar rotina semanal, preparação e síntese de reuniões, compromissos, triagem de pendências, arquivos e consolidação de conhecimento de múltiplas notas; não para cronogramas formais de projetos nem captura automática de e-mail. |
 
 </details>
 
