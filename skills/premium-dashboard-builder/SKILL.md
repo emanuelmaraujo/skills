@@ -1,6 +1,6 @@
 ---
 name: premium-dashboard-builder
-description: "Use when designing and implementing data-heavy administrative dashboards, SaaS workspaces, tables, charts and data visualizations (SVG or canvas, sharp on HiDPI), workflows and operational interfaces; not for marketing landing pages."
+description: "Use when designing and implementing data-heavy web administrative dashboards, SaaS workspaces, tables, SVG/canvas charts and operational UI workflows; not for marketing landing pages (premium-landing-builder) or corporate BI metrics/statistical/semantic modeling (business-intelligence-analysis)."
 ---
 
 # premium-dashboard-builder

@@ -1,6 +1,6 @@
 ---
 name: third-party-security-assessment
-description: "Avalia segurança e resiliência de fornecedores, SaaS e integrações antes da contratação e em revisões periódicas."
+description: "Use ao auditar postura de cibersegurança, privacidade, controles e resiliência técnica de terceiros, SaaS e suboperadores; não para cotações comerciais nem negociação de preços."
 ---
 
 # third-party-security-assessment
