@@ -4,7 +4,7 @@
 
 **Conhecimento especializado que o seu agente de IA carrega só quando precisa.**
 
-<!-- count -->84<!-- /count --> [Agent Skills](https://agentskills.io/specification) e 11 agentes especializados para Claude Code, Codex, Gemini CLI e Antigravity.
+<!-- count -->84<!-- /count --> <a href="https://agentskills.io/specification">Agent Skills</a> e 11 agentes especializados para Claude Code, Codex, Gemini CLI e Antigravity.
 
 [Comece](#comece-em-3-passos) · [O que tem dentro](#o-que-tem-dentro) · [Agentes](#agentes-especializados) · [Guia de uso](docs/usage-guide.md) · [Catálogo](#catálogo) · [Evidência](#evidência)
 
