@@ -79,11 +79,7 @@ Spawn the `verification-engineer` agent for this task, give it the request below
 Verifique se o checkout aplica cupom em maiúsculas e minúsculas e se o pagamento é idempotente.
 ```
 
-A descoberta em `~/.codex/agents` não foi verificada sem chamar o modelo. Se o Codex disser que o agente não existe, registre-o só para aquela execução:
-
-```
-codex -c "agents.verification-engineer.config_file='C:\Users\<você>\.codex\agents\verification-engineer.toml'" -c "agents.verification-engineer.description='verification-engineer'"
-```
+Os agentes instalados em `~/.codex/agents` aparecem para o Codex (verificado com `codex debug prompt-input`).
 
 O Codex não tem lista de ferramentas por agente. Para garantir somente leitura em auditoria e revisão, rode a sessão com `--sandbox read-only`.
 
