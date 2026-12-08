@@ -18,7 +18,7 @@ Identifique a decisão ou negociação em curso (comercial, contratual, priorida
    - Inclua sempre alternativas genuinamente distintas (incluindo o cenário de não agir ou a opção mais simples).
    - Quando múltiplos critérios competirem, use **análise multicritério ponderada** com teste de sensibilidade (o vencedor muda se alterarmos o peso do critério mais controverso?).
    - Aplique **Red Teaming com Steelman**: construa primeiro a versão mais forte do argumento/plano, identifique apenas as **premissas de sustentação** (se falharem, o plano cai), escreva condições falsificáveis (`"Falha se ___"`), ranqueie por *impacto × probabilidade × facilidade de testar agora* e aponte o que **está bem fundamentado** (nunca fabrique críticas artificiais).
-   - Cheque vieses cognitivos recorrentes (custo afundado, ancoragem, viés de confirmação, otimismo de prazo, pensamento de grupo).
+   - Cheque vieses cognitivos recorrentes (custo afundado, ancoragem, viés de confirmação, otimismo de prazo, negligência de taxa-base, pensamento de grupo), explicite faixas probabilísticas atualizáveis diante de novas evidências e audite premissas, inferências e falácias nos argumentos em disputa.
 3. **Para negociações, prepare interesses, BATNA, ZOPA e critérios objetivos:**
    - Separe **posições** (o que cada lado pede na mesa) de **interesses reais** (por que precisam disso: previsibilidade, fluxo de caixa, prazo, risco, autonomia).
    - Defina explicitamente sua **BATNA** (melhor alternativa se não houver acordo), seu ponto de reserva (limite de retirada), o estimado da outra parte e a **ZOPA** (zona de acordo possível). Fortalecer a BATNA antes de sentar à mesa costuma valer mais do que qualquer argumento retórico.

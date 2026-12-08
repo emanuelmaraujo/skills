@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->80<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa e produtividade. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
+Biblioteca de **<!-- count -->84<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -115,7 +115,7 @@ O que isso mostra, e o que não mostra:
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, ai, business, it-management, leadership-comms, office-analytics | 80 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, ai, business, it-management, leadership-comms, office-analytics, learning-research | 84 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
 | `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
@@ -124,6 +124,7 @@ O que isso mostra, e o que não mostra:
 | `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
 | `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
 | `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
+| `education` | learning-research, office-analytics | 9 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. |
 
 <details>
 <summary><b>Web: direção, construção e motion</b> · 8 skills · <code>web-build</code></summary>
@@ -314,6 +315,18 @@ O que isso mostra, e o que não mostra:
 | [`spreadsheet-analysis-engineering`](skills/spreadsheet-analysis-engineering/SKILL.md) | Use ao criar, estruturar ou auditar planilhas (Excel .xlsx/.xlsm, Google Sheets, CSV), orçamentos, conciliações, tabelas dinâmicas, Power Query e fórmulas com recálculo; não para modelos DAX em Power BI nem relatórios narrativos. |
 | [`executive-presentation-design`](skills/executive-presentation-design/SKILL.md) | Use ao estruturar, desenhar ou revisar apresentações executivas, comerciais e de diretoria (PowerPoint .pptx, Google Slides, decks HTML) com títulos de ação, objetos nativos editáveis e QA visual; não para relatórios Word/PDF nem peças sociais. |
 | [`professional-productivity-management`](skills/professional-productivity-management/SKILL.md) | Use ao organizar rotina semanal, preparação e síntese de reuniões, compromissos, triagem de pendências, arquivos e consolidação de conhecimento de múltiplas notas; não para cronogramas formais de projetos nem captura automática de e-mail. |
+
+</details>
+
+<details>
+<summary><b>Aprendizagem, provas e pesquisa científica</b> · 4 skills · <code>learning-research</code></summary>
+
+| Skill | Quando usar |
+| --- | --- |
+| [`adaptive-learning-tutor`](skills/adaptive-learning-tutor/SKILL.md) | Use ao conduzir tutoria pedagógica individual, explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, diagnóstico de lacunas conceituais e autonomia de aprendizagem; não para cursos institucionais nem metas de banca. |
+| [`exam-preparation`](skills/exam-preparation/SKILL.md) | Use ao preparar candidatos para concursos, certificações e exames: editais, retificações, syllabus, matriz programática, cronograma, engenharia de questões, simulados cronometrados e caderno de erros; não para mentoria conceitual aberta nem literatura científica. |
+| [`instructional-design`](skills/instructional-design/SKILL.md) | Use ao estruturar cursos, trilhas formativas, aulas, treinamentos corporativos e materiais didáticos (Backward Design, ADDIE, Bloom, avaliação formativa/somativa, andragogia, acessibilidade e efetividade); não para tutoria individual em andamento nem engenharia de arquivos DOCX/PPTX. |
+| [`academic-evidence-research`](skills/academic-evidence-research/SKILL.md) | Use ao formular perguntas de pesquisa, conduzir busca bibliográfica reproduzível, revisões narrativas ou sistemáticas, avaliar metodologia, vieses, validade, tamanho de efeito, causalidade e verificar DOIs/referências; não para pesquisa competitiva de mercado nem tutoria de provas. |
 
 </details>
 

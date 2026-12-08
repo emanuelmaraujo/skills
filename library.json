@@ -72,10 +72,15 @@
       "id": "office-analytics",
       "title": "Inteligência de negócio, documentos e produtividade",
       "skills": ["business-intelligence-analysis", "corporate-document-production", "spreadsheet-analysis-engineering", "executive-presentation-design", "professional-productivity-management"]
+    },
+    {
+      "id": "learning-research",
+      "title": "Aprendizagem, provas e pesquisa científica",
+      "skills": ["adaptive-learning-tutor", "exam-preparation", "instructional-design", "academic-evidence-research"]
     }
   ],
   "profiles": {
-    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics"]},
+    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"]},
     "web": {"description": "Produto web do conceito à verificação.", "groups": ["web-build", "web-quality", "seo"]},
     "creative": {"description": "Marca, peças, motion e campanhas.", "groups": ["brand-visual", "motion-media", "social-growth"]},
     "engineering": {"description": "Backend, APIs, SaaS e segurança de aplicação.", "groups": ["engineering", "appsec", "ai"]},
@@ -83,6 +88,7 @@
     "business": {"description": "Descoberta, investimento e entrega de projetos.", "groups": ["business", "social-growth"]},
     "executive": {"description": "Gestão executiva, TI, liderança, BI, automação e documentos.", "groups": ["business", "it-management", "leadership-comms", "office-analytics"]},
     "it-leadership": {"description": "Coordenação e governança de TI, ITSM, liderança e segurança.", "groups": ["it-management", "leadership-comms", "business", "infosec"]},
-    "productivity": {"description": "Documentos, planilhas, apresentações, BI, comunicação e liderança.", "groups": ["office-analytics", "leadership-comms"]}
+    "productivity": {"description": "Documentos, planilhas, apresentações, BI, comunicação e liderança.", "groups": ["office-analytics", "leadership-comms"]},
+    "education": {"description": "Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos.", "groups": ["learning-research", "office-analytics"]}
   }
 }

@@ -1,13 +1,13 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: reúne as **80 skills** (em 14 grupos, catálogo completo no [README.md](../README.md)), os **11 agentes** e os **9 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md).
+Este guia é prático: reúne as **84 skills** (em 15 grupos, catálogo completo no [README.md](../README.md)), os **11 agentes** e os **10 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md).
 
 ## 1. Instalar e conferir
 
 ```
 cd D:\Dev\skills
 git pull
-python scripts/skills.py install          # instala todas as 80 skills (Claude Code, Codex, Gemini CLI e Antigravity)
+python scripts/skills.py install          # instala todas as 84 skills (Claude Code, Codex, Gemini CLI e Antigravity)
 python scripts/agents.py install          # instala todos os 11 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
 python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
@@ -20,11 +20,11 @@ python scripts/agents.py status
 
 ## 2. Skills, perfis e diferenças entre roteamento, descoberta e eficácia
 
-A biblioteca cobre **80 skills** distribuídas em **9 perfis** (`library.json`):
+A biblioteca cobre **84 skills** distribuídas em **10 perfis** (`library.json`):
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
-| `all` | todos os 14 grupos | 80 | Biblioteca inteira |
+| `all` | todos os 15 grupos | 84 | Biblioteca inteira |
 | `web` | `web-build`, `web-quality`, `seo` | 17 | Produto web do conceito à verificação |
 | `creative` | `brand-visual`, `motion-media`, `social-growth` | 17 | Marca, peças, motion e campanhas |
 | `engineering` | `engineering`, `appsec`, `ai` | 18 | Backend, APIs, SaaS e segurança de aplicação |
@@ -33,8 +33,11 @@ A biblioteca cobre **80 skills** distribuídas em **9 perfis** (`library.json`):
 | `executive` | `business`, `it-management`, `leadership-comms`, `office-analytics` | 20 | Gestão executiva, TI, liderança, BI, automação e documentos |
 | `it-leadership` | `it-management`, `leadership-comms`, `business`, `infosec` | 23 | Coordenação e governança de TI, ITSM, liderança e segurança |
 | `productivity` | `office-analytics`, `leadership-comms` | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança |
+| `education` | `learning-research`, `office-analytics` | 9 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos |
 
 As 13 skills corporativas adicionadas em 2026-12 (`strategic-it-management`, `it-service-management`, `vendor-contract-management`, `enterprise-automation-design`, `organizational-change-management`, `team-leadership-management`, `executive-communication`, `negotiation-decision-support`, `business-intelligence-analysis`, `corporate-document-production`, `spreadsheet-analysis-engineering`, `executive-presentation-design`, `professional-productivity-management`) e as 7 skills de `business` aprofundadas estão detalhadas em [corporate-intelligence-evolution.md](corporate-intelligence-evolution.md).
+
+As 4 skills educacionais e científicas (`adaptive-learning-tutor`, `exam-preparation`, `instructional-design`, `academic-evidence-research`) estão detalhadas em [learning-science-and-research-evolution.md](learning-science-and-research-evolution.md), e o fluxo prático para concursos, certificações e estudos (com workspace privado portátil) está em [study-and-exam-workflow.md](study-and-exam-workflow.md).
 
 **Não confunda quatro estágios distintos:**
 1. **Roteamento lexical (`python scripts/skills.py route "<pedido>"`):** ranking BM25 offline sobre nomes e descrições — serve para pré-filtrar ou testar clareza de vocabulário sem modelo; **não prova descoberta nem ativação**.
@@ -75,7 +78,7 @@ Nenhum agente roda sozinho: cada um só entra quando você pede pelo nome.
 | `visual-critic` | Depois que algo foi renderizado: defeitos técnicos e ofício contra a direção do próprio brief | Durante a ideação |
 | `creative-director` (experimental) | No começo de um trabalho criativo, ou quando o resultado parece genérico | Para construir a página: ele só dirige |
 | `principal-architect` (experimental) | Antes de mudanças difíceis de reverter, que cruzam serviços, dados ou contratos | Para implementar |
-| `research-intelligence` (experimental) | Para escolher tecnologia, checar o que uma plataforma faz, comparar ferramentas ou checar fatos | Para decidir por você |
+| `research-intelligence` (experimental) | Para escolher tecnologia, checar plataformas, comparar ferramentas, avaliar literatura científica/vieses/tamanhos de efeito e verificar DOIs e fatos (`academic-evidence-research` sob demanda) | Para decidir por você |
 | `strategic-advisor` (experimental) | Para defender investimentos, revisar roadmaps/portfólio de TI, comparar trade-offs executivos ou fazer red team de propostas antes da diretoria | Para editar arquivos, programar ou substituir parecer jurídico |
 | `chief-of-staff` (experimental) | Para consolidar múltiplas frentes/atas, preparar reuniões executivas, filtrar prioridades e rastrear compromissos e bloqueios | Para enviar mensagens, alterar agendas ou agir em sistemas externos |
 | `business-analyst` (experimental) | Para diagnosticar processos AS-IS/TO-BE, investigar queda de KPIs, especificar requisitos e escolher entre processo, low-code, API ou IA | Para implementar código ou alterar planilhas diretamente |
@@ -98,6 +101,7 @@ As skills e os agentes se combinam naturalmente pela tarefa (sem orquestrador r�
 - **Liderança e conversas sensíveis:** `team-leadership-management` + `executive-communication` + `negotiation-decision-support` (e `leadership-coach` para ensaiar a conversa).
 - **Contratação e renovação de fornecedores:** `market-competitive-research` + `vendor-contract-management` + `third-party-security-assessment` + `business-case-investment`.
 - **Coordenação semanal e comitês:** `professional-productivity-management` + `executive-communication` (e `chief-of-staff` para consolidar múltiplas notas/atas sem agir em sistemas externos).
+- **Concursos, certificações e estudos:** `exam-preparation` + `adaptive-learning-tutor` + `instructional-design` + `professional-productivity-management` (e `research-intelligence` com `academic-evidence-research` para validar normas e literatura primária). Veja o passo a passo completo em [study-and-exam-workflow.md](study-and-exam-workflow.md).
 
 ## 4. Como pedir em cada plataforma
 
