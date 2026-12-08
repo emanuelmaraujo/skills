@@ -38,6 +38,13 @@ Siga esta sequência antes de propor hipóteses de negócio:
 - **Significância estatística ≠ relevância prática:** com 500 mil linhas, uma variação de 0,1% dá $p < 0{,}01$, mas pode ser irrelevante financeiramente.
 - **Falácia ecológica:** atribuir uma média de agência/região ao comportamento de cada indivíduo.
 
+### Interpretação de evidências estatísticas e resultados científicos
+Ao interpretar estudos empíricos, relatórios técnicos ou experimentos para embasar decisões analíticas:
+- **Exija tamanho de efeito e intervalo de confiança (IC 95%), nunca apenas *p*-valor:** um *p*-valor isolado não informa magnitude, precisão nem probabilidade de a hipótese nula ser verdadeira. Avalie se os extremos do IC ainda justificam a decisão prática.
+- **Verifique poder estatístico e tamanho amostral:** ausência de significância em amostra pequena ($p > 0{,}05$) não prova ausência de efeito; inversamente, amostras enormes tornam irrelevâncias "significativas".
+- **Traduza mudanças relativas para escala absoluta:** *"queda de 50%"* pode significar ir de 40% para 20% ou de 0,2% para 0,1%.
+- **Questione validade externa e confundidores:** resultados obtidos em amostra ou contexto restrito não se generalizam automaticamente para outra operação. Para revisões bibliográficas sistemáticas, avaliação formal de ensaios/meta-análises e verificação de DOIs, encaminhe para `academic-evidence-research`.
+
 ## 4. Modelagem dimensional e semântica (Power BI / Fabric / SQL)
 
 Princípios transferíveis de modelagem analítica de alta qualidade:

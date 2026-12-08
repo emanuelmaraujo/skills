@@ -24,7 +24,7 @@ Identifique a decisão gerencial ou operacional que a análise precisa responder
 
 ## Limites inegociáveis
 
-- **Correlação não é causalidade:** nunca afirme relação causal sem mecanismo verificável, controle de variáveis confundidoras ou experimento (use `growth-experiment-designer` para testes A/B).
+- **Correlação não é causalidade:** nunca afirme relação causal sem mecanismo verificável, controle de variáveis confundidoras ou experimento (use `growth-experiment-designer` para testes A/B e `academic-evidence-research` para revisão metodológica de literatura científica). Sempre reporte magnitude/tamanho de efeito e incerteza ao interpretar resultados estatísticos.
 - **Zero números inventados e proteção de dados:** não extrapole tendências lineares sem declarar premissas; anonimize ou agregue dados pessoais (LGPD) em análises compartilhadas.
 
 ## Deliverables

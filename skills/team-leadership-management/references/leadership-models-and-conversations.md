@@ -59,3 +59,13 @@ Reuniões de status pertencem ao quadro do time; a 1:1 pertence principalmente a
 
 - **Matriz de competências (Skills Matrix):** linhas = capacidades críticas da área (ex.: suporte N2, banco de dados, ERP, segurança, relacionamento com fornecedor); colunas = membros da equipe (níveis: 0 não domina / 1 executa com apoio / 2 executa autônomo / 3 ensina e revisa). Toda capacidade crítica com apenas uma pessoa no nível 2–3 é um **risco operacional imediato** e orienta o PDI do time.
 - **Segurança psicológica ≠ ausência de cobrança:** significa que erro honesto, dúvida e discordância respeitosa podem ser trazidos à tona cedo sem humilhação — permitindo padrões altos de entrega com aprendizado rápido em vez de problemas escondidos até virarem crise.
+
+## 7. Desenvolvimento de competências, prática acompanhada e avaliação de autonomia
+
+Assistir a um curso ou ler um manual não garante autonomia no trabalho. Ao desenvolver competências técnicas ou gerenciais na equipe, estruture a progressão por **prática acompanhada com retirada gradual de suporte (*fading*)**:
+1. **Demonstração modelada (execução comentada):** o mentor executa uma tarefa real verbalizando critérios de decisão e armadilhas (*por que* fez assim, não só *como*).
+2. **Coexecução assistida:** o profissional executa a parte principal com o mentor disponível para pistas pontuais e revisão estruturada antes da entrega.
+3. **Execução autônoma com revisão posterior:** o profissional decide e executa sozinho dentro de limites combinados, trazendo a entrega e o racional para feedback formativo.
+4. **Autonomia verificada e multiplicação:** o profissional sustenta qualidade sem supervisão contínua em cenários variados (inclusive exceções) e consegue revisar ou orientar pares.
+
+Avalie evolução por **evidências observáveis de entrega independente** (não por horas de treinamento concluídas). Quando o foco for desenhar um programa/trilha formal de capacitação, use `instructional-design`; para tutoria individual de estudo conceitual, use `adaptive-learning-tutor`.

@@ -12,6 +12,8 @@ Referência sob demanda para `corporate-document-production`.
 | **Manual / Procedimento** | Pré-requisitos, passos numerados com telas/campos exatos, tratamento de erros/exceções e contatos de suporte | Texto corrido sem etapas claras nem o que fazer quando algo foge do padrão |
 | **Ata de reunião / Comitê** | Data, participantes, pauta, **decisões tomadas**, **ações com dono e prazo**, riscos/pendências em aberto (não transcrição literal!) | Transcrever conversa inteira onde ninguém encontra o que foi decidido |
 | **Proposta comercial / técnica** | Problema do cliente, escopo e exclusões explícitas, entregáveis e prazos, premissas, investimento/condições, validade e critérios de aceite | Escopo aberto que gera disputa posterior sobre o que estava incluído |
+| **Material didático / apostila / guia de estudo** | Objetivos de aprendizagem explícitos, progressão lógica, exemplos resolvidos destacados, quadros de síntese, exercícios com gabarito separado e acessibilidade tipográfica | Bloco denso de texto corrido sem sinalização, sem exemplos concretos ou com respostas coladas ao enunciado |
+| **Documento acadêmico / artigo / monografia** | Estrutura científica clara (resumo, introdução, método, resultados, discussão, limitações), tabelas/figuras numeradas e referências rigorosamente verificadas no padrão exigido (ABNT/APA/IEEE) | Formatar citações ou DOIs não verificados; misturar desenho instrucional (`instructional-design`) ou metodologia científica (`academic-evidence-research`) com simples diagramação |
 
 ## 2. Coautoria em 3 etapas (para documentos de alto impacto)
 

@@ -40,3 +40,10 @@ São técnicas complementares — escolha conforme o momento:
 - **Taxa-base (Outside View):** antes de confiar em uma estimativa otimista interna ("vamos migrar o sistema em 45 dias"), consulte quanto tempo migrações parecidas realmente levaram na organização ou no setor.
 - **Falsa dicotomia:** quando alguém apresenta apenas duas opções extremas ("ou aprovamos tudo agora ou vamos parar a operação"), crie uma terceira opção fatiada, reversível ou condicional.
 - **Registro de decisão (Decision Log):** anotar *por que* decidimos e *quais premissas assumimos* hoje evita o viés retrospectivo ("eu sempre soube que ia dar errado") e transforma decisões passadas em aprendizado institucional real.
+
+## 5. Raciocínio probabilístico e avaliação rigorosa de argumentos
+
+Quando a decisão envolver incerteza elevada ou argumentos persuasivos conflitantes:
+- **Troque adjetivos vagos por faixas explícitas de probabilidade:** palavras como *"provável"* ou *"possível"* significam 30% para uma pessoa e 80% para outra. Estime faixas (ex.: 20–35%), ancore primeiro na **taxa-base externa** (*outside view*) e ajuste pela evidência específica do caso (pensamento bayesiano prático: quanto esta nova evidência diferencia a hipótese A da hipótese B?).
+- **Decomponha argumentos em Premissas → Inferência → Conclusão:** verifique separadamente se (a) cada premissa é factualmente sustentada, (b) a conclusão realmente decorre das premissas (sem salto lógico) e (c) existe evidência que **refutaria** a tese (se nada puder refutá-la, trata-se de slogan ou crença fechada, não argumento testável).
+- **Vieses e falácias recorrentes em reuniões e debates:** negligência da taxa-base, *motte-and-bailey* (defender uma tese radical e recuar para uma banalidade quando questionado), seleção conveniente de casos (*cherry-picking*), apelo à autoridade sem dado, espantalho (*strawman*) e padrão duplo de prova (exigir rigor extremo da opção rival e aceitar anedota para a preferida). Para revisão sistemática de literatura científica ou inferência experimental formal, encaminhe para `academic-evidence-research`.

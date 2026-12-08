@@ -25,7 +25,7 @@ Identifique o contexto de trabalho (rotina gerencial/coordenação, liderança t
    - **Atribua fonte, data e confiança:** marque origem, data de atualização (frescor) e o que ainda está sem confirmação.
    - **Estruture taxonomias simples de pastas, nomes e bases de conhecimento** para que qualquer pessoa da equipe encontre um documento em segundos, com dono e regra de revisão/arquivamento.
    Consulte [síntese de conhecimento, deduplicação e organização documental](references/knowledge-synthesis-and-hygiene.md).
-4. **Mantenha um ritmo leve de revisão (diário/semanal) sem criar burocracia.** O sistema de organização deve levar minutos para manter; se o usuário gastar mais tempo preenchendo controles do que executando, simplifique radicalmente.
+4. **Mantenha um ritmo leve de revisão (diário/semanal) e replanejamento sem burocracia.** O sistema de organização deve levar minutos para manter; se o usuário gastar mais tempo preenchendo controles do que executando, simplifique radicalmente. Quando a rotina incluir blocos de estudo, materiais e revisões periódicas, proteja janelas realistas e replaneje dias perdidos sem acumular atrasos insustentáveis (delegando pedagogia para `adaptive-learning-tutor` e estratégia de provas para `exam-preparation`).
 
 ## Limites de privacidade e autonomia inegociáveis
 
