@@ -768,14 +768,18 @@ START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 def render_catalog() -> str:
     lib, library = library_skills(), load_library()
     groups = {g["id"]: g for g in library["groups"]}
-    lines = [START, "", "| Perfil | Grupos | Skills | Para |", "| --- | --- | ---: | --- |"]
+    lines = [START, "", "### Perfis de instalação", "",
+             "Um perfil instala só as áreas de que você precisa e deixa a listagem de cada sessão menor.", "",
+             "| Perfil | Para quem | Skills | Instalar |", "| --- | --- | ---: | --- |"]
     for pid, p in library["profiles"].items():
         count = len({s for gid in p["groups"] for s in groups[gid]["skills"]})
-        lines.append(f"| `{pid}` | {', '.join(p['groups'])} | {count} | {p['description']} |")
-    lines.append("")
+        lines.append(f"| **{pid}** | {p['description']} | {count} | `install --profile {pid}` |")
+    lines += ["", "### Skills por área", "",
+              "Clique numa área para ver as skills. A coluna da direita é a descrição que o agente lê para decidir "
+              "quando usar cada skill; por isso está em inglês e diz também para o que ela não serve.", ""]
     for g in library["groups"]:
-        lines += ["<details>", f"<summary><b>{g['title']}</b> · {len(g['skills'])} skills · <code>{g['id']}</code></summary>",
-                  "", "| Skill | Quando usar |", "| --- | --- |"]
+        lines += ["<details>", f"<summary><b>{g['title']}</b> · {len(g['skills'])} skills</summary>",
+                  "", "| Skill | Quando o agente usa |", "| --- | --- |"]
         for s in g["skills"]:
             desc = lib[s]["description"].replace("|", "\\|")
             lines.append(f"| [`{s}`](skills/{s}/SKILL.md) | {desc} |")

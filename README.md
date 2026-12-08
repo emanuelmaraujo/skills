@@ -1,57 +1,116 @@
+<div align="center">
+
 # Skills
 
-Biblioteca de **<!-- count -->84<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
+**Conhecimento especializado que o seu agente de IA carrega só quando precisa.**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
-  <img alt="Ciclo de vida de uma skill em sete etapas: criação, instalação e descoberta (determinísticas, no CI); ativação, execução, validação por checagem oculta e evolução (medidas com agentes reais). A evolução volta para a criação." src="docs/assets/readme/lifecycle-light.svg" width="880">
-</picture>
+<!-- count -->84<!-- /count --> [Agent Skills](https://agentskills.io/specification) e 11 agentes especializados para Claude Code, Codex, Gemini CLI e Antigravity.
 
-Cada pacote em `skills/` diz quando deve ser usado, o que fazer e o que entregar. O conhecimento só conta quando o agente encontra a skill, escolhe a certa e entrega um resultado que alguém consegue verificar. A biblioteca mede essas três etapas separadamente.
+[Comece](#comece-em-3-passos) · [O que tem dentro](#o-que-tem-dentro) · [Agentes](#agentes-especializados) · [Guia de uso](docs/usage-guide.md) · [Catálogo](#catálogo) · [Evidência](#evidência)
 
-## Comece
+</div>
 
-Requer Git e Python 3.10+. O instalador só usa a biblioteca padrão.
+---
+
+## O que é
+
+Uma **skill** é uma pasta com instruções de especialista: quando usar, o que fazer, como verificar e o que entregar. Você instala a biblioteca uma vez e continua pedindo as coisas do jeito de sempre. Quando o pedido combina com uma skill, o agente a carrega sozinho; quando não combina, ela não ocupa espaço.
+
+> **Exemplo.** Você pede *"revise a acessibilidade do checkout"*. O agente reconhece o pedido, abre `web-accessibility-audit` e segue o roteiro dela: teclado, leitor de tela, foco e contraste, com evidência de cada critério. Você não precisou citar a skill.
+
+| | |
+| --- | --- |
+| **Uma fonte só** | Os agentes recebem links para este checkout, nunca cópias. Um `git pull` atualiza todos de uma vez. |
+| **Leve** | Cada sessão carrega só a lista de nomes e descrições. O conteúdo entra quando a skill é usada. |
+| **Verificável** | Cada skill diz como provar que o trabalho ficou certo, e a biblioteca mede se o agente encontra, escolhe e aplica a skill. |
+| **Seguro para instalar** | O instalador só mexe no que ele mesmo criou. Pastas, links e configurações de terceiros ficam intactos. |
+
+## Comece em 3 passos
+
+Requer Git e Python 3.10+. Nada além da biblioteca padrão do Python.
+
+**1. Baixe a biblioteca**
 
 ```sh
 git clone https://github.com/emanuelmaraujo/skills.git
 cd skills
-python scripts/skills.py install           # vincula em todos os agentes
-python scripts/skills.py doctor --probe    # mostra o que cada agente realmente lista
-python scripts/agents.py install           # opcional: agentes especializados, só rodam quando pedidos
 ```
 
-As pastas dos agentes recebem **links para este checkout, nunca cópias**. Um `git pull` atualiza todos os agentes de uma vez, e o `doctor` mostra o commit em uso. O instalador não altera pastas reais, links de terceiros nem entradas de manifesto que não criou. Quando existe um conflito, ele avisa e deixa o item intacto.
+**2. Instale nos seus agentes**
 
-| Agente | Onde a biblioteca aparece | Só este agente |
-| --- | --- | --- |
-| Claude Code | `~/.claude/skills`, um link por skill | `install --agent claude` |
-| Codex | `~/.agents/skills`, um link por skill | `install --agent codex` |
-| Gemini CLI¹ | `~/.agents/skills`, os mesmos links do Codex | `install --agent gemini` |
-| Antigravity (app, `agy`, IDE) | `~/.gemini/config/skills.json`, uma entrada de manifesto | `install --agent antigravity` |
+```sh
+python scripts/skills.py install       # skills em todos os agentes encontrados
+python scripts/agents.py install       # opcional: os agentes especializados
+```
 
-¹ Desde 2026-06-18 o Gemini CLI atende só chave paga da Gemini API, credenciais Vertex/Enterprise e Code Assist Standard/Enterprise; assinantes AI Pro/Ultra e o Code Assist individual gratuito passaram ao Antigravity CLI. O Cursor virou Grok Build em 2026-11-30; esta biblioteca ainda não tem adaptador para ele, e `AGENTS.md` mais `.agents/skills` são as entradas portáveis.
+**3. Confira o que cada agente enxerga**
+
+```sh
+python scripts/skills.py doctor --probe
+```
+
+Pronto. Agora é só trabalhar normalmente. Para atualizar depois, rode `git pull` (e `agents.py install` de novo se os agentes mudaram).
+
+<details>
+<summary><b>Mais opções de instalação</b></summary>
+
+```sh
+python scripts/skills.py install --profile web             # só um perfil (veja o catálogo)
+python scripts/skills.py install --skill logo-design       # só skills específicas
+python scripts/skills.py install --agent claude            # só um agente
+python scripts/skills.py uninstall                         # remove apenas o que o instalador criou
+python scripts/skills.py route "auditar WCAG do checkout"  # qual skill serve para um pedido, sem chamar modelo
+```
+
+| Agente | Onde a biblioteca aparece |
+| --- | --- |
+| Claude Code | `~/.claude/skills`, um link por skill |
+| Codex | `~/.agents/skills`, um link por skill |
+| Gemini CLI¹ | `~/.agents/skills`, os mesmos links do Codex |
+| Antigravity (app, `agy`, IDE) | `~/.gemini/config/skills.json`, uma entrada de manifesto |
 
 No Windows os links são *junctions* e dispensam privilégio de administrador; nos demais sistemas são symlinks.
 
-```sh
-python scripts/skills.py install --profile web             # instala só um perfil (veja o catálogo)
-python scripts/skills.py install --skill logo-design       # ou skills específicas
-python scripts/skills.py uninstall                         # remove apenas o que o instalador criou
-python scripts/skills.py route "auditar WCAG do checkout"  # pré-seleção lexical, sem modelo
-```
+O `doctor` separa quatro estados que costumam se confundir: **no repositório**, **instalada**, **descoberta** (o agente lista a skill) e **ativada** (uma execução real a carregou). Ele também aponta skills ausentes, duplicadas ou desatualizadas, links quebrados e o tamanho da listagem que cada sessão paga.
 
-O `doctor` separa quatro estados que costumam se confundir: **no repositório**, **instalada**, **descoberta** (o agente lista a skill) e **ativada** (uma execução real a carregou). Ele também aponta skills ausentes, duplicadas, desatualizadas ou com conteúdo divergente, links quebrados, problemas de permissão e de formato. O tamanho da listagem que cada sessão paga também aparece.
+¹ Desde 2026-06-18 o Gemini CLI atende só chave paga da Gemini API, credenciais Vertex/Enterprise e Code Assist Standard/Enterprise; assinantes AI Pro/Ultra e o Code Assist individual gratuito passaram ao Antigravity CLI. O Cursor virou Grok Build em 2026-11-30; esta biblioteca ainda não tem adaptador para ele, e `AGENTS.md` mais `.agents/skills` são as entradas portáveis.
 
-**Agentes especializados.** São 11, instalados à parte com `python scripts/agents.py install` em `~/.claude/agents`, `~/.codex/agents` e `~/.gemini/config/agents`. Eles só rodam quando você pede pelo nome.
+</details>
 
-| Área | Agentes |
+## O que tem dentro
+
+| Área | Exemplos do que as skills fazem |
 | --- | --- |
-| Engenharia e qualidade | `independent-reviewer`, `security-auditor`, `verification-engineer`, `visual-critic`, `principal-architect` |
-| Criação e pesquisa | `creative-director`, `research-intelligence` |
-| Gestão e negócio | `strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach` |
+| **Produto web** | Landing pages e dashboards com direção de arte, design system, motion, 3D, performance, acessibilidade e QA visual |
+| **Marca e produção visual** | Identidade visual, logo e animação de logo, peças gráficas, imagens comerciais, vídeo, campanhas e conteúdo social |
+| **SEO e busca por IA** | Auditoria técnica, estratégia de conteúdo, dados estruturados, páginas programáticas e presença em respostas de IA |
+| **Engenharia e segurança** | Backend, APIs, TDD, revisão independente, auditoria de segurança, modelagem de ameaças, hardening e resposta a incidentes |
+| **IA** | Desenho de soluções com LLM e RAG, avaliação, governança e proteção de agentes |
+| **Negócio e gestão** | Oportunidades, business case, processos, projetos, gestão de TI, ITSM, fornecedores, automação e mudança organizacional |
+| **Liderança e escritório** | Comunicação executiva, decisão e negociação, liderança de equipes, BI, planilhas, documentos, apresentações e produtividade |
+| **Aprendizagem e pesquisa** | Tutoria adaptativa, preparação para provas, design instrucional e pesquisa científica com evidência verificável |
 
-A maturidade de cada um está em [agents/README.md](agents/README.md): quatro foram avaliados (dois com ganho preliminar, dois sem ganho medido) e os outros sete são experimentais. O [guia de uso](docs/usage-guide.md) mostra quando usar cada um e como pedi-lo no Claude Code, no Codex e no Antigravity.
+A lista completa, com a descrição de cada skill, está no [catálogo](#catálogo).
+
+## Agentes especializados
+
+Um agente é um papel com permissões próprias, que usa as skills da biblioteca. **Nenhum roda sozinho:** você pede pelo nome, por exemplo *"use o agente security-auditor para auditar as rotas de pagamento"*.
+
+| Agente | Use quando | Maturidade |
+| --- | --- | --- |
+| `security-auditor` | Antes de um release ou quando muda uma fronteira de confiança (auth, tenants, uploads, agentes). Nunca edita | Avaliado, ganho preliminar |
+| `verification-engineer` | Depois de implementar: prova GO / NO-GO contra os critérios de aceite e deixa testes de regressão | Avaliado, ganho preliminar |
+| `independent-reviewer` | Para revisar um PR que você ou outro agente escreveu. Nunca edita | Avaliado, sem ganho medido |
+| `visual-critic` | Depois que algo foi renderizado: defeitos técnicos e qualidade contra o próprio brief | Avaliado, sem ganho medido |
+| `principal-architect` | Antes de mudanças difíceis de reverter, que cruzam serviços, dados ou contratos | Experimental |
+| `creative-director` | No começo de um trabalho criativo, ou quando o resultado parece genérico. Não constrói | Experimental |
+| `research-intelligence` | Para escolher tecnologia, comparar ferramentas e checar fatos e literatura científica | Experimental |
+| `strategic-advisor` | Para testar investimentos, roadmaps e trade-offs antes de levar à diretoria | Experimental |
+| `chief-of-staff` | Para consolidar frentes, preparar reuniões e acompanhar compromissos e bloqueios | Experimental |
+| `business-analyst` | Para diagnosticar processos e KPIs e escolher entre processo, low-code, API ou IA | Experimental |
+| `leadership-coach` | Para preparar feedbacks difíceis, delegação, 1:1s e conflitos | Experimental |
+
+Detalhes de permissões e da evidência por agente estão em [agents/README.md](agents/README.md). O [guia de uso](docs/usage-guide.md) mostra como pedir cada um no Claude Code, no Codex e no Antigravity, e como combiná-los com as skills.
 
 ## Como funciona
 
@@ -60,35 +119,46 @@ A maturidade de cada um está em [agents/README.md](agents/README.md): quatro fo
   <img alt="skills/ é a fonte única. Com library.json, ela alimenta scripts/skills.py, que cria links em ~/.claude/skills (Claude Code) e ~/.agents/skills (Codex e Gemini CLI) e uma entrada de manifesto em ~/.gemini/config/skills.json (Antigravity). O doctor --probe e os evals observam os agentes e gravam resumos em docs/evidence." src="docs/assets/readme/architecture-light.svg" width="880">
 </picture>
 
-| Etapa | Pergunta | Como se verifica |
+Uma skill só ajuda quando passa por todas as etapas abaixo. A biblioteca verifica cada uma separadamente:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
+  <img alt="Ciclo de vida de uma skill em sete etapas: criação, instalação e descoberta (determinísticas, no CI); ativação, execução, validação por checagem oculta e evolução (medidas com agentes reais). A evolução volta para a criação." src="docs/assets/readme/lifecycle-light.svg" width="880">
+</picture>
+
+| Etapa | A pergunta | Como se verifica |
 | --- | --- | --- |
-| Criação | O pacote é válido e pertence a um grupo? | `validate_skills.py` e `library.json`, no CI |
+| Criação | O pacote é válido e pertence a uma área? | `validate_skills.py` e `library.json`, no CI |
 | Instalação | A pasta do agente aponta para este checkout? | `skills.py install` e `doctor` |
 | Descoberta | O agente lista a skill? | `doctor --probe`: exato no Claude Code e no Codex, relatado pelo modelo no Antigravity |
 | Ativação | O agente escolhe a skill certa sem que ela seja citada? | [`evals/activation.json`](evals/activation.json) com agentes reais |
 | Execução | Ele leu o passo e a referência necessários e usou ferramentas reais? | Log de ferramentas da execução |
-| Validação | O comportamento entregue está correto? | Checagem oculta em [`evals/checks/`](evals/checks/), nunca exposta ao agente |
+| Validação | O resultado entregue está correto? | Checagem oculta em [`evals/checks/`](evals/checks/), nunca mostrada ao agente |
 | Evolução | O que a evidência pede para mudar? | `skills.py lint-activation`, descrições e referências |
 
 O [ciclo de vida das skills](docs/skill-lifecycle.md) traz as fontes oficiais de cada agente, os comportamentos observados e os comandos de avaliação.
 
-## Metodologia
+<details>
+<summary><b>Princípios de escrita das skills</b></summary>
 
 - **A descrição faz o roteamento.** Ela abre com as palavras que o usuário usaria, assume uma única responsabilidade e diz para o que a skill não serve. `lint-activation` aponta pares sobrepostos e descrições sem limite.
-- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 19.000 caracteres (~4.700 tokens) para as 84 skills, ou de 530 a 1.220 tokens com um perfil. O corpo da skill (mediana de ~3.300 caracteres) entra quando ela é ativada. As referências, que somam cerca de 1,2 MB, entram no passo que precisa delas.
-- **Verificar o que foi entregue, não o build.** Antes de mudar qualquer coisa, a skill escolhe quem vai observar cada critério:
-  - interfaces em DPR 2–3, com recortes 1:1;
-  - motion quadro a quadro nas transições;
-  - interações com ponteiro, toque e teclado reais;
-  - funcionalidades de negócio de ponta a ponta, incluindo reenvios e eventos duplicados;
-  - conteúdo compartilhado com revisão fixada e hash.
-
-  Tudo isso está nos [portões de qualidade](docs/quality-gates.md), que acompanham cada pacote.
+- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 19.000 caracteres (~4.700 tokens) para as 84 skills, ou de 530 a 1.220 tokens com um perfil. O corpo da skill (mediana de ~3.300 caracteres) entra quando ela é ativada. As referências, que somam cerca de 1,2 MB, entram só no passo que precisa delas.
+- **Verificar o que foi entregue, não o build.** Antes de mudar qualquer coisa, a skill define quem vai observar cada critério: interfaces em DPR 2–3 com recortes 1:1; motion quadro a quadro; interações com ponteiro, toque e teclado reais; funcionalidades de ponta a ponta, incluindo reenvios e eventos duplicados; conteúdo compartilhado com revisão fixada e hash. Tudo isso está nos [portões de qualidade](docs/quality-gates.md), que acompanham cada pacote.
 - **Evidência proporcional e honesta.** O que não foi executado aparece como BLOCKED ou SKIP, com o motivo. Nenhum número de efetividade aparece sem a execução que o produziu.
+
+</details>
 
 ## Evidência
 
-Medições de 2026-12-03 no Windows 11, com uma execução por célula (n=1): são observações, não taxas. Os resumos e o método estão em [`docs/evidence/`](docs/evidence/README.md).
+O que foi medido com agentes reais, e o que isso permite afirmar. Medições de 2026-12-03 no Windows 11, com uma execução por célula (n=1): são observações, não taxas. Os resumos e o método estão em [`docs/evidence/`](docs/evidence/README.md).
+
+**Em resumo:**
+- **Instalação e descoberta melhoraram de fato.** Antes, 11 skills não estavam vinculadas em nenhum agente e o Antigravity não via nenhuma das 67 da época. Na medição, os três agentes listaram as 67. Hoje as 84 estão instaladas nos quatro agentes.
+- **A seleção funciona:** 15 a 18 acertos em 18 pedidos que não citam a skill.
+- **Ganho de resultado ainda não foi demonstrado:** as tarefas de execução medidas ficaram no teto com e sem a biblioteca, e este README não afirma o contrário.
+
+<details>
+<summary><b>Tabelas e leitura detalhada</b></summary>
 
 <!-- evidence:start -->
 
@@ -114,31 +184,40 @@ Medições de 2026-12-03 no Windows 11, com uma execução por célula (n=1): s�
 <!-- evidence:end -->
 
 O que isso mostra, e o que não mostra:
-- **Instalação e descoberta mudaram de fato.** Antes, 11 skills não estavam vinculadas em nenhum agente e o Antigravity não via nenhuma das 67 da época. Na medição, os três agentes listaram as 67. Hoje as 84 estão instaladas nos quatro agentes, e o `doctor` mostra a diferença entre instalada e descoberta.
-- **Seleção.** As descrições reconhecem as tarefas: 15 a 18 acertos em 18, sem ativações indevidas fora de uma skill de QA chamada como companheira. As falhas restantes vêm, na maioria, de agentes que inspecionam a pasta vazia e param antes de escolher. A descrição ajustada para canvas em HiDPI passou a ser escolhida pelo Antigravity. No Claude Code, dois casos sem mudança de descrição trocaram de resultado em sentidos opostos, o que dá a medida do ruído.
-- **Execução.** As duas tarefas ficaram no teto com e sem a biblioteca. Elas não demonstram ganho de resultado, e este README não afirma que existe. O Claude Code não carregou nenhuma skill da biblioteca nas tarefas de execução. O Antigravity carregou as skills certas e gastou mais tokens. Tarefas mais difíceis, em que o conhecimento da skill decida o resultado, são o próximo passo de avaliação.
+- **Seleção.** As descrições reconhecem as tarefas, sem ativações indevidas fora de uma skill de QA chamada como companheira. As falhas restantes vêm, na maioria, de agentes que inspecionam a pasta vazia e param antes de escolher. A descrição ajustada para canvas em HiDPI passou a ser escolhida pelo Antigravity. No Claude Code, dois casos sem mudança de descrição trocaram de resultado em sentidos opostos, o que dá a medida do ruído.
+- **Execução.** As duas tarefas ficaram no teto com e sem a biblioteca. O Claude Code não carregou nenhuma skill da biblioteca nas tarefas de execução. O Antigravity carregou as skills certas e gastou mais tokens. Tarefas mais difíceis, em que o conhecimento da skill decida o resultado, são o próximo passo de avaliação.
 
-## Catálogo por competência
+</details>
+
+## Catálogo
 
 <!-- catalog:start -->
 
-| Perfil | Grupos | Skills | Para |
+### Perfis de instalação
+
+Um perfil instala só as áreas de que você precisa e deixa a listagem de cada sessão menor.
+
+| Perfil | Para quem | Skills | Instalar |
 | --- | --- | ---: | --- |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, ai, business, it-management, leadership-comms, office-analytics, learning-research | 84 | Biblioteca inteira. |
-| `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
-| `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
-| `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
-| `security` | appsec, infosec | 15 | Segurança de aplicações e da organização. |
-| `business` | business, social-growth | 12 | Descoberta, investimento e entrega de projetos. |
-| `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
-| `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
-| `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
-| `education` | learning-research, office-analytics | 9 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. |
+| **all** | Biblioteca inteira. | 84 | `install --profile all` |
+| **web** | Produto web do conceito à verificação. | 17 | `install --profile web` |
+| **creative** | Marca, peças, motion e campanhas. | 17 | `install --profile creative` |
+| **engineering** | Backend, APIs, SaaS e segurança de aplicação. | 18 | `install --profile engineering` |
+| **security** | Segurança de aplicações e da organização. | 15 | `install --profile security` |
+| **business** | Descoberta, investimento e entrega de projetos. | 12 | `install --profile business` |
+| **executive** | Gestão executiva, TI, liderança, BI, automação e documentos. | 20 | `install --profile executive` |
+| **it-leadership** | Coordenação e governança de TI, ITSM, liderança e segurança. | 23 | `install --profile it-leadership` |
+| **productivity** | Documentos, planilhas, apresentações, BI, comunicação e liderança. | 8 | `install --profile productivity` |
+| **education** | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. | 9 | `install --profile education` |
+
+### Skills por área
+
+Clique numa área para ver as skills. A coluna da direita é a descrição que o agente lê para decidir quando usar cada skill; por isso está em inglês e diz também para o que ela não serve.
 
 <details>
-<summary><b>Web: direção, construção e motion</b> · 8 skills · <code>web-build</code></summary>
+<summary><b>Web: direção, construção e motion</b> · 8 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`web-design-orchestrator`](skills/web-design-orchestrator/SKILL.md) | Use for a multi-step web build requiring coordinated brand/art direction, research, design system, implementation, bespoke assets, motion/3D and independent QA; not for narrow one-component fixes. |
 | [`web-reference-researcher`](skills/web-reference-researcher/SKILL.md) | Use when researching, observing and distilling real website, app and UI references to inform composition, typography, interaction and visual direction; not for implementing a page or copying third-party identity. |
@@ -152,9 +231,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Web: qualidade verificável</b> · 4 skills · <code>web-quality</code></summary>
+<summary><b>Web: qualidade verificável</b> · 4 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`frontend-visual-qa`](skills/frontend-visual-qa/SKILL.md) | Use when evaluating rendered web interfaces for both aesthetic/interface-craft quality and responsive, interactive, motion or visual regressions, including blurry HiDPI canvases and colliding labels; do not use as the primary reviewer of API-only PRs. |
 | [`web-accessibility-audit`](skills/web-accessibility-audit/SKILL.md) | Use when auditing WCAG, keyboard access, screen-reader semantics and focus behavior; not as generic visual polish. |
@@ -164,9 +243,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Marca, identidade e produção visual</b> · 9 skills · <code>brand-visual</code></summary>
+<summary><b>Marca, identidade e produção visual</b> · 9 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`product-art-direction`](skills/product-art-direction/SKILL.md) | Use when defining, adapting or auditing product art direction, including approved brands, campaign visual language, operational interfaces and thermal print. Hand full multi-channel brand systems to brand-identity-system and token implementation to design-system-architect. |
 | [`brand-identity-system`](skills/brand-identity-system/SKILL.md) | Use when conceiving or evolving a complete visual identity system beyond a standalone logo — unifying brand concept, typography, symbol systems, derived graphic devices, patterns, color, photography/illustration direction, sub-brand architecture, kinetic motion language, and physical/digital applications. Hand standalone mark crafting to logo-design and code token implementation to design-system-architect. |
@@ -181,9 +260,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Motion, vídeo e 3D</b> · 3 skills · <code>motion-media</code></summary>
+<summary><b>Motion, vídeo e 3D</b> · 3 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Use for storyboards and original code-driven explainers, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences, and original programmatic video production; not for ordinary UI transitions. |
 | [`video-delivery-qa`](skills/video-delivery-qa/SKILL.md) | Use when inspecting or accepting a finished video, caption file, or media export against a delivery contract. Covers playback, streams, frame sampling, captions, audio, alpha and channel compatibility. Route original story and animation authoring to code-driven-motion-storytelling. |
@@ -192,9 +271,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Conteúdo, campanhas e crescimento</b> · 5 skills · <code>social-growth</code></summary>
+<summary><b>Conteúdo, campanhas e crescimento</b> · 5 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`social-campaign-planning`](skills/social-campaign-planning/SKILL.md) | Planeja campanhas e calendários de conteúdo social com público, posicionamento, voz, distribuição, hipótese de criativo e métricas. Use para estratégia de várias peças ou canais. |
 | [`social-content-production`](skills/social-content-production/SKILL.md) | Escreve e produz peças para redes sociais, como carrosséis, feed, Stories, capas de Reels, thumbnails e criativos publicitários. Inclui hooks, legendas, CTAs e roteiros curtos. |
@@ -205,9 +284,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>SEO e busca por IA</b> · 5 skills · <code>seo</code></summary>
+<summary><b>SEO e busca por IA</b> · 5 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`seo-technical-auditor`](skills/seo-technical-auditor/SKILL.md) | Use for technical SEO discovery, indexing, crawl signals, canonical tags and sitemaps; not for tuning Web Vitals without indexing impact. |
 | [`seo-structured-data-engineer`](skills/seo-structured-data-engineer/SKILL.md) | Use when writing or validating Schema.org JSON-LD, Product or Offer metadata, breadcrumbs and rich-result markup; not for generic keyword research. |
@@ -218,9 +297,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Engenharia de software, backend e operação</b> · 6 skills · <code>engineering</code></summary>
+<summary><b>Engenharia de software, backend e operação</b> · 6 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`engineering-tdd-implementer`](skills/engineering-tdd-implementer/SKILL.md) | Use for test-first implementation and bug fixes through observable public entry points, including snapshots, authenticated UI and independent batches. |
 | [`engineering-independent-review`](skills/engineering-independent-review/SKILL.md) | Use to review a diff or pull request against its specification and coding standards independently; not as the primary implementer of a new feature. |
@@ -232,9 +311,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Segurança de aplicações e entrega</b> · 7 skills · <code>appsec</code></summary>
+<summary><b>Segurança de aplicações e entrega</b> · 7 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`secure-coding-baseline`](skills/secure-coding-baseline/SKILL.md) | Aplica ou audita controles de segurança para mudanças de código, incluindo validação, autorização, fronteiras de saída, impressão e requisitos ASVS. |
 | [`api-security-review`](skills/api-security-review/SKILL.md) | Revisa defensivamente código e configuração de APIs quando a tarefa envolve autorização por recurso, separação de tenants, exposição de dados ou limites operacionais. |
@@ -247,9 +326,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Segurança da informação e governança</b> · 8 skills · <code>infosec</code></summary>
+<summary><b>Segurança da informação e governança</b> · 8 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`cybersecurity-baseline`](skills/cybersecurity-baseline/SKILL.md) | Avalia controles mínimos de segurança organizacional quando a tarefa envolve inventário, identidade, backups, monitoramento ou resposta a incidentes. |
 | [`information-security-risk-management`](skills/information-security-risk-management/SKILL.md) | Analisa e trata riscos de segurança da informação, com registro, plano de ação, aceite e risco residual. |
@@ -263,9 +342,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>IA, agentes e skills</b> · 5 skills · <code>ai</code></summary>
+<summary><b>IA, agentes e skills</b> · 5 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`ai-solution-design`](skills/ai-solution-design/SKILL.md) | Use ao arquitetar aplicações com LLMs, RAG, embeddings, prompts, ferramentas e agentes de IA conforme custo do erro; não para automação determinística low-code/RPA nem suítes de benchmark. |
 | [`ai-evaluation`](skills/ai-evaluation/SKILL.md) | Projeta e executa avaliações de aplicações de IA, RAG e agentes para comparar qualidade, custo, latência, segurança e regressões. |
@@ -276,9 +355,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Negócio, estratégia e projetos</b> · 7 skills · <code>business</code></summary>
+<summary><b>Negócio, estratégia e projetos</b> · 7 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`business-opportunity-discovery`](skills/business-opportunity-discovery/SKILL.md) | Use ao investigar dores de clientes ou áreas, hipóteses, JTBD, entrevistas e testes baratos para validar se uma ideia merece piloto; não para calcular ROI nem desenhar fluxos AS-IS. |
 | [`market-competitive-research`](skills/market-competitive-research/SKILL.md) | Use ao pesquisar mercado, concorrentes, substitutos, preços públicos, TAM/SAM/SOM, Porter e PESTEL com fontes datadas; não para conduzir cotações comerciais nem modelar margem interna. |
@@ -291,9 +370,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Gestão estratégica, ITSM e automação corporativa</b> · 5 skills · <code>it-management</code></summary>
+<summary><b>Gestão estratégica, ITSM e automação corporativa</b> · 5 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`strategic-it-management`](skills/strategic-it-management/SKILL.md) | Use ao estruturar planejamento estratégico de TI, governança (COBIT/ITIL), portfólio Run/Grow/Transform, roadmaps tecnológicos, FinOps, modernização de legado e dívida técnica; não para cronogramas de entregas nem chamados diários. |
 | [`it-service-management`](skills/it-service-management/SKILL.md) | Use ao estruturar operações de ITSM e service desk: triagem P1-P4, problemas/RCA, KEDB, mudanças CAB, catálogo de serviços, SLA/OLA, CMDB e ITAM; não para telemetria de APIs nem contenção forense cibernética. |
@@ -304,9 +383,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Liderança, comunicação executiva e decisão</b> · 3 skills · <code>leadership-comms</code></summary>
+<summary><b>Liderança, comunicação executiva e decisão</b> · 3 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`team-leadership-management`](skills/team-leadership-management/SKILL.md) | Use ao liderar equipes e pessoas: liderança situacional, delegação, feedback SBI/Radical Candor, 1:1s, coaching GROW, PDI, matriz de habilidades, conflitos e sucessão; não para comunicados amplos à diretoria nem diagnóstico clínico. |
 | [`executive-communication`](skills/executive-communication/SKILL.md) | Use ao redigir comunicações executivas e delicadas (diretoria, clientes, equipes): BLUF, Pirâmide, SCQA, más notícias, discordância, Q&A e escrita natural em português sem clichês de IA; não para layout de slides nem formatação Word/PDF. |
@@ -315,9 +394,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Inteligência de negócio, documentos e produtividade</b> · 5 skills · <code>office-analytics</code></summary>
+<summary><b>Inteligência de negócio, documentos e produtividade</b> · 5 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`business-intelligence-analysis`](skills/business-intelligence-analysis/SKILL.md) | Use ao estruturar BI, KPIs/OKRs/BSC, estatística aplicada, diagnóstico de variação/mix-shift, reconciliação e modelagem dimensional/semântica (Power BI, DAX, SQL, Python); não para UI web de dashboards nem fórmulas de planilhas. |
 | [`corporate-document-production`](skills/corporate-document-production/SKILL.md) | Use ao coautorar, formatar, revisar ou editar documentos corporativos (Word .docx, PDF, relatórios, pareceres, políticas, manuais, atas e propostas comerciais) com verificação visual; não para planilhas, slides nem e-mails curtos. |
@@ -328,9 +407,9 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Aprendizagem, provas e pesquisa científica</b> · 4 skills · <code>learning-research</code></summary>
+<summary><b>Aprendizagem, provas e pesquisa científica</b> · 4 skills</summary>
 
-| Skill | Quando usar |
+| Skill | Quando o agente usa |
 | --- | --- |
 | [`adaptive-learning-tutor`](skills/adaptive-learning-tutor/SKILL.md) | Use ao conduzir tutoria pedagógica individual, explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, diagnóstico de lacunas conceituais e autonomia de aprendizagem; não para cursos institucionais nem metas de banca. |
 | [`exam-preparation`](skills/exam-preparation/SKILL.md) | Use ao preparar candidatos para concursos, certificações e exames: editais, retificações, syllabus, matriz programática, cronograma, engenharia de questões, simulados cronometrados e caderno de erros; não para mentoria conceitual aberta nem literatura científica. |
