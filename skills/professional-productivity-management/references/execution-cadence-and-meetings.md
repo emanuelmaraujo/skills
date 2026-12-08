@@ -5,7 +5,7 @@ Referência sob demanda para `professional-productivity-management`.
 ## 1. Planejamento semanal enxuto (15–20 minutos)
 
 1. **Fechamento da semana anterior:** o que foi concluído de fato? O que ficou pendente e *por quê* (falta de clareza, bloqueio externo, excesso de reuniões ou prioridade mal calibrada)?
-2. **Escolha das 3–5 prioridades reais da semana:** entregas cujo avanço muda o resultado da área/negócio — se há 15 "prioridades", nenhuma é prioridade.
+2. **Escolha de poucas prioridades reais da semana:** entregas cujo avanço muda o resultado da área/negócio — se quase tudo é "prioridade", nada está protegido.
 3. **Proteção de agenda (Time Blocking):** reserve blocos fechados para trabalho profundo antes que a agenda seja fragmentada por reuniões de 30 minutos; agrupe alinhamentos rápidos e respostas administrativas em janelas dedicadas.
 4. **Varredura de compromissos e dependências:** o que você prometeu entregar a terceiros e o que está **aguardando resposta de alguém** (lista "Aguardando" com data do último contato para cobrança educada e objetiva).
 
@@ -19,7 +19,7 @@ Antes de aceitar ou convocar uma reunião, aplique o filtro de 3 perguntas:
 ### Estrutura de pacote pré-reunião (Pre-meeting Brief)
 - **Objetivo da reunião** (1 frase).
 - **Decisões pendentes** (com opções resumidas e recomendação inicial).
-- **Contexto essencial e números-chave** (no máximo 1 página ou 5–7 pontos).
+- **Contexto essencial e números-chave** (conciso e escaneável, idealmente cabendo em 1 página).
 - **Pontos sensíveis / prováveis objeções** e o que ainda está em aberto.
 
 ### Estrutura de registro pós-reunião (sem burocracia)

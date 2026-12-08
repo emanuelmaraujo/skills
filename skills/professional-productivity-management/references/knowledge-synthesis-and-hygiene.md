@@ -31,4 +31,4 @@ Bases de conhecimento morrem por dois motivos opostos: caos total ou taxonomia p
 - **Convenção de nomes ordenável e legível:** `AAAA-MM-DD_Area_Tema_v1` ou `Tema_Status_AAAA-MM` — nunca `final_v2_definitivo_AGORA_VAI.docx`.
 - **Fonte única de verdade por artefato:** evite 5 cópias do mesmo procedimento circulando por anexo; aponte link para o documento canônico e mova versões obsoletas para arquivo morto.
 - **Metadados mínimos em documentos vivos (wiki/procedimentos):** `Dono`, `Última revisão`, `Próxima revisão ou gatilho de atualização` e `Classificação (Interno / Confidencial)`.
-- **Mapa de dependências documentais:** para documentos críticos (ex.: mudança de política, SLA ou preço), anote quais 3–5 documentos/templates relacionados precisam ser atualizados em cascata quando o documento-mãe mudar, evitando deriva silenciosa.
+- **Mapa de dependências documentais:** para documentos críticos (ex.: mudança de política, SLA ou preço), anote quais documentos ou templates relacionados precisam ser atualizados em cascata quando o documento-mãe mudar, evitando deriva silenciosa.

@@ -9,7 +9,7 @@ Um indicador só entra no painel principal se passar em seis testes:
 1. **Reflete o objetivo real** (se for proxy, explicite onde pode enganar).
 2. **Muda uma decisão concreta** na cadência em que é revisado (diária, semanal, mensal ou trimestral).
 3. **Tem sinal na velocidade certa** (retenção anual não serve para revisar um piloto semanal sem indicadores antecedentes / leading indicators).
-4. **É influenciável** (ou está ligado a 1–2 drivers operacionais que a equipe controla).
+4. **É influenciável** (ou está ligado a drivers operacionais concretos que a equipe controla).
 5. **É calculável de forma repetível** sem retrabalho manual frágil todo mês.
 6. **Possui guardrail contra manipulação:** todo KPI de volume/velocidade precisa de contrapeso de qualidade/custo/margem.
 

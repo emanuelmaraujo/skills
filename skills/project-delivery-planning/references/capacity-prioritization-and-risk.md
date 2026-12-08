@@ -4,15 +4,17 @@ Referência sob demanda para `project-delivery-planning`.
 
 ## 1. Planejamento de capacidade sem autoengano
 
-Planejar a equipe a 100% da carga horária contratual destrói previsibilidade: qualquer incidente, dúvida de negócio, feriado ou retrabalho empurra o caminho crítico. Use faixas referenciais ajustadas ao contexto da organização:
+Planejar a equipe a 100% da carga horária contratual destrói previsibilidade: qualquer incidente, dúvida de negócio, feriado ou retrabalho empurra o caminho crítico. **Priorize sempre calibrar a capacidade com dados reais da própria equipe** (histórico de vazão/entregas, volume observado de interrupções, fila de revisão e tempo de suporte).
 
-| Perfil na equipe | Faixa típica de alocação planejável | Motivo da margem |
+Na ausência de histórico local, trate faixas de alocação apenas como **hipóteses contextuais iniciais para discussão** — nunca como parâmetros universais de produtividade:
+
+| Perfil na equipe | Hipótese inicial (sem histórico local) | Fatores que deslocam a faixa real |
 | --- | --- | --- |
-| Especialista / desenvolvedor / analista dedicado | 70–80% | Reuniões, revisões de pares, apoio a colegas e pequenas interrupções |
-| Coordenador / líder técnico / gestor | 50–65% | Gestão de pessoas, alinhamentos, aprovações e remoção de bloqueios |
-| Equipe compartilhada com sustentação / suporte | 40–60% | Trabalho reativo e incidentes imprevisíveis (proteger com escala ou capacidade reservada) |
+| Especialista / desenvolvedor / analista dedicado | ~70–80% | Carga de reuniões, revisões de pares, apoio a colegas, maturidade no domínio |
+| Coordenador / líder técnico / gestor | ~50–65% | Gestão de pessoas, alinhamentos transversais, aprovações e remoção de bloqueios |
+| Equipe compartilhada com sustentação / suporte | ~40–60% | Taxa real de incidentes/chamados e imprevisibilidade operacional (proteger com escala ou reserva) |
 
-Sempre desconte previamente férias, feriados, treinamentos, rituais recorrentes e o custo de troca de contexto quando uma mesma pessoa participa de mais de 2 frentes simultâneas.
+Reajuste essas hipóteses já no primeiro ciclo com base na entrega observada. Sempre desconte previamente férias, feriados, treinamentos, rituais recorrentes e o custo de troca de contexto quando uma mesma pessoa divide atenção entre múltiplas frentes simultâneas.
 
 ## 2. Escolha contextual do método de priorização
 

@@ -15,7 +15,7 @@ Identifique o interlocutor (diretoria, conselho, gestor, cliente, fornecedor, pa
 
 1. **Adapte mensagem, profundidade e vocabulário ao interlocutor.** Antes de escrever, responda: *o que essa pessoa já sabe, com o que ela se importa e que decisão ou reação eu espero dela?* Evite reexplicar contexto óbvio ao destinatário e nunca enterre a conclusão no quarto parágrafo.
 2. **Estruture com clareza executiva (BLUF, Pirâmide ou SCQA conforme o caso):**
-   - **BLUF (Bottom Line Up Front):** ideal para atualizações gerenciais, pedidos de aprovação, incidentes e e-mails executivos — conclusão/pedido na primeira frase, seguido das 2–4 razões essenciais e próximos passos.
+   - **BLUF (Bottom Line Up Front):** ideal para atualizações gerenciais, pedidos de aprovação, incidentes e e-mails executivos — conclusão/pedido na primeira frase, seguido das razões essenciais e próximos passos.
    - **SCQA (Situação, Complicação, Questão, Resposta) + Princípio da Pirâmide:** ideal para propostas, mudanças de rumo, relatórios de recomendação e falas em comitê — agrupa argumentos mutuamente exclusivos sob a tese principal.
    - **Tradução entre públicos e checagem de contradição:** quando um mesmo fato precisa ser comunicado a diretoria, equipe e clientes/fornecedores, mude o enquadramento sem contradizer os fatos.
 3. **Prepare comunicações sensíveis com transparência e rigor.** Em más notícias, atrasos, incidentes, mudanças difíceis ou discordância profissional:

@@ -20,10 +20,10 @@ Referência sob demanda para `executive-presentation-design`.
 
 Alterne layouts conforme a estrutura lógica do conteúdo:
 1. **Capa / Divisória limpa:** contexto, data, autor e classificação (Confidencial / Interno).
-2. **Resumo Executivo (BLUF):** decisão pedida em destaque + 3 pilares numéricos/evidências + próximos passos.
-3. **Gráfico + Comentário (65% visual / 35% leitura):** gráfico nativo decluttered à esquerda, 2–3 takeaways curtos com destaque numérico à direita.
+2. **Resumo Executivo (BLUF):** decisão pedida em destaque + pilares objetivos de evidência + próximos passos.
+3. **Gráfico + Comentário (65% visual / 35% leitura):** gráfico nativo decluttered à esquerda, poucos takeaways curtos com destaque numérico à direita.
 4. **Comparativo de alternativas (Tabela enxuta):** linhas = critérios decisivos, colunas = opções (com recomendação sutilmente destacada e trade-off explícito).
-5. **Fluxo / Roadmap por horizontes:** 3–4 fases horizontais limpas (Agora / Próximo / Depois) com marcos e donos.
+5. **Fluxo / Roadmap por horizontes:** horizontes limpos (ex.: Agora / Próximo / Depois) com marcos e donos.
 6. **Slide de Riscos e Mitigações:** apenas os riscos materiais com plano objetivo e dono (não uma parede de 20 linhas).
 
 ## 4. Regras técnicas críticas ao gerar `.pptx`

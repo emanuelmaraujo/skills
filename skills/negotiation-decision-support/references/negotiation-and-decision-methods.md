@@ -28,7 +28,7 @@ São técnicas complementares — escolha conforme o momento:
   2. **Steelman primeiro:** formule a melhor defesa possível de cada premissa antes de criticá-la.
   3. Escreva o modo de falha falsificável: *"Falha se [condição observável]"*.
   4. Ranqueie por `Impacto × Probabilidade × Facilidade de testar nesta semana`.
-  5. Para os 3–5 maiores riscos, entregue: evidência a coletar agora, teste mais barato e **critério de parada (kill criterion)**.
+  5. Para os riscos mais críticos, entregue: evidência a coletar agora, teste mais barato e **critério de parada (kill criterion)**.
   6. Liste explicitamente **"O que está bem fundamentado"** para evitar ceticismo performático.
 - **Pré-Mortem (antes de executar/lançar um plano já escolhido):** assume que já falhou no futuro e trabalha de trás para frente para levantar riscos práticos de execução (Tigres bloqueantes, Tigres de papel e Elefantes silenciados).
 
