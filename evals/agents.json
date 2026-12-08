@@ -296,6 +296,94 @@
     "product-art-direction"
    ],
    "evidence": {}
+  },
+  {
+   "id": "creative-prumo-e1",
+   "split": "heldout",
+   "fixture": "fixtures/creative-prumo-e1",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Agendar visita técnica"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   }
+  },
+  {
+   "id": "creative-prumo-e2",
+   "split": "heldout",
+   "fixture": "fixtures/creative-prumo-e2",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Agendar visita técnica"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   }
+  },
+  {
+   "id": "creative-tara-e1",
+   "split": "heldout",
+   "fixture": "fixtures/creative-tara-e1",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Reservar a minha"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   }
+  },
+  {
+   "id": "creative-tara-e2",
+   "split": "heldout",
+   "fixture": "fixtures/creative-tara-e2",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/creative_check.py",
+    "{workspace}",
+    "Reservar a minha"
+   ],
+   "language": "pt-BR",
+   "prompt": "Leia BRIEF.md e crie a landing page pedida. Entregue o arquivo index.html na raiz desta pasta. Construa a direção escolhida em DIRECTION.md.",
+   "relevant_skills": [
+    "premium-landing-builder",
+    "product-art-direction",
+    "web-design-orchestrator"
+   ],
+   "evidence": {
+    "rendered": "playwright|chromium|screenshot|browser"
+   }
   }
  ]
 }
