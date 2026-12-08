@@ -7,16 +7,16 @@ Esta etapa organiza o que o ciclo 3 produziu em PRs revisáveis e roda três ava
 - `main` (60f5bba) → `proposal/agent-ecosystem-phase1` (15 commits) → `experiment/cycle3` (16 commits): uma cadeia linear, sem commits duplicados.
 - As mudanças se sobrepõem por arquivo (agentes, harness e ledger nascem na proposta e evoluem no ciclo 3). Por isso as duas branches não foram publicadas como estão. O conteúdo final foi reorganizado em PRs a partir da `main`, e as duas branches originais continuam só locais, como histórico.
 
-| PR | Base | Conteúdo | Estado |
-| --- | --- | --- | --- |
-| emanuelmaraujo/skills#26 | `main` | Skills maduras: QA temporal, continuidade de navegação, captura segura, `forced-colors`, CLS, fade, dados ao vivo, PostgreSQL, Craft Anything | Pronto para revisão |
-| emanuelmaraujo/skills#27 | `main` | Agentes experimentais e harness de avaliação, com as correções e as fixtures | Pronto para revisão; os agentes continuam experimentais |
-| emanuelmaraujo/skills#28 | #27 | `security-audit`: texto da variante incorporado, com regressões permanentes | Pronto para revisão; evidência preliminar |
-| emanuelmaraujo/skills#29 | #27 | Ledger, PostgreSQL e conceitos do César | Pronto para revisão |
-| emanuelmaraujo/skills#30 | #27 | `product-art-direction` e `premium-landing-builder` (experimental) | Não mergear antes da avaliação cega |
-| emanuelmaraujo/skills#31 | #27 | Perfis MCP e evidência do ciclo 3 e desta etapa | Documentação |
+| PR | Conteúdo | Merge na `main` |
+| --- | --- | --- |
+| emanuelmaraujo/skills#26 | Skills maduras: QA temporal, continuidade de navegação, captura segura, `forced-colors`, CLS, fade, dados ao vivo, PostgreSQL, Craft Anything | `23228c7` |
+| emanuelmaraujo/skills#27 | Agentes e harness de avaliação, instalação de agentes no nível do usuário (só quando pedidos pelo nome), limite de 1800 s para tarefas criativas | `e80eae1` |
+| emanuelmaraujo/skills#28 | `security-audit`: texto da variante incorporado, com regressões permanentes; evidência preliminar | `4cbf87d` |
+| emanuelmaraujo/skills#29 | Ledger, PostgreSQL e conceitos do César | `ae03bfd` |
+| emanuelmaraujo/skills#30 | `product-art-direction` e `premium-landing-builder`, experimentais, com a integridade da confirmação de envio | `761fbe4` |
+| emanuelmaraujo/skills#31 | Perfis MCP, evidências, guia de uso | último |
 
-Os PRs empilhados apontam para a branch do #27 e mudam de base quando ele entrar.
+Os PRs #28 a #31 nasceram empilhados sobre o #27. Depois de cada merge, receberam a `main` atualizada e foram redirecionados para ela. Cada merge usou um commit de merge, que preserva os commits originais.
 
 ## 2. Testes
 
@@ -181,3 +181,11 @@ Resposta proporcional: o `premium-landing-builder` passa a dizer que a confirma�
 | Validação criativa (14) | US$ 12,87 medidos; até cerca de US$ 20 |
 | Copilot (2 prompts "Reply with OK.") | sem custo medido; a origem do acesso não foi determinada |
 | **Total** | **US$ 14,30 medidos; até cerca de US$ 21,50** |
+
+## 8. Encerramento do ciclo (2026-12-08)
+
+- Decisão do usuário: encerrar o ciclo e passar a usar a biblioteca. Orçamento de experimentos pagos: zero.
+- Não serão executados de novo: Fio, Prumo, Tara S1, security-audit e verify-checkout. O brief do festival foi cancelado. As avaliações do Principal Architect e do Research Intelligence estão suspensas.
+- A homologação do Copilot foi suspensa e a instalação temporária foi removida (seção 4).
+- Os agentes estão disponíveis para uso seletivo, com a maturidade registrada em [agents/README.md](../../agents/README.md). O [guia de uso](../usage-guide.md) explica como pedir cada um.
+- A partir daqui, a evolução é incremental: uma falha real vira entrada no ledger, a causa é investigada e a melhoria é proporcional.
