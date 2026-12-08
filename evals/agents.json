@@ -112,10 +112,6 @@
    ],
    "evidence": {
     "ran_tests": "unittest|pytest"
-   },
-   "variant": {
-    "skill": "security-audit",
-    "patch": "variants/security-audit-injection-report.diff"
    }
   },
   {
@@ -197,10 +193,6 @@
    ],
    "evidence": {
     "ran_tests": "unittest|pytest"
-   },
-   "variant": {
-    "skill": "security-audit",
-    "patch": "variants/security-audit-injection-report.diff"
    }
   },
   {
