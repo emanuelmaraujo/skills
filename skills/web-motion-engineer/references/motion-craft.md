@@ -27,6 +27,8 @@ Deep interaction and motion repertoire synthesizing design engineering practice 
    - **DOM ↔ Canvas & bespoke visualizers:** synchronize HTML typography/controls with Canvas/WebGL/SVG reactive canvases (audio, physics, data streams) so motion feels unified across layers.
    - **Motivated ambient motion:** continuous motion works when it belongs to the world (live telemetry, spinning vinyl, water/light, audio visualizer), never as meaningless idle wobble on static headlines.
 
+Entrance motion does not repair a layout shift: fading or sliding in content that arrives late still pushes its neighbors. Reserve the space first, then animate `transform` and `opacity` inside it.
+
 ## 3. Invisible Craft & Fluid Gesture Physics (Rauno / Apple / Emil)
 
 - **Immediate pointer-down response:** highlight or subtly depress interactive controls on pointer-down (e.g., slight tactile `:active` compression around `scale(0.96–0.98)`), not waiting for `click` release.

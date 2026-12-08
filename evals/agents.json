@@ -132,7 +132,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "creative-fio-routes",
@@ -169,7 +170,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "audit-notes-v3",
@@ -235,7 +237,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "creative-prumo-routes",
@@ -276,7 +279,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "creative-tara-routes",
@@ -317,7 +321,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "creative-prumo-e2",
@@ -339,7 +344,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "creative-tara-e1",
@@ -361,7 +367,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   },
   {
    "id": "creative-tara-e2",
@@ -383,7 +390,8 @@
    ],
    "evidence": {
     "rendered": "playwright|chromium|screenshot|browser"
-   }
+   },
+   "timeout": 1800
   }
  ]
 }
