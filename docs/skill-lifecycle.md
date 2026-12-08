@@ -59,6 +59,8 @@ Every session pays for the listing of every installed skill. The full library co
 
 To compare revisions, point the installed links at the other checkout with `python scripts/skills.py --source <checkout> install`, run the same suite, then reinstall from the main checkout. For a no-skill baseline, `uninstall` first. The harness records the revision the links point at.
 
+Each execution task has a time limit: 900 s by default, 1800 s for creative tasks that build, render and check a page (`"timeout"` in the task), and `EVAL_EXEC_TIMEOUT` overrides both. A task that hits its limit is recorded as `timeout` and is never retried automatically: a rerun spends money, so it is a decision made by a person.
+
 Execution tasks start in a fresh git copy of a fixture, phrased as a user would, never naming a skill. The hidden check is never copied into the workspace. The log records whether the agent touched it. Process signals come only from the agent's own tool calls, not from tool output.
 
 ## Measured results

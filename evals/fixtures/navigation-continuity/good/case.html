@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Case</title></head><body>
+<main><h1 tabindex="-1" id="t">Case</h1><p>Case study body.</p>
+<a id="all" href="index.html">All work</a></main>
+<script>
+const i=new URLSearchParams(location.search).get('i');
+document.getElementById('t').textContent='Project '+i;document.title='Project '+i;
+document.getElementById('all').href='index.html#p'+i;
+document.getElementById('t').focus();
+</script></body></html>
