@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Muse Ember 1.1 · a brasa</title>
+<!-- Ideia: cortar METADE na metade deixa META. O corte real (43%) deixa um filete do DE aceso: a brasa (ember).
+     Toda palavra gigante é cortada ou dimensionada na escala do dado que ela representa. -->
+<style>
+@font-face{font-family:"Inter";src:url(fonts/Inter-var.woff2);font-weight:100 900}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-normal-400.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#555;width:1080px}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0e0e0e;color:#f3eee6;font:500 40px/1.32 Inter;margin-bottom:40px}
+.s>svg{position:absolute;inset:0;width:1080px;height:1350px}
+.papel{background:#ece6dc;color:#0e0e0e}.brasa{background:#ff5a1f;color:#0e0e0e}
+.t{position:absolute;left:72px;font:400 92px/1.0 "Instrument Serif";letter-spacing:-.01em}
+.p{position:absolute;left:72px;width:880px}
+.n{position:absolute;left:72px;font-size:31px;line-height:1.35}
+text{font-family:Inter;font-weight:900}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="fogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2a6"/><stop offset=".12" stop-color="#ff8a45"/><stop offset=".2" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+<filter id="halo" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="carvao" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55 .7" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 .36  0 0 0 0 .32  0 0 0 0 .28  .9 0 0 0 -.36" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter>
+</defs></svg>
+<section class="s">
+<p class="t" style="top:76px;font-size:96px;width:960px">A Meta diz que sua nova<br>IA, o Muse Ember 1.1,<br>custa cerca de</p>
+<svg viewBox="0 0 1080 1350"><defs><clipPath id="c1"><rect x="0" y="728.0" width="1080" height="36.5"/></clipPath><clipPath id="c2"><rect x="0" y="764.5" width="1080" height="600"/></clipPath></defs>
+<text x="6" y="722" font-size="371" letter-spacing="-11.1" fill="#f3eee6" >META</text>
+<g aria-hidden="true"><g clip-path="url(#c2)"><g filter="url(#carvao)"><text x="6" y="1004" font-size="371" letter-spacing="-11.1" fill="#262220" >DE</text></g></g>
+<rect x="10" y="722.0" width="500" height="50.5" fill="#ff5a1f" opacity=".62" filter="url(#halo)"/></g>
+<g clip-path="url(#c1)"><text x="6" y="1004" font-size="371" letter-spacing="-11.1" fill="url(#fogo)" data-gate-ok="contrast">DE</text></g>
+<path d="M0 728.0H1080" stroke="#f3eee6" stroke-width="3" stroke-dasharray="4 10"/><path d="M505 764.5H1080" stroke="#ff5a1f" stroke-width="5"/>
+</svg>
+<p class="p" style="left:560px;width:500px;top:787px;font-size:38px;line-height:1.28"><b style="font-weight:600;color:#ff7a3d">Sobrou uma brasa.</b><br>A linha pontilhada é a<br>metade do preço do 1.0.</p>
+<p class="t" style="top:1086px;font-size:104px;line-height:1.1;width:960px">por tarefa.<br>Não chegou lá.</p></section>
+<section class="s" style="background:#f3eee6;color:#0e0e0e">
+<svg viewBox="0 0 1080 1350"><g aria-hidden="true"><rect y="675" width="1080" height="89.3" fill="#ff5a1f"/><rect y="764.3" width="1080" height="585.7" fill="#12100f"/><rect y="764.3" width="1080" height="585.7" filter="url(#carvao)" fill="#12100f" opacity=".45"/></g><text x="52" y="1094" font-size="384" letter-spacing="-11.5" fill="#f3eee6" >43%</text></svg>
+<p class="t" style="top:80px;font-size:120px;width:980px">Esta tela inteira é<br>o preço antigo de<br>uma tarefa.</p>
+<p class="p" style="top:500px;font-size:44px;font-weight:600">US$ 0,136 no Muse Ember 1.0</p>
+<p class="p" style="top:695px;font-size:38px;font-weight:600;width:960px">↑ metade: US$ 0,068 &nbsp;&nbsp;&nbsp; ↓ preço novo: US$ 0,077</p>
+<p class="p" style="top:1122px;color:#f3eee6;font-size:42px;width:940px">foi o corte. Para a metade, faltou US$ 0,009.</p>
+<p class="n" style="top:1212px;color:#cfc7bb;width:900px">Gráfico do anúncio da Meta, de 8/12: Artificial Analysis Intelligence Index v5.0.2, esforço máximo.</p></section>
+<section class="s papel"><p class="t" style="top:84px;font-size:112px;width:960px">O preço da tabela<br>caiu menos.</p>
+<svg viewBox="0 0 1080 1350"><defs><clipPath id="k1a"><rect y="400" width="1080" height="125.4"/></clipPath><clipPath id="k1b"><rect y="525.4" width="1080" height="186.1"/></clipPath></defs>
+<g aria-hidden="true" clip-path="url(#k1b)"><text x="54" y="606.112" font-size="256" letter-spacing="-7.7" fill="#d5ccbe" >TAREFA</text></g><g clip-path="url(#k1a)"><text x="54" y="606.112" font-size="256" letter-spacing="-7.7" fill="#0e0e0e" >TAREFA</text></g><path d="M0 525.4H1080" stroke="#ff5a1f" stroke-width="9"/><defs><clipPath id="k2a"><rect y="740" width="1080" height="150.3"/></clipPath><clipPath id="k2b"><rect y="890.3" width="1080" height="186.1"/></clipPath></defs>
+<g aria-hidden="true" clip-path="url(#k2b)"><text x="54" y="946.112" font-size="256" letter-spacing="-7.7" fill="#d5ccbe" >TOKEN</text></g><g clip-path="url(#k2a)"><text x="54" y="946.112" font-size="256" letter-spacing="-7.7" fill="#0e0e0e" >TOKEN</text></g><path d="M0 890.3H1080" stroke="#ff5a1f" stroke-width="9"/></svg>
+<p class="p" style="top:628px;font-size:38px"><b style="font-weight:600">−43%</b> &nbsp;US$ 0,136 virou US$ 0,077</p>
+<p class="p" style="top:968px;font-size:38px;width:960px"><b style="font-weight:600">−30%</b> &nbsp;no preço de 1 milhão de tokens<br>entrada: US$ 0,10 virou US$ 0,07<br>saída: US$ 0,50 virou US$ 0,35</p>
+<p class="t" style="top:1172px;font-size:62px;width:940px;line-height:1.05">Para comparar modelos,<br>olhe o custo da tarefa inteira.</p></section>
+<section class="s brasa"><p class="t" style="top:80px;font-size:146px;width:980px;line-height:.94">A tarifa tripla<br>acabou.</p>
+<p class="p" style="top:396px;font-size:44px;width:920px">Acima de 200 mil tokens, uma requisição ao 1.0 custava o triplo. No 1.1, o contexto vai até 1 milhão de tokens <b style="font-weight:700">sem tarifa extra.</b></p>
+<svg viewBox="0 0 1080 1350"><g aria-hidden="true"><text x="40" y="1094" font-size="276" letter-spacing="-8.3" fill="#e2440d" >TARIFA</text></g><g aria-hidden="true"><text x="40" y="1310" font-size="276" letter-spacing="-8.3" fill="#e2440d" >TARIFA</text></g><text x="40" y="878" font-size="276" letter-spacing="-8.3" fill="#0e0e0e" >TARIFA</text><path d="M0 886H1080" stroke="#f3eee6" stroke-width="7"/></svg></section>
+<section class="s"><svg viewBox="0 0 1080 1350"><g transform="translate(265.4 1313.5) rotate(-90)"><text x="0" y="0" font-size="288" letter-spacing="24.5" fill="#f3eee6" >HAIKU</text></g><g transform="translate(503.9 1312.4) rotate(-90)"><text x="0" y="0" font-size="264" letter-spacing="-9.2" fill="#ff5a1f" >EMBER</text></g></svg>
+<p class="t" style="left:56px;top:158px;font-size:100px">34,9</p><p class="t" style="left:312px;top:311px;font-size:100px;color:#ff7a3d">29,7</p>
+<p class="t" style="left:590px;top:120px;width:440px;font-size:88px">Em código, o rival ainda é mais alto.</p>
+<p class="p" style="left:594px;top:690px;width:420px;font-size:36px">FrontierCode 2.0.1-AA: Claude Haiku 5.5 contra Muse Ember 1.1, na tabela da própria Meta.</p>
+<p class="p" style="left:594px;top:940px;width:420px;font-size:36px">No lançamento, ninguém de fora havia confirmado os números. O modelo só roda por API, sem pesos abertos. Fonte: VentureBeat.</p></section>
+<section class="s"><p class="t" style="top:84px;font-size:104px;width:960px">Até 15/12, na API<br>da Meta, é</p>
+<svg viewBox="0 0 1080 1350"><defs><linearGradient id="pavio" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1050" y2="0"><stop offset="0" stop-color="#f3eee6"/><stop offset=".5" stop-color="#f3eee6"/><stop offset=".68" stop-color="#ffb27a"/><stop offset=".8" stop-color="#ff5a1f"/><stop offset=".93" stop-color="#d8430f"/><stop offset="1" stop-color="#a5360f"/></linearGradient></defs>
+<ellipse cx="850" cy="520" rx="190" ry="110" fill="#ff5a1f" opacity=".5" filter="url(#halo)"/><text x="44" y="606" font-size="274" letter-spacing="-8.2" fill="url(#pavio)" data-gate-ok="contrast">GRÁTIS</text></svg>
+<p class="p" style="top:654px;font-size:40px;width:980px;font-weight:600">Fecha às 23h59 do Pacífico, 4h59 do dia 16 aqui.</p>
+<p class="p" style="top:732px;font-size:40px;width:900px">A Meta sugere o Ember para tarefa repetida.<br>Eu ainda não testei.</p>
+<p class="t" style="top:912px;font-size:92px;width:940px">Qual tarefa repetida sua<br>você mediria primeiro?</p>
+<img src="marca/simbolo.svg" alt="" style="position:absolute;left:72px;top:1176px;height:84px"><p class="p" style="left:186px;top:1172px;font-size:38px;font-weight:600;line-height:1.25">Emanuel Araújo<br><span style="font-weight:500;font-size:32px;color:#cfc7bb">IA e segurança da informação sem complicação.</span></p></section>
+</body></html>

@@ -1,0 +1,104 @@
+{
+  "reviewer": "independent-agent",
+  "first_look": "Segunda rodada, já conhecendo a peça, portanto sem olhar virgem. Vi META branca enorme, DE apagado, faixa em brasa e, embaixo, 'Não chegou lá.' Entendi que a Meta promete metade do custo por tarefa e que a conta não fecha.",
+  "sha256": {
+    "final/01-capa.png": "d52d85a78656f2518fa192ef18bd8cf9edf4a5d5eff51b4414e30527dc548093",
+    "final/02-43-por-cento.png": "505b393bb78bba5165afa732420badc09ebf4505f77c56c6319d8b1b112f8e83",
+    "final/03-tarefa-e-token.png": "f8d901dfacf2127b59a6fc2b13c8d3d3f9a70aca15ae958fa502203566f3a804",
+    "final/04-tarifa.png": "03383361c149cdbf8c8342b701ac5381b2c103ddbf4029ee7cffc0fa3be40271",
+    "final/05-haiku.png": "6bd56abe3b556ee40ea337ad93d0a3860c4acc98e2ef431481446287a135cc46",
+    "final/06-gratis.png": "ba329c55c2d31aef93d64cda9b82876b9f3277df0a1acd6654894b7e1172b38a"
+  },
+  "findings": [
+    {
+      "severity": "P1",
+      "where": "final/01-capa.png, legenda à direita do DE e última linha",
+      "what": "O gancho precisa de manual: há duas linhas (pontilhada e laranja), uma legenda que explica só a pontilhada e duas frases com a mesma metáfora ('O corte parou na brasa', 'Faltou apagar a brasa'). Nenhuma diz em português direto que o corte não chegou à metade. Quem passa rápido sai com 'custa metade', a afirmação que a peça quer corrigir, e a marca pede peça entendida numa olhada.",
+      "status": "fixed",
+      "verified": "Conferido no arquivo novo: a última linha agora é 'Não chegou lá.', em corpo grande, e diz sem metáfora que a metade não foi atingida; a frase duplicada saiu."
+    },
+    {
+      "severity": "P2",
+      "where": "final/02-43-por-cento.png, faixa laranja",
+      "what": "'Vai até aqui' não diz se vale a borda de cima ou a de baixo, e nada marca que a borda de cima é a metade. A faixa pode ser lida como o próprio preço novo; a melhor prova da peça (a faixa é o US$ 0,009 que faltou) passa sem ser notada.",
+      "status": "fixed",
+      "verified": "Conferido no arquivo novo: as setas nomeiam a borda de cima (metade, US$ 0,068) e a de baixo (preço novo, US$ 0,077), e as posições medidas batem."
+    },
+    {
+      "severity": "P2",
+      "where": "final/04-tarifa.png e final/05-haiku.png, textos de apoio",
+      "what": "Token, requisição, contexto, API e pesos abertos aparecem sem explicação. A marca pede evitar jargão sem explicação; quem não programa não sabe o que ganhou com o fim da tarifa tripla.",
+      "status": "open"
+    },
+    {
+      "severity": "P2",
+      "where": "final/05-haiku.png, coluna direita",
+      "what": "Dez linhas seguidas do mesmo peso juntam placar, falta de verificação e ausência de pesos abertos. A ressalva mais importante, números ainda sem confirmação externa, fica enterrada no segundo bloco.",
+      "status": "open"
+    },
+    {
+      "severity": "P2",
+      "where": "final/06-gratis.png, abaixo de GRÁTIS",
+      "what": "'Fecha às 23h59 do Pacífico. Ainda não testei.' cola prazo e confissão na mesma linha, e o prazo não foi convertido: para o leitor brasileiro são 4h59 de 16/12 em Brasília. A tela ainda soma papel sugerido, pergunta e assinatura.",
+      "status": "fixed",
+      "verified": "Conferido no arquivo novo: prazo convertido certo (4h59 do dia 16), 'Eu ainda não testei' em linha própria e um texto a menos."
+    },
+    {
+      "severity": "P2",
+      "where": "final/03-tarefa-e-token.png e final/04-tarifa.png, textos pequenos",
+      "what": "Os preços de tabela e a regra da tarifa continuam sem fonte na tela, ao contrário da 02 e da 05. A franja colorida no texto pequeno também continua, visível só em ampliação, e aparece em outras telas.",
+      "status": "open"
+    },
+    {
+      "severity": "P2",
+      "where": "final/01-capa.png, legenda à direita do DE",
+      "what": "Resto do P1: 'Sobrou uma brasa' ainda depende da tela 02 e a legenda explica a linha pontilhada, mas não a laranja, que é o preço novo. O gancho já funciona sem ela, então é ajuste fino.",
+      "status": "open"
+    },
+    {
+      "severity": "P2",
+      "where": "final/02-43-por-cento.png, faixa laranja",
+      "what": "Efeito da correção: as setas lado a lado podem ser lidas como subiu e caiu, não como bordas, e a tela passou a ter cinco números (0,136, 0,068, 0,077, 43% e 0,009).",
+      "status": "open"
+    }
+  ],
+  "by_eye": "Segunda rodada: reabri as seis telas novas, as duas faixas de celular e a miniatura. Remedi as bordas: na 01, pontilhada em 50% e laranja em 56,7% da palavra; na 02, faixa de 675 (50% de 1350) a 764 (56,6%), como dizem as setas; cortes da 03 e barras da 05 iguais à primeira medição. US$ 0,068 é a metade de 0,136 e 0,077 menos 0,068 dá 0,009. 23h59 do Pacífico em dezembro são 4h59 do dia 16 em Brasília. Exceções: o DE apagado e o GRÁTIS em brasa seguem justificados e legíveis no celular; o DE quase some na miniatura. Não conferi as fontes na internet nem em aparelho real.",
+  "scores": {
+    "art_direction": {
+      "score": 0.8,
+      "evidence": "META/DE partida em escala, tela 02 usada como régua e nomes como barras formam uma ideia própria: a palavra perde o corpo que o preço perdeu."
+    },
+    "composition": {
+      "score": 0.77,
+      "evidence": "Palavras gigantes dão foco claro e a 02 e a 04 seriam bons cartazes; a 05 e a 06 empilham blocos de texto de peso parecido."
+    },
+    "hook_narrative": {
+      "score": 0.79,
+      "evidence": "A capa afirma a metade e fecha com 'Não chegou lá.', o que cria uma pergunta clara que a 02 responde com 43%; da 04 em diante os fatos ainda se somam sem puxar o próximo."
+    },
+    "brand": {
+      "score": 0.8,
+      "evidence": "Carvão, papel, laranja, Instrument Serif e Inter coerentes, símbolo correto na 06 e 'Ainda não testei' em primeira pessoa; jargão sem explicação destoa da voz."
+    },
+    "typography": {
+      "score": 0.82,
+      "evidence": "A Inter pesada vira imagem e gráfico, cortada, apagada ou em pé, contra a serifada que narra; quebras limpas e corpo legível no celular."
+    },
+    "visual_elements": {
+      "score": 0.86,
+      "evidence": "Cada forma demonstra um dado em escala real, e a faixa da 02 agora nomeia as duas bordas, então o US$ 0,009 que faltou se vê."
+    },
+    "facts": {
+      "score": 0.9,
+      "evidence": "Todos os números batem com fatos.md, a escala medida em pixels é verdadeira e há ressalva de autoria; falta fonte na 03 e na 04."
+    },
+    "technical": {
+      "score": 0.82,
+      "evidence": "Seis PNGs em 1080x1350, sem corte ou sobreposição; há franja colorida de suavização no texto pequeno e o brilho da 06 forma uma mancha oval."
+    },
+    "platform": {
+      "score": 0.75,
+      "evidence": "A 02 usa a altura da tela como medida e o texto resiste na largura do celular; na miniatura o DE quase some e nada liga uma tela à outra no gesto."
+    }
+  }
+}
