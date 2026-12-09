@@ -12,13 +12,13 @@ Inspirado no princípio de concepção estética prévia, separe **o que a peça
 
 ## 2. Tipografia como voz e arquitetura
 
-- **Personalidade antes de neutralidade:** prefira uma família com caráter claro — ou no máximo duas com contraste estrutural real (ex.: grotesca escultural pesada + serifa itálica de alto contraste; display condensada + humanista limpa; display geométrica + sans discreta). Evite misturar duas fontes parecidas da mesma categoria.
+- **Personalidade antes de neutralidade:** prefira uma família com caráter claro — ou no máximo duas com contraste estrutural real (letreiro + manual técnico, manuscrito + tabela, gravado + impresso). Tire o contraste do assunto e da marca, não de um par de fontes da moda. Evite misturar duas fontes parecidas da mesma categoria.
 - **Escala dramática:** use relações claras entre níveis (`1.333`, `1.414`, `1.5`, `1.618`). Em cartazes e peças sociais, a manchete precisa parar o olho à distância; não deixe título, subtítulo e preço com pesos parecidos.
 - **Acabamento óptico (pontos de partida, não valores fixos):**
   - Títulos display condensados ou pesados costumam ganhar presença com entrelinha justa (ex.: `0.88–0.98`) e leve ajuste negativo de tracking, enquanto famílias largas, serifas delicadas ou títulos poéticos podem pedir respiro positivo — sempre verifique visualmente se palavras não colam e se acentos do português (`Á`, `Ã`, `Ç`, `É`) não tocam a linha acima.
   - Preços e tabelas se beneficiam de `font-variant-numeric: tabular-nums`; variações de escala entre moeda, inteiro e centavos ajudam na leitura quando combinam com a linguagem da peça.
   - Em peças para celular (base 1080 px), lembre que o telefone exibe a arte perto de ~360 px (1/3 da largura); confira o conforto real de leitura nessa escala e prefira editar a copy a comprimir texto essencial até perder nitidez.
-- **Superfície e luz:** fundos digitais chapados frequentemente denunciam render sintético. Grão fotográfico sutil (`feTurbulence` em 3–5% `overlay`), sombras de contato reais ou degradês ópticos ancorados na luz da foto unem tipografia e imagem em um único objeto.
+- **Superfície e luz:** cor chapada é linguagem legítima (cartaz, serigrafia, sinalização); textura só entra quando a peça imita ou usa matéria. Nesse caso, grão fotográfico sutil (`feTurbulence` em 3–5% `overlay`), sombras de contato reais ou degradês ópticos ancorados na luz da foto unem tipografia e imagem em um único objeto.
 
 ## 3. Calibração anti-clichê (tells de peça genérica ou de IA)
 

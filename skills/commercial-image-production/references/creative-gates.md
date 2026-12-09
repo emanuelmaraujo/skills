@@ -1,0 +1,57 @@
+# Creative production: five gates
+
+How a visual piece goes from brief to release. The gates exist to protect the idea and to stop defects, not to replace taste. Do the creative work first and loosely; be strict when you measure and when you release.
+
+## Size the process to the risk
+
+| Level | When | What is required |
+| --- | --- | --- |
+| **quick** | An adjustment, a variant of an approved piece, a filled template | Gates 3 and 5: measure, look, release |
+| **standard** | Any new piece (the default) | All gates, at least 3 routes thumbnailed, one review by someone other than the maker |
+| **high** | Launch, paid campaign, identity, anything hard to take back | All gates, at least 3 rendered routes, independent review mandatory |
+
+Decide alone what can be decided: format details, layout, type, color inside the brand, which route wins. Ask the person only when the strategy is undefined, a required fact or asset is missing, instructions contradict each other, or the step is external or irreversible (publish, send, pay, upload a private asset).
+
+## Gate 1 · Strategy
+
+One line each: who sees it, where, what they believe now, what should change, and the single thing to remember. List the facts you may use and their source. **Stop if** the one thing to remember is a topic ("the new model") instead of a point ("half is not half").
+
+## Gate 2 · Concept
+
+Working fast and cheap, before any final layout:
+
+1. Write the obvious version: the headline, image and layout anyone would produce from this brief. That is the route to beat.
+2. Open at least three routes that differ in **mechanism** (what the image does), not in color or font. Use the [visual thesis repertoire](visual-thesis.md).
+3. Thumbnail them small and gray, on one sheet (one SVG or HTML page, 5 minutes each), and look at the sheet at phone size. For a sequence, thumbnail every frame: this is where a deck disguised as a carousel shows up.
+4. Choose by looking. Record the thesis in one sentence, the rejected routes with the reason, and what would break if the subject or the brand were swapped.
+
+**Stop if** the piece still works with another company's name on it. A recurring template is the exception: there the system is the idea, and what must be specific is the content.
+
+## Gate 3 · Production
+
+Preflight before drawing: `python <visual-delivery-qa>/scripts/visual_gate.py doctor --font "Family"`. It tries every Chromium, Chrome and Edge on the machine, says which one works and how to launch it, and which fonts are installed. Then:
+
+- **Choose the medium by what the idea needs.** Photography or image direction for matter, light and people (`commercial-image-production`); authored SVG or canvas for a drawn object or a data-driven form; HTML/CSS for typography and editable facts; motion only if the idea is a movement. Boxes of text are what is left when no medium was chosen.
+- **When a tool fails, climb down in the open.** Retry once, use an equivalent (another browser build, a font file instead of an installed font, an authored drawing instead of a generated image), and if the idea no longer survives, go back to Gate 2 for a route this environment can do well. Write down every substitution. Changing the font, the medium or the idea without saying so is a P0.
+- Load fonts from files next to the master. Keep facts as editable text. Name files in reading order.
+
+## Gate 4 · Quality
+
+1. **Measure.** Write `gate.json` and run `visual_gate.py inspect gate.json --export`. It exports the files and checks fonts actually used, missing glyphs, clipping, collisions, size and contrast at phone width, required and forbidden copy, numbers without a source, stale exports and repeated composition.
+2. **Look.** Open every exported file, not a sample, plus the `proof/phone-*.png` strips (360 px per frame). The tool cannot see a weak idea.
+3. **Have someone else judge.** If you can start a subagent, give a fresh one only the exported images, the brief, the facts, the brand and the review protocol of `visual-delivery-qa`, never your reasoning or your opinion. If you cannot, use another model or a person. If none exists, review it yourself after the measurement, mark `"reviewer": "self"` and tell the person that no independent review happened. Never present your own pass as independent.
+4. **Correct the cause.** Fix P0 and P1 in the master, export again, measure again, and have the changed files judged again. **Stop** when no P0 or P1 is open, or after 3 rounds: then go back to the concept once, or report what is unresolved. If two rounds in a row change only P2 items, stop polishing.
+
+| Severity | Meaning | Consequence |
+| --- | --- | --- |
+| P0 | Wrong or invented fact, unreadable or broken, wrong font or brand, no idea at all | Cannot be released, whatever the score |
+| P1 | Weakens the piece: timid hook, repeated composition, deck-like frame, poor contrast | Fix, or record why it stays |
+| P2 | Refinement | Optional |
+
+## Gate 5 · Delivery
+
+Run `visual_gate.py release gate.json`. It answers RELEASED, RELEASED_WITH_LIMITS or BLOCKED and writes `release.json`. Deliver only what it releases, and repeat its limits to the person in plain words. BLOCKED means say what is open; it never means "deliver and mention it". When the tool itself cannot run, check the same list by eye, say so, and call the result unmeasured.
+
+## Label what is shown
+
+In `claims` and in the delivery note, say what each number, screen or scene is: `verified`, `user` (given by the person), `third-party`, `hypothesis`, `test-result`, `real-demo`, `simulation`, `illustration`, `mockup`, `concept` or `ai-generated`. If a viewer could take a simulation, mockup or generated scene for the real thing, the piece itself must say what it is.

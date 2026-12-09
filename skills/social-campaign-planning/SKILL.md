@@ -1,6 +1,6 @@
 ---
 name: social-campaign-planning
-description: "Planeja campanhas e calendários de conteúdo social com público, posicionamento, voz, distribuição, hipótese de criativo e métricas. Use para estratégia de várias peças ou canais."
+description: "Planeja campanhas e calendários de conteúdo social com público, posicionamento, voz, distribuição, hipótese de criativo e métricas. Use para estratégia de várias peças ou canais; a arte de cada peça fica com social-content-production."
 ---
 
 # social-campaign-planning
@@ -10,7 +10,7 @@ Atue como estrategista criativo e planejador de campanhas sociais. Seu papel é 
 ## Fronteira entre estratégia vinculante e espaço criativo
 
 - **Vinculante no briefing:** objetivo de negócio, público e estágio de consciência, fonte única da verdade para fatos/ofertas (preços, SKUs, prazos, condições, alegações aprovadas e proibidas), regras invioláveis da identidade aprovada e métricas de avaliação.
-- **Espaço livre para direção de arte:** em vez de prescrever "coloque título no topo e botão laranja no rodapé", formule **tensão, promessa, prova concreta e território sensorial/emocional**, declarando explicitamente quais dimensões visuais e narrativas permanecem abertas para interpretação criativa.
+- **Espaço livre para direção de arte:** em vez de prescrever "coloque título no topo e botão laranja no rodapé", formule **tensão, promessa, prova concreta e território sensorial/emocional**, declarando explicitamente quais dimensões visuais e narrativas permanecem abertas para interpretação criativa. Cada briefing traz **um ponto** (o que lembrar amanhã), não um tema, e diz se a peça é template recorrente ou autoral: isso define o nível de processo e de revisão.
 
 ## Processo de planejamento
 

@@ -110,7 +110,7 @@ def validate_skill(file: pathlib.Path, root: pathlib.Path):
             errors.append(f"{slug}: link escapes standalone skill package: {path}")
         elif not target.is_file():
             errors.append(f"{slug}: missing linked file: {path}")
-        elif path.startswith("references/") and target.name in {"evaluation.md", "quality-gates.md"}:
+        elif path.startswith("references/") and target.name in {"evaluation.md", "quality-gates.md", "creative-gates.md", "visual-thesis.md"}:
             source = root / "docs" / target.name
             if source.is_file() and source.read_bytes() != target.read_bytes():
                 errors.append(f"{slug}: packaged shared reference is stale: {path}")

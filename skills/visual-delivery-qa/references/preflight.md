@@ -17,9 +17,11 @@
 - **P1 (Enfraquece a peça):** colisão de elemento gráfico com letra, quebra de continuidade fotográfica, clichê de template que derruba percepção de marca, kerning que funde palavras, ritmo/abertura fracos.
 - **P2 (Polimento):** micro-ajuste de margem, respiro fino de botão, limpeza de artefato discreto em área secundária.
 
-Evite resumir a revisão a uma nota genérica de 0 a 10: uma lista cirúrgica de P0/P1/P2 aponta exatamente o que melhorar e o que manter intacto.
+Nunca resuma a revisão a uma nota: a lista cirúrgica de P0/P1/P2 aponta o que melhorar e o que manter. A pontuação da [rubrica](review-protocol.md) só vale com evidência por critério e depois dos achados.
 
-## Utilitários locais (opcionais)
+## Utilitários locais
 
-- **Folha de contato:** a partir da pasta da skill (com Pillow disponível), execute `python scripts/contact_sheet.py prova.png slide-01.png slide-02.png` informando os arquivos em ordem e um caminho de saída novo. O script aplica orientação EXIF, preserva escala relativa e rotula dimensões.
+- **Gate visual:** `python scripts/visual_gate.py doctor | inspect gate.json [--export] | release gate.json`. Precisa de Pillow e numpy; as checagens de DOM precisam do Playwright para Python com qualquer Chromium, Chrome ou Edge. Uma escolha deliberada se declara no próprio elemento com `data-gate-ok="bleed overlap small contrast font"` e aparece no relatório como exceção a ser julgada. Os limites numéricos são filtros, não gosto: passar neles não quer dizer que a peça é boa.
+
+- **Folha de contato:** a partir da pasta da skill (com Pillow disponível, 360 px por peça), execute `python scripts/contact_sheet.py prova.png slide-01.png slide-02.png` informando os arquivos em ordem e um caminho de saída novo. O script aplica orientação EXIF, preserva escala relativa e rotula dimensões.
 - **Zonas seguras:** registre um manifesto JSON com `assets` contendo `file`, `size` (`[largura, altura]`), `safe` (`[esquerda, topo, direita, base]`), `critical` (rótulo → caixa medida) e `blocked` (caixas de stickers/overlays). Execute `python scripts/social_preflight.py caminho/preflight.json --overlays caminho/provas`. Status `0` = sem divergências, `1` = achados, `2` = entrada inválida. Lembre-se: a checagem geométrica é **diagnóstica** — formas, fotografia e tipografia sangrada podem ultrapassar a zona segura intencionalmente; o que importa é proteger texto essencial, produto e CTA.

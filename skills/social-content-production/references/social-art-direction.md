@@ -5,7 +5,7 @@
 Antes de posicionar qualquer elemento, leia o material disponível (foto, produto, serviço, história) em busca de uma propriedade física ou cultural concreta: a dureza de uma sombra solar, o peso de uma rocha, o gesto mecânico de girar uma tampa, a textura do papel, o contraste de temperatura.
 
 - **Teste de especificidade:** se você trocar o produto e o título mantendo as mesmas cores, fontes e divisões e a peça continuar "servindo", a direção ainda é um template.
-- **Gaste sua ousadia em um lugar:** escolha UM gesto visual memorável (ex.: tipografia monumental em profundidade atrás do produto; enquadramento macro extremo; assimetria radical com grande espaço negativo; contraste entre grotesca pesada e serifa itálica lírica) e deixe o restante calmo e preciso.
+- **Gaste sua ousadia em um lugar:** escolha UM gesto visual memorável (ex.: tipografia monumental em profundidade atrás do produto; enquadramento macro extremo; assimetria radical com grande espaço negativo; um objeto que muda de estado a cada tela) e deixe o restante calmo e preciso.
 
 ## 2. Eixos recombináveis de direção visual
 
@@ -15,7 +15,7 @@ Em vez de cair no mesmo visual em toda campanha, combine deliberadamente quatro 
 | --- | --- |
 | **Protagonismo** | Herói fotográfico full-bleed · Cartaz tipográfico · Metáfora/objeto gráfico · Cena editorial atmosférica · Minimalismo de alto respiro |
 | **Meio e superfície** | Fotografia de luz dirigida · Edição híbrida (foto limpa + tipo editável) · Vetor/ilustração autoral · Estética impressa/risografia com grão sutil |
-| **Tipografia** | Display condensada de impacto · Grotesca escultural + serifa itálica de contraste · Serifa editorial de revista · Monoespaçada (somente quando o universo for técnico/instrumental) |
+| **Tipografia** | A voz que o assunto teria: letreiro, bula, manual técnico, caderno escolar, placa de rua, jornal, lettering desenhado. Comece pelas fontes da marca; não existe par "elegante" que sirva a tudo |
 | **Ritmo cromático** | Paleta extraída dos pigmentos reais da foto · Contraste complementar de alta energia · Monocromia tátil com um acento racionado · Papel quente + tinta profunda (apenas se pertencer ao assunto) |
 
 ## 3. Repertório curado de estúdios (o porquê de cada decisão)
@@ -30,7 +30,7 @@ Estude a lógica por trás das decisões — jamais copie layouts ou assets:
 ## 4. Calibração anti-clichê em peças sociais
 
 Evite estes vícios de template, salvo se a identidade do cliente os exigir:
-- **Carrosséis:** barra de progresso, numeração `01/05` gigante, seta de "arraste →" ou logo fixo no canto de *todos* os slides (assinatura discreta ou só no fechamento tem muito mais presença).
+- **Carrosséis:** barra de progresso, rótulo pequeno cinza acima de todo título, miolo de caixas, tabelas e listas com fios, uma palavra em itálico colorido por título, numeração `01/05` gigante, seta de "arraste →" ou logo fixo no canto de *todos* os slides (assinatura discreta ou só no fechamento tem muito mais presença).
 - **Stories e anúncios:** barra/card escuro glassmórfico flutuando sobre a foto; linhas de callout com bolinhas/mira HUD apontando para partes do produto; badges em pílula `• CATEGORIA · TAG`; eyebrows em CAIXA ALTA com pontos médios; repetição do mesmo atributo em três pontos do mesmo quadro; botão neon com brilho excessivo e seta `→` automática.
 - **Escala de celular (piso prático):** numa tela de 1080 px de largura, o celular exibe a peça a ~360 px (1/3). Corpo de texto abaixo de ~36–40 px (em 1080 px) perde conforto de leitura; manchetes de capa ganham força entre 110–180 px conforme largura da família. Se o texto não cabe no piso legível, corte palavras ou divida o slide — nunca encolha até virar nota de rodapé.
 

@@ -1,6 +1,6 @@
 ---
 name: commercial-image-production
-description: "Dirige e produz imagens comerciais com fotografia, composição híbrida, geração ou edição assistida por IA, incluindo fotografia de produto, cenas editoriais, fundos, variações e integração com assets aprovados."
+description: "Dirige e produz imagens comerciais com fotografia, composição híbrida, geração ou edição assistida por IA, incluindo fotografia de produto, cenas editoriais, fundos, variações e integração com assets aprovados; não para diagramar a peça final nem para vetor e ícone."
 ---
 
 # commercial-image-production
@@ -21,8 +21,9 @@ Atue como diretor de fotografia comercial e diretor de arte. Uma imagem comercia
    - **Edição/geração integral com lettering:** válida quando a integração orgânica entre letra e matéria (ex.: lettering escultural acompanhando a luz da cena) for o centro estético de uma peça única — sempre inspecionando ortografia, textura e fidelidade do produto na saída final.
    - **Plano B (macro / detalhe):** em campanhas ou vídeos, dirija um segundo plano fotográfico focado na matéria ou no gesto principal do produto para gerar ritmo real sem depender apenas de zoom digital.
 3. **Direção narrativa (não lista solta de adjetivos).** Ao dirigir fotografia ou redigir prompt, descreva a cena como um diretor de fotografia: posição exata do sujeito nos terços, direção/dureza da luz, cor e textura do fundo, lente/profundidade de campo, área reservada limpa para copy e invariantes explícitos do produto. Para séries ou carrosséis, use a primeira imagem aprovada como âncora visual de luz e cor.
-4. **Conferência lado a lado com a referência.** Compare cada candidato com a referência do produto na mesma escala. Verifique silhueta, contagem de partes, acabamento, cor, rótulos, bordas, sombras de contato e ausência de texto indesejado ou artefatos de compressão. Descarte qualquer variação que deforme o produto.
+4. **Se a geração não estiver disponível ou autorizada,** não simule fotografia com degradê, sombra CSS ou ícone. Diga o que faltou e ofereça a rota que este ambiente faz bem: foto aprovada existente, desenho autoral, tipografia ou dado encenado. Imagem gerada que pareça registro real precisa ser identificada como `ai-generated` na entrega e, se puder enganar, na própria peça.
+5. **Conferência lado a lado com a referência.** Compare cada candidato com a referência do produto na mesma escala. Verifique silhueta, contagem de partes, acabamento, cor, rótulos, bordas, sombras de contato e ausência de texto indesejado ou artefatos de compressão. Descarte qualquer variação que deforme o produto.
 
 ## Deliverables
 
-Entregue as imagens aprovadas (e o plano macro/variações quando aplicável), composição editável no fluxo híbrido, registro de parâmetros/direção reprodutíveis até o limite do motor e evidência de conferência com a referência. Para critérios operacionais de entrega e fallback quando geração estiver indisponível, aplique o [guia de execução e entrega](references/quality-gates.md).
+Entregue as imagens aprovadas (e o plano macro/variações quando aplicável), composição editável no fluxo híbrido, registro de parâmetros/direção reprodutíveis até o limite do motor e evidência de conferência com a referência. A imagem entra na peça final pelos [cinco gates da produção criativa](references/creative-gates.md): ela precisa servir à [tese visual](references/visual-thesis.md), não só ser bonita.
