@@ -1,0 +1,26 @@
+{
+ "gate": [
+  "font-fallback",
+  "missing-glyph",
+  "broken-encoding",
+  "unreadable",
+  "text-collision",
+  "text-clipped",
+  "text-cut",
+  "contrast",
+  "number-unsourced",
+  "missing-accent",
+  "required-missing",
+  "forbidden",
+  "same-composition"
+ ],
+ "reviewer_only": [
+  "no visual thesis",
+  "generic layout",
+  "unconvincing hook",
+  "superficial identity",
+  "wrong production medium",
+  "spacing without compositional intent",
+  "no visual demonstration"
+ ]
+}

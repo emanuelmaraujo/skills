@@ -6,7 +6,13 @@ from PIL import Image, ImageDraw, ImageOps
 
 
 def create_sheet(files, output):
-    tile_width, tile_height, columns = 224, 320, min(4, len(files))
+    tile_width, columns = 380, min(4, len(files))  # 360 px of artwork: the width a phone shows
+    ratios = []
+    for file in files:
+        with Image.open(file) as source:
+            size = ImageOps.exif_transpose(source).size
+            ratios.append(size[1] / size[0])
+    tile_height = round(min(max(ratios), 2.2) * 360) + 38
     rows = (len(files) + columns - 1) // columns
     sheet = Image.new("RGB", (columns * tile_width, rows * tile_height), "#eeeeea")
     draw = ImageDraw.Draw(sheet)

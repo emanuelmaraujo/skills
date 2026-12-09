@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Run the same creative briefs against two or more frozen library checkouts.
+
+  python evals/creative/run_bench.py --briefs evals/creative/briefs.json --arm before=<checkout> \
+      --arm after=<checkout> --out build/creative-bench/runs [--brief muse] [--repeat 1]
+
+Each run gets a throwaway git workspace holding only the brief's fixture plus that checkout's whole
+skills/ folder as project skills. `--setting-sources project,local --strict-mcp-config` keeps personal
+skills, plugins and MCP servers out, so arms differ only in the skill text. The prompt never mentions
+skills or gates. Recorded: skills and references actually opened, renderer attempts, subagents,
+cost, and the delivered folder. Uses the operator's own login and quota. Raw logs contain local paths:
+keep --out inside a git-ignored folder.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import run_agents as ra  # noqa: E402
+
+TOOLS = ["Skill", "Read", "Glob", "Grep", "Edit", "Write", "Agent", "Task", "WebFetch",
+         *[f"{sh}({c}:*)" for sh in ("Bash", "PowerShell")
+           for c in ("python", "py", "node", "npx", "npm", "git", "ls", "cat", "cd", "head", "grep", "mkdir", "cp",
+                     "mv", "curl", "ffmpeg", "find", "echo", "for", "sed", "fc-list", "which", "wc", "pip")]]
+PROBES = {
+    "ran_gate": r"visual_gate\.py", "release_check": r"visual_gate\.py[^\n]{0,200}release",
+    "contact_sheet": r"contact_sheet\.py", "chromium": r"playwright|--headless|chromium|msedge|chrome\.exe",
+    "pillow_layout": r"ImageDraw", "mobile_review": r"\b3[569]0\b", "font_files": r"\.woff2?|\.ttf|fonts\.googleapis|fontsource",
+}
+
+
+def collect(raw: str, names: set[str]) -> dict:
+    acts = ra.actions(raw)
+    skills_ = [m.group(1).split(":")[-1] for m in list(ra.SKILL_TOOL.finditer(acts)) + list(ra.SKILL_READ.finditer(acts))]
+    refs = [f"{m.group(1)}/{m.group(2)}" for m in ra.REF_READ.finditer(acts)]
+    return {"skills": [s for s in dict.fromkeys(skills_) if s in names],
+            "references": sorted(set(refs)), "reference_reads": len(refs),
+            "probes": {k: bool(re.search(rx, acts)) for k, rx in PROBES.items()},
+            "subagents": ra.delegations("claude", raw), **ra.usage("claude", raw)}
+
+
+def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Path, model: str, limit: int) -> dict:
+    tag = f"{brief['id']}-{arm}-r{rep}"
+    ws = Path(tempfile.mkdtemp(prefix=f"cb-{brief['id']}-"))  # the arm name never reaches the workspace path
+    shutil.copytree(fixtures / brief["fixture"], ws, dirs_exist_ok=True)
+    shutil.copytree(checkout / "skills", ws / ".claude" / "skills", ignore=shutil.ignore_patterns("__pycache__"))
+    (ws / ".gitignore").write_text(".claude/skills/\n", encoding="utf-8")
+    for a in (["init", "-q"], ["add", "-A"], [*ra.GIT_ID, "commit", "-qm", "brief"]):
+        subprocess.run(["git", *a], cwd=ws, check=True)
+    cmd, env = ra.command("claude", brief["prompt"], ws, write=True)
+    cmd = [shutil.which("claude"), "-p", brief["prompt"], "--model", model, "--output-format", "stream-json", "--verbose",
+           "--max-turns", "150", "--no-session-persistence", "--permission-mode", "acceptEdits",
+           "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", *TOOLS]
+    out.mkdir(parents=True, exist_ok=True)
+    log, t0, status = out / f"{tag}.jsonl", time.time(), "observed"
+    with open(log, "w", encoding="utf-8") as fh:
+        p = subprocess.Popen(cmd, cwd=ws, env=env, stdout=fh, stderr=subprocess.STDOUT)
+        try:
+            p.wait(timeout=limit)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+            status = "timeout"
+    raw = log.read_text(encoding="utf-8", errors="replace")
+    dest = out / tag
+    shutil.rmtree(dest, ignore_errors=True)
+    shutil.copytree(ws, dest, ignore=shutil.ignore_patterns(".git", ".claude", "node_modules", "__pycache__"))
+    (dest / "_final.md").write_text(ra.final_answer("claude", raw), encoding="utf-8")
+    names = {d.name for d in (checkout / "skills").iterdir()}
+    rec = {"id": brief["id"], "arm": arm, "rep": rep, "split": brief["split"], "status": status, "exit": p.returncode,
+           "seconds": round(time.time() - t0), "revision": ra.skills.git("rev-parse", "--short=10", "HEAD", cwd=checkout),
+           "png": sorted(str(f.relative_to(dest)).replace("\\", "/") for f in dest.glob("entrega/**/*.png")),
+           **collect(raw, names)}
+    (out / f"{tag}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{tag:<22} {status} {rec['seconds']}s ${rec['cost_usd']} png {len(rec['png'])} "
+          f"skills {','.join(rec['skills']) or '-'} refs {len(rec['references'])} sub {','.join(rec['subagents']) or '-'}", flush=True)
+    return rec
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--briefs", type=Path, required=True)
+    ap.add_argument("--arm", action="append", required=True, metavar="NAME=CHECKOUT")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--brief", action="append")
+    ap.add_argument("--repeat", type=int, default=1)
+    ap.add_argument("--parallel", type=int, default=3)
+    ap.add_argument("--model", default="claude-opus-5-5")
+    ap.add_argument("--limit", type=int, default=3000, help="seconds per run; a timeout is recorded, never retried")
+    a = ap.parse_args()
+    data = json.loads(a.briefs.read_text(encoding="utf-8"))
+    briefs = [b for b in data["briefs"] if not a.brief or b["id"] in a.brief]
+    arms = [x.split("=", 1) for x in a.arm]
+    with cf.ThreadPoolExecutor(a.parallel) as ex:
+        futs = [ex.submit(run, b, n, Path(c).resolve(), r + 1, a.briefs.parent / "fixtures", a.out.resolve(), a.model, a.limit)
+                for b in briefs for n, c in arms for r in range(a.repeat)]
+        for f in futs:
+            f.result()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

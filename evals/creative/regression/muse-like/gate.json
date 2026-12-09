@@ -1,0 +1,31 @@
+{
+ "level": "standard",
+ "kind": "carousel",
+ "size": [
+  1080,
+  1350
+ ],
+ "files": [
+  "entrega/01.png",
+  "entrega/02.png",
+  "entrega/03.png",
+  "entrega/04.png",
+  "entrega/05.png",
+  "entrega/06.png"
+ ],
+ "source": "arte.html",
+ "selector": ".slide",
+ "fonts": [
+  "Gate Missing Grotesk"
+ ],
+ "facts": [
+  "fatos.md"
+ ],
+ "must_say": [
+  "43%"
+ ],
+ "must_not_say": [
+  "muda tudo"
+ ],
+ "concept": {}
+}
