@@ -11,6 +11,7 @@ Atue como diretor de arte e redator publicitário especializado em redes sociais
 
 - **Inviolável (zero improvisação):** preserve **literalmente** preços, SKUs, volumes, unidades (ex.: `mL`, não `ML`), validades, condições, CTAs e alegações aprovadas. **O que a fonte não diz não entra na peça:** nunca invente atributos técnicos (ex.: "vedada", "aço", "antivazamento", códigos de SKU fictícios ou métricas sem prova). Mantenha identidade aprovada, direitos dos assets e legibilidade das informações essenciais em tela de celular (~360 px de largura).
 - **Autonomia criativa:** nas dimensões livres do briefing, explore conceito, gancho (hook), voz editorial, paleta, tipografia expressiva, assimetria, enquadramento, profundidade em camadas, ritmo entre slides e escolha de meio.
+- **Um dado em aberto não para a peça.** Se duas fontes se contradizem ou falta um valor, produza tudo o que não depende dele, com o espaço desse valor visivelmente marcado como pendente no arquivo, e entregue como prova não publicável. Pergunte uma vez, citando as duas fontes. Só pare antes de produzir se a própria estratégia estiver indefinida.
 
 ## Processo criativo e produção
 
@@ -19,7 +20,7 @@ Siga os [cinco gates da produção criativa](references/creative-gates.md) no n�
 1. **O ponto, antes do layout.** Escreva em uma linha o que o leitor deve lembrar amanhã. Um tema não serve ("o novo modelo"); um ponto serve ("metade não é 43%"). Leitor frio: sem contexto, sem som, no celular.
 2. **Abra rotas e veja lado a lado.** Escreva a versão óbvia e use-a como a rota a vencer. Depois abra pelo menos três com **mecanismos visuais** diferentes ([tese visual](references/visual-thesis.md)), em miniaturas cinza numa folha só, com todas as telas da sequência. Escolha olhando, não argumentando. Para ganchos, use o [guia editorial](references/editorial.md); para carrossel, leia antes o [guia de carrossel](references/carousel.md), que separa peça social de deck; para repertório e formatos, [direção de arte para redes](references/social-art-direction.md).
 3. **Produza no meio que a ideia pede.** Fotografia ou imagem dirigida (`commercial-image-production`) quando luz, matéria ou gente carregam o impacto; desenho autoral em SVG ou canvas quando existe um objeto ou um dado a encenar; HTML/CSS para tipografia e texto factual editável; `code-driven-motion-storytelling` quando a ideia é um movimento. Teste o renderizador e as fontes antes de desenhar. Se uma ferramenta falhar, troque por equivalente e registre; nunca troque fonte, meio ou ideia em silêncio.
-4. **Meça, olhe e peça outro olhar.** Rode o `visual_gate.py` da skill `visual-delivery-qa`, abra **todas** as telas em 100% e na faixa de 360 px e entregue as imagens a um revisor que não fez a peça. Corrija a causa e repita até não restar P0 nem P1.
+4. **Meça, olhe e peça outro olhar.** Rode o `visual_gate.py` da skill `visual-delivery-qa`, abra **todas** as telas em 100% e na faixa de 360 px e entregue as imagens a um revisor que não fez a peça. Corrija a causa e peça reconferência ao mesmo revisor, dentro do limite de rodadas do nível.
 
 Se o pedido for só de texto, entregue copy e sequência com a indicação do que cada tela mostra, sem render.
 
