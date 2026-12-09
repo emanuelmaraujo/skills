@@ -64,4 +64,6 @@ Uma nota dada por modelo é opinião com evidência, não medida: revisores auto
 }
 ```
 
-`reviewer` aceita `independent-agent`, `other-model`, `human` ou `self`. Cada achado termina como `fixed` (conferido no arquivo novo pelo revisor) ou `accepted` com `reason`. Se os arquivos mudaram, a revisão anterior não vale: reveja o que mudou e atualize os `sha256`.
+`reviewer` aceita `independent-agent`, `other-model`, `human` ou `self`. Só o revisor escreve aqui, e só ele marca um achado como `fixed`, depois de conferir o arquivo novo. Quando o autor decide manter um P1, responde no próprio `gate.json`: `"accepted": [{"finding": "trecho do achado", "reason": "motivo"}]`. O `release` mostra essa discordância como limite, para a pessoa decidir.
+
+Se os arquivos mudaram, o parecer anterior não vale. A reconferência é curta: o mesmo revisor verifica os P0 e P1 dele, olha as telas que mudaram e o conjunto em `phone-*.png`, e atualiza achados, notas e `sha256`. Um revisor novo a cada rodada encontra gosto novo, não defeito novo.

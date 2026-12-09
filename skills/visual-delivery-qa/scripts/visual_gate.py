@@ -529,12 +529,18 @@ def check_review(contract, base, rep):
         (why if level == "high" else limits).append("the maker reviewed its own work; no independent review happened")
     if review.get("sha256") != rep.info["sha256"]:
         why.append("review: it judged different files from the ones being delivered (sha256 differs or is missing)")
+    # The maker answers in its own file: whoever made the piece never edits what the reviewer wrote.
+    kept = [a for a in contract.get("accepted", []) if len(a.get("finding", "")) >= 8 and len(a.get("reason", "").split()) >= 5]
     for f in review.get("findings", []):
         state, text = f.get("status", "open"), f.get("what", "")[:80]
         if f.get("severity") == "P0" and state != "fixed":
             why.append(f"review P0 open: {text}")
-        if f.get("severity") == "P1" and state != "fixed" and not (state == "accepted" and len(f.get("reason", "").split()) >= 5):
-            why.append(f"review P1 open without a reason: {text}")
+        if f.get("severity") == "P1" and state != "fixed":
+            reason = next((a["reason"] for a in kept if a["finding"].lower() in f.get("what", "").lower()), None)
+            if reason:
+                limits.append(f"the reviewer raised a P1 and the maker kept it: {text} (reason: {reason})")
+            else:
+                why.append(f"review P1 open: {text} (fix it, or quote it in `accepted` of gate.json with a reason)")
     scores, total = review.get("scores", {}), 0.0
     weights = {**RUBRIC, **(contract.get("weights") or {})}
     if sum(weights.values()) != 100:
@@ -565,8 +571,11 @@ def release(path):
     why = [f'{f["severity"]} {f["code"]} · {f["where"]}: {f["what"]}' for f in rep.findings if f["severity"] == "P0"] + why
     accepted = {a.get("code"): a.get("reason", "") for a in contract.get("accepted", [])}
     for f in rep.findings:
-        if f["severity"] == "P1" and len(accepted.get(f["code"], "").split()) < 5:
-            why.append(f'P1 {f["code"]} · {f["where"]}: {f["what"]} (fix it or give a reason in `accepted`)')
+        if f["severity"] == "P1":
+            if len(accepted.get(f["code"], "").split()) < 5:
+                why.append(f'P1 {f["code"]} · {f["where"]}: {f["what"]} (fix it or give a reason in `accepted`)')
+            else:
+                limits.append(f'measured P1 kept on purpose: {f["code"]} · {f["where"]} (reason: {accepted[f["code"]]})')
     if not rep.info["measured"]:
         limits.append("the master could not be rendered here, so the DOM checks did not run")
     verdict = "BLOCKED" if why else "RELEASED_WITH_LIMITS" if limits or rep.not_checked else "RELEASED"

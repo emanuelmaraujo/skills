@@ -147,9 +147,13 @@ class Release(Case):
         path = self.contract(files=self.images())
         self.review(path, findings=[{"severity": "P1", "what": "timid hook", "status": "accepted", "reason": "ok"}])
         self.assertEqual(self.verdict(path)["verdict"], "BLOCKED")
-        self.review(path, findings=[{"severity": "P1", "what": "timid hook", "status": "accepted",
-                                     "reason": "the client approved this exact sentence in the brief"}])
-        self.assertNotEqual(self.verdict(path)["verdict"], "BLOCKED")
+        reason = "the client approved this exact sentence in the brief"
+        self.review(path, findings=[{"severity": "P1", "what": "timid hook", "status": "accepted", "reason": reason}])
+        self.assertEqual(self.verdict(path)["verdict"], "BLOCKED", "an acceptance written in the reviewer's file does not count")
+        path = self.contract(files=self.images(), accepted=[{"finding": "timid hook", "reason": reason}])
+        out = self.verdict(path)
+        self.assertEqual(out["verdict"], "RELEASED_WITH_LIMITS", out["why"])
+        self.assertTrue(any("timid hook" in x and reason in x for x in out["limits"]), "a kept P1 is always told to the person")
 
     def test_lenient_review_is_refused(self):
         """Seen in a real run: 76 points, a frame called "a list slide", and every finding marked P2."""
