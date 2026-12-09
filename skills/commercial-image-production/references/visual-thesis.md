@@ -31,6 +31,7 @@ Data is material too: an honest chart can be the hero when its shape is the surp
 - **Silence test.** Cover the text. Does the image still say something about the point?
 - **Distance test.** At the size of a grid thumbnail (about 120 px wide), is there one shape to remember?
 - **Retell test.** Could someone describe the piece to a friend in one sentence that is not the headline?
+- **Arrival test.** Does someone who knows nothing meet their own question or a familiar object first, and your system second? A coherent device that pushes the subject out of the picture is a style, not a thesis.
 - **Second-half test** (sequences). Cover frame 1. Is the idea still at work in the others, or did they turn into slides with boxes and lists?
 
 ## Defaults to notice

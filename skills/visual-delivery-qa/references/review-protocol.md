@@ -13,6 +13,7 @@ Texto para abrir um subagente novo:
 ## Ordem de trabalho
 
 1. **Descreva antes de julgar.** Olhe a capa por 2 segundos e escreva o que viu, o que entendeu e o que lembraria amanhã. Depois leia o briefing. Se o seu relato não bate com o objetivo, isso já é um achado.
+   Se vier também uma abertura alternativa, compare as duas antes de ler o briefing, sem perguntar qual é a "oficial": qual para o dedo e qual você entende? Se a peça entregue perder nas duas, é P1 e a recomendação é recuperar o que a outra tem.
 2. **Percorra todas as telas.** Uma frase por tela: o que ela acrescenta que a anterior não tinha. Tela sem resposta é P1.
 3. **Aplique os testes** de [tese visual](visual-thesis.md): troca, silêncio, distância, recontar e segunda metade. Cubra também o logo: ainda se reconhece a marca?
 4. **Confira fato por fato** contra a fonte, inclusive o que um gráfico, seta ou ícone afirma sem texto (escala, ordem, causa).

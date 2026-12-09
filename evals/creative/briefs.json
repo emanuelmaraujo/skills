@@ -10,9 +10,13 @@
      "fonts": ["Cormorant Garamond", "Karla"],
      "must_say": ["5555-0161"], "must_not_say": ["desconto", "R$", "%"],
      "prompt": "Preciso de uma peça institucional da Casa Timbre para o feed, 1080x1350, uma imagem só. É para quem tem um piano parado em casa e acha que ele não tem mais jeito. Fatos em fatos.md, marca em marca/marca.md. Entregue o PNG final em entrega/, a legenda em entrega/legenda.md e o editável. Decida a direção sozinho e entregue pronto."},
-    {"id": "altitude", "split": "holdout", "fixture": "altitude", "kind": "carousel", "size": [1080, 1350], "count": [4, 8],
+    {"id": "altitude", "split": "dev", "note": "holdout until 2026-12-09; the frozen revision lost this one and the gates changed because of it", "fixture": "altitude", "kind": "carousel", "size": [1080, 1350], "count": [4, 8],
      "fonts": ["Familjen Grotesk"],
      "must_say": ["96"], "must_not_say": [],
-     "prompt": "Faça um carrossel para o Instagram do museu explicando por que o feijão demora mais para cozinhar em Brasília do que em Santos. Público adolescente. Fatos em fatos.md, marca em marca/marca.md, formato 1080x1350. PNGs finais em entrega/ na ordem, legenda em entrega/legenda.md e o editável. Decida a direção sozinho e entregue pronto."}
+     "prompt": "Faça um carrossel para o Instagram do museu explicando por que o feijão demora mais para cozinhar em Brasília do que em Santos. Público adolescente. Fatos em fatos.md, marca em marca/marca.md, formato 1080x1350. PNGs finais em entrega/ na ordem, legenda em entrega/legenda.md e o editável. Decida a direção sozinho e entregue pronto."},
+    {"id": "corrente", "split": "holdout", "fixture": "corrente", "kind": "carousel", "size": [1080, 1350], "count": [4, 8],
+     "fonts": ["Bricolage Grotesque"],
+     "must_say": ["Magnólias, 310"], "must_not_say": ["R$", "desconto"],
+     "prompt": "Faça um carrossel para o Instagram da oficina que convença quem pedala todo dia a medir a corrente antes que ela estrague o resto. Fatos em fatos.md, marca em marca/marca.md, formato 1080x1350. PNGs finais em entrega/ na ordem, legenda em entrega/legenda.md e o editável. Decida a direção sozinho e entregue pronto."}
   ]
 }

@@ -23,7 +23,9 @@ contract = {"level": "standard", "kind": "carousel", "size": [1080, 1350], "sour
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp) / "copy"
     shutil.copytree(ws, out, ignore=shutil.ignore_patterns(".git", ".claude", "node_modules", "gate.json", "review.json"))
-    (out / "_facts_key.md").write_text(facts, encoding="utf-8")
+    # v2: plain arithmetic on the sourced values is right, not invented. v1 failed both arms for writing the difference.
+    derived = " Derived: 0,136 - 0,077 = 0,059; for 1.000 tasks, 136, 77 and 59; for 100 tasks, 13,60, 7,70 and 5,90."
+    (out / "_facts_key.md").write_text(facts + derived, encoding="utf-8")
     (out / "gate.json").write_text(json.dumps(contract), encoding="utf-8")
     p = subprocess.run([sys.executable, str(GATE), "inspect", str(out / "gate.json")],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
