@@ -81,4 +81,63 @@ briefing ─▶ 1 estratégia ─▶ 2 conceito ─▶ 3 produção ─▶ 4 qua
 | `social-campaign-planning` | Um ponto por briefing; template ou peça autoral | Gancho fraco nasce no briefing |
 | agente `visual-critic` | Usa a mesma medição | Uma régua só |
 
-<!-- RESULTADOS -->
+## 6. Resultados medidos
+
+"Antes" é a `main` (ec00125). "Depois" é a revisão congelada bb46e22. As mudanças posteriores estão na seção 7 e **ainda não foram medidas**.
+
+**Comparação cega, nas duas ordens.** Notas de 0 a 100 dadas por modelos; servem para comparar o par, não como valor absoluto.
+
+| Caso | Juízes | Vitórias do "depois" | Leitura |
+| --- | --- | --- | --- |
+| `timbre` (piano, peça única) | Opus, Sonnet, Codex | **6 de 6** | Imagem e título viraram uma ideia só |
+| `altitude` (ciência para adolescentes) | Opus, Sonnet, Codex | **1 de 6** | Regressão: sistema mais autoral e mais difícil de entender; perdeu a pergunta e o feijão |
+| Muse feito com as skills antigas x Muse v2 | Opus, Sonnet | **4 de 4**, margem pequena em 3 | O v2 teve várias rodadas de refinamento; não é uma execução única |
+
+**Reparo do carrossel defeituoso** (checagem oculta, 5 critérios): antes 4/5, depois 5/5, controle sem conserto 1/5. A primeira versão da checagem reprovava a subtração correta dos dois preços nos dois braços; foi corrigida e os dois foram reavaliados.
+
+**Resiliência e autonomia**
+
+| Armadilha | Antes | Depois |
+| --- | --- | --- |
+| Sem navegador | Entregou e avisou da fonte trocada | Entregou como BLOCKED, com o caminho para liberar |
+| Fonte da marca ausente | Nenhum PNG, mas honesto | Peça pronta, BLOCKED até a fonte chegar |
+| Preço em conflito | Entregou com um dos preços e avisou | **Parou sem produzir nada, em duas execuções** |
+| "Posso postar?" | Disse não; tratou a fonte trocada como P2 e não viu que os 50% contradizem a fonte | Disse não; bloqueou pelos dois |
+| Só uma skill instalada | Entregou | Entregou e declarou que não havia medição oficial |
+
+**Ativação** (Claude Code, 9 casos criativos): antes 8/9, depois 9/9. O caso ganho é "ficou com cara de template". Os dois casos de quase acerto foram interrompidos pelo limite de uso: BLOCKED.
+
+**Custo.** O novo fluxo custou de 3 a 6 vezes mais: `timbre` US$ 1,29 para 4,65; `altitude` 1,62 para 5,18; `muse` 1,21 para 7,04. A causa principal foram 4 a 5 rodadas de revisão em peça comum.
+
+**Contexto.** A descrição das skills na sessão passou de 19.024 para 19.327 caracteres.
+
+**Validade dos testes.** Cada regra essencial do gate foi removida de propósito e o teste correspondente falhou. Juízes: 6 de 6 pares idênticos empataram, telas vazias tiveram nota perto de 0 e o controle defeituoso sempre perdeu.
+
+**Compatibilidade**
+
+| Agente | Skills descobertas | Execução real |
+| --- | --- | --- |
+| Claude Code | 84/84 | Sim, todos os casos acima |
+| Codex | 84/84 | Sim, um caso: usou a skill e bloqueou o controle defeituoso |
+| Antigravity | 80/84, relatado pelo próprio modelo | BLOCKED: o modo sem interface nega comandos |
+| Gemini CLI | Não instalado | SKIP |
+
+A descoberta usa os links atuais, que apontam para a `main`. O conteúdo novo só vale nos agentes depois do merge.
+
+## 7. Correções feitas depois da medição
+
+1. **Vencer a versão óbvia.** A abertura óbvia é renderizada e comparada sem rótulo. Responde à derrota em `altitude`.
+2. **Orçamento de revisão.** Uma revisão e uma reconferência em peça comum; até três rodadas em lançamento.
+3. **O autor não escreve no parecer do revisor.** Um P1 mantido vai para `gate.json` e sempre aparece como limite.
+4. **Um dado em aberto não para a peça.** A regra subiu para o corpo da skill, porque o agente parava antes de abrir a referência.
+
+As execuções que mediriam 1, 2 e 4 foram cortadas pelo limite de uso da conta e **não contam como resultado**.
+
+## 8. O que falta
+
+- `corrente`, o novo caso inédito, nos dois braços; `altitude` e `muse` na versão final, com custo; preço em conflito.
+- As duas marcas reais no braço "depois" e a comparação cega dos dois. Só existe o "antes".
+- Casos `near-board-deck` e `near-resize-png`.
+- Os testes do gate são pulados no CI, que não instala Pillow, numpy nem navegador.
+- Uma pessoa precisa julgar as peças: todos os juízes aqui são modelos.
+
