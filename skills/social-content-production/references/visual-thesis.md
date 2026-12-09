@@ -21,7 +21,7 @@ Routes are different when they use different mechanisms:
 | Collect | Many real instances side by side | Is the pattern the story? |
 | Interrupt the medium | The feed, the fold, the swipe or the margin becomes part of the idea | What does this surface do that a page does not? |
 | Let matter speak | Light, texture, wear, tool marks | What does the real thing look like up close? |
-| Type as image | Letters behave like the subject | Which word, set how, needs no picture? |
+| Type as image | Letters behave like the subject | Which word, set how, needs no picture? Is another word, shape or number hiding inside it? |
 
 Data is material too: an honest chart can be the hero when its shape is the surprise. Draw it as an object of this subject, keep the scale true, and do not show the same chart twice.
 

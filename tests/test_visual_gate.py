@@ -150,6 +150,16 @@ class Release(Case):
                                      "reason": "the client approved this exact sentence in the brief"}])
         self.assertNotEqual(self.verdict(path)["verdict"], "BLOCKED")
 
+    def test_lenient_review_is_refused(self):
+        """Seen in a real run: 76 points, a frame called "a list slide", and every finding marked P2."""
+        path = self.contract(files=self.images())
+        line = "the dark block cuts the frame exactly where the promise ends and the gap stays visible"
+        scores = {k: {"score": 0.76, "evidence": line} for k in gate.RUBRIC}
+        self.review(path, scores=scores, findings=[{"severity": "P2", "what": "frame 6 is a list slide", "status": "open"}])
+        self.assertTrue(any("contradicts itself" in w for w in self.verdict(path)["why"]))
+        self.review(path, scores=scores, findings=[{"severity": "P1", "what": "frame 6 is a list slide", "status": "fixed"}])
+        self.assertNotEqual(self.verdict(path)["verdict"], "BLOCKED")
+
     def test_weights_adapt_by_type_but_must_add_up(self):
         path = self.contract(files=self.images(), weights={"platform": 0, "brand": 15})
         self.review(path)

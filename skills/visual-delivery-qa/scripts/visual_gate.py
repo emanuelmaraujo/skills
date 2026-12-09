@@ -545,7 +545,9 @@ def check_review(contract, base, rep):
     if rep.not_checked and not review.get("by_eye"):
         why.append("review: `by_eye` must say how the checks the tool could not run were covered")
     total = round(total)
-    floor = contract.get("min_score", 90 if level == "high" else 80)
+    if scores and total < 80 and not any(f.get("severity") in ("P0", "P1") for f in review.get("findings", [])):
+        why.append(f"review contradicts itself: {total} points and no P0 or P1 that explains what is missing")
+    floor = contract.get("min_score", 80 if level == "high" else 70)
     if total < floor:
         why.append(f"review score {total} is below {floor}")
     return why, limits, total
@@ -563,7 +565,7 @@ def release(path):
         limits.append("the master could not be rendered here, so the DOM checks did not run")
     verdict = "BLOCKED" if why else "RELEASED_WITH_LIMITS" if limits or rep.not_checked else "RELEASED"
     out = {"verdict": verdict, "why": why, "limits": limits + rep.not_checked, "score": score,
-           "score_note": "a model's score is an opinion with evidence, not proof of excellence", **rep.data()}
+           "score_reference": 90, "score_note": "a model's score is an opinion with evidence, not proof of excellence", **rep.data()}
     (base / "release.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 

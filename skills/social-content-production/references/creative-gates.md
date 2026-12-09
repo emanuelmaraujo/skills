@@ -22,8 +22,10 @@ Working fast and cheap, before any final layout:
 
 1. Write the obvious version: the headline, image and layout anyone would produce from this brief. That is the route to beat.
 2. Open at least three routes that differ in **mechanism** (what the image does), not in color or font. Use the [visual thesis repertoire](visual-thesis.md).
-3. Thumbnail them small and gray, on one sheet (one SVG or HTML page, 5 minutes each), and look at the sheet at phone size. For a sequence, thumbnail every frame: this is where a deck disguised as a carousel shows up.
-4. Choose by looking. Record the thesis in one sentence, the rejected routes with the reason, and what would break if the subject or the brand were swapped.
+3. Thumbnail them small, on one sheet (one SVG or HTML page), with the same care for each: the real words, the real object, the cover plus the strongest later frame. Gray boxes with labels are not a route, and three weak sketches around a favorite are one route. For the chosen sequence, thumbnail every frame: this is where a deck disguised as a carousel shows up.
+4. Make at least one route leave the medium you reached for first (bars, boxes, big type) and one start from inside the material: a word hidden in the name, the shape of a number, the object the product is named after.
+5. Choose by looking, after asking which route someone would describe to a friend. If the winner is the one you had before sketching, name what the others had that it lacks, and take it.
+6. Record the thesis in one sentence, the rejected routes with the reason, and what would break if the subject or the brand were swapped.
 
 **Stop if** the piece still works with another company's name on it. A recurring template is the exception: there the system is the idea, and what must be specific is the content.
 
@@ -39,7 +41,7 @@ Preflight before drawing: `python <visual-delivery-qa>/scripts/visual_gate.py do
 
 1. **Measure.** Write `gate.json` and run `visual_gate.py inspect gate.json --export`. It exports the files and checks fonts actually used, missing glyphs, clipping, collisions, size and contrast at phone width, required and forbidden copy, numbers without a source, stale exports and repeated composition.
 2. **Look.** Open every exported file, not a sample, plus the `proof/phone-*.png` strips (360 px per frame). The tool cannot see a weak idea.
-3. **Have someone else judge.** If you can start a subagent, give a fresh one only the exported images, the brief, the facts, the brand and the review protocol of `visual-delivery-qa`, never your reasoning or your opinion. If you cannot, use another model or a person. If none exists, review it yourself after the measurement, mark `"reviewer": "self"` and tell the person that no independent review happened. Never present your own pass as independent.
+3. **Have someone else judge.** If you can start a subagent, give a fresh one only the exported images, the brief, the facts, the brand, the measurement report and the review protocol of `visual-delivery-qa`, never your reasoning or your opinion. If you cannot, use another model or a person. If none exists, review it yourself after the measurement, mark `"reviewer": "self"` and tell the person that no independent review happened. Never present your own pass as independent.
 4. **Correct the cause.** Fix P0 and P1 in the master, export again, measure again, and have the changed files judged again. **Stop** when no P0 or P1 is open, or after 3 rounds: then go back to the concept once, or report what is unresolved. If two rounds in a row change only P2 items, stop polishing.
 
 | Severity | Meaning | Consequence |

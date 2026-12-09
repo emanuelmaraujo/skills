@@ -23,7 +23,9 @@ Texto para abrir um subagente novo:
 
 - **P0:** fato errado ou inventado; simulação, mockup ou imagem gerada passando por real; texto essencial ilegível; fonte ou marca trocada; peça quebrada; ausência de ideia (a peça serve para qualquer marca e não é um template recorrente).
 - **P1:** gancho que não para ninguém; tela que repete a anterior ou vira slide de apresentação; ilustração que só decora; hierarquia em disputa; nota importante pequena demais; CTA sem relação com a história.
-- **P2:** ajuste fino.
+- **P2:** ajuste fino: some se o leitor não for avisado.
+
+Tela de lista, caixas ou números soltos no meio de uma peça social é **P1**, não P2. Se a nota ficar abaixo de 80, algum P1 explica o porquê: escreva-o. Nota baixa só com P2 é parecer contraditório, e o `release` o recusa.
 
 Uma escolha incomum que serve à ideia não é defeito. E o contrário também vale: não promova defeito a intenção. Se você se pegar escrevendo "parece deliberado", procure a prova na peça; sem prova, é defeito. Aponte no máximo os achados que mudam o resultado, com arquivo, região, o que se vê e o que isso causa.
 
@@ -42,6 +44,8 @@ Uma escolha incomum que serve à ideia não é defeito. E o contrário também v
 | `platform` | 5 | Formato certo | Usa o espaço e o gesto da plataforma | Só funcionaria tão bem ali |
 
 Use a escala inteira. A maior parte do trabalho competente fica entre 0,55 e 0,75; 0,8 ou mais exige dizer **o que se vê** que sustenta a nota. Nota não compensa P0.
+
+**Corte.** O `release` pede 70 no nível `standard` e 80 no `high`. 90 é a referência de excelência, não o corte: na calibração, peças boas e publicáveis ficaram entre 70 e 78 com revisores diferentes, e a mesma peça subiu cerca de 10 pontos só por aparecer ao lado de uma ruim. Quem quiser exigir 90 declara `min_score`. Nunca suba a nota para passar: corrija a peça ou entregue como bloqueada.
 
 **Pesos por tipo** (em `weights`, sempre somando 100; diga o motivo): peça institucional ou educativa pode passar pontos de `art_direction` para `facts`; template recorrente, para `brand`; cartaz único pode zerar `platform`. `facts` nunca cai abaixo de 10.
 
