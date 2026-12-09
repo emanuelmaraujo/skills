@@ -256,9 +256,10 @@ class Rendered(Case):
 
     def test_rotated_text_is_judged_by_its_ink(self):
         """A rotated line box has its empty part on the side: inside the canvas is clean, past the edge is cut."""
-        box = "<p style='position:absolute;left:{}px;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:200px;line-height:1.3'>HAIKU</p>"
-        self.assertNotIn("text-cut", codes(self.page(box.format(-20))))
-        self.assertIn("text-cut", codes(self.page(box.format(-160))))
+        box = ("<svg viewBox='0 0 1080 1350' style='position:absolute;inset:0;width:1080px;height:1350px'>"
+               "<text transform='translate({} 1200) rotate(-90)' font-size='260'>HAIKU</text></svg>")
+        self.assertNotIn("text-cut", codes(self.page(box.format(200))))
+        self.assertIn("text-cut", codes(self.page(box.format(60))))
 
     def test_hidden_repair_check_fails_the_broken_piece(self):
         out = subprocess.run([sys.executable, str(ROOT / "evals/checks/carousel_check.py"), str(CONTROL)],
