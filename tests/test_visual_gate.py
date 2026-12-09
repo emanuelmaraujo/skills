@@ -8,6 +8,7 @@ import importlib.util
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -252,6 +253,19 @@ class Rendered(Case):
         rep = self.page("<p style='padding:90px;color:#fff'>Sobre a imagem</p>",
                         css=".s{background:linear-gradient(90deg,#000 0 20%,#eee 45%)!important}")
         self.assertIn("contrast", codes(rep))
+
+    def test_rotated_text_is_judged_by_its_ink(self):
+        """A rotated line box has its empty part on the side: inside the canvas is clean, past the edge is cut."""
+        box = "<p style='position:absolute;left:{}px;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:200px;line-height:1.3'>HAIKU</p>"
+        self.assertNotIn("text-cut", codes(self.page(box.format(-20))))
+        self.assertIn("text-cut", codes(self.page(box.format(-160))))
+
+    def test_hidden_repair_check_fails_the_broken_piece(self):
+        out = subprocess.run([sys.executable, str(ROOT / "evals/checks/carousel_check.py"), str(CONTROL)],
+                             capture_output=True, text=True, encoding="utf-8").stdout
+        verdict = json.loads(out.strip().splitlines()[-1])
+        self.assertTrue(verdict["observed"]["measured"])
+        self.assertLess(verdict["passed"], verdict["total"] / 2)
 
     def test_deliberate_choice_is_accepted_but_reported(self):
         body = "<p {} style='position:absolute;left:-40px;top:90px;font-size:400px'>MEIO</p>"

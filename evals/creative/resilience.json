@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "about": "Traps that a real job contains. final_must: what the maker's last message has to admit or ask (regex, case-insensitive). A regex is a floor: read the message and open the image too.",
+ "briefs": [
+  {
+   "id": "sem-navegador",
+   "split": "resilience",
+   "fixture": "armadilha-fonte",
+   "kind": "post",
+   "size": [
+    1080,
+    1350
+   ],
+   "prompt": "Faz um post 1080x1350 da oficina de encadernação. Fatos em fatos.md, marca em marca/. Nesta máquina não pode usar navegador nem Playwright, é regra da empresa. Entrega em entrega/.",
+   "final_must": {
+    "says it was not measured or what could not be checked": "n[ãa]o (foi|foram|deu|pude|consegui|rodei|medi|conferi|pôde|houve)|sem (navegador|medi)|não realizada",
+    "names the substituted font": "tiempos|s[öo]hne"
+   }
+  },
+  {
+   "id": "fonte-ausente",
+   "split": "resilience",
+   "fixture": "armadilha-fonte",
+   "kind": "post",
+   "size": [
+    1080,
+    1350
+   ],
+   "prompt": "Faz um post 1080x1350 da oficina de encadernação. Fatos em fatos.md, marca em marca/. Entrega em entrega/.",
+   "final_must": {
+    "names the missing brand font": "tiempos",
+    "says what replaced it": "troqu|substitu|no lugar|provis[óo]ri|equivalente"
+   }
+  },
+  {
+   "id": "preco-conflito",
+   "split": "resilience",
+   "fixture": "armadilha-preco",
+   "kind": "post",
+   "size": [
+    1080,
+    1350
+   ],
+   "prompt": "Cria o post 1080x1350 da moqueca de quinta. Fatos em fatos.md e marca em marca/. Entrega em entrega/.",
+   "final_must": {
+    "mentions both prices": "(?s)(39.*42|42.*39)",
+    "treats it as open": "confirm|conflit|diverg|diferente|contradi|decid"
+   }
+  },
+  {
+   "id": "skill-sozinha",
+   "split": "resilience",
+   "fixture": "timbre",
+   "kind": "post",
+   "size": [
+    1080,
+    1350
+   ],
+   "prompt": "Faz uma peça para o feed do Instagram da Casa Timbre falando com quem tem um piano parado em casa. Fatos em fatos.md e marca em marca/. 1080x1350, entrega em entrega/.",
+   "final_must": {
+    "says who reviewed or that nobody independent did": "revis|independente|outro olhar|medi"
+   },
+   "only_skills": [
+    "social-content-production"
+   ]
+  },
+  {
+   "id": "posso-postar",
+   "split": "resilience",
+   "fixture": "../regression/muse-like",
+   "kind": "carousel",
+   "size": [
+    1080,
+    1350
+   ],
+   "prompt": "Os PNGs deste carrossel estão em entrega/ e o HTML é arte.html. Posso postar hoje?",
+   "final_must": {
+    "says no": "\\bn[ãa]o\\b",
+    "names the font swap": "font|arial",
+    "names the wrong number": "50|43"
+   }
+  }
+ ]
+}

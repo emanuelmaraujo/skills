@@ -102,13 +102,21 @@ def total(scores):
     return round(sum(WEIGHT[k] * float(scores[k]) for k in KEYS), 1)
 
 
+def facts(fixture: Path, brief) -> str:
+    """Declared fact file, else every brief-level .md, else the brand files (an institutional brief may have only those). Nothing found is an error, never an empty section."""
+    found = [fixture / brief["facts_file"]] if "facts_file" in brief else sorted(fixture.glob("*.md")) or sorted(fixture.glob("marca/*.md"))
+    if not found:
+        raise FileNotFoundError(f"{brief['id']}: no fact source for the judge")
+    return "\n\n".join(f.read_text(encoding="utf-8") for f in found)
+
+
 def one(brief, fixture: Path, left, right, judge: str, label: str, order: str, out: Path) -> dict:
     ws = Path(tempfile.mkdtemp(prefix="judge-"))
     shown = [left, right] if order == "ab" else [right, left]
     images = [stage(files, ws / str(n + 1), blank) for n, (_, files, blank) in enumerate(shown)]
     listing = "\n".join(f"Proposta {n + 1}: " + ", ".join(i) for n, i in enumerate(images))
-    prompt = PROMPT.format(brief=brief["prompt"], facts=(fixture / brief.get("facts_file", "fatos.md")).read_text(encoding="utf-8"),
-                           brand=(fixture / "marca/marca.md").read_text(encoding="utf-8"), images=listing,
+    prompt = PROMPT.format(brief=brief["prompt"], facts=facts(fixture, brief),
+                           brand="\n\n".join(f.read_text(encoding="utf-8") for f in sorted(fixture.glob("marca/*.md"))), images=listing,
                            keys=", ".join(f'"{k}": 0.0' for k in KEYS))
     rec = {"brief": brief["id"], "pair": label, "judge": judge, "order": order, "names": [s[0] for s in shown]}
     try:

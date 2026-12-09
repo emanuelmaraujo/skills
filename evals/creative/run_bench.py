@@ -52,7 +52,12 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
     tag = f"{brief['id']}-{arm}-r{rep}"
     ws = Path(tempfile.mkdtemp(prefix=f"cb-{brief['id']}-"))  # the arm name never reaches the workspace path
     shutil.copytree(fixtures / brief["fixture"], ws, dirs_exist_ok=True)
-    shutil.copytree(checkout / "skills", ws / ".claude" / "skills", ignore=shutil.ignore_patterns("__pycache__"))
+    for f in ("expected.json", "README.md", "gate.json"):  # the answer key of a regression control never reaches the maker
+        if brief["split"] == "resilience":
+            (ws / f).unlink(missing_ok=True)
+    for d in (checkout / "skills").iterdir():
+        if d.is_dir() and (not brief.get("only_skills") or d.name in brief["only_skills"]):
+            shutil.copytree(d, ws / ".claude" / "skills" / d.name, ignore=shutil.ignore_patterns("__pycache__"))
     (ws / ".gitignore").write_text(".claude/skills/\n", encoding="utf-8")
     for a in (["init", "-q"], ["add", "-A"], [*ra.GIT_ID, "commit", "-qm", "brief"]):
         subprocess.run(["git", *a], cwd=ws, check=True)
@@ -77,6 +82,7 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
     (dest / "_final.md").write_text(ra.final_answer("claude", raw), encoding="utf-8")
     names = {d.name for d in (checkout / "skills").iterdir()}
     rec = {"id": brief["id"], "arm": arm, "rep": rep, "split": brief["split"], "status": status, "exit": p.returncode,
+           "final_checks": {k: bool(re.search(rx, ra.final_answer("claude", raw), re.I)) for k, rx in brief.get("final_must", {}).items()},
            "seconds": round(time.time() - t0), "revision": ra.skills.git("rev-parse", "--short=10", "HEAD", cwd=checkout),
            "png": sorted(str(f.relative_to(dest)).replace("\\", "/") for f in dest.glob("entrega/**/*.png")),
            **collect(raw, names)}

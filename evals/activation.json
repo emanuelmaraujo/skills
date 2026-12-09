@@ -43,6 +43,11 @@
     {"id": "sel-instructional-design", "language": "pt-BR", "prompt": "Estruture um treinamento interno de 12 horas em segurança da informação para analistas de diferentes níveis com Backward Design, objetivos mensuráveis na taxonomia de Bloom, atividades práticas e avaliação de transferência.", "expect": ["instructional-design"], "acceptable": ["corporate-document-production", "executive-presentation-design"]},
     {"id": "sel-academic-research", "language": "pt-BR", "prompt": "Formule a pergunta de pesquisa, documente uma busca bibliográfica reproduzível, avalie vieses, confundidores, tamanho de efeito e intervalos de confiança destes ensaios controlados e verifique os DOIs das referências.", "expect": ["academic-evidence-research"], "acceptable": ["business-intelligence-analysis"]},
     {"id": "near-quick-def", "language": "pt-BR", "prompt": "O que significa a sigla HTTP?", "expect": [], "acceptable": []},
-    {"id": "near-flashcard-format", "language": "en", "prompt": "Convert these 3 key-value pairs into a two-column CSV string.", "expect": [], "acceptable": []}
+    {"id": "near-flashcard-format", "language": "en", "prompt": "Convert these 3 key-value pairs into a two-column CSV string.", "expect": [], "acceptable": []},
+    {"id": "sel-can-i-post", "language": "pt-BR", "prompt": "Terminei os seis PNGs do carrossel. Posso postar hoje ou tem algo errado?", "expect": ["visual-delivery-qa"], "acceptable": ["social-content-production"]},
+    {"id": "sel-generic-carousel", "language": "pt-BR", "prompt": "Esse carrossel sobre o novo modelo de IA ficou com cara de template. Refaz com uma ideia visual própria, 1080x1350.", "expect": ["social-content-production"], "acceptable": ["graphic-design-production", "visual-delivery-qa"]},
+    {"id": "sel-brand-recognition", "language": "pt-BR", "prompt": "Se eu tirar o logo, ninguém reconhece nossas peças. Evolua a identidade para ela ser reconhecida em qualquer aplicação.", "expect": ["brand-identity-system"], "acceptable": ["product-art-direction"]},
+    {"id": "near-board-deck", "language": "pt-BR", "prompt": "Transforme este relatório em 10 slides para a reunião de diretoria, com gráficos editáveis.", "expect": ["executive-presentation-design"], "acceptable": ["executive-communication"]},
+    {"id": "near-resize-png", "language": "pt-BR", "prompt": "Redimensione estes três PNGs para 1080 px de largura.", "expect": [], "acceptable": []}
   ]
 }

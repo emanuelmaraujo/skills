@@ -176,6 +176,12 @@ def shrink(r, f=0.2):
     return [r[0], r[1] + h * f, r[2], r[3] - h * f]
 
 
+def inset(r, f=0.2):
+    """Rotated text: the empty part of the line box can be on any side."""
+    d = min(r[2] - r[0], r[3] - r[1]) * f
+    return [r[0] + d, r[1] + d, r[2] - d, r[3] - d]
+
+
 def luminance(rgb):
     c = np.asarray(rgb, dtype=float) / 255
     c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -214,7 +220,7 @@ def check_geometry(rep, where, page, kind):
     for t in live:
         label = t["text"][:40]
         if "bleed" not in t["ok"]:
-            boxes = [shrink(r) for r in t["rects"]]
+            boxes = [shrink(r) if not t["rotated"] else inset(r) for r in t["rects"]]
             beyond = lambda c: any(s[0] < c[0] - 2 or s[1] < c[1] - 2 or s[2] > c[2] + 2 or s[3] > c[3] + 2 for s in boxes)
             if any(map(beyond, t["clips"])):
                 rep.add("P0", "text-clipped", where, f'"{label}" is clipped by its container')

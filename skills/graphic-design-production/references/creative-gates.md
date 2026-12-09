@@ -10,7 +10,7 @@ How a visual piece goes from brief to release. The gates exist to protect the id
 | **standard** | Any new piece (the default) | All gates, at least 3 routes thumbnailed, one review by someone other than the maker |
 | **high** | Launch, paid campaign, identity, anything hard to take back | All gates, at least 3 rendered routes, independent review mandatory |
 
-Decide alone what can be decided: format details, layout, type, color inside the brand, which route wins. Ask the person only when the strategy is undefined, a required fact or asset is missing, instructions contradict each other, or the step is external or irreversible (publish, send, pay, upload a private asset).
+Decide alone what can be decided: format details, layout, type, color inside the brand, which route wins. Ask the person only when the strategy is undefined, a required fact or asset is missing, instructions contradict each other, or the step is external or irreversible (publish, send, pay, upload a private asset). One open fact does not stop the rest: finish everything that does not depend on it, hold only that value, and ask once, with both sources quoted. Never print a disputed value as if it were settled.
 
 ## Gate 1 · Strategy
 
