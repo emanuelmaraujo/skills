@@ -141,7 +141,7 @@
   },
   {
    "id": "relogio",
-   "split": "holdout",
+   "split": "dev", "note": "Holdout until 2026-12-10. Judged for revisions 1 and 2; the cover rule in editorial.md was added after reading those verdicts.",
    "fixture": "relogio",
    "kind": "carousel",
    "size": [

@@ -32,7 +32,7 @@ A lista é repertório, não cardápio. Misture, inverta, ou comece pelo fim. An
 Nomeie o assunto concreto e **segure exatamente uma coisa**. Vago demais não dá motivo; completo demais não deixa nada para abrir. "Cuidado com este golpe" esconde tudo; "O cartório cobrou R$ 47 e não existe" mostra o caso e segura o como.
 
 - Escreva cinco aberturas com **origens** diferentes (uma cena, uma frase dita por alguém, um número com unidade, uma pergunta que o público já faz, o objeto sozinho sem frase). Cinco redações da mesma frase contam como uma.
-- A capa promete só o que o miolo paga. Se a virada depende de esconder uma ressalva, é isca.
+- A capa promete só o que o miolo paga. Se a virada depende de esconder uma ressalva, é isca. O erro oposto custa igual: capa que conta o melhor achado da história. Liste as descobertas e confira que a melhor só aparece na tela dela; na capa fica o objeto ou o fato estranho que faz perguntar.
 - Medo sozinho não move: junto do risco, entregue algo que a pessoa consegue fazer hoje. Em golpe e segurança, faça o leitor **decidir** antes de revelar, e ensine a tática (pressa, autoridade, prêmio), não só o caso.
 - Segurança é defensiva: mostre como reconhecer e reagir. Não publique passo a passo reproduzível, link vivo, dado pessoal nem identificação de vítima.
 
