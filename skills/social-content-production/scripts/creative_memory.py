@@ -48,6 +48,11 @@ def load(path):
     return sorted(rows, key=lambda r: str(r.get("date", "")))
 
 
+def pieces(rows, last):
+    """One entry per piece: the same work posted to two channels is not a repetition of itself."""
+    return list({r["slug"]: r for r in rows}.values())[-last:]
+
+
 def shape(row):
     return [norm(s) for s in as_list(row.get("structure"))]
 
@@ -76,7 +81,7 @@ def same_series(a, b):
 
 
 def habits(rows, last):
-    recent = rows[-last:]
+    recent = pieces(rows, last)
     need, out = max(3, math.ceil(len(recent) * .4)), []
     for name, values in (("medium", [[norm(r.get("medium"))] for r in recent]),
                          ("motif", [[norm(m) for m in as_list(r.get("motifs"))] for r in recent]),
@@ -94,7 +99,12 @@ def habits(rows, last):
 
 
 def check(rows, draft, last):
-    out, recent = [], [r for r in rows[-last:] if r["slug"] != draft.get("slug")]
+    others = [r for r in rows if r["slug"] != draft.get("slug")]
+    out, recent = [], pieces(others, last)
+    told = [f"{r['slug']} ({r.get('date', 'no date')})" for r in pieces(others, len(others))
+            if draft.get("theme") and SequenceMatcher(None, norm(r.get("theme")), norm(draft["theme"])).ratio() > .7 and not same_series(r, draft)]
+    if told:
+        out.append(f"theme: already told in {', '.join(told)}; say what is new this time, or tell the reader it is a follow-up")
     for r in recent:
         if same_series(r, draft):
             continue

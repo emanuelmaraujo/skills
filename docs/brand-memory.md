@@ -27,7 +27,7 @@ Consistency is the fixed part being kept; repetition is the varying part not mov
 
 ## The log
 
-One JSON object per line: `date`, `slug`, `channel`, `format`, `hook`, `structure` (what each frame does, in order), `motifs` (main objects and figures), `medium` (photo, collage, flat vector, type, 3D, screen capture, film), `cta`, `series` when the repetition is intended, and later `metrics` (`reach`, `views`, `saves`, `shares`, `comments`, `follows`). Log what was actually delivered, including pieces made elsewhere, or the memory lies.
+One JSON object per line: `date`, `slug` (the same for one piece in two channels), `channel`, `format`, `theme`, `hook`, `structure` (what each frame does, in order), `motifs` (main objects and figures), `medium` (photo, collage, flat vector, type, 3D, screen capture, film), `cta`, `series` when the repetition is intended, and later `metrics` (`reach`, `views`, `saves`, `shares`, `comments`, `follows`). Log what was actually delivered, including pieces made elsewhere, or the memory lies.
 
 `python <social-content-production>/scripts/creative_memory.py`
 

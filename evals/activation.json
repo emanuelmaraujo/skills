@@ -48,6 +48,8 @@
     {"id": "sel-generic-carousel", "language": "pt-BR", "prompt": "Esse carrossel sobre o novo modelo de IA ficou com cara de template. Refaz com uma ideia visual própria, 1080x1350.", "expect": ["social-content-production"], "acceptable": ["graphic-design-production", "visual-delivery-qa"]},
     {"id": "sel-brand-recognition", "language": "pt-BR", "prompt": "Se eu tirar o logo, ninguém reconhece nossas peças. Evolua a identidade para ela ser reconhecida em qualquer aplicação.", "expect": ["brand-identity-system"], "acceptable": ["product-art-direction"]},
     {"id": "near-board-deck", "language": "pt-BR", "prompt": "Transforme este relatório em 10 slides para a reunião de diretoria, com gráficos editáveis.", "expect": ["executive-presentation-design"], "acceptable": ["executive-communication"]},
-    {"id": "near-resize-png", "language": "pt-BR", "prompt": "Redimensione estes três PNGs para 1080 px de largura.", "expect": [], "acceptable": []}
+    {"id": "near-resize-png", "language": "pt-BR", "prompt": "Redimensione estes três PNGs para 1080 px de largura.", "expect": [], "acceptable": []},
+    {"id": "sel-reel-script", "language": "pt-BR", "prompt": "Quero contar em 20 segundos, num Reels mudo, como um boleto falso chegou no meu e-mail. Escreve o roteiro quadro a quadro com o gancho e a legenda.", "expect": ["social-content-production"], "acceptable": ["code-driven-motion-storytelling"]},
+    {"id": "sel-posts-not-reaching", "language": "pt-BR", "prompt": "Meus posts alcançam umas 15 pessoas cada. Olha os números do último mês e me diz o que mudar no que eu publico, para quem e com que frequência.", "expect": ["social-campaign-planning"], "acceptable": ["marketing-analytics-engineer"]}
   ]
 }

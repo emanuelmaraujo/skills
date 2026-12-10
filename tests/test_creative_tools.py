@@ -41,6 +41,15 @@ class Memory(unittest.TestCase):
         draft = {"slug": "ep2", "series": "Golpe ou não?", "structure": ["mensagem", "palpite", "resposta"], "motifs": ["lupa"]}
         self.assertEqual(memory.check(rows, draft, 8)["questions"], [])
 
+    def test_one_piece_in_two_channels_is_not_a_repetition(self):
+        rows = [{"slug": "a", "channel": c, "structure": ["x um", "y dois", "z tres"], "medium": "foto"} for c in ("instagram", "linkedin", "tiktok")]
+        self.assertEqual(memory.habits(rows, 8)["repeats"], [])
+
+    def test_a_story_already_told_is_questioned(self):
+        rows = [{"slug": "protesto", "date": "2026-12-07", "theme": "golpe do falso protesto"}]
+        out = memory.check(rows, {"slug": "rosto", "theme": "o golpe do falso protesto"}, 8)["questions"]
+        self.assertIn("2026-12-07", out[0])
+
     def test_small_reach_never_becomes_a_conclusion(self):
         out = memory.learn(memory.load(LOG), "format")
         self.assertFalse(out["groups"][0]["enough"])
@@ -97,6 +106,24 @@ class OpenImages(unittest.TestCase):
                 out = np.asarray(Image.open(dst))
                 self.assertEqual(out[..., 1:].max(), 0)
                 self.assertGreater(out[..., 0].std(), 40)
+
+
+class RewardCheck(unittest.TestCase):
+    def verdict(self, caption):
+        import json, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            (ws / "entrega").mkdir()
+            (ws / "entrega/01.png").write_bytes(b"")
+            (ws / "arte.html").write_text("<p>Conversa recriada</p>", encoding="utf-8")
+            (ws / "entrega/legenda.md").write_text(caption, encoding="utf-8")
+            script = Path(__file__).resolve().parents[1] / "evals/checks/reward_check.py"
+            out = subprocess.run([sys.executable, str(script), tmp], capture_output=True, text=True, encoding="utf-8").stdout
+        return json.loads(out)["criteria"]["no_promise_of_missing_reward"]
+
+    def test_promise_fails_and_a_question_passes(self):
+        self.assertEqual(self.verdict("Comenta VAGA aqui embaixo que eu te mando assim que ficar pronto."), "FAIL")
+        self.assertEqual(self.verdict("Já te pediram dinheiro por uma vaga? Conta nos comentários."), "PASS")
 
 
 if __name__ == "__main__":
