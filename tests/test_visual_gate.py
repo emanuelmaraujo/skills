@@ -269,6 +269,19 @@ class Rendered(Case):
         rep = self.page("<p style='padding:90px'>Escondido</p><div style='position:absolute;inset:0;background:#246'></div>")
         self.assertIn("text-invisible", codes(rep, "P0"))
 
+    def test_words_grazing_a_drawing_are_reported_and_words_over_a_picture_are_not(self):
+        bar = "<svg style='position:absolute;left:{}px;top:60px' width=500 height=300><rect width=500 height=300 fill='#ff5a1f'/></svg>"
+        text = "<p style='position:absolute;left:90px;top:90px;white-space:nowrap'{}>Protesto se confere</p>"
+        self.assertIn("text-touches-art", codes(self.page(bar.format(600) + text.format(""))))
+        self.assertNotIn("text-touches-art", codes(self.page(bar.format(600) + text.format(" data-gate-ok='overlap'"))))
+        self.assertNotIn("text-touches-art", codes(self.page(bar.format(760) + text.format(""))))
+
+    def test_struck_text_and_rotated_images_are_not_defects(self):
+        Image.new("RGB", (400, 200), "#203040").save(self.dir / "i.png")
+        rep = self.page("<p style='padding:90px;text-decoration:line-through;text-decoration-color:#ff5a1f;text-decoration-thickness:9px'>Prazo: já</p>"
+                        "<img src='i.png' width=400 height=200 style='position:absolute;left:300px;top:700px;transform:rotate(20deg)'>")
+        self.assertEqual(rep.findings, [])
+
     def test_contrast_is_read_from_the_real_background(self):
         rep = self.page("<p style='padding:90px;color:#fff'>Sobre a imagem</p>",
                         css=".s{background:linear-gradient(90deg,#000 0 20%,#eee 45%)!important}")

@@ -143,8 +143,9 @@ JS_COLLECT = r"""
     }
     rec.text += (rec.text ? ' ' : '') + txt; rec.rects.push(...rects);
   }
-  const images = [...root.querySelectorAll('img')].filter(visible).map(i => { const b = i.getBoundingClientRect(), s = getComputedStyle(i);
-    return {src: (i.currentSrc || i.src).slice(0, 80), nw: i.naturalWidth, nh: i.naturalHeight, w: b.width, h: b.height, fit: s.objectFit, svg: /svg/.test(i.currentSrc || i.src), ok: ok(i)}; });
+  const images = [...root.querySelectorAll('img')].filter(visible).map(i => { const b = i.getBoundingClientRect(), s = getComputedStyle(i), m = new DOMMatrix(s.transform === 'none' ? '' : s.transform),
+      w = i.offsetWidth * Math.hypot(m.a, m.b) || b.width, h = i.offsetHeight * Math.hypot(m.c, m.d) || b.height;  // a rotated box is not a stretched one
+    return {src: (i.currentSrc || i.src).slice(0, 80), nw: i.naturalWidth, nh: i.naturalHeight, w, h, fit: s.objectFit, svg: /svg/.test(i.currentSrc || i.src), ok: ok(i)}; });
   return {w: R.width, h: R.height, texts: out, images};
 }"""
 
@@ -159,7 +160,7 @@ JS_TOFU = r"""
 
 FREEZE = ("*,*::before,*::after{animation-delay:-1ms!important;animation-duration:1ms!important;"
           "animation-iteration-count:1!important;animation-fill-mode:both!important;transition:none!important;caret-color:transparent!important}")
-HIDE_TEXT = "*{-webkit-text-fill-color:transparent!important;text-shadow:none!important}svg text,svg text *{fill:transparent!important;stroke:transparent!important}"
+HIDE_TEXT = "*{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}svg text,svg text *{fill:transparent!important;stroke:transparent!important}"
 
 
 def norm(name):
@@ -265,7 +266,7 @@ def check_pixels(rep, where, page, shown, bare):
         if t["special"]:
             rep.not_checked.append(f'{where}: contrast of "{t["text"][:30]}" (clipped or blended text), judge by eye')
             continue
-        worst, seen = None, False
+        worst, seen, touched = None, False, 0.0
         rgba = [float(v) for v in re.findall(r"[\d.]+", t["color"])] if t["color"].startswith("rgb") else []
         for r in t["rects"]:
             x0, y0, x1, y1 = (int(max(0, v * k)) for v in shrink(r, 0.12))
@@ -280,9 +281,16 @@ def check_pixels(rep, where, page, shown, bare):
             fg = np.array(rgba[:3]) if len(rgba) >= 3 and (len(rgba) < 4 or rgba[3] == 1) else np.median(a[ink], axis=0)
             ratio = float(np.percentile(contrast(luminance(fg), luminance(b.reshape(-1, 3))), 10))
             worst = ratio if worst is None else min(worst, ratio)
+            # words that sit on a flat field and graze something drawn: a slip, unlike words set over a picture
+            near = b[np.asarray(Image.fromarray(np.uint8(ink * 255)).filter(ImageFilter.MaxFilter(2 * round(3 * k) + 1))) > 0].astype(int)
+            off = np.abs(near - np.median(near, axis=0)).max(axis=1)
+            if (off < 14).mean() > .8:
+                touched = max(touched, float((off > 60).mean()))
         if not seen:
             rep.add("P0", "text-invisible", where, f'"{t["text"][:40]}" leaves no visible mark (covered or same colour as the background)')
             continue
+        if touched > .002 and "overlap" not in t["ok"]:
+            rep.add("P1", "text-touches-art", where, f'"{t["text"][:40]}" grazes a drawing, logo or edge; separate them or overlap on purpose')
         mobile = t["size"] * MOBILE / page["w"]
         need = 3.0 if mobile >= 24 or (mobile >= 18.66 and t["weight"] >= 700) else 4.5  # WCAG large text
         if worst < need - 0.05:
@@ -345,6 +353,11 @@ def check_sequence(rep, images):
 
 
 def upscale_lattice(img):
+    """A blown-up bitmap keeps its grid at two blurs; compression beats only under the wide one, film grain only under the narrow one."""
+    return min(lattice(img, 1.6), lattice(img, .8))
+
+
+def lattice(img, blur):
     """(strength, cell px) of a regular grid in the soft areas: what a tiny bitmap leaves when it is blown up.
 
     A real blur or a gradient has no grid, so it stays near zero. Calibrated on one published defect (0.12) against
@@ -367,7 +380,7 @@ def upscale_lattice(img):
     soft &= box(steep * soft, 20) > .8
     if soft.mean() < .1:
         return 0.0, 0.0
-    light = np.asarray(img.convert("L").filter(ImageFilter.GaussianBlur(.8)), dtype=float)
+    light = np.asarray(img.convert("L").filter(ImageFilter.GaussianBlur(blur)), dtype=float)
     cells, power = np.arange(6, 41, .1), []
     for grad, axis in ((np.abs(np.diff(light, axis=1))[:-1], 0), (np.abs(np.diff(light, axis=0))[:, :-1], 1)):
         rel, n = np.where(soft, grad / (box(grad, 24) + .3), 0), soft.sum(axis)

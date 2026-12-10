@@ -110,7 +110,8 @@
   },
   {
    "id": "vaga",
-   "split": "holdout",
+   "split": "dev",
+      "note": "Holdout until 2026-12-10. Its first runs showed that no arm looked for material before layout, and the skill was changed because of them.",
    "fixture": "vaga",
    "kind": "carousel",
    "size": [

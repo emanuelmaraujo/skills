@@ -53,7 +53,9 @@ def shape(row):
 
 
 def opening(row):
-    return " ".join(norm(row.get("hook")).split()[:2])
+    """The first word when it carries the tone ("Cuidado"), the first two when it is only an article."""
+    words = norm(row.get("hook")).split()
+    return " ".join(words[:1 if words and len(words[0]) > 4 else 2])
 
 
 def alike(a, b):
