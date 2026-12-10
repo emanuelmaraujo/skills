@@ -30,7 +30,7 @@ from pathlib import Path
 
 try:
     import numpy as np
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFilter
 except ImportError as exc:  # exit 2 = not measured, never a pass
     sys.exit(print(f"BLOCKED: {exc}. Install Pillow and numpy, or review every file by hand and say so.") or 2)
 
@@ -344,6 +344,46 @@ def check_sequence(rep, images):
                 "legitimate for a recurring template, otherwise recompose")
 
 
+def upscale_lattice(img):
+    """(strength, cell px) of a regular grid in the soft areas: what a tiny bitmap leaves when it is blown up.
+
+    A real blur or a gradient has no grid, so it stays near zero. Calibrated on one published defect (0.12) against
+    171 other images, where the highest was 0.054. Cells of 8 and 16 px are skipped: JPEG makes those by itself.
+    """
+    if img.width > 1400:
+        img = img.resize((img.width // 2, img.height // 2), Image.BOX)
+    raw = np.asarray(img.convert("RGB"), dtype=float)
+    dx = np.abs(np.diff(raw, axis=1)).max(2)[:-1]
+    dy = np.abs(np.diff(raw, axis=0)).max(2)[:, :-1]
+
+    def box(a, r):
+        c = np.pad(np.pad(a, r, mode="edge").cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+        k = 2 * r + 1
+        return (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / k ** 2
+
+    steep = np.maximum(dx, dy)
+    drawn = Image.fromarray(np.uint8((steep > 40) * 255)).filter(ImageFilter.MaxFilter(13))  # text and line art
+    soft = np.asarray(drawn) == 0
+    soft &= box(steep * soft, 20) > .8
+    if soft.mean() < .1:
+        return 0.0, 0.0
+    light = np.asarray(img.convert("L").filter(ImageFilter.GaussianBlur(.8)), dtype=float)
+    cells, power = np.arange(6, 41, .1), []
+    for grad, axis in ((np.abs(np.diff(light, axis=1))[:-1], 0), (np.abs(np.diff(light, axis=0))[:, :-1], 1)):
+        rel, n = np.where(soft, grad / (box(grad, 24) + .3), 0), soft.sum(axis)
+        ok = n > 60
+        if ok.sum() < 300:
+            return 0.0, 0.0
+        line = np.where(ok, rel.sum(axis) / np.maximum(n, 1), 0)
+        line = np.where(ok, line - line[ok].mean(), 0)
+        wave = np.abs(np.exp(-2j * np.pi * np.arange(len(line))[None] / cells[:, None]) @ line) ** 2
+        power.append(wave / ((line ** 2).sum() * ok.sum() + 1e-9))
+    both = np.sqrt(power[0] * np.maximum.reduce([np.roll(power[1], k) for k in range(-2, 3)]))
+    both[(np.abs(cells - 8) < .4) | (np.abs(cells - 16) < .4)] = 0
+    top = int(np.argmax(both))
+    return float(both[top]), float(cells[top])
+
+
 def open_exports(rep, contract, base):
     images, size = [], tuple(contract["size"])
     hashes = {}
@@ -367,6 +407,10 @@ def open_exports(rep, contract, base):
             rep.add("P0", "blank", f, "the image is a flat colour")
         if fmt == "JPEG" and quant and np.mean(quant[0]) > 25:
             rep.add("P1", "over-compressed", f, "JPEG compression is strong enough to show")
+        strength, cell = upscale_lattice(img)
+        if strength > .08:
+            rep.add("P1", "upscaled-image", f, f"a soft area shows a grid of {cell:.0f} px cells: a small image was blown up; "
+                    "use a larger original, or accept it with a reason if the pixels are the idea")
         digest = hashlib.sha256(p.read_bytes()).hexdigest()
         if digest in hashes:
             rep.add("P0", "duplicate", f, f"same file as {hashes[digest]}")
@@ -491,7 +535,8 @@ def inspect(path, export=False):
             measured = False
             rep.not_checked.append("fonts, glyphs, clipping, collisions, contrast, copy: no browser could open the master")
     else:
-        rep.not_checked.append("fonts, glyphs, clipping, collisions, contrast, copy: no HTML master, so a reviewer must read them off the pixels")
+        rep.not_checked.append("fonts, glyphs, clipping, collisions, contrast, copy: no HTML master, so a reviewer must read them off the pixels, "
+                               "and say whether any text touches the artwork")
     rep.group()
     images = open_exports(rep, contract, base)
     for f, img, fresh in zip(contract["files"], images, renders or []):

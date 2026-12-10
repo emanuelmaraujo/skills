@@ -94,6 +94,22 @@ class Exports(Case):
         _, _, same = gate.inspect(self.contract(files=[f"{i + 1:02}.png" for i in range(5)]))
         self.assertIn("same-composition", codes(same, "P1"))
 
+    def test_blown_up_bitmap_is_caught_and_a_real_blur_is_not(self):
+        """A published carousel carried a 71 px wide background stretched to 1080 and every other check passed it."""
+        from PIL import ImageFilter
+        rng = numpy.random.default_rng(7)
+        noise = Image.fromarray(numpy.uint8(rng.integers(20, 235, (45, 36))))
+        soft = noise.resize((1080, 1350), Image.BICUBIC).filter(ImageFilter.GaussianBlur(14))
+        tiny = soft.resize((71, 89), Image.BOX)
+        stretched = tiny.resize((1080, 1350), Image.NEAREST).filter(ImageFilter.GaussianBlur(2))
+        for name, art in (("stretched", stretched), ("blur", soft)):
+            art = art.convert("RGB")
+            ImageDraw.Draw(art).rectangle((60, 80, 800, 300), fill="#d91c24")
+            art.save(self.dir / f"{name}.jpg", quality=92)
+        _, _, rep = gate.inspect(self.contract(files=["stretched.jpg", "blur.jpg"]))
+        hit = [f["where"] for f in rep.findings if f["code"] == "upscaled-image"]
+        self.assertEqual(hit, ["stretched.jpg"])
+
     def test_phone_proofs_are_real_phone_width(self):
         _, _, rep = gate.inspect(self.contract(files=self.images(1), kind="post"))
         with Image.open(rep.info["proofs"][0]) as im:

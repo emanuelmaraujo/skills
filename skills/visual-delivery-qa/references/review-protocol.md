@@ -17,13 +17,14 @@ Texto para abrir um subagente novo:
 2. **Percorra todas as telas.** Uma frase por tela: o que ela acrescenta que a anterior não tinha. Tela sem resposta é P1.
 3. **Aplique os testes** de [tese visual](visual-thesis.md): troca, silêncio, distância, recontar e segunda metade. Cubra também o logo: ainda se reconhece a marca?
 4. **Confira fato por fato** contra a fonte, inclusive o que um gráfico, seta ou ícone afirma sem texto (escala, ordem, causa).
-5. **Cace defeitos** em 100% e na largura do celular. Leia as exceções (`exemptions`) que o autor declarou: cada uma se justifica a olho?
-6. **Só então pontue.**
+5. **Cace defeitos** em 100% e na largura do celular. Três que nenhuma medição vê, e que já foram publicados: (a) **marca de terceiro errada**: confira cada logo e nome contra a página oficial, porque ferramentas de nome parecido têm donos diferentes; (b) **texto encostando na arte** por descuido; sobreposição que é ideia é legível, repete-se com intenção e não corta letra; (c) **imagem pequena esticada**, com blocos ou borrão em parte do quadro. Leia as exceções (`exemptions`) que o autor declarou: cada uma se justifica a olho?
+6. **Compare com as vizinhas.** Se vierem peças recentes da marca, diga o que esta repete (estrutura, figura, abertura, meio) e se um estranho notaria que são do mesmo autor. Repetir a fórmula sem série assumida é P1.
+7. **Só então pontue.**
 
 ## Severidade
 
-- **P0:** fato errado ou inventado; simulação, mockup ou imagem gerada passando por real; texto essencial ilegível; fonte ou marca trocada; peça quebrada; ausência de ideia (a peça serve para qualquer marca e não é um template recorrente).
-- **P1:** gancho que não para ninguém; tela que repete a anterior ou vira slide de apresentação; ilustração que só decora; hierarquia em disputa; nota importante pequena demais; CTA sem relação com a história.
+- **P0:** fato errado ou inventado; logo ou nome de outra empresa no lugar do certo; recompensa anunciada que não existe; simulação, mockup ou imagem gerada passando por real; texto essencial ilegível; fonte ou marca trocada; peça quebrada; ausência de ideia (a peça serve para qualquer marca e não é um template recorrente).
+- **P1:** gancho que não para ninguém; pergunta da capa que nenhuma tela explica; símbolo-clichê da categoria no lugar de uma ideia; tela que repete a anterior ou vira slide de apresentação; ilustração que só decora; hierarquia em disputa; nota importante pequena demais; CTA sem relação com a história.
 - **P2:** ajuste fino: some se o leitor não for avisado.
 
 Tela de lista, caixas ou números soltos no meio de uma peça social é **P1**, não P2. Se a nota ficar abaixo de 80, algum P1 explica o porquê: escreva-o. Nota baixa só com P2 é parecer contraditório, e o `release` o recusa.

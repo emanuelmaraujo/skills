@@ -3,7 +3,7 @@
 import pathlib
 import sys
 
-SHARED = ['quality-gates.md', 'evaluation.md', 'creative-gates.md', 'visual-thesis.md']
+SHARED = ['quality-gates.md', 'evaluation.md', 'creative-gates.md', 'visual-thesis.md', 'brand-memory.md']
 
 
 def main(check=False):

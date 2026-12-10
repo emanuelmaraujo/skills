@@ -13,9 +13,11 @@ Se as telas do meio têm rótulo, título e caixas, o que existe é um deck em f
 
 ## A sequência
 
+Estas são funções, não uma ordem de slides nem rótulos para escrever na tela. Uma autópsia, um jogo ou um diário distribuem-nas de outro jeito ([guia editorial](editorial.md)).
+
 1. **Capa.** Uma imagem e uma frase que abrem uma lacuna específica. Precisa parar em 120 px de largura (grade) e em 360 px (feed). Teste três ou mais capas lado a lado. Curiosidade honesta: a capa promete só o que o miolo paga; se a virada depende de esconder uma ressalva, a capa é enganosa. Comece pela pergunta que o público já faz e pelo objeto que ele conhece; se a resposta inteira couber na capa, só a entregue ali quando ela própria for a surpresa.
 2. **Segunda tela.** É a segunda capa: muita gente chega por ela quando o feed reapresenta o post. Aprofunda a tensão, não repete o gráfico nem a frase da capa.
-3. **Miolo.** Cada tela muda o que o leitor sabe **e** o que ele vê. Escreva a lista de "e então?" entre uma tela e outra; onde não houver resposta, corte ou una.
+3. **Miolo.** Cada tela muda o que o leitor sabe **e** o que ele vê. A pergunta da capa precisa de resposta **explicada**: a tela que mostra o porquê é a última a ser cortada, por mais bonita que seja a vizinha. Escreva a lista de "e então?" entre uma tela e outra; onde não houver resposta, corte ou una.
 4. **Virada.** Em algum ponto a leitura muda: a exceção, o custo, o que ninguém disse. Dê a ela a tela de maior contraste.
 5. **Fecho.** Uma conclusão que valha guardar (regra de decisão, conta pronta, comparação) e **um** convite que continue a história. "Siga para mais" não continua nada.
 

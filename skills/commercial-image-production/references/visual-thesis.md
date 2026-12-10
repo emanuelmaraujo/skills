@@ -36,6 +36,6 @@ Data is material too: an honest chart can be the hero when its shape is the surp
 
 ## Defaults to notice
 
-Every period and every model has a look that arrives by itself. Today these arrive uninvited: a serif display headline with one italic word in the accent color; near-black and cream frames alternating with a single orange accent; a small gray label above every title; hairline tables; rounded boxes joined by lines; a glowing gradient; a giant number alone on a flat color. None is wrong. Each must be there because **this** subject or brand asked for it. When the approved brand imposes one of them, spend the originality elsewhere: image, scale, crop, sequence.
+Every period and every model has a look that arrives by itself. Today these arrive uninvited: a serif display headline with one italic word in the accent color; near-black and cream frames alternating with a single orange accent; a small gray label above every title; hairline tables; rounded boxes joined by lines; a glowing gradient; a giant number alone on a flat color. So does one medium for everything: flat vector shapes on a solid field under heavy grotesque type. None is wrong. Each must be there because **this** subject or brand asked for it. When the approved brand imposes one of them, spend the originality elsewhere: image, scale, crop, sequence.
 
 Type follows the same logic: choose a voice the subject could have (a technical manual, a fairground sign, a pharmacy label, a school notebook), inside the approved brand fonts when there are any.
