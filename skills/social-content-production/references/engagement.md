@@ -17,7 +17,14 @@ Pergunte o que alguém que chegou ao fim **já quer fazer** e facilite isso. Uma
 
 ## Recompensa (guia, modelo, planilha) por comentário ou direct
 
-**Só anuncie o que já existe.** Antes de a peça citar a recompensa, todos estes itens precisam estar verdadeiros:
+**Pediram uma recompensa que ainda não existe? Faça a recompensa, não corte o convite.** O pedido é ganhar conversa; recusar em silêncio entrega outra peça.
+
+1. Se os fatos aprovados sustentam, escreva o material curto agora (uma a quatro páginas em formato de celular), com o mesmo rigor, em `recompensa/`. A peça então convida para algo real.
+2. Entregue também a última tela e a legenda **sem** a promessa, em `alternativa/`, prontas para trocar.
+3. Se os fatos não bastam, a sequência principal sai sem a promessa, a versão com convite vai em `alternativa/` e você diz o que falta.
+4. Na mensagem, primeiro: o que a pessoa precisa aprovar e como cada pedido será respondido antes de postar.
+
+**Só anuncie o que já existe.** "Assim que ficar pronto" também é promessa. Antes de a peça citar a recompensa, todos estes itens precisam estar verdadeiros:
 
 - [ ] O arquivo está pronto, revisado com o mesmo rigor da peça e aberto num celular de verdade.
 - [ ] Ele resolve sozinho um problema que a peça abriu. Se é a legenda em PDF, não é recompensa.

@@ -82,6 +82,30 @@ class Exports(Case):
         _, _, rep = gate.inspect(self.contract(files=[*names, "dup.png", "flat.png", "small.png", "broken.png", "absent.png"]))
         self.assertLessEqual({"duplicate", "blank", "wrong-size", "file-unusable"}, codes(rep, "P0"))
 
+    def test_one_review_is_enough_when_the_fixes_are_declared(self):
+        """The text asked for one review while release demanded a second: every bench run paid for it."""
+        names = self.images()
+        concept = {"thesis": "a dark block that cuts the promise in two", "rejected": ["a portrait beside the text", "a chart of the fall"],
+                   "specific_because": "another subject has no promise to cut in half here"}
+        p1 = {"severity": "P1", "where": "02.png", "what": "The caption sits too close to the dark block"}
+        fix = {"file": "02.png", "finding": "caption sits too close", "fix": "moved the caption down by sixty pixels"}
+
+        def verdict(findings, fixes, level="standard"):
+            self.images()
+            path = self.contract(files=names, level=level, concept=concept, fixed_after_review=fixes)
+            self.review(path, findings=findings)
+            im = Image.open(self.dir / "02.png").copy()
+            ImageDraw.Draw(im).rectangle((200, 1200, 420, 1290), fill="#203040")
+            im.save(self.dir / "02.png")
+            return gate.release(path)
+
+        told = verdict([p1], [fix])
+        self.assertEqual(told["verdict"], "RELEASED_WITH_LIMITS", told["why"])
+        self.assertTrue(any("not judged again" in x and "02.png" in x for x in told["limits"]))
+        self.assertEqual(verdict([p1], [])["verdict"], "BLOCKED")
+        self.assertEqual(verdict([{**p1, "severity": "P0", "status": "fixed"}], [fix])["verdict"], "BLOCKED")
+        self.assertEqual(verdict([p1], [fix], "high")["verdict"], "BLOCKED")
+
     def test_repeated_composition_is_reported_and_variation_is_not(self):
         _, _, varied = gate.inspect(self.contract(files=self.images(5)))
         self.assertNotIn("same-composition", codes(varied))

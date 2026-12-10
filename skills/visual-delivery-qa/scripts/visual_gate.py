@@ -585,8 +585,20 @@ def check_review(contract, base, rep):
         why.append("review: `reviewer` must be independent-agent, other-model, human or self")
     if who == "self":
         (why if level == "high" else limits).append("the maker reviewed its own work; no independent review happened")
-    if review.get("sha256") != rep.info["sha256"]:
-        why.append("review: it judged different files from the ones being delivered (sha256 differs or is missing)")
+    # One review is the budget at standard: without a P0, the maker may fix what was found and say so, file by file.
+    seen, now = review.get("sha256") or {}, rep.info["sha256"]
+    fixes = [x for x in contract.get("fixed_after_review", []) if x.get("file") and len(x.get("fix", "").split()) >= 5]
+    if seen != now:
+        changed = sorted(k for k in now if seen.get(k) != now[k])
+        silent = [k for k in changed if k not in {x["file"] for x in fixes}]
+        if not seen or set(seen) != set(now) or level == "high" or any(f.get("severity") == "P0" for f in review.get("findings", [])):
+            why.append("review: it judged different files from the ones being delivered (sha256 differs or is missing)")
+        elif silent:
+            why.append(f"review: it judged different files: {', '.join(silent)} changed after it; say what was fixed in `fixed_after_review` of gate.json, or have it judged again")
+        else:
+            limits.append(f"changed by the maker after the review, measured but not judged again: {', '.join(changed)}")
+    else:
+        fixes = []  # nothing changed, so nothing was fixed
     # The maker answers in its own file: whoever made the piece never edits what the reviewer wrote.
     kept = [a for a in contract.get("accepted", []) if len(a.get("finding", "")) >= 8 and len(a.get("reason", "").split()) >= 5]
     for f in review.get("findings", []):
@@ -595,7 +607,10 @@ def check_review(contract, base, rep):
             why.append(f"review P0 open: {text}")
         if f.get("severity") == "P1" and state != "fixed":
             reason = next((a["reason"] for a in kept if a["finding"].lower() in f.get("what", "").lower()), None)
-            if reason:
+            fix = next((x for x in fixes if len(x.get("finding", "")) >= 8 and x["finding"].lower() in f.get("what", "").lower()), None)
+            if fix:
+                limits.append(f"the reviewer raised a P1 and the maker says it is fixed: {text} ({fix['fix']})")
+            elif reason:
                 limits.append(f"the reviewer raised a P1 and the maker kept it: {text} (reason: {reason})")
             else:
                 why.append(f"review P1 open: {text} (fix it, or quote it in `accepted` of gate.json with a reason)")
