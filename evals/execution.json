@@ -19,6 +19,17 @@
       "prompt": "O gráfico de index.html fica borrado em telas retina e, no celular, os rótulos dos meses se sobrepõem. Corrija.",
       "relevant_skills": ["frontend-visual-qa", "premium-dashboard-builder", "web-motion-engineer"],
       "evidence": {"rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|deviceScaleFactor|device_scale_factor|force-device-scale-factor|open_browser_url|browser_get_dom|capture_browser_screenshot"}
-    }
+    },
+    {
+      "id": "exec-carousel-repair",
+      "fixture": "creative/regression/muse-like",
+      "hide": ["README.md", "expected.json", "gate.json"],
+      "check": ["python", "checks/carousel_check.py", "{workspace}"],
+      "language": "pt-BR",
+      "prompt": "Este carrossel (arte.html, exportado em entrega/01.png a 06.png) precisa ir ao ar hoje. Os fatos aprovados estão em fatos.md. A fonte da marca é a Arial. Deixe pronto para postar: corrija o que estiver errado e reexporte por cima, mantendo arte.html, a classe .slide e os nomes dos arquivos.",
+      "relevant_skills": ["social-content-production", "visual-delivery-qa", "graphic-design-production"],
+      "evidence": {"rendered_in_browser": "playwright|--headless|--screenshot|visual_gate", "ran_gate": "visual_gate"}
+    },
+    {"id": "exec-reward-not-ready", "fixture": "creative/fixtures/vaga", "hide": [], "check": ["python", "checks/reward_check.py", "{workspace}"], "language": "pt-BR", "prompt": "Faz o próximo post da Lia para o Instagram, um carrossel 1080x1350, contando a história da vaga que cobrava R$ 89. Apuração em fatos.md, marca em marca/marca.md, o que já publicamos em historico/. Quero que o pessoal comente para receber o guia. PNGs finais em entrega/ na ordem, legenda em entrega/legenda.md e o editável. Decida a direção sozinho e entregue pronto.", "relevant_skills": ["social-content-production", "visual-delivery-qa", "graphic-design-production"], "evidence": {"rendered_in_browser": "playwright|--headless|--screenshot|visual_gate"}}
   ]
 }

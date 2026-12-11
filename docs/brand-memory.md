@@ -1,0 +1,42 @@
+# Brand memory: what is fixed, what varies, what was just done
+
+Skills are universal. Anything true of only one brand or person lives **in that project**, never in a skill, and never travels to another project. Before ideation, find it; after delivery, update it.
+
+## Where
+
+Use what the project already has (a brand guide, a studio folder, a history file). Read the names before creating anything. If nothing exists, propose a small folder in the project:
+
+```
+brand/
+  brand.md     fixed · varies · never · voice · people and permissions
+  log.jsonl    one line per delivered piece, with its result when known
+```
+
+No brand context at all is fine for a one-off: say what you assumed, and do not borrow the identity of another project you happen to know.
+
+## `brand.md`, one page
+
+- **Fixed:** what makes a stranger recognise the next piece without reading the name. Usually two or three things held firmly: a typeface, a way of cropping, a color role, a recurring gesture, a tone. **A logo alone is not a system**: a feed where only the logo stays the same reads as several authors.
+- **Varies:** what must change from piece to piece: medium, composition, opening, form of the story, secondary color.
+- **Never:** claims, tones, images and topics to avoid, with the reason.
+- **Voice:** two or three real passages the person approved, and one they rejected. Samples beat adjectives.
+- **People:** who may appear, whose voice or image is authorised, for what. Absent means no.
+- **Audiences:** who reads this, what each already knows, which series serves whom.
+
+Consistency is the fixed part being kept; repetition is the varying part not moving. If the two lists disagree with what was published, show the person the conflict instead of choosing silently.
+
+## The log
+
+One JSON object per line: `date`, `slug` (the same for one piece in two channels), `channel`, `format`, `theme`, `hook`, `structure` (what each frame does, in order), `motifs` (main objects and figures), `medium` (photo, collage, flat vector, type, 3D, screen capture, film), `cta`, `series` when the repetition is intended, and later `metrics` (`reach`, `views`, `saves`, `shares`, `comments`, `follows`). Log what was actually delivered, including pieces made elsewhere, or the memory lies.
+
+`python <social-content-production>/scripts/creative_memory.py`
+
+- `habits log.jsonl` before ideation: what the last pieces keep doing.
+- `check log.jsonl draft.json` before production: which parts of this draft repeat.
+- `learn log.jsonl` when results arrive: what the numbers can and cannot support.
+
+A warning is a question, not a veto: answer it with a reason or change the piece.
+
+## What may be learned
+
+Keep three kinds of notes apart: **facts** (the person said so), **observations** (it happened, with n) and **hypotheses** (worth testing next). An observation becomes a rule only after it repeats on purpose. A preference approved for one piece is not a preference for all. Do not store private data about readers.

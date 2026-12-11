@@ -330,7 +330,8 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
              condition: str = "base", rep: int = 1) -> dict:
     tag = f"{task['id']}-{condition}-r{rep}"
     ws = work / f"{runner}-{tag}"
-    shutil.copytree(EVALS / task["fixture"], ws, ignore=shutil.ignore_patterns("__pycache__"))
+    # "hide": files of a shared fixture that hold the answer key and must never reach the agent
+    shutil.copytree(EVALS / task["fixture"], ws, ignore=shutil.ignore_patterns("__pycache__", *task.get("hide", [])))
     agent = task.get("agent") if condition == "direct" else None
     if condition in ("agents", "direct"):
         import agents as canon  # scripts/agents.py, already on sys.path

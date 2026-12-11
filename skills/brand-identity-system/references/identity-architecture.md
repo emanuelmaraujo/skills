@@ -68,3 +68,27 @@ When translating an identity to social channels (LinkedIn, Instagram, YouTube, X
 - **Profile architecture:** align avatar/monogram (circular crop optical centering), cover banner, bio voice, highlight icon family (`vector-asset-production`), and link destination with the core brand and portfolio/site.
 - **Families of recognizable layouts (variation with coherence):** define 4–6 distinct visual modes sharing the same chromatic DNA, typographic hierarchy, and brand attitude while varying **scale, composition, density, imagery/illustration, ground polarity (dark/light/tinted), and motion** — e.g., editorial statement, visual before/after comparison, technical diagram/infographic, software/product demo, narrative carousel, and directed photography.
 - **Templates vs. authored pieces:** use lightweight templates for recurring operational cadence or multi-author scale, and reserve bespoke art direction (`social-content-production` + `graphic-design-production` + `code-driven-motion-storytelling`) for flagship launches, case studies, and signature pieces. Never lock feeds to fragile multi-post mosaics that break whenever posting order shifts.
+
+## 8. Recognition Test Without the Logo
+
+A distinctive asset earns its place on two separate axes: how many people link it to the brand (**fame**) and how few link it to anyone else (**uniqueness**). Beauty measures neither, and a new brand has no fame yet, so test uniqueness first.
+
+1. Build 3–4 pieces in different formats with name, logo and signature removed. Add at least as many unbranded pieces from competitors or sibling brands, in the same formats.
+2. Shuffle. The sorter gets the guidelines or prior exposure, never the answer, and says which pieces belong and **which cue decided it**.
+3. Read the confusion, not only the hits. A competitor's piece accepted as yours shows a cue the category shares. One of your pieces rejected shows variation that went past the anchors.
+4. Run it with people from the audience when the decision matters. A model sorting images is a cheap rehearsal for consistency; it says nothing about market recognition, and must be reported that way.
+
+## 9. The Living System on One Page
+
+What a maker needs in order to create something new that still belongs. Keep it in the brand's own project, never in a shared skill, so one client's cues cannot leak into another's work:
+
+| Part | Write down |
+| --- | --- |
+| Personality and voice | Three things it would say, three it never would |
+| Constant (2–3 anchors) | What every piece keeps |
+| Gestures | The visual verbs: cuts, stacks, leans, interrupts, underlines |
+| Matter and light | Surfaces, tools and light it belongs to |
+| Motion | How it enters, reacts and rests |
+| Free to vary | Ground, scale, crop, density, illustration, campaign color |
+| Out of bounds | With the reason, so that the rule can be questioned later |
+| Last pieces | Thumbnails of recent work, to avoid repeating a layout and to notice drift |

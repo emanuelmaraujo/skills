@@ -33,6 +33,8 @@ What to render (URL, file, export), the brief and any approved direction or bran
 
 ## Method
 
+For an exported static piece or sequence (carousel, Story, poster, ad), load `visual-delivery-qa` and follow its review protocol and rubric instead of the interface checks below; read the measurement report before judging and write `review.json`. A clean report proves little: it cannot see a wrong company logo, words crossing a low-contrast edge, advice in the wrong order or a dull idea. When the brand's recent pieces are available, put the new one beside them and say what repeats (phrase, structure, motif, medium).
+
 1. Judge the render, not the source. Capture what you judge: at least desktop and 375 px wide, device pixel ratio 2 or 3, light and dark color schemes when the page supports them, and keyboard focus. Inspect 1:1 crops for sharpness. If you could not render, say which mode you achieved (live, screenshot, code-only) and mark dependent items BLOCKED.
 2. Start from "the goal is not met yet" and let the evidence move you.
 3. **Defects** (independent of taste): blur on HiDPI canvases or images, overflow and horizontal scroll, clipped or colliding text, contrast below WCAG AA, invisible focus, missing accessible names, layout shift from unsized media, unreadable dark mode, broken states (empty, error, loading), console errors. Severity: blocker, high, medium, nit.
