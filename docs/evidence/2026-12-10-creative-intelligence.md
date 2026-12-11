@@ -22,7 +22,7 @@ Continuação do ciclo de [2026-12-09](2026-12-09-creative-production.md). Duas 
 
 ## 3. Bench
 
-Braços: `none` (sem skills), `main` (ec00125), `new` (dae3658), `new2` (eed05fe), `new3` (2ee0765). Cada par foi julgado por dois modelos nas duas ordens: 4 votos por par, que não são independentes entre si.
+Braços: `none` (sem skills), `main` (ec00125), `new` (30e743e), `new2` (ad48928), `new3` (b6634a4). Cada par foi julgado por dois modelos nas duas ordens: 4 votos por par, que não são independentes entre si.
 
 | Briefing | Par | Peças ganhas | Votos | Média nova × outra |
 | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ O mesmo relato de golpe, publicado em 2026-12-07 e refeito com o novo fluxo, em 
 
 ## 5. Limites
 
-- A suíte completa (113 testes, 6 pulados) passou em 5cae51f. Depois de 2ee0765 rodaram só os testes de `Release`, `Exports` e das ferramentas criativas.
+- Suíte completa antes do merge, em 2026-12-11: 114 testes, 6 pulados, nenhuma falha.
 - Em `vaga` new3-r1 o agente acrescentou uma linha ao arquivo de fatos aprovados sem ninguém pedir. Em `relogio` new3-r2 a capa ainda contou que a chave apareceu, apesar da regra.
 - `vaga` e `relogio` deixaram de ser inéditos: as derrotas viraram regra.
 - O gate não vê logo trocado nem texto cruzando a borda de um cartão de baixo contraste. Em `vaga` new2-r1 um documento desenhado invadiu o rodapé e foi entregue.
