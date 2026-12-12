@@ -1,6 +1,6 @@
 ---
 name: cybersecurity-baseline
-description: "Avalia controles mínimos de segurança organizacional quando a tarefa envolve inventário, identidade, backups, monitoramento ou resposta a incidentes."
+description: "Baseline de cibersegurança organizacional: avalia controles mínimos de inventário, identidade, backups, monitoramento e resposta a incidentes. Use ao checar o mínimo de uma organização."
 ---
 
 # cybersecurity-baseline

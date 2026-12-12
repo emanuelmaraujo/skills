@@ -4,7 +4,9 @@
   python scripts/skills.py doctor [--agent NAME] [--probe] [--json]
   python scripts/skills.py install [--agent NAME] [--profile P | --skill S] [--dry-run]
   python scripts/skills.py uninstall [--agent NAME] [--skill S] [--dry-run]
+  python scripts/skills.py focus --profile P [--project DIR] [--clear] [--dry-run]
   python scripts/skills.py route "task description" [--top N] [--json]
+  python scripts/skills.py route-check [--head N]
   python scripts/skills.py lint-activation [--json]
   python scripts/skills.py catalog [--check]
 
@@ -56,7 +58,8 @@ AGENTS = {
         "reads": ["~/.claude/skills"],
         "follows_links": True,
         "project_dir": ".claude/skills",
-        "listing_budget": "1% of the context window; least-used descriptions dropped first",
+        "listing_budget": "1% of the context window (skillListingBudgetFraction); least-used descriptions dropped first; "
+                          "skillOverrides name-only per project (see `focus`)",
         "docs": "https://code.claude.com/docs/en/skills",
     },
     "codex": {
@@ -66,7 +69,8 @@ AGENTS = {
         "reads": ["~/.agents/skills", "~/.codex/skills"],
         "follows_links": True,
         "project_dir": ".agents/skills",
-        "listing_budget": "2% of the context window (8,000 chars if unknown); descriptions shortened, then skills omitted",
+        "listing_budget": "2% of the context window (8,000 chars if unknown); descriptions shortened, then skills omitted; "
+                          "skills.max_context_tokens and [[skills.config]] enabled=false in config.toml",
         "docs": "https://learn.chatgpt.com/docs/build-skills",
     },
     "gemini": {
@@ -76,7 +80,7 @@ AGENTS = {
         "reads": ["~/.gemini/skills", "~/.agents/skills"],
         "follows_links": True,  # its own `skills link` creates junctions on Windows
         "project_dir": ".agents/skills",
-        "listing_budget": "not documented",
+        "listing_budget": "not documented; /skills disable NAME --scope workspace",
         "docs": "https://geminicli.com/docs/cli/skills/",
     },
     "antigravity": {
@@ -598,7 +602,7 @@ def selected_skills(profile: str | None, skills: list[str] | None) -> list[str]:
     prof = library["profiles"].get(profile or "all")
     if not prof:
         sys.exit(f"unknown profile {profile}; choose from {', '.join(library['profiles'])}")
-    return sorted({s for g in prof["groups"] for s in groups[g]} & set(lib))
+    return sorted(({s for g in prof["groups"] for s in groups[g]} | set(prof.get("skills", []))) & set(lib))
 
 
 def install(agents: list[str], names: list[str], home: Path, dry: bool) -> int:
@@ -658,6 +662,74 @@ def uninstall(agents: list[str], names: list[str], home: Path, dry: bool) -> int
     return 0
 
 
+def focus(profiles: list[str], project: Path, clear: bool, dry: bool) -> int:
+    """Keep full descriptions only for the chosen profiles plus `core` in one
+    project; every other library skill stays listed and callable by name.
+
+    Writes Claude Code's documented `skillOverrides` ("name-only") into the
+    project's .claude/settings.local.json and records exactly which entries it
+    wrote in .claude/skills-focus.json. Only those entries are ever changed or
+    removed: any value that was already there (including "on" or "name-only"),
+    other settings and other agents' files are left as they are. `--clear`
+    removes what it wrote and, if it created the settings file and nothing else
+    is left in it, the file too. Rerunning with the same profiles changes nothing."""
+    project = project.resolve()
+    if project == Path.home().resolve():
+        sys.exit("focus applies to one project; run it inside a project folder, not your home directory")
+    lib = library_skills()
+    keep = set()
+    if not clear:
+        keep = set(selected_skills("core", None))
+        for prof in profiles:
+            keep |= set(selected_skills(prof, None))
+    path = project / ".claude" / "settings.local.json"
+    record_path = project / ".claude" / "skills-focus.json"
+    try:
+        settings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {}
+    except (OSError, ValueError) as exc:
+        sys.exit(f"{path.parent}: unreadable settings ({exc}); left untouched")
+    if not isinstance(settings, dict) or not isinstance(settings.get("skillOverrides", {}), dict):
+        sys.exit(f"{path}: not a settings object this tool understands; left untouched")
+    created = record.get("created_settings", not path.exists())
+    overrides = dict(settings.get("skillOverrides", {}))
+    ours = {n for n in record.get("written", []) if overrides.get(n) == "name-only"}
+    for name in lib:
+        if name in ours and (clear or name in keep):
+            del overrides[name]
+            ours.discard(name)
+        elif not clear and name not in keep and name not in overrides:
+            overrides[name] = "name-only"
+            ours.add(name)
+    if overrides:
+        settings["skillOverrides"] = dict(sorted(overrides.items()))
+    else:
+        settings.pop("skillOverrides", None)
+    quiet = sorted(n for n in lib if overrides.get(n) == "name-only")
+    saved = sum(len(lib[n]["description"]) + 2 for n in quiet)
+    print(f"{path}: {len(lib) - len(quiet)} library skills with descriptions, {len(quiet)} name-only "
+          f"(≈{saved:,} chars less per session)")
+    if dry:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if ours:
+        path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        record_path.write_text(json.dumps({"profiles": sorted(set(profiles)), "created_settings": created,
+                                           "written": sorted(ours)}, indent=2) + "\n", encoding="utf-8")
+        if git("rev-parse", "--is-inside-work-tree", cwd=project) == "true" and \
+                git("check-ignore", "-q", str(path), cwd=project) is None:
+            print("  note: .claude/settings.local.json is not git-ignored here; add it and .claude/skills-focus.json "
+                  "to .gitignore to keep this personal")
+    else:
+        if created and not settings and path.exists():
+            path.unlink()
+        elif path.exists() or settings:
+            path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if record_path.exists():
+            record_path.unlink()
+    return 0
+
+
 # --------------------------------------------------------------------------- routing
 
 STOP = set("""a an and are as at be by for from in into is it of on or the this to use used using when with without not
@@ -697,9 +769,12 @@ def tokens(text: str) -> list[str]:
     return out
 
 
-def route(task: str, top: int = 5) -> list[dict]:
+def route(task: str, top: int = 5, head: int | None = None) -> list[dict]:
+    """Rank skills for a task. `head` keeps only the first N characters of each
+    description, which is what an agent over its listing budget may show."""
     lib = library_skills()
-    docs = {n: tokens(n.replace("-", " ")) * 2 + tokens(i["description"]) for n, i in lib.items()}
+    docs = {n: tokens(n.replace("-", " ")) * 2 + tokens(i["description"][:head] if head else i["description"])
+            for n, i in lib.items()}
     df = Counter(t for d in docs.values() for t in set(d))
     n_docs, avg = len(docs), sum(len(d) for d in docs.values()) / len(docs)
     q = Counter(tokens(task))
@@ -715,6 +790,21 @@ def route(task: str, top: int = 5) -> list[dict]:
             scored.append({"skill": name, "score": round(score, 2), "matched": sorted(hits)})
     scored.sort(key=lambda r: -r["score"])
     return scored[:top]
+
+
+def route_check(head: int | None = None) -> dict:
+    """Score the router on the selection suite in evals/activation.json: does a
+    prompt that never names a skill rank an expected skill first or in the top 3?"""
+    cases = json.loads((ROOT / "evals" / "activation.json").read_text(encoding="utf-8"))["cases"]
+    rows = []
+    for c in cases:
+        if not c["expect"]:
+            continue
+        ranked = [r["skill"] for r in route(c["prompt"], 3, head)]
+        rank = next((i + 1 for i, s in enumerate(ranked) if s in c["expect"]), None)
+        rows.append({"id": c["id"], "language": c["language"], "rank": rank, "top": ranked})
+    return {"head": head, "cases": len(rows), "first": sum(r["rank"] == 1 for r in rows),
+            "top3": sum(r["rank"] is not None for r in rows), "misses": [r for r in rows if r["rank"] is None]}
 
 
 # --------------------------------------------------------------------------- activation lint
@@ -750,6 +840,8 @@ def lint_activation() -> dict:
         flags = []
         if len(d) < 90:
             flags.append("short: may not say when to use it")
+        if re.match(r"(?i)use (when|to|for|ao|para)\b", d):
+            flags.append("opens with 'Use …': agents over budget show only the first ~60 chars, so lead with the job")
         if len(d) > 295:  # Antigravity listed the five longest (296+ chars) as name-only on 2026-12-12
             flags.append("long: costs listing budget every turn; the longest are shortened or shown name-only first")
         if not WHEN_CUES.search(d) and not re.match(r"^[A-ZÁÉÍÓÚ][a-záéíóúãõç]+(a|e)\b", d):
@@ -771,8 +863,8 @@ def render_catalog() -> str:
     groups = {g["id"]: g for g in library["groups"]}
     lines = [START, "", "| Perfil | Grupos | Skills | Para |", "| --- | --- | ---: | --- |"]
     for pid, p in library["profiles"].items():
-        count = len({s for gid in p["groups"] for s in groups[gid]["skills"]})
-        lines.append(f"| `{pid}` | {', '.join(p['groups'])} | {count} | {p['description']} |")
+        count = len({s for gid in p["groups"] for s in groups[gid]["skills"]} | set(p.get("skills", [])))
+        lines.append(f"| `{pid}` | {', '.join(p['groups']) or ', '.join(p.get('skills', []))} | {count} | {p['description']} |")
     lines.append("")
     for g in library["groups"]:
         lines += ["<details>", f"<summary><b>{g['title']}</b> · {len(g['skills'])} skills · <code>{g['id']}</code></summary>",
@@ -828,10 +920,19 @@ def main(argv: list[str] | None = None) -> int:
         sp.add_argument("--profile", help="profile from library.json (default: all)")
         sp.add_argument("--skill", action="append")
         sp.add_argument("--dry-run", action="store_true")
+    f = sub.add_parser("focus", help="Claude Code: describe only one project's profiles; the rest stay callable by name")
+    f.add_argument("--profile", action="append", default=[], help="repeatable; `core` is always kept")
+    f.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current)")
+    f.add_argument("--clear", action="store_true", help="remove the name-only entries this command writes")
+    f.add_argument("--dry-run", action="store_true")
     r = sub.add_parser("route", help="rank skills for a task without any model")
     r.add_argument("task")
     r.add_argument("--top", type=int, default=5)
     r.add_argument("--json", action="store_true")
+    rc = sub.add_parser("route-check", help="score the router on evals/activation.json")
+    rc.add_argument("--head", type=int, action="append",
+                    help="also score with descriptions cut to N chars (repeatable), as an agent over budget shows them")
+    rc.add_argument("--json", action="store_true")
     la = sub.add_parser("lint-activation", help="description overlap, cues and listing cost")
     la.add_argument("--json", action="store_true")
     c = sub.add_parser("catalog", help="regenerate the README catalog and counts")
@@ -862,6 +963,21 @@ def main(argv: list[str] | None = None) -> int:
         else:
             for row in res:
                 print(f"{row['score']:>6}  {row['skill']:<36} {' '.join(row['matched'])}")
+        return 0
+    if a.cmd == "focus":
+        if not a.profile and not a.clear:
+            sys.exit("focus needs --profile (repeatable) or --clear")
+        return focus(a.profile, a.project, a.clear, a.dry_run)
+    if a.cmd == "route-check":
+        reps = [route_check(h) for h in [None] + (a.head or [])]
+        if a.json:
+            print(json.dumps(reps, ensure_ascii=False, indent=2))
+        else:
+            for rep in reps:
+                label = f"first {rep['head']} chars" if rep["head"] else "full descriptions"
+                print(f"{label:<20} first {rep['first']}/{rep['cases']}  top-3 {rep['top3']}/{rep['cases']}")
+                for m in rep["misses"]:
+                    print(f"    miss {m['id']:<28} got {', '.join(m['top']) or '-'}")
         return 0
     if a.cmd == "lint-activation":
         rep = lint_activation()

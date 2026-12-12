@@ -1,6 +1,6 @@
 ---
 name: web-3d-experience-builder
-description: "Use when designing and implementing interactive 3D web experiences, creative coding canvases, WebGL/WebGPU/TSL shaders, product showcases or spatial storytelling; not for offline 3D rendering only."
+description: "Interactive 3D web: WebGL/WebGPU/TSL shaders, creative coding canvases, product showcases and spatial storytelling. Use when designing and building them; not for offline 3D rendering only."
 ---
 
 # web-3d-experience-builder

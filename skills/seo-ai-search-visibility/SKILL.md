@@ -1,6 +1,6 @@
 ---
 name: seo-ai-search-visibility
-description: "Use to audit AI answer-engine citations, GEO, AI Overviews and brand representation with dated examples; not for claiming guaranteed AI ranking."
+description: "AI search visibility and GEO: answer-engine citations, AI Overviews and brand representation with dated examples. Use to audit them; not for claiming guaranteed AI ranking."
 ---
 
 # seo-ai-search-visibility

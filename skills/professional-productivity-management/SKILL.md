@@ -1,6 +1,6 @@
 ---
 name: professional-productivity-management
-description: "Use ao organizar rotina semanal, preparação e síntese de reuniões, compromissos, triagem de pendências, arquivos e consolidação de conhecimento de múltiplas notas; não para cronogramas formais de projetos nem captura automática de e-mail."
+description: "Rotina semanal e reuniões: preparação e síntese de atas, compromissos, prioridades, triagem de pendências, arquivos e consolidação de notas. Use ao organizar o trabalho; não para cronogramas formais nem captura automática de e-mail."
 ---
 
 # professional-productivity-management

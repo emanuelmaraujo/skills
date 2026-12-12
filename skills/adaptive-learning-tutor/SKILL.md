@@ -1,6 +1,6 @@
 ---
 name: adaptive-learning-tutor
-description: "Use ao conduzir tutoria pedagógica individual, explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, diagnóstico de lacunas conceituais e autonomia de aprendizagem; não para cursos institucionais nem metas de banca."
+description: "Tutoria individual adaptativa: explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, lacunas conceituais e autonomia. Use ao ensinar uma pessoa; não para cursos institucionais nem metas de banca."
 ---
 
 # adaptive-learning-tutor

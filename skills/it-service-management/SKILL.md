@@ -1,6 +1,6 @@
 ---
 name: it-service-management
-description: "Use ao estruturar operações de ITSM e service desk: triagem P1-P4, problemas/RCA, KEDB, mudanças CAB, catálogo de serviços, SLA/OLA, CMDB e ITAM; não para telemetria de APIs nem contenção forense cibernética."
+description: "ITSM e service desk: triagem P1-P4, problemas/RCA, KEDB, mudanças CAB, catálogo de serviços, SLA/OLA, CMDB e ITAM. Use ao estruturar operações de TI; não para telemetria de APIs nem contenção forense cibernética."
 ---
 
 # it-service-management

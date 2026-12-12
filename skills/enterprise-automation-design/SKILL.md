@@ -1,6 +1,6 @@
 ---
 name: enterprise-automation-design
-description: "Use ao priorizar e arquitetar automações corporativas (Power Automate, Power Apps, Dataverse, SharePoint, n8n, RPA, webhooks, scripts ou OCR/IDP) com exceções, HITL e governança; não para apenas mapear fluxos humanos nem arquitetura pura de LLMs."
+description: "Automação corporativa: Power Automate, Power Apps, Dataverse, SharePoint, n8n, RPA, webhooks, scripts e OCR/IDP com exceções, HITL e governança. Use ao priorizar e arquitetar; não para só mapear fluxos humanos nem arquitetura de LLMs."
 ---
 
 # enterprise-automation-design

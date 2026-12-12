@@ -1,6 +1,6 @@
 ---
 name: design-system-architect
-description: "Use when designing, implementing or auditing reusable design tokens, typography scales, spacing, optical interface craft, iconography, component variants and system conventions that express a product's own visual identity; not when only picking a one-off campaign look."
+description: "Design systems and tokens: typography scales, spacing, iconography, component variants and optical interface craft that express a product's own identity. Use when designing, implementing or auditing them; not for a one-off campaign look."
 ---
 
 # design-system-architect

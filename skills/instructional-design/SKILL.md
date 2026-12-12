@@ -1,6 +1,6 @@
 ---
 name: instructional-design
-description: "Use ao estruturar cursos, trilhas formativas, aulas, treinamentos corporativos e materiais didáticos (Backward Design, ADDIE, Bloom, avaliação formativa/somativa, andragogia, acessibilidade e efetividade); não para tutoria individual em andamento nem engenharia de arquivos DOCX/PPTX."
+description: "Design instrucional de cursos, trilhas, aulas e treinamentos corporativos: Backward Design, ADDIE, Bloom, avaliação formativa/somativa, andragogia e acessibilidade. Use ao estruturar; não para tutoria individual nem engenharia de arquivos DOCX/PPTX."
 ---
 
 # instructional-design

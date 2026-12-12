@@ -1,6 +1,6 @@
 ---
 name: seo-programmatic-architecture
-description: "Use when designing scalable data-driven SEO templates, directories, product/category and comparison pages; not for manually authoring one blog post."
+description: "Programmatic SEO: scalable data-driven templates, directories, product/category and comparison pages. Use when designing them; not for manually authoring one blog post."
 ---
 
 # seo-programmatic-architecture

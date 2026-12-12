@@ -1,6 +1,6 @@
 ---
 name: visual-delivery-qa
-description: "Revisa artes gráficas estáticas e sequências visuais exportadas, incluindo Stories, carrosséis, anúncios, mockups e provas: mede fontes, glyphs, cortes, contraste e legibilidade no celular, julga direção de arte, fatos e marca, e libera ou bloqueia a entrega. Não para interfaces web navegáveis nem vídeo."
+description: "Revisa artes e PNGs exportados antes de postar (Stories, carrosséis, anúncios, mockups, provas): fontes, cortes, contraste, legibilidade no celular, direção de arte, fatos e marca. Use ao liberar ou bloquear; não para web navegável nem vídeo."
 ---
 
 # visual-delivery-qa
@@ -8,6 +8,8 @@ description: "Revisa artes gráficas estáticas e sequências visuais exportadas
 Atue com **duas lentes complementares e separadas**: (1) **Crítica de Diretor de Arte** (efeito estético real, tipografia, integração foto-grafismo e ausência de clichês de template) e (2) **Auditoria de Conformidade e Entrega** (precisão comercial implacável, identidade aprovada e integridade técnica). Uma arte que passa em todos os testes automatizados ainda pode falhar visualmente — e uma arte bonita com dado omitido ou inventado é defeito bloqueante.
 
 ## Procedimento
+
+Escolha a profundidade antes: **rápida** para um ajuste pontual numa peça já aprovada (meça e veja a área alterada a 100%); **padrão** para toda peça nova (passos 1 a 5); **profunda** para campanha, preço, marca regulada ou bloqueio já encontrado (todos os passos, incluindo o revisor independente). Em qualquer nível que julgue estética, o julgamento é a 100%, nunca na miniatura.
 
 1. **Congele escopo e verdade factual.** Registre exatamente os arquivos renderizados, o briefing, a copy aprovada e as especificações de destino (marcando zonas seguras como confirmadas ou provisórias).
 2. **Meça primeiro.** Escreva o `gate.json` (contrato no início do script) e rode `python scripts/visual_gate.py inspect gate.json`. Com o mestre HTML ele confere fontes realmente usadas, glyphs, cortes, colisões, tamanho e contraste no celular, copy obrigatória e proibida, números sem fonte, exportação desatualizada e composição repetida; só com as imagens, confere os arquivos e lista em `not_checked` o que você precisa ler a olho. Código de saída `2` significa **não medido**, nunca aprovado. A ferramenta não enxerga ideia fraca: o resto do procedimento é seu.

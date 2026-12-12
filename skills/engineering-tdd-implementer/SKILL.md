@@ -1,6 +1,6 @@
 ---
 name: engineering-tdd-implementer
-description: "Use for test-first implementation and bug fixes through observable public entry points, including snapshots, authenticated UI and independent batches."
+description: "Test-first implementation and bug fixes (TDD) through observable public entry points, including snapshots, authenticated UI and independent batches. Use when building or fixing code."
 ---
 
 # engineering-tdd-implementer

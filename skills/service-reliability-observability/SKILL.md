@@ -1,6 +1,6 @@
 ---
 name: service-reliability-observability
-description: "Use ao melhorar a confiabilidade de APIs, workers e serviços de software com SLIs, SLOs, orçamento de erro, métricas, alertas, traces ou saúde de filas; não para gestão corporativa de service desk, ITIL, CMDB ou CAB (it-service-management)."
+description: "Confiabilidade e observabilidade de APIs, workers e serviços: SLIs, SLOs, orçamento de erro, métricas, alertas, traces e saúde de filas. Use ao melhorar; não para service desk, ITIL, CMDB ou CAB (it-service-management)."
 ---
 
 # service-reliability-observability

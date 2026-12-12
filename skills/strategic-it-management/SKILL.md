@@ -1,6 +1,6 @@
 ---
 name: strategic-it-management
-description: "Use ao estruturar planejamento estratégico de TI, governança (COBIT/ITIL), portfólio Run/Grow/Transform, roadmaps tecnológicos, FinOps, modernização de legado e dívida técnica; não para cronogramas de entregas nem chamados diários."
+description: "Estratégia e governança de TI (COBIT/ITIL): portfólio Run/Grow/Transform, roadmaps, FinOps, modernização de legado e dívida técnica. Use ao planejar a TI; não para cronogramas de entregas nem chamados diários."
 ---
 
 # strategic-it-management

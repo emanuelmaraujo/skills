@@ -1,6 +1,6 @@
 ---
 name: ai-governance
-description: "Estrutura governança de IA para inventário, aprovação, supervisão, gestão de riscos e revisão contínua de casos de uso."
+description: "Governança de IA: inventário, aprovação, supervisão, gestão de riscos e revisão contínua de casos de uso. Use ao estruturar o controle organizacional; não para arquitetar a solução técnica."
 ---
 
 # ai-governance

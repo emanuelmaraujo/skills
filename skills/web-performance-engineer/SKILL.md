@@ -1,6 +1,6 @@
 ---
 name: web-performance-engineer
-description: "Use when optimizing web load and interaction performance including audits that measure LCP, INP, CLS, JS hydration and bundle size; not for purely SEO indexing."
+description: "Web performance: LCP, INP, CLS, JS hydration and bundle size, with load and interaction audits. Use when optimizing speed; not for purely SEO indexing."
 ---
 
 # web-performance-engineer

@@ -1,6 +1,6 @@
 ---
 name: web-accessibility-audit
-description: "Use when auditing WCAG, keyboard access, screen-reader semantics and focus behavior; not as generic visual polish."
+description: "Accessibility audit (WCAG, a11y): keyboard access, screen-reader semantics and focus behavior. Use when auditing; not as generic visual polish."
 ---
 
 # web-accessibility-audit

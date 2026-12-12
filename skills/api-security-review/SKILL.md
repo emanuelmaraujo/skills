@@ -1,6 +1,6 @@
 ---
 name: api-security-review
-description: "Revisa defensivamente código e configuração de APIs quando a tarefa envolve autorização por recurso, separação de tenants, exposição de dados ou limites operacionais."
+description: "Segurança de APIs: revisão defensiva de autorização por recurso, separação de tenants, exposição de dados e limites operacionais, em código e configuração. Use ao revisar uma API existente."
 ---
 
 # api-security-review

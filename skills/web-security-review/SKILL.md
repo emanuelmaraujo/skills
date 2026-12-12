@@ -1,6 +1,6 @@
 ---
 name: web-security-review
-description: "Use for frontend security reviews of auth, browser integrations, untrusted data, dependencies or client-side secrets; not for generic styling changes."
+description: "Frontend security review: auth, browser integrations, untrusted data, dependencies and client-side secrets. Use for web client code; not for generic styling changes."
 ---
 
 # web-security-review

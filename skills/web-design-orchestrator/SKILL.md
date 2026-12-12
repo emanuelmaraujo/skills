@@ -1,6 +1,6 @@
 ---
 name: web-design-orchestrator
-description: "Use for a multi-step web build requiring coordinated brand/art direction, research, design system, implementation, bespoke assets, motion/3D and independent QA; not for narrow one-component fixes."
+description: "Multi-step web build orchestration: coordinates brand/art direction, research, design system, implementation, bespoke assets, motion/3D and independent QA. Use for a whole site or app; not for narrow one-component fixes."
 ---
 
 # web-design-orchestrator

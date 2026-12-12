@@ -1,6 +1,6 @@
 ---
 name: market-competitive-research
-description: "Use ao pesquisar mercado, concorrentes, substitutos, preços públicos, TAM/SAM/SOM, Porter e PESTEL com fontes datadas; não para conduzir cotações comerciais nem modelar margem interna."
+description: "Pesquisa de mercado e concorrência: concorrentes, substitutos, preços públicos, TAM/SAM/SOM, Porter e PESTEL com fontes datadas. Use ao pesquisar; não para cotações comerciais nem modelar margem interna."
 ---
 
 # market-competitive-research

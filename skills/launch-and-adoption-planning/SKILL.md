@@ -1,6 +1,6 @@
 ---
 name: launch-and-adoption-planning
-description: "Use ao planejar lançamento de produtos, ferramentas técnicas ou projetos open source, developer marketing, quickstarts, demos, distribuição em comunidades e medição honesta de adoção; não para gestão interna de mudança organizacional e ADKAR (organizational-change-management)."
+description: "Lançamento e adoção de produtos, ferramentas técnicas e open source: developer marketing, quickstarts, demos, comunidades e medição honesta de adoção. Use ao planejar; não para mudança organizacional interna (organizational-change-management)."
 ---
 
 # launch-and-adoption-planning

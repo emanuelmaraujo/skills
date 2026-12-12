@@ -1,6 +1,6 @@
 ---
 name: social-campaign-planning
-description: "Planeja campanhas e calendários de conteúdo social com público, posicionamento, voz, distribuição, hipótese de criativo e métricas. Use para estratégia de várias peças ou canais; a arte de cada peça fica com social-content-production."
+description: "Planejamento de posts e campanhas sociais: o que publicar, para quem e com que frequência, calendário, voz, distribuição, hipótese de criativo e métricas. Use para várias peças ou canais; não para escrever cada peça."
 ---
 
 # social-campaign-planning

@@ -1,6 +1,6 @@
 ---
 name: code-driven-motion-storytelling
-description: "Use for storyboards and original code-driven explainers, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences, and original programmatic video production; not for ordinary UI transitions."
+description: "Programmatic video and code-driven explainers: storyboards, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences. Use when authoring an original piece in code; not for ordinary UI transitions."
 ---
 
 # code-driven-motion-storytelling

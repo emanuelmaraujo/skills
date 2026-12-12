@@ -1,6 +1,6 @@
 ---
 name: organizational-change-management
-description: "Use ao conduzir gestão de mudanças organizacionais internas (migração de ERP, reestruturação, cultura) com ADKAR, Kotter, patrocínio, diagnóstico de resistência, capacitação e sustentação 30-60-90d; não para lançamento externo de produtos nem janela técnica CAB."
+description: "Gestão de mudança organizacional interna (ERP, reestruturação, cultura): ADKAR, Kotter, patrocínio, resistência, capacitação e sustentação 30-60-90d. Use ao conduzir; não para lançamento externo de produtos nem janela técnica CAB."
 ---
 
 # organizational-change-management

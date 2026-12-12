@@ -1,6 +1,6 @@
 ---
 name: project-initiation
-description: "Use ao redigir o termo de abertura (project charter), definir escopo, exclusões, patrocinador, matriz RACI/DACI e critérios de sucesso; não para cronogramas detalhados nem modelagem de ROI."
+description: "Abertura de projeto (project charter): escopo, exclusões, patrocinador, RACI/DACI e critérios de sucesso. Use ao redigir o termo; não para cronogramas detalhados nem modelagem de ROI."
 ---
 
 # project-initiation

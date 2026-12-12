@@ -1,6 +1,6 @@
 ---
 name: growth-experiment-designer
-description: "Use for A/B test design, randomization, sample planning, guardrails and statistical decision rules; not for a general usability review."
+description: "A/B tests and experiments: design, randomization, sample planning, guardrails and statistical decision rules. Use when planning a test; not for a general usability review."
 ---
 
 # growth-experiment-designer

@@ -1,6 +1,6 @@
 ---
 name: security-incident-response
-description: "Organiza preparação e resposta defensiva a incidentes de segurança com triagem, preservação de evidência, contenção aprovada e recuperação."
+description: "Resposta a incidentes de segurança: preparação, triagem, preservação de evidência, contenção aprovada e recuperação. Use ao preparar ou conduzir a resposta."
 ---
 
 # security-incident-response

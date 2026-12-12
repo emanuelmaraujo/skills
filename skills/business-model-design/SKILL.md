@@ -1,6 +1,6 @@
 ---
 name: business-model-design
-description: "Use ao desenhar modelos de negócio e operação, proposta de valor, precificação, canais, margem de contribuição e unit economics; não para pesquisa competitiva nem aprovações isoladas."
+description: "Modelo de negócio: proposta de valor, precificação, canais, operação, margem de contribuição e unit economics. Use ao desenhar ou revisar o modelo; não para pesquisa competitiva nem aprovações isoladas."
 ---
 
 # business-model-design

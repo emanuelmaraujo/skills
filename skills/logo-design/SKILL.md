@@ -1,6 +1,6 @@
 ---
 name: logo-design
-description: "Cria, critica, revisa ou redesenha logos, logotipos, wordmarks autorais, lettering, símbolos, monogramas, ligaturas, emblemas e marcas ilustrativas com inteligência conceitual, rigor óptico, anatomia tipográfica e construção vetorial profissional — do briefing à entrega de masters e variantes."
+description: "Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas, emblemas e marcas ilustrativas com conceito, rigor óptico e construção vetorial, do briefing aos masters. Use ao criar, criticar, revisar ou redesenhar um logo."
 license: MIT
 ---
 

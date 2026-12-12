@@ -1,6 +1,6 @@
 ---
 name: 3d-asset-preflight
-description: "Use when preparing or verifying a model, scene or GLB/glTF asset for handoff from a 3D editor to a viewer or production pipeline, including model checks, transforms, materials, scale and export budgets."
+description: "3D asset preflight for GLB/glTF models and scenes: transforms, materials, scale and export budgets. Use when handing a model from a 3D editor to a web viewer or pipeline; not for building the interactive 3D page."
 ---
 
 # 3D asset preflight

@@ -1,6 +1,6 @@
 ---
 name: spreadsheet-analysis-engineering
-description: "Use ao criar, estruturar ou auditar planilhas (Excel .xlsx/.xlsm, Google Sheets, CSV), orçamentos, conciliações, tabelas dinâmicas, Power Query e fórmulas com recálculo; não para modelos DAX em Power BI nem relatórios narrativos."
+description: "Planilhas Excel e Google Sheets (.xlsx, .xlsm, CSV): orçamentos, conciliações, tabelas dinâmicas, Power Query e fórmulas com recálculo. Use ao criar, estruturar ou auditar; não para DAX em Power BI nem relatórios narrativos."
 ---
 
 # spreadsheet-analysis-engineering

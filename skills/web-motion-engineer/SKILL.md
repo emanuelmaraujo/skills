@@ -1,6 +1,6 @@
 ---
 name: web-motion-engineer
-description: "Use when designing, implementing, choreographing or debugging interactive web animations, microinteractions, gesture physics, scroll storytelling, Rive/SVG/Canvas motion or UI polish; not for exporting standalone video files."
+description: "Web animation and scroll-driven motion: microinteractions, gesture physics, choreography, Rive/SVG/Canvas motion and UI polish. Use when designing, building or debugging it in a live interface; not for exporting standalone video files."
 ---
 
 # web-motion-engineer
