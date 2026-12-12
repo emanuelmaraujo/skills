@@ -35,6 +35,34 @@ procedimento não depende de um modelo específico, e o fornecedor muda mais rá
   Apache-2.0; Base e Large são CC BY-NC). Para render, use o passe de profundidade do próprio render.
 - O uso do mapa na web está em `web-motion-engineer`, referência *depth from stills*.
 
+## 3b. Decomposição em camadas para cenas 2.5D
+
+Uma cena 2.5D precisa de planos separáveis. Faça a decomposição por edição, a partir de uma prancha aprovada:
+
+1. **Prancha de referência:** um plano completo, com o espaço negativo do texto já previsto. Ela trava luz, matéria e
+   câmera de todas as outras imagens.
+2. **Objeto com alfa nativo:** peça "PNG com fundo totalmente transparente, sem chão nem sombra projetada". Confira
+   num fundo escuro e num claro: alfa real, borda limpa e cor de fundo vazando nos pixels transparentes, que vira halo
+   numa página escura. Recolha o alfa 1 px e zere a cor onde o alfa é 0.
+3. **Plano limpo:** a mesma prancha, "remova os objetos e complete o chão". Recomponha plano e objeto e compare com a
+   prancha: um pequeno deslocamento é normal e some quando as camadas se movem.
+4. **Profundidade:** uma edição da prancha em escala de cinza (perto = claro), alinhada por bordas (seção 3), depois
+   dilatada para a borda próxima não amostrar o fundo.
+5. **Folha de objetos:** vários objetos pequenos numa mesma geração (grade 2×3, separados, fundo transparente) mantêm a
+   consistência entre si e custam uma geração. Separe por componentes conexos do alfa e confira a contagem; se dois
+   objetos se tocarem, gere-os de novo separados.
+6. **Máscara:** quando a ferramenta não aceita máscara como parâmetro, descreva a região na edição ("só o terço
+   direito"). Diga no registro que foi máscara por descrição, não máscara rígida.
+
+Com a API do Nano Banana 3 (`gemini-api` CLI, Apache-2.0), há parâmetros próprios para isso: `--background
+transparent`, `--mask`, `--task svg_layering`, `--image-size` até 8K e várias referências. Ela exige chave paga e não
+tem cota gratuita (em 12/12/2026: US$ 0,0336 a 1K, 0,0504 a 2K, 0,113 a 4K e 0,3402 a 8K por imagem; lote pela
+metade). Confira o preço na página do fornecedor no dia, e use esse caminho só com autorização de custo (seção 1).
+
+**Cota esgotada no meio do lote** (HTTP 429): pare o lote, registre o que já saiu e quando a cota renova, e continue o
+trabalho com substitutos **marcados como temporários**, nunca publicados como finais. Retome depois da renovação, sem
+repetir pedidos que já tiveram resultado.
+
 ## 4. Resolução e entrega
 
 - Descubra a resolução **nativa** da saída (pela ferramenta ou pelo arquivo, não pelo pedido). Um "1920×1080"
