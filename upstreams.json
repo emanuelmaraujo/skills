@@ -765,6 +765,13 @@
       "classification": "reference",
       "automatic_import": false,
       "notes": "MIT. Reviewed at 5e7de8f0ffe6 (2026-12-08). Observed strong psychometric item-writing principles in writing-guide.md (standalone stems, matched-length plausible distractors, no involuntary cues, honest flagging of source errors); rejected monolithic HTML-app build scripts."
+    },
+    {
+      "repository": "scrolltide/ai-studio-skill",
+      "purpose": "Scroll-driven landing patterns (pinned stages, frame sequences, time remap) and a Playwright scroll checkpoint script",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "MIT for SKILL.md, patterns, checks and scripts; library/*.md builds are all rights reserved and were not copied. Reviewed at c8f31ea93ee2 (2026-12-12); the fork 0xGoldTooth/ai-studio-skill is identical. Adapted with attribution into web-motion-engineer/assets/scroll-kit.js and frontend-visual-qa/scripts/scroll_checkpoints.py. Rejected: the promotional Scrolltide section, the house style (an imposed identity) and rebuilding library builds then rebranding."
     }
   ]
 }

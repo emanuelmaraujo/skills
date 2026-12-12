@@ -156,7 +156,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`frontend-visual-qa`](skills/frontend-visual-qa/SKILL.md) | Use when evaluating rendered web interfaces for both aesthetic/interface-craft quality and responsive, interactive, motion or visual regressions, including blurry HiDPI canvases and colliding labels; do not use as the primary reviewer of API-only PRs. |
+| [`frontend-visual-qa`](skills/frontend-visual-qa/SKILL.md) | Use to review a built web page or app in a real browser before you publish it: broken or overflowing mobile layout, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels, and craft against its own direction. Not for static files or API-only PRs. |
 | [`web-accessibility-audit`](skills/web-accessibility-audit/SKILL.md) | Use when auditing WCAG, keyboard access, screen-reader semantics and focus behavior; not as generic visual polish. |
 | [`web-performance-engineer`](skills/web-performance-engineer/SKILL.md) | Use when optimizing web load and interaction performance including audits that measure LCP, INP, CLS, JS hydration and bundle size; not for purely SEO indexing. |
 | [`web-security-review`](skills/web-security-review/SKILL.md) | Use for frontend security reviews of auth, browser integrations, untrusted data, dependencies or client-side secrets; not for generic styling changes. |

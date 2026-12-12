@@ -675,6 +675,7 @@ BRIDGE = {
     "contr": "contr", "landi": "landi", "paine": "dashb", "movim": "motio", "conve": "conve", "busca": "searc",
     "taxon": "taxon", "exper": "exper", "lanca": "launc", "adoca": "adopt", "proce": "proce", "merca": "marke",
     "concor": "compe", "pecas": "piece", "impre": "print", "entre": "deliv", "legib": "legib", "tipog": "typog",
+    "rolag": "scrol", "celul": "mobil", "quebr": "broke", "presa": "stick",
 }
 
 
@@ -749,8 +750,8 @@ def lint_activation() -> dict:
         flags = []
         if len(d) < 90:
             flags.append("short: may not say when to use it")
-        if len(d) > 400:
-            flags.append("long: costs listing budget every turn and is shortened first")
+        if len(d) > 295:  # Antigravity listed the five longest (296+ chars) as name-only on 2026-12-12
+            flags.append("long: costs listing budget every turn; the longest are shortened or shown name-only first")
         if not WHEN_CUES.search(d) and not re.match(r"^[A-ZÁÉÍÓÚ][a-záéíóúãõç]+(a|e)\b", d):
             flags.append("no explicit when-to-use cue")
         if not BOUNDARY_CUES.search(d):
@@ -868,6 +869,10 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(rep, ensure_ascii=False, indent=2))
         else:
             print(f"listing ≈ {rep['listing_chars']:,} chars for {len(rep['skills'])} skills")
+            if rep["listing_chars"] > 8000:
+                # Claude Code: 1% of a 200k window ≈ 8,000 chars. Past it, descriptions are cut (seen at
+                # about 60 chars on 2026-12-12), so the opening words have to carry the routing.
+                print("  over ~8,000 chars: agents with a 1-2% listing budget show only the opening words of most descriptions")
             print("\nconfusable pairs (description similarity ≥ 0.30):")
             for pr in rep["pairs"]:
                 print(f"  {pr['similarity']:.2f}  {pr['a']} ~ {pr['b']}" + ("" if pr["names_each_other"] else "   (no boundary between them)"))
