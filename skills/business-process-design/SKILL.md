@@ -1,6 +1,6 @@
 ---
 name: business-process-design
-description: "Use ao mapear e redesenhar fluxos operacionais (AS-IS/TO-BE), SIPOC, gargalos, retrabalho, controles, exceções e SOPs; não para implementar RPA/low-code nem gerir adoção cultural."
+description: "Processos AS-IS/TO-BE: mapeia e redesenha fluxos operacionais, SIPOC, gargalos, retrabalho, controles, exceções e SOPs. Use ao redesenhar um processo; não para implementar RPA/low-code nem gerir adoção cultural."
 ---
 
 # business-process-design

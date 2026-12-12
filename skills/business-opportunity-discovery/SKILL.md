@@ -1,6 +1,6 @@
 ---
 name: business-opportunity-discovery
-description: "Use ao investigar dores de clientes ou áreas, hipóteses, JTBD, entrevistas e testes baratos para validar se uma ideia merece piloto; não para calcular ROI nem desenhar fluxos AS-IS."
+description: "Descoberta de oportunidades: dores de clientes ou áreas, hipóteses, JTBD, entrevistas e testes baratos. Use ao validar se uma ideia merece piloto; não para calcular ROI nem desenhar fluxos AS-IS."
 ---
 
 # business-opportunity-discovery

@@ -1,6 +1,6 @@
 ---
 name: web-conversion-ux
-description: "Use to diagnose low conversion and friction in public or internal web journeys, sharpen value-proposition copy, and design ethical conversion improvements; not for statistical experiment sizing or full visual builds."
+description: "Conversion and funnel UX: diagnose low conversion and friction in public or internal web journeys, sharpen value-proposition copy and design ethical fixes. Use to diagnose; not for experiment sizing or full visual builds."
 ---
 
 # web-conversion-ux

@@ -1,6 +1,6 @@
 ---
 name: information-security-risk-management
-description: "Analisa e trata riscos de segurança da informação, com registro, plano de ação, aceite e risco residual."
+description: "Riscos de segurança da informação: análise e tratamento com registro, plano de ação, aceite e risco residual. Use ao gerir um risco."
 ---
 
 # information-security-risk-management

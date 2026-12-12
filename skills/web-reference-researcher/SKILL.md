@@ -1,6 +1,6 @@
 ---
 name: web-reference-researcher
-description: "Use when researching, observing and distilling real website, app and UI references to inform composition, typography, interaction and visual direction; not for implementing a page or copying third-party identity."
+description: "UI and website reference research: observe and distill real sites and apps to inform composition, typography, interaction and visual direction. Use before designing; not for implementing a page or copying third-party identity."
 ---
 
 # web-reference-researcher

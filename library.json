@@ -80,6 +80,7 @@
     }
   ],
   "profiles": {
+    "core": {"description": "Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto.", "groups": [], "skills": ["engineering-tdd-implementer", "engineering-independent-review", "secure-coding-baseline", "frontend-visual-qa", "visual-delivery-qa", "executive-communication"]},
     "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"]},
     "web": {"description": "Produto web do conceito à verificação.", "groups": ["web-build", "web-quality", "seo"]},
     "creative": {"description": "Marca, peças, motion e campanhas.", "groups": ["brand-visual", "motion-media", "social-growth"]},

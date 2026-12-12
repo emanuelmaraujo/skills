@@ -1,6 +1,6 @@
 ---
 name: agent-skill-quality-engineer
-description: "Use when designing, validating and refining Agent Skills or SKILL.md activation rules; not for general code review or web UI testing."
+description: "Agent Skills and SKILL.md quality: design, validate and tune activation, descriptions and evals. Use when writing or fixing a skill; not for general code review or web UI testing."
 ---
 
 # agent-skill-quality-engineer

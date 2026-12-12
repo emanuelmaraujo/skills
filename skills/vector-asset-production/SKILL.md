@@ -1,6 +1,6 @@
 ---
 name: vector-asset-production
-description: "Use when designing proprietary SVG icon families, pictograms, social highlight icons, editorial spot illustrations or custom graphic marks, OR when normalizing, optimizing and accepting reusable SVG assets from existing masters. Route full brand logo design to logo-design and narrative animation to code-driven-motion-storytelling."
+description: "SVG icons and vector assets: proprietary icon families, pictograms, highlight icons, spot illustrations and graphic marks, plus normalizing and optimizing SVGs from masters. Use when producing or accepting them; not for full logos or narrative animation."
 ---
 
 # Vector asset production & proprietary iconography

@@ -1,6 +1,6 @@
 ---
 name: data-protection-engineering
-description: "Implementa ou revisa proteção de dados em produtos, integrações, pipelines e aplicações de IA."
+description: "Proteção de dados pessoais em produtos: use ao implementar ou revisar privacidade em aplicações, integrações, pipelines e IA."
 ---
 
 # data-protection-engineering

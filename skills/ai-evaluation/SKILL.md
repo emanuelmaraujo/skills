@@ -1,6 +1,6 @@
 ---
 name: ai-evaluation
-description: "Projeta e executa avaliações de aplicações de IA, RAG e agentes para comparar qualidade, custo, latência, segurança e regressões."
+description: "Avaliação de IA, RAG e agentes (evals): use ao projetar e executar testes que comparam qualidade, custo, latência, segurança e regressões."
 ---
 
 # ai-evaluation

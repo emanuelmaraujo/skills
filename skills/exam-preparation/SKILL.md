@@ -1,6 +1,6 @@
 ---
 name: exam-preparation
-description: "Use ao preparar candidatos para concursos, certificações e exames: editais, retificações, syllabus, matriz programática, cronograma, engenharia de questões, simulados cronometrados e caderno de erros; não para mentoria conceitual aberta nem literatura científica."
+description: "Preparação para concursos, certificações e exames: edital, retificações, syllabus, cronograma, questões, simulados cronometrados e caderno de erros. Use ao preparar um candidato; não para mentoria conceitual aberta nem literatura científica."
 ---
 
 # exam-preparation

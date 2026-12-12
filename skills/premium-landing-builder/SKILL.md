@@ -1,6 +1,6 @@
 ---
 name: premium-landing-builder
-description: "Use when designing and implementing a responsive marketing landing page, commercial website, interactive product showcase, editorial launch or pricing page with distinctive art direction and creative development; use web-conversion-ux separately when only diagnosing funnel friction."
+description: "Landing pages and marketing sites: responsive commercial pages, product showcases, editorial launches and pricing pages with distinctive art direction. Use when designing and building one; for funnel friction alone use web-conversion-ux."
 ---
 
 # premium-landing-builder

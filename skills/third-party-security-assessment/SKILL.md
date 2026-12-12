@@ -1,6 +1,6 @@
 ---
 name: third-party-security-assessment
-description: "Use ao auditar postura de cibersegurança, privacidade, controles e resiliência técnica de terceiros, SaaS e suboperadores; não para cotações comerciais nem negociação de preços."
+description: "Segurança de terceiros, SaaS e suboperadores: postura de cibersegurança, privacidade, controles e resiliência técnica. Use ao avaliar o risco de um parceiro; não para RFP, preços ou renovação."
 ---
 
 # third-party-security-assessment

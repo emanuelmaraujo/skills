@@ -1,6 +1,6 @@
 ---
 name: business-intelligence-analysis
-description: "Use ao estruturar BI, KPIs/OKRs/BSC, estatística aplicada, diagnóstico de variação/mix-shift, reconciliação e modelagem dimensional/semântica (Power BI, DAX, SQL, Python); não para UI web de dashboards nem fórmulas de planilhas."
+description: "BI e KPIs: OKRs/BSC, estatística aplicada, variação/mix-shift, reconciliação e modelagem dimensional/semântica (Power BI, DAX, SQL, Python). Use ao estruturar indicadores; não para UI web de dashboards nem fórmulas de planilhas."
 ---
 
 # business-intelligence-analysis

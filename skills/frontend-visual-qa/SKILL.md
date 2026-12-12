@@ -1,6 +1,6 @@
 ---
 name: frontend-visual-qa
-description: "Use to review a built web page or app in a real browser before you publish it: broken or overflowing mobile layout, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels, and craft against its own direction. Not for static files or API-only PRs."
+description: "Rendered web page QA before publish: mobile overflow, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels and craft. Use on a built page or app in a real browser; not for static files or API-only PRs."
 ---
 
 # frontend-visual-qa
@@ -8,6 +8,8 @@ description: "Use to review a built web page or app in a real browser before you
 Act with **two distinct, complementary lenses**: (1) **Design Director Aesthetic & Interface-Craft Critique** (art direction, optical precision, typographic craft, iconography, motion feel, absence of generic defaults) and (2) **Technical & Functional Visual QA** (real-route rendering, responsive integrity, live states, worst-case edge data, and regressions). An interface can pass every automated layout check and still look generic or subtly off — and a striking screen with broken auth states or mobile overflow is not ready to ship.
 
 ## Dual-Lens Review Procedure
+
+Pick the depth first ([quality gates](references/quality-gates.md), step 5): **Quick** checks the changed spot at one viewport; **Standard** runs both lenses below on the affected routes; **Deep** (before launch, scroll-driven or motion-heavy pages, auth/data flows, a blocker found) adds the full viewport and DPR matrix, `scroll_checkpoints.py`, `--throttle` and an independent second look. Every depth that judges craft judges it on full-resolution 1:1 crops.
 
 ### Lens 1 — Aesthetic & Interface-Craft Critique (Rendered Reality)
 Inspect the actual rendered screens at mobile (~390 px) and desktop widths — and exercise live interactions/animations where browser automation is available (never critique static code or a single frozen frame alone when motion/interaction matters). Consult [aesthetic critique, optical polish & classification guide](references/aesthetic-critique.md).

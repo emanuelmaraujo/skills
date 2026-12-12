@@ -1,6 +1,6 @@
 ---
 name: academic-evidence-research
-description: "Use ao formular perguntas de pesquisa, conduzir busca bibliográfica reproduzível, revisões narrativas ou sistemáticas, avaliar metodologia, vieses, validade, tamanho de efeito, causalidade e verificar DOIs/referências; não para pesquisa competitiva de mercado nem tutoria de provas."
+description: "Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, tamanho de efeito, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas."
 ---
 
 # academic-evidence-research

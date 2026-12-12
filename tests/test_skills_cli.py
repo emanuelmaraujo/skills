@@ -108,6 +108,59 @@ class LibraryTests(unittest.TestCase):
         top = skills.route("Audite WCAG, teclado, foco e leitor de tela do checkout", 3)
         self.assertEqual(top[0]["skill"], "web-accessibility-audit")
 
+    def test_route_check_scores_the_suite_with_cut_descriptions(self):
+        full, head = skills.route_check(), skills.route_check(60)
+        self.assertEqual(full["cases"], head["cases"])
+        self.assertGreater(full["cases"], 30)
+        # floors from 2026-12-12; a description change that drops below them needs a reason
+        self.assertGreaterEqual(full["top3"], 36)
+        self.assertGreaterEqual(head["top3"], 35)
+
+    def test_no_description_risks_name_only_listing(self):
+        for name, info in skills.library_skills().items():
+            self.assertLessEqual(len(info["description"]), 295, name)
+
+
+class FocusTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.project = pathlib.Path(self.tmp.name)
+        self.settings = self.project / ".claude" / "settings.local.json"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def overrides(self):
+        return json.loads(self.settings.read_text(encoding="utf-8")).get("skillOverrides", {})
+
+    def test_focus_keeps_profile_and_core_and_names_the_rest(self):
+        self.settings.parent.mkdir()
+        self.settings.write_text(json.dumps({"model": "x", "skillOverrides": {
+            "logo-design": "off", "not-ours": "name-only"}}), encoding="utf-8")
+        rc, _ = run("focus", "--profile", "web", "--project", str(self.project))
+        self.assertEqual(rc, 0)
+        o = self.overrides()
+        keep = set(skills.selected_skills("web", None)) | set(skills.selected_skills("core", None))
+        for name in skills.library_skills():
+            if name in keep:
+                self.assertNotIn(name, o)
+            elif name != "logo-design":
+                self.assertEqual(o[name], "name-only")
+        self.assertEqual(o["logo-design"], "off")      # a hand-set value survives
+        self.assertEqual(o["not-ours"], "name-only")   # foreign keys are untouched
+        self.assertEqual(json.loads(self.settings.read_text(encoding="utf-8"))["model"], "x")
+        rc, _ = run("focus", "--clear", "--project", str(self.project))
+        self.assertEqual(self.overrides(), {"logo-design": "off", "not-ours": "name-only"})
+
+    def test_focus_dry_run_writes_nothing(self):
+        run("focus", "--profile", "engineering", "--project", str(self.project), "--dry-run")
+        self.assertFalse(self.settings.exists())
+
+    def test_core_profile_lists_skills_directly(self):
+        core = skills.selected_skills("core", None)
+        self.assertIn("engineering-tdd-implementer", core)
+        self.assertIn("frontend-visual-qa", core)
+
 
 if __name__ == "__main__":
     unittest.main()

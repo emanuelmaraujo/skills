@@ -1,6 +1,6 @@
 ---
 name: project-delivery-planning
-description: "Use ao planejar e acompanhar entregas, cronogramas, caminho crítico, capacidade da equipe, frentes paralelas e riscos de execução; não para abertura inicial nem fila de chamados."
+description: "Planejamento de entregas e cronogramas: caminho crítico, capacidade da equipe, frentes paralelas e riscos de execução. Use ao planejar e acompanhar; não para abertura inicial nem fila de chamados."
 ---
 
 # project-delivery-planning

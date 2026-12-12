@@ -1,6 +1,6 @@
 ---
 name: engineering-independent-review
-description: "Use to review a diff or pull request against its specification and coding standards independently; not as the primary implementer of a new feature."
+description: "Independent code review of a diff or pull request against its spec and coding standards. Use before merging a change; not as the implementer of a new feature."
 ---
 
 # engineering-independent-review

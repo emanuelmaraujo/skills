@@ -1,6 +1,6 @@
 ---
 name: devsecops-pipeline-hardening
-description: "Revisa e melhora CI/CD quando a tarefa envolve scanners defensivos, permissões, segredos, SBOM, dependências ou proveniência de artefatos."
+description: "Segurança de CI/CD: revisa scanners defensivos, permissões, segredos, SBOM, dependências e proveniência de artefatos. Use ao endurecer um pipeline."
 ---
 
 # devsecops-pipeline-hardening

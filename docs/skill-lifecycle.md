@@ -41,12 +41,22 @@ The doctor separates the four states that are easy to confuse: *in the repositor
 
 ## Activation strategy
 
-Every session pays for the listing of every installed skill. The full library costs about 13,700 characters (≈3,400 tokens) per turn; a profile costs 550–1,200 tokens. Claude Code drops the least-used descriptions beyond 1% of its context. Codex shortens descriptions beyond 2%. Antigravity shares 20,000 tokens with subagents and tools.
+Every session pays for the listing of every installed skill: the full library is about 19,200 characters per turn, before other plugins. Checked on 2026-12-12:
 
-- **Install a profile, not everything**, when a machine has one kind of work: `skills.py install --profile web|creative|engineering|security|business`. Profiles are defined in `library.json`.
-- **Descriptions carry the routing.** Each description front-loads the user's words for the job, names one responsibility and says what it is not for. `skills.py lint-activation` flags overlapping pairs, missing *use when* cues, missing boundaries and length.
+| Agent | Official rule | Knob | Observed here |
+| --- | --- | --- | --- |
+| Claude Code | Listing gets 1% of the context window. Over it, the least-used skills lose their descriptions first; names always stay. | `skillListingBudgetFraction`; per-skill `skillOverrides` (`on`, `name-only`, `user-invocable-only`, `off`) in user, project or local settings. | Descriptions cut at about 60 characters. A `name-only` skill was still chosen for a matching task (n=1). The installed build weighs use by count with a 7-day half-life. |
+| Codex | 2% of the context window, or 8,000 characters if unknown. Descriptions are shortened first, then skills are dropped. | `skills.max_context_tokens` (up to 10,000); `[[skills.config]]` with `name` or `path` and `enabled = false` in `~/.codex/config.toml`. | `codex debug prompt-input` showed all 108 skills by name and path, with no descriptions. 108 = these 84 plus 24 Cloudflare plugin skills in `~/.agents/skills` (real folders this installer does not own). No duplicates. |
+| Gemini CLI | Not documented. | `/skills disable NAME --scope workspace`. | Not installed here. |
+| Antigravity | 20,000 tokens shared with subagents, workflows and MCP tools. The largest entries become name-only first. | None per workspace. | The five descriptions over 295 characters were listed name-only. All are now 269 or shorter. |
+
+- **Lead with the job.** The first ~60 characters are often all an agent shows, so a description opens with the domain and its key nouns, then says when to use it and what it is not for. `lint-activation` flags descriptions that open with "Use when/ao/para", and `route-check --head 60` measures the effect.
+- **Keep a core and focus each project.** `skills.py focus --profile web` (repeatable; the `core` profile is always kept) writes Claude Code `skillOverrides` into the project's `.claude/settings.local.json`. That project keeps full descriptions for about 15–25 skills and lists the rest by name only, so they are still callable. The listing drops from about 19,200 to 5,500–7,600 characters. `focus --clear` undoes it. It only touches this library's skill names and never removes a value someone set to `off` or `user-invocable-only`.
+- **Install a profile, not everything**, when a whole machine has one kind of work: `skills.py install --profile web`. Profiles live in `library.json`.
+- **Other agents.** For Codex, raise `skills.max_context_tokens` or disable unrelated skills with `[[skills.config]]`. For Gemini CLI, use `/skills disable --scope workspace`. For Antigravity, keep descriptions short. These are documented knobs; this library does not write them.
+- **Pick the review depth from risk.** The shared [quality gates](quality-gates.md) define quick, standard and deep checks. Expensive matrices, scroll checkpoints and independent reviewers run at deep. A thumbnail never replaces the full-resolution craft read.
 - **Bodies stay short; depth stays in `references/`**, linked from the step that needs it, so an activated skill loads only what that step uses.
-- **Orchestrators can shortlist without a model.** `skills.py route "<task>"` ranks skills lexically (BM25 on names and descriptions, Portuguese and English). On the 16 positive prompts of the activation suite it ranked an expected skill first 10 times and in the top 3 13 times, well below the agents themselves. Use it to narrow a list for a subagent, never as the final decision.
+- **Orchestrators can shortlist without a model.** `skills.py route "<task>"` ranks skills lexically (BM25 on names and descriptions, Portuguese and English). `skills.py route-check [--head 60]` scores it on the activation suite, with full descriptions or with only their first N characters, as an agent over budget shows them (31 and 27 of 43 first, 36 and 37 in the top 3, on 2026-12-12). Use it to narrow a list for a subagent, never as the final decision.
 
 ## Evaluation levels
 

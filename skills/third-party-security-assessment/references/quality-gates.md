@@ -43,7 +43,15 @@ An instruction counts only when the delivered artifact shows it. Compiling, pass
    | Design, licensing, privacy | The approved baseline, feedback states, rights and affected data flows. | An unlicensed asset or an undisclosed data flow. |
 
 4. **Compare intent with delivery.** List every mismatch, fix it, and observe again under the same conditions. Stop when the criterion passes, or report it as FAIL or BLOCKED with the reason.
-5. **Keep evidence proportional.** A small change needs one command, crop or request per criterion. Use matrices only when risk or scope requires them.
+5. **Keep evidence proportional.** Pick the depth from risk, not habit, and say which one ran:
+
+   | Depth | When | What runs |
+   | --- | --- | --- |
+   | **Quick** | A small, local change with one obvious failure mode (copy, one style, one handler). | One observation per criterion: a command, a request or a 1:1 crop of the changed spot. |
+   | **Standard** | A feature, a page or a deliverable someone will see or use. The default. | The real path at the project's viewports or roles, populated and empty states, and the craft read at full resolution. |
+   | **Deep** | Before launch or publishing, money, auth, tenants or data, motion-heavy or scroll-driven work, a regression that came back, or when a standard pass found a blocker. | The full matrix: breakpoints, DPR 2–3, input modes, reduced motion, edge data, timing and a second look by someone who did not build it. |
+
+   Cheaper never means a thinner aesthetic verdict: a contact sheet, thumbnail or summary can choose where to look, but craft is judged on full-resolution crops at every depth that judges craft. Escalate as soon as a cheaper pass finds something it cannot explain.
 
 ## Final report
 

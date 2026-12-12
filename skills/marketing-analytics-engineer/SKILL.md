@@ -1,6 +1,6 @@
 ---
 name: marketing-analytics-engineer
-description: "Use when implementing or auditing web analytics, event taxonomies, attribution identifiers and funnel instrumentation; not for interpreting an A/B test alone."
+description: "Web analytics and tracking: event taxonomies, attribution identifiers and funnel instrumentation. Use when implementing or auditing them; not for interpreting an A/B test alone."
 ---
 
 # marketing-analytics-engineer

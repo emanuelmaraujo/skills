@@ -1,6 +1,6 @@
 ---
 name: security-control-assurance
-description: "Planeja e verifica efetividade de controles de segurança, organiza evidências de auditoria e acompanha planos de correção."
+description: "Efetividade de controles de segurança: planeja e verifica testes, organiza evidências de conformidade e acompanha planos de correção. Use ao comprovar controles."
 ---
 
 # security-control-assurance

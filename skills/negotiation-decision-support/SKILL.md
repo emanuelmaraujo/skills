@@ -1,6 +1,6 @@
 ---
 name: negotiation-decision-support
-description: "Use ao preparar negociações (interesses, BATNA, ZOPA, concessões, impasses) ou decisões sob incerteza (reversibilidade Tipo 1/2, multicritério, vieses, red team steelman, pensamento sistêmico e decision log); não para redação de e-mails nem TCO de compras."
+description: "Negociação e decisão sob incerteza: interesses, BATNA, ZOPA, concessões, impasses, reversibilidade Tipo 1/2, multicritério, vieses, red team e decision log. Use ao preparar; não para redação de e-mails nem TCO de compras."
 ---
 
 # negotiation-decision-support

@@ -1,6 +1,6 @@
 ---
 name: ai-solution-design
-description: "Use ao arquitetar aplicações com LLMs, RAG, embeddings, prompts, ferramentas e agentes de IA conforme custo do erro; não para automação determinística low-code/RPA nem suítes de benchmark."
+description: "Arquitetura de soluções com LLMs, RAG, embeddings e agentes: prompts, ferramentas e custo do erro. Use ao arquitetar a aplicação; não para automação determinística low-code/RPA nem suítes de benchmark."
 ---
 
 # ai-solution-design

@@ -1,6 +1,6 @@
 ---
 name: business-case-investment
-description: "Use ao preparar ou revisar business cases, ROI, VPL, payback, CAPEX/OPEX e sensibilidade financeira para aprovar investimentos; não para gestão contínua de contratos nem execução de projetos."
+description: "Business case e investimento: ROI, VPL, payback, CAPEX/OPEX e sensibilidade financeira. Use ao preparar ou revisar a aprovação de um investimento; não para gestão de contratos nem execução de projetos."
 ---
 
 # business-case-investment

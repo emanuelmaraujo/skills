@@ -1,6 +1,6 @@
 ---
 name: seo-content-strategy
-description: "Use for keyword and intent research, topic clusters, content briefs and editorial SEO plans; not for technical crawling bugs."
+description: "SEO content strategy: keyword and intent research, topic clusters, content briefs and editorial plans. Use for planning content; not for technical crawling bugs."
 ---
 
 # seo-content-strategy

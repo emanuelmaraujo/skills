@@ -1,6 +1,6 @@
 ---
 name: product-art-direction
-description: "Use when defining, adapting or auditing product art direction, including approved brands, campaign visual language, operational interfaces and thermal print. Hand full multi-channel brand systems to brand-identity-system and token implementation to design-system-architect."
+description: "Product art direction: visual language for approved brands, campaigns, operational interfaces and thermal print. Use when defining, adapting or auditing it; full brand systems go to brand-identity-system, tokens to design-system-architect."
 ---
 
 # product-art-direction

@@ -1,6 +1,6 @@
 ---
 name: executive-presentation-design
-description: "Use ao estruturar, desenhar ou revisar apresentações executivas, comerciais e de diretoria (PowerPoint .pptx, Google Slides, decks HTML) com títulos de ação, objetos nativos editáveis e QA visual; não para relatórios Word/PDF nem peças sociais."
+description: "Apresentações executivas, slides e decks (PowerPoint .pptx, Google Slides, HTML): títulos de ação, gráficos e objetos nativos editáveis e QA visual. Use ao estruturar ou revisar; não para relatórios Word/PDF nem peças sociais."
 ---
 
 # executive-presentation-design

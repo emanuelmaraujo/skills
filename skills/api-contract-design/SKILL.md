@@ -1,6 +1,6 @@
 ---
 name: api-contract-design
-description: "Define e revisa contratos de APIs e integrações quando a tarefa envolve esquemas, erros, paginação, idempotência ou compatibilidade."
+description: "Contratos de API e integrações: esquemas, erros, paginação, idempotência e compatibilidade. Use ao definir ou revisar a interface."
 ---
 
 # api-contract-design

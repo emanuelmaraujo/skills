@@ -1,6 +1,6 @@
 ---
 name: social-content-production
-description: "Escreve e produz peças para redes sociais, como carrosséis, feed, Stories, capas de Reels, thumbnails e criativos publicitários. Inclui hooks, legendas, CTAs e roteiros curtos. Não faz planejamento (social-campaign-planning) nem impresso."
+description: "Posts e roteiros para redes sociais: carrosséis, Reels, Stories, feed, thumbnails e anúncios, com hooks, legendas e CTAs. Use ao escrever e produzir as peças; não para calendário, estratégia nem impresso."
 ---
 
 # social-content-production

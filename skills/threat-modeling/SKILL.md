@@ -1,6 +1,6 @@
 ---
 name: threat-modeling
-description: "Modela ameaças defensivamente para novos sistemas e alterações de arquitetura, fluxos de dados ou fronteiras de confiança."
+description: "Modelagem de ameaças para novos sistemas e mudanças de arquitetura, fluxos de dados ou fronteiras de confiança. Use ao projetar ou alterar um sistema."
 ---
 
 # threat-modeling

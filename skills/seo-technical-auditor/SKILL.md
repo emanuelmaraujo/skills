@@ -1,6 +1,6 @@
 ---
 name: seo-technical-auditor
-description: "Use for technical SEO discovery, indexing, crawl signals, canonical tags and sitemaps; not for tuning Web Vitals without indexing impact."
+description: "Technical SEO audit: discovery, indexing, crawl signals, canonical tags and sitemaps. Use for search-engine discovery problems; not for tuning Web Vitals without indexing impact."
 ---
 
 # seo-technical-auditor

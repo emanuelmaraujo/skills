@@ -1,6 +1,6 @@
 ---
 name: vendor-contract-management
-description: "Use ao conduzir RFI/RFP/RFQ, comparar propostas técnicas e comerciais, analisar TCO/lock-in, gerir SLAs, licenças, renovações e saída de fornecedores; não para parecer jurídico formal nem auditoria técnica de cibersegurança."
+description: "Fornecedores, propostas e contratos de TI: RFI/RFP/RFQ, TCO/lock-in, SLAs, licenças, renovações e saída. Use ao conduzir a seleção; não para parecer jurídico formal nem avaliação técnica de segurança."
 ---
 
 # vendor-contract-management

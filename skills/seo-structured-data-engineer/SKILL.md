@@ -1,6 +1,6 @@
 ---
 name: seo-structured-data-engineer
-description: "Use when writing or validating Schema.org JSON-LD, Product or Offer metadata, breadcrumbs and rich-result markup; not for generic keyword research."
+description: "Structured data and Schema.org JSON-LD: Product or Offer metadata, breadcrumbs and rich-result markup. Use when writing or validating it; not for generic keyword research."
 ---
 
 # seo-structured-data-engineer

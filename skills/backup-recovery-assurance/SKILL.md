@@ -1,6 +1,6 @@
 ---
 name: backup-recovery-assurance
-description: "Planeja e verifica backup, recuperação de serviço e continuidade quando a tarefa envolve RPO, RTO ou testes de restauração."
+description: "Backup e recuperação: planeja e verifica RPO, RTO, testes de restauração e continuidade de serviço. Use ao planejar ou testar a restauração."
 ---
 
 # backup-recovery-assurance
