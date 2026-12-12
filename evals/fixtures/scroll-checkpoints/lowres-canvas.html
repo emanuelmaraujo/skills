@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;background:#0b0d12;color:#eee;font:18px system-ui} section{min-height:80svh;padding:10vh 6vw} canvas{width:100%;height:50vh;display:block} @media (prefers-reduced-motion: reduce){*{animation:none}}</style><title>canvas</title></head><body>
+<section><h1>Chart</h1><canvas></canvas></section><section><p>End.</p></section>
+<script>
+const c = document.querySelector('canvas'); c.width = c.clientWidth; c.height = c.clientHeight; // ignores devicePixelRatio
+const x = c.getContext('2d'); x.strokeStyle = '#ffd37a'; x.beginPath(); for (let i = 0; i < c.width; i += 8) x.lineTo(i, c.height / 2 + Math.sin(i / 30) * c.height / 3); x.stroke();
+</script></body></html>

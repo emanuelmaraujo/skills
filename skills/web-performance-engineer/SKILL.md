@@ -16,7 +16,7 @@ Improve measured user experience while preserving content, SEO, accessibility an
 
 ## Procedure
 1. Capture a reproducible baseline (URL, commit, device profile, network, cache, test run count); separate lab and field metrics. Use existing traces, browser developer tools or approved project instrumentation. Mark metrics that the available method cannot collect as BLOCKED.
-2. Inspect LCP, INP, CLS and supporting diagnostics (lab CLS covers only the run you made; field CLS counts the whole visit, so attribute shifts after load and after input too), waterfalls, render-blocking assets, JS cost, images, fonts and third-party scripts.
+2. Inspect LCP, INP, CLS and supporting diagnostics (lab CLS covers only the run you made; field CLS counts the whole visit, so attribute shifts after load and after input too), waterfalls, render-blocking assets, JS cost, images, fonts and third-party scripts. For scroll-driven pages, measure frame pacing while scrolling with `frontend-visual-qa`'s `scripts/scroll_checkpoints.py --throttle`: a relative lab signal, to confirm on a real device.
 3. Prioritize by measured bottleneck and expected cost. In audit mode, report the baseline, evidence and prioritized opportunities. In implementation mode, optimize the affected path, then perform steps 4–5.
 4. Avoid regressions in analytics, navigation, auth, SEO or visual fidelity. For WebGL/video, provide poster and adaptive loading.
 5. Compare before/after under identical conditions and run functional tests. Report variance and unverified improvements.

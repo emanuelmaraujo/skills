@@ -1,0 +1,20 @@
+:root { --ink: #0d0f14; --paper: #efe7da; --sun: #f2a65a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--paper); font: 18px/1.55 Georgia, serif; }
+.page { overflow: hidden; }
+.top { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 1.25rem 6vw; z-index: 5; }
+.brand { letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; }
+.cta { color: var(--ink); background: var(--sun); padding: .7rem 1.2rem; border-radius: 999px; text-decoration: none; font: 600 .9rem/1 system-ui, sans-serif; }
+.stage { position: relative; height: 340vh; }
+.stage__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.ridge img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sun { position: absolute; left: 50%; top: 62%; width: 34vmin; height: 34vmin; margin-left: -17vmin; border-radius: 50%;
+       background: radial-gradient(circle at 40% 35%, #ffe2a8, var(--sun) 60%, #c4562c); z-index: 1; }
+.title { position: absolute; left: 6vw; bottom: 12vh; margin: 0; font-size: clamp(2.2rem, 7vw, 6rem); font-weight: 400; z-index: 2; }
+.band { min-height: 80vh; padding: 16vh 6vw; }
+.band h2 { font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 400; margin: 0 0 1rem; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+.badges { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 2rem 0 0; white-space: nowrap; }
+.badges li { border: 1px solid rgb(239 231 218 / .3); border-radius: 999px; padding: .5rem 1.1rem; }
+@media (max-width: 767px) { .badges { width: 130vw; } }

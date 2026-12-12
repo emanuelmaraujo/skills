@@ -25,7 +25,7 @@ Great scroll experiences fail when built backwards from a list of cool visual ef
 
 ## 3. Portable Scroll-Scrubbed Video Engineering (Contextual Trade-Offs, Zero Vendor Lock-In)
 
-When a narrative genuinely calls for scrubbed video playback tied to scroll position (e.g., product disassembly, architectural walkthrough, studio lighting sweep), pick the transport and encoding strategy for the clip's size, host, and memory budget — never apply one rigid preset everywhere:
+When a narrative genuinely calls for scrubbed video playback tied to scroll position (e.g., product disassembly, architectural walkthrough, studio lighting sweep), pick the transport and encoding strategy for the clip's size, host, and memory budget — never apply one rigid preset everywhere. When exact scrubbing and holds matter more than bytes, a decoded frame sequence beats video seeking (see [scroll patterns](scroll-patterns.md)):
 
 ### A. HTTP Byte-Range Streaming vs. Blob URL Preload
 - **Prefer standard HTTP byte-range streaming (`Accept-Ranges: bytes`, `206 Partial Content`)** when the host/CDN reliably supports range requests and clips are long or memory-constrained (especially on mobile Safari/Android).

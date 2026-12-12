@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="_base.css"><title>jank</title><style>@media (prefers-reduced-motion: reduce){.sun{transition:none}}</style></head><body>
+<section class="band"><h1>Heavy stage</h1></section>
+<section class="stage" id="s"><div class="pin"><div class="sun"></div><h2 class="title">Every frame blocks</h2></div></section>
+<section class="band"><p>After.</p></section>
+<script>
+const sun = document.querySelector('.sun'); let last = -1;
+const loop = () => { const y = scrollY; if (y !== last) { last = y; const t = performance.now(); while (performance.now() - t < 45) {} sun.style.transform = `translateY(${-y / 20}px)`; } requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+</script></body></html>
