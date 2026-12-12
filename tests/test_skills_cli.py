@@ -135,22 +135,37 @@ class FocusTests(unittest.TestCase):
 
     def test_focus_keeps_profile_and_core_and_names_the_rest(self):
         self.settings.parent.mkdir()
-        self.settings.write_text(json.dumps({"model": "x", "skillOverrides": {
-            "logo-design": "off", "not-ours": "name-only"}}), encoding="utf-8")
+        before = {"model": "x", "skillOverrides": {
+            "logo-design": "off", "exam-preparation": "name-only", "web-motion-engineer": "on", "not-ours": "name-only"}}
+        self.settings.write_text(json.dumps(before), encoding="utf-8")
         rc, _ = run("focus", "--profile", "web", "--project", str(self.project))
         self.assertEqual(rc, 0)
         o = self.overrides()
         keep = set(skills.selected_skills("web", None)) | set(skills.selected_skills("core", None))
         for name in skills.library_skills():
-            if name in keep:
+            if name in before["skillOverrides"]:
+                self.assertEqual(o[name], before["skillOverrides"][name], name)   # hand-set values survive
+            elif name in keep:
                 self.assertNotIn(name, o)
-            elif name != "logo-design":
+            else:
                 self.assertEqual(o[name], "name-only")
-        self.assertEqual(o["logo-design"], "off")      # a hand-set value survives
-        self.assertEqual(o["not-ours"], "name-only")   # foreign keys are untouched
-        self.assertEqual(json.loads(self.settings.read_text(encoding="utf-8"))["model"], "x")
-        rc, _ = run("focus", "--clear", "--project", str(self.project))
-        self.assertEqual(self.overrides(), {"logo-design": "off", "not-ours": "name-only"})
+        first = self.settings.read_text(encoding="utf-8")
+        run("focus", "--profile", "web", "--project", str(self.project))
+        self.assertEqual(self.settings.read_text(encoding="utf-8"), first)      # idempotent
+        run("focus", "--profile", "creative", "--project", str(self.project))   # switching profiles
+        run("focus", "--clear", "--project", str(self.project))
+        self.assertEqual(json.loads(self.settings.read_text(encoding="utf-8")), before)   # exact restore
+        self.assertFalse((self.project / ".claude" / "skills-focus.json").exists())
+
+    def test_clear_removes_a_settings_file_it_created(self):
+        run("focus", "--profile", "web", "--project", str(self.project))
+        self.assertTrue(self.settings.exists())
+        run("focus", "--clear", "--project", str(self.project))
+        self.assertFalse(self.settings.exists())
+
+    def test_focus_refuses_the_home_directory(self):
+        with self.assertRaises(SystemExit):
+            run("focus", "--profile", "web", "--project", str(pathlib.Path.home()))
 
     def test_focus_dry_run_writes_nothing(self):
         run("focus", "--profile", "engineering", "--project", str(self.project), "--dry-run")

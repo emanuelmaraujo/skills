@@ -667,39 +667,66 @@ def focus(profiles: list[str], project: Path, clear: bool, dry: bool) -> int:
     project; every other library skill stays listed and callable by name.
 
     Writes Claude Code's documented `skillOverrides` ("name-only") into the
-    project's .claude/settings.local.json. Only keys that are this library's skill
-    names are touched, and only "name-only" values are ever removed: an "off" or
-    "user-invocable-only" someone chose by hand is left alone."""
+    project's .claude/settings.local.json and records exactly which entries it
+    wrote in .claude/skills-focus.json. Only those entries are ever changed or
+    removed: any value that was already there (including "on" or "name-only"),
+    other settings and other agents' files are left as they are. `--clear`
+    removes what it wrote and, if it created the settings file and nothing else
+    is left in it, the file too. Rerunning with the same profiles changes nothing."""
+    project = project.resolve()
+    if project == Path.home().resolve():
+        sys.exit("focus applies to one project; run it inside a project folder, not your home directory")
     lib = library_skills()
-    keep = set() if clear else set(selected_skills("core", None))
-    for prof in ([] if clear else profiles):
-        keep |= set(selected_skills(prof, None))
+    keep = set()
+    if not clear:
+        keep = set(selected_skills("core", None))
+        for prof in profiles:
+            keep |= set(selected_skills(prof, None))
     path = project / ".claude" / "settings.local.json"
+    record_path = project / ".claude" / "skills-focus.json"
     try:
         settings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {}
     except (OSError, ValueError) as exc:
-        sys.exit(f"{path}: unreadable ({exc}); left untouched")
+        sys.exit(f"{path.parent}: unreadable settings ({exc}); left untouched")
     if not isinstance(settings, dict) or not isinstance(settings.get("skillOverrides", {}), dict):
         sys.exit(f"{path}: not a settings object this tool understands; left untouched")
+    created = record.get("created_settings", not path.exists())
     overrides = dict(settings.get("skillOverrides", {}))
+    ours = {n for n in record.get("written", []) if overrides.get(n) == "name-only"}
     for name in lib:
-        current = overrides.get(name)
-        if name in keep or clear:
-            if current == "name-only":
-                del overrides[name]
-        elif current in (None, "on", "name-only"):
+        if name in ours and (clear or name in keep):
+            del overrides[name]
+            ours.discard(name)
+        elif not clear and name not in keep and name not in overrides:
             overrides[name] = "name-only"
+            ours.add(name)
     if overrides:
         settings["skillOverrides"] = dict(sorted(overrides.items()))
     else:
         settings.pop("skillOverrides", None)
     quiet = sorted(n for n in lib if overrides.get(n) == "name-only")
-    full = sorted(n for n in lib if n not in overrides)
     saved = sum(len(lib[n]["description"]) + 2 for n in quiet)
-    print(f"{path}: {len(full)} skills with descriptions, {len(quiet)} name-only (≈{saved:,} chars less per session)")
-    if not dry:
-        path.parent.mkdir(parents=True, exist_ok=True)
+    print(f"{path}: {len(lib) - len(quiet)} library skills with descriptions, {len(quiet)} name-only "
+          f"(≈{saved:,} chars less per session)")
+    if dry:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if ours:
         path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        record_path.write_text(json.dumps({"profiles": sorted(set(profiles)), "created_settings": created,
+                                           "written": sorted(ours)}, indent=2) + "\n", encoding="utf-8")
+        if git("rev-parse", "--is-inside-work-tree", cwd=project) == "true" and \
+                git("check-ignore", "-q", str(path), cwd=project) is None:
+            print("  note: .claude/settings.local.json is not git-ignored here; add it and .claude/skills-focus.json "
+                  "to .gitignore to keep this personal")
+    else:
+        if created and not settings and path.exists():
+            path.unlink()
+        elif path.exists() or settings:
+            path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if record_path.exists():
+            record_path.unlink()
     return 0
 
 
