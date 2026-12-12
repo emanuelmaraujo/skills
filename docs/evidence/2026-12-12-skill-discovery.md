@@ -44,6 +44,28 @@ Real agents (Claude, n=1 per row: observations, not rates):
 
 Agent spend this cycle: $1.79 for 8 runs.
 
+## Per-project focus on the other agents
+
+Checked on 2026-12-12 with Codex CLI 0.177.1 through `codex debug prompt-input`. This renders the model's prompt without calling the model, so it cost nothing.
+
+| Agent | What was tried | Result | Decision |
+| --- | --- | --- | --- |
+| Codex | Baseline listing in an empty folder. | 120 skills, all by name and path, no descriptions, 8,926 characters. The descriptions never reach the model here, so the skill **name** is the only trigger. | — |
+| Codex | `-c skills.max_context_tokens=10000`. | No change (still 0 descriptions). | Not recommended until it is shown to work. |
+| Codex | `-c 'skills.config=[{name="exam-preparation",enabled=false}]'` (user level). | The skill disappeared from the listing (119). | Works, but it removes access instead of keeping the name, so it does not fit "focus without losing the library". Not automated. |
+| Codex | `[[skills.config]]` in a project `.codex/config.toml`, with the folder trusted through `-c projects.…trust_level`. | Not honored (still 120). Project-level skill config is not documented either. | Not automated. |
+| Antigravity | — | No per-workspace disable or name-only switch is documented. Eviction is by size, so the shorter descriptions are the lever. | Documented only. |
+| Gemini CLI | — | `/skills disable --scope workspace` is documented, but it is interactive, it removes access, and the CLI is not installed here. | Documented only. |
+
+So `focus` stays Claude Code only. On the other agents, the whole library stays installed. On Codex, the skill names carry the selection.
+
+## Open items
+
+- `backend-service-engineering`: its description was not rewritten, because another session has uncommitted edits to that file. Apply the same "lead with the job" pattern once that work lands.
+- Reels activation: `sel-reel-script` wrote the script without loading `social-content-production` (n=1). Check it again before changing the description; a short script may simply not need the skill.
+- Cross-platform runs: activation on Codex and Antigravity agents (SKIP this cycle), Gemini CLI (BLOCKED, not installed).
+- Codex: `skills.max_context_tokens` had no visible effect in `debug prompt-input`, and project-level `[[skills.config]]` was not honored. Recheck on a later Codex release.
+
 ## Not run
 
 - Codex, Antigravity and Gemini CLI agent runs: SKIP for Codex and Antigravity (structural changes only: shorter descriptions and no new paths), BLOCKED for Gemini CLI (not installed). The `focus` command writes only Claude Code settings; for the others the documented knobs are listed in the [skill lifecycle](../skill-lifecycle.md) and not automated.
