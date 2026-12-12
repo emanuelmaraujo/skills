@@ -37,6 +37,7 @@ html, body { overflow-x: clip; }                         /* clips without breaki
 ```
 
 - One loop per page; it measures every stage before rendering any. Never add a CSS `transition` to a property the loop writes.
+- The loop sleeps: schedule the next frame only while scroll, pointer, an easing value or an arriving asset still changes something, and wake it from those events. A page at rest should make no `requestAnimationFrame` calls.
 - Sticky stops pinning under any ancestor with `overflow: hidden|auto|scroll` or a `transform`. The checkpoint tool reports it as a blank band.
 - Discrete changes (chapter label, step caption, React state) update only when the step index changes.
 - React/Vue/Svelte: start the loop in one top-level effect and return `stopLoop`; each section calls `drive(ref, …)` in its own effect and returns the unsubscribe; write to `ref.style`, not state. Next.js App Router: these are client components.
@@ -47,6 +48,7 @@ html, body { overflow-x: clip; }                         /* clips without breaki
 | Moment | Pattern | Cost and risk |
 | --- | --- | --- |
 | Depth from stills, a scene that parts | Layered stage | 4–6 transparent WebP layers per aspect; cheap |
+| One still or a held frame that should feel like a place | Depth lean ([depth from stills](depth-from-stills.md)) | One image + a 2–6 KB depth map, one shader; pointer only, off under reduced motion |
 | A camera move or a turn the visitor plays | Frame sequence, or scrubbed video ([storytelling §3](scroll-storytelling.md)) | Frames: N × 15–40 KB, exact scrub and holds. Video: smaller, seek-bound, needs tight GOP |
 | A route, process or timeline with an order | Drawn path | SVG only; cheap |
 | 3–6 stills or cards in sequence | Sideways reel | Layout reads per frame; keep it to one row |
@@ -55,6 +57,8 @@ html, body { overflow-x: clip; }                         /* clips without breaki
 **Layered stage.** Cut every layer from **one** render at the same canvas size so they stay registered; share one `object-position`; order far to near. Far layers travel little, near layers a lot, and exit multipliers grow from far to near (e.g. 12, 26, 44, 78 vh) so the scene tilts away instead of sliding as one sheet. Put the title *between* the middle and near layers. The last layer carries a block of the next section's colour below it, so the hand-off has no seam.
 
 **Frame sequence.** One continuous shot, 12–20 s at 24 fps, landscape and portrait sets (`ffmpeg -vf "fps=24,scale=1600:-2" -c:v libwebp -quality 72`). Stream with `loadFrames(i => url(i), count, { onFrame })` (coarse to fine, `HTMLImageElement`, never `ImageBitmap`), paint `nearestFrame` with `drawCover` and a focal point, map progress to film time with `createRemap([[0,0],[0.25,10],[0.39,10],[1,20]])` (equal values = a hold), and lift the poster once every 16th frame has landed or after 6 s. Above ~500 frames or on a tight data budget, use scrubbed video instead.
+
+**Loading a sequence frugally.** Bytes in the first seconds decide LCP and the data bill, not the total. First pass: the frames at the holds plus every 8th frame (the scrub stays coherent at once). Fine pass: start it on the first scroll, or when the main thread is idle a few seconds later, and always fetch the missing frame **nearest the current position** next. Under `navigator.connection.saveData`, a 2g/3g `effectiveType` or `prefers-reduced-data`, stop at every 2nd frame. In one measured case this cut the bytes at 4 s from 27.8 MB to 4.7 MB with the same total for a visitor who scrolls to the end.
 
 **Drawn path.** One `<path pathLength="1" stroke-dasharray="1 1">` per leg, `strokeDashoffset = 1 - k` within each leg's slice; place a rider with `getPointAtLength(getTotalLength() * k)`. A per-frame counter gets `aria-live="off"`; the step caption, which changes a few times, gets `aria-live="polite"`.
 

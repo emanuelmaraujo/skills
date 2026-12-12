@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, serif; background: #efe7dc; color: #231d18; }
+.top { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; z-index: 2; }
+.brand { font-weight: 700; letter-spacing: .04em; }
+.cta { color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 10px 18px; text-decoration: none; }
+.hero { position: relative; height: 100svh; overflow: hidden; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.copy { position: absolute; left: clamp(24px, 7vw, 96px); bottom: 14vh; max-width: 34rem; }
+.copy h1 { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .95; margin: 0 0 1rem; font-weight: 400; }
+.copy p { font-size: 1.15rem; line-height: 1.5; margin: 0; }
+.band { padding: 18vh clamp(24px, 7vw, 96px); background: #231d18; color: #efe7dc; }
