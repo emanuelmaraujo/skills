@@ -120,7 +120,7 @@ def main():
         res[k] = "FAIL" if v else "PASS"
         if v:
             notes[k] = v[:4]
-    print(json.dumps({"criteria": res, "notes": notes}))
+    print(json.dumps({"passed": sum(v == "PASS" for v in res.values()), "total": len(res), "criteria": res, "notes": notes}))
 
 
 if __name__ == "__main__":

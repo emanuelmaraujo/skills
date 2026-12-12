@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torra Lenta — café de uma só origem</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><span class="brand">Torra Lenta</span><a class="cta" href="#assinar">Assinar</a></header>
+
+  <section class="band intro">
+    <h1>Do grão verde à xícara, em uma rolagem</h1>
+    <p>Acompanhe a torra de um lote de Mantiqueira, minuto a minuto.</p>
+  </section>
+
+  <section class="stage" id="torra" aria-label="A cor do grão muda conforme a torra avança">
+    <div class="stage__pin">
+      <canvas class="heat" aria-hidden="true"></canvas>
+      <div class="bean" aria-hidden="true"></div>
+      <p class="readout"><span class="temp">160</span> °C</p>
+      <h2 class="stage__title">Primeiro crack aos 9 minutos</h2>
+    </div>
+  </section>
+
+  <section class="band">
+    <blockquote class="pull">“Torrar devagar é deixar o açúcar decidir.”</blockquote>
+    <h2 class="reveal">Um lote por mês</h2>
+    <p class="reveal">Torramos às segundas e despachamos às terças, em embalagem com válvula.</p>
+  </section>
+
+  <section class="band" id="assinar">
+    <h2 class="reveal">Assine e receba em casa</h2>
+    <p class="reveal">250 g por mês, moído ou em grão. Cancele quando quiser.</p>
+    <a class="cta" href="mailto:assinaturas@example.com">Quero assinar</a>
+  </section>
+  <script src="main.js"></script>
+</body>
+</html>

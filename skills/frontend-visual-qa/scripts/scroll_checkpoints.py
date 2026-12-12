@@ -122,7 +122,11 @@ TEXT_PROBE = r"""
       if (a !== el && /auto|scroll/.test(cs.overflowX)) scroller = true;
     }
     if (!ids.has(el)) ids.set(el, window.__qaNext++);
-    const cut = !scroller && (r.right > vw + 1 || r.left < -1);  // pushed past the screen edge, clipped or not
+    // The text itself, not the box: a nowrap line overflows its box without changing the box's rect.
+    const rg = document.createRange();
+    rg.selectNodeContents(el);
+    const tr = rg.getBoundingClientRect();
+    const cut = !scroller && (Math.max(r.right, tr.right) > vw + 1 || Math.min(r.left, tr.left) < -1);
     out.push([ids.get(el), op >= 0.35 ? 1 : op <= 0.05 ? 0 : 0.5, path(el), pinned, cut]);
   }
   return out;
@@ -171,6 +175,7 @@ PAGE_PROBE = r"""
   const dpr = devicePixelRatio || 1;
   return {
     screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1),
+    zoomedOut: innerWidth > vw + 1 ? innerWidth : 0,
     sideways, culprits,
     groundless: [document.documentElement, document.body].every((e) => /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(e).backgroundColor)),
     h1: h1 ? { font: h1Font, declared: declared.has(h1Font), loaded: loaded.has(h1Font) } : null,
@@ -372,6 +377,9 @@ def run_view(browser, url, name, spec, a, out: Path, reduced: bool) -> dict:
     for v in probe["videos"]:
         if v["error"] is not None or v["ready"] < 2:
             blocking.append(f"video not playable (readyState {v['ready']}, error {v['error']}): {v['src']}")
+    if spec["is_mobile"] and probe["zoomedOut"]:
+        blocking.append(f"the phone lays the page out {probe['zoomedOut']} px wide for a {spec['viewport']['width']} px screen, "
+                        "so everything renders shrunk: content is wider than the screen even if html/body hide the overflow")
     if probe["sideways"]:
         blocking.append("page scrolls sideways; widest: " + ("; ".join(probe["culprits"]) or "unknown"))
     if probe["lowResCanvases"]:

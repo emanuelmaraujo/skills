@@ -1,0 +1,23 @@
+:root { --ink: #140f0c; --cream: #f1e6d6; --roast: #b5652e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--cream); font: 18px/1.55 Georgia, serif; }
+html { overflow-x: hidden; }
+.top { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 6vw; z-index: 5; }
+.brand { letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; }
+.cta { color: var(--ink); background: var(--cream); padding: .65rem 1.15rem; border-radius: 999px; text-decoration: none; font: 600 .9rem/1 system-ui, sans-serif; }
+.band { min-height: 80vh; padding: 18vh 6vw 12vh; }
+.intro h1 { font-size: clamp(2.2rem, 7vw, 5.5rem); font-weight: 400; margin: 0 0 1rem; max-width: 14ch; }
+.stage { position: relative; height: 360vh; }
+.stage__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.heat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bean { position: absolute; left: 50%; top: 50%; width: 30vmin; height: 42vmin; margin: -21vmin 0 0 -15vmin; border-radius: 50%; background: #8fa36b; box-shadow: inset -2vmin -1vmin 0 rgb(0 0 0 / .25); }
+.readout { position: absolute; right: 6vw; top: 14vh; margin: 0; font: 600 clamp(1.4rem, 3vw, 2.4rem)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.stage__title { position: absolute; left: 6vw; bottom: 12vh; margin: 0; font-size: clamp(1.8rem, 5vw, 4rem); font-weight: 400; }
+.pull { font-size: clamp(1.4rem, 3vw, 2.2rem); margin: 0 0 3rem; font-style: italic; }
+.band h2 { font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 400; margin: 0 0 1rem; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (max-width: 767px) {
+  .stage { overflow: hidden; }
+  .pull { white-space: nowrap; }
+}

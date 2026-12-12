@@ -139,6 +139,14 @@ class Observed(unittest.TestCase):
         _, v, _ = self.views("one-way.html", "--views", "desktop", "--no-reduced")
         self.assertIn("way back up", self.text(v["desktop"], "notes"))
 
+    def test_overflow_hidden_on_html_still_shows_the_phone_zoom_out(self):
+        # html{overflow-x:hidden} hides the scrollbar, not the problem: the phone lays out wider and the line is cut.
+        _, v, _ = self.views("../scroll-review/index.html", "--views", "mobile", "--no-reduced", "--no-reverse")
+        blocking = self.text(v["mobile"], "blocking")
+        self.assertIn("the phone lays the page out", blocking)
+        self.assertIn("blockquote", blocking)
+        self.assertIn("does not pin", blocking)
+
     def test_blocking_frame_work_shows_in_pacing(self):
         _, v, _ = self.views("jank.html", "--views", "desktop", "--no-reduced", "--no-reverse")
         self.assertIn("frame pacing", self.text(v["desktop"], "notes"))
