@@ -145,6 +145,7 @@ export function loadFrames(urlFor, count, { priority = [0], concurrency = 6, onF
   for (let stride = 32; stride >= 1; stride /= 2) for (let i = 0; i < count; i += stride) push(i);
   push(count - 1);
   let cancelled = false;
+  if (!queue.length) return () => {};
   const worker = async () => {
     while (!cancelled && queue.length) {
       const i = queue.shift();
@@ -193,10 +194,12 @@ export function fitText(el) {
     if (el.offsetWidth > 0) el.style.fontSize = `${(100 * available) / el.offsetWidth}px`;
   };
   fit();
-  document.fonts?.ready.then(fit);
-  const ro = new ResizeObserver(fit);
+  let width = parent.clientWidth, live = true;
+  document.fonts?.ready.then(() => live && fit());
+  // Refit on width only: the fit changes the parent's height, and reacting to that would loop.
+  const ro = new ResizeObserver(() => { if (parent.clientWidth !== width) { width = parent.clientWidth; fit(); } });
   ro.observe(parent);
-  return () => ro.disconnect();
+  return () => { live = false; ro.disconnect(); };
 }
 
 /**

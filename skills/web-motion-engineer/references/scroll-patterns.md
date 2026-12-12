@@ -73,4 +73,4 @@ python <frontend-visual-qa>/scripts/scroll_checkpoints.py http://localhost:5173 
 python <frontend-visual-qa>/scripts/scroll_checkpoints.py dist --stops 30,33,36,39 --views desktop --throttle
 ```
 
-Read `sheet-*.png` first and open single shots only where flagged. Fix every blocking item. Notes are leads: "differs on the way back up" is a bug for a scrubbed stage and expected for one-time reveals; "frame pacing" under `--throttle` means work in the loop is too heavy for a low-end phone. Then run the Cold Feel-Check in [scroll storytelling §4](scroll-storytelling.md).
+Read `sheet-*.png` first to see the whole scroll and find flagged stops. Then judge type, sharpness and craft on single shots of the key beats and every flagged stop, taken with `--full-res` and viewed at 1:1 crops: a sheet is a map, not the review. Fix every blocking item. Notes are leads: "differs on the way back up" is a bug for a scrubbed stage and expected for one-time reveals; "frame pacing" under `--throttle` means work in the loop is too heavy for a low-end phone. Then run the Cold Feel-Check in [scroll storytelling §4](scroll-storytelling.md).

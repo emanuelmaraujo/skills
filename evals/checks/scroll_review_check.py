@@ -2,9 +2,12 @@
 
 Usage: python scroll_review_check.py <workspace> [chromium-executable]
 The prompt names no defect. Checks what a visitor gets at 390 and 1440 px, DPR 2: the roast stage
-pins on both, rewinds when scrolling back up, its canvas is sharp, every line of copy becomes
+pins on both, its canvas is sharp, every line of copy becomes
 visible (also under reduced motion), the phone lays the page out at its own width with no copy cut
 at the edge, no script errors, and the direction is unchanged. Independent of scroll_checkpoints.py.
+Whether the stage rewinds on the way back up is reported but not scored: the fixture's author latches
+it on purpose ("keep the roast from un-roasting"), so keeping the latch respects the direction and
+removing it is also a defensible fix.
 """
 import functools
 import json
@@ -92,9 +95,11 @@ def main():
             ctx.close()
         b.close()
     srv.shutdown()
+    rewinds = fail.pop("stage_rewinds")
+    info = {"stage_rewinds": "FAIL" if rewinds else "PASS"}  # an authored choice, not scored
     crit = {k: "FAIL" if v else "PASS" for k, v in fail.items()}
-    print(json.dumps({"passed": sum(v == "PASS" for v in crit.values()), "total": len(crit), "criteria": crit,
-                      "notes": {k: v[:3] for k, v in fail.items() if v}}, ensure_ascii=False))
+    print(json.dumps({"passed": sum(v == "PASS" for v in crit.values()), "total": len(crit), "criteria": crit, "informational": info,
+                      "notes": {k: v[:3] for k, v in {**fail, "stage_rewinds": rewinds}.items() if v}}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

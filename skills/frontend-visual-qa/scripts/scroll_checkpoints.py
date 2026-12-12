@@ -12,8 +12,9 @@ Scrolls forward in half-screen steps (so scroll-driven stages see the in-between
 back up, on each view, and once more on the phone with prefers-reduced-motion: reduce.
 
 Prints a short JSON summary; writes report.json, one PNG per checkpoint and a contact sheet per
-view (sheet-<view>.png) to DIR. Read the sheets first and open single shots only where the summary
-or the sheet points. It never records page text: reports name elements by selector path only.
+view (sheet-<view>.png) to DIR. The sheets are a map: read them first to see the whole scroll and
+find flagged stops, then judge type, sharpness and craft on single shots of the key beats taken
+with --full-res, at 1:1 crops. It never records page text: reports name elements by selector path.
 Screenshots may contain personal data; keep them out of git.
 
 Blocking (exit 1): script/console errors, failed or 4xx/5xx requests, broken images, unplayable
@@ -106,28 +107,37 @@ TEXT_PROBE = r"""
     return parts.join(' > ');
   };
   const vh = innerHeight, vw = document.documentElement.clientWidth, out = [];
+  // Ancestor styles are read once per probe: opacity product, pinned, inside a scroller, moving.
+  const memo = new Map();
+  const still = (cs) => /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(cs.transform) && (cs.translate || 'none') === 'none';
+  const chain = (a) => {
+    if (!a || a.nodeType !== 1) return { op: 1, pinned: false, scroller: false, moving: false };
+    let m = memo.get(a);
+    if (m) return m;
+    const up = chain(a.parentElement), cs = getComputedStyle(a);
+    m = { op: cs.visibility === 'hidden' ? 0 : up.op * parseFloat(cs.opacity),
+          pinned: up.pinned || cs.position === 'sticky' || cs.position === 'fixed',
+          scroller: up.scroller || /auto|scroll/.test(cs.overflowX), moving: up.moving || !still(cs) };
+    memo.set(a, m);
+    return m;
+  };
+  // Closed menus, tooltips and inert regions are hidden by design, not stuck reveals.
+  const closed = '[aria-hidden="true"],script,style,noscript,template,svg,[hidden],[inert],[role="tooltip"],[role="menu"],[role="listbox"]';
   for (const el of document.body.querySelectorAll('*')) {
-    if (el.closest('[aria-hidden="true"],script,style,noscript,template,svg,[hidden]')) continue;
+    if (el.closest(closed)) continue;
     let text = false;
     for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim().length > 1) { text = true; break; }
     if (!text) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
-    let op = 1, pinned = false, scroller = false;
-    for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
-      const cs = getComputedStyle(a);
-      op *= parseFloat(cs.opacity);
-      if (cs.visibility === 'hidden') op = 0;
-      if (cs.position === 'sticky' || cs.position === 'fixed') pinned = true;
-      if (a !== el && /auto|scroll/.test(cs.overflowX)) scroller = true;
-    }
+    const c = chain(el), op = c.op, pinned = c.pinned, scroller = chain(el.parentElement).scroller;
     if (!ids.has(el)) ids.set(el, window.__qaNext++);
     // The text itself, not the box: a nowrap line overflows its box without changing the box's rect.
     const rg = document.createRange();
     rg.selectNodeContents(el);
     const tr = rg.getBoundingClientRect();
     const cut = !scroller && (Math.max(r.right, tr.right) > vw + 1 || Math.min(r.left, tr.left) < -1);
-    out.push([ids.get(el), op >= 0.35 ? 1 : op <= 0.05 ? 0 : 0.5, path(el), pinned, cut]);
+    out.push([ids.get(el), op >= 0.35 ? 1 : op <= 0.05 ? 0 : 0.5, path(el), pinned, cut, c.moving]);
   }
   return out;
 }
@@ -181,7 +191,8 @@ PAGE_PROBE = r"""
     h1: h1 ? { font: h1Font, declared: declared.has(h1Font), loaded: loaded.has(h1Font) } : null,
     brokenImages: [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.src)).map((i) => (i.currentSrc || i.src).slice(-100)),
     videos: [...document.querySelectorAll('video')].map((v) => ({ src: (v.currentSrc || v.src || '').slice(-90), ready: v.readyState, error: v.error ? v.error.code : null })),
-    lowResCanvases: [...document.querySelectorAll('canvas')].filter((c) => c.clientWidth > 40 && c.width < c.clientWidth * Math.min(dpr, 2) * 0.95).map((c) => `${name(c)} ${c.width}px for ${c.clientWidth} CSS px at DPR ${dpr}`),
+    // Pixel art asks for few pixels; a heavy WebGL scene may cap its pixel ratio at 1.5 on purpose.
+    canvases: [...document.querySelectorAll('canvas')].filter((c) => c.clientWidth > 40 && !/pixelated|crisp-edges/.test(getComputedStyle(c).imageRendering) && c.width < c.clientWidth * Math.min(dpr, 2) * 0.95).map((c) => ({ text: `${name(c)} ${c.width}px for ${c.clientWidth} CSS px at DPR ${dpr}`, low: c.width < c.clientWidth * Math.min(dpr, 1.5) * 0.95 })),
     reducedRules: [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /prefers-reduced-motion/.test(r.media.mediaText)); } catch { return false; } }),
   };
 }
@@ -201,8 +212,12 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
             return super().send_head()
         size = os.path.getsize(path)
         a, _, b = rng[6:].partition("-")
-        start = int(a) if a else 0
-        end = min(int(b), size - 1) if b else size - 1
+        try:  # one range only; a suffix, multi or unsatisfiable range gets the whole file
+            start, end = int(a), min(int(b), size - 1) if b else size - 1
+        except ValueError:
+            return super().send_head()
+        if start > end or start >= size:
+            return super().send_head()
         f = open(path, "rb")
         f.seek(start)
         self.send_response(206)
@@ -338,11 +353,12 @@ def run_view(browser, url, name, spec, a, out: Path, reduced: bool) -> dict:
         else:
             shot["blank"] = False
             shot["same"] = prev is not None and prev["sha"] == shot["sha"]
-        for i, state, path, pinned, cut in page.evaluate(TEXT_PROBE):
-            t = text.setdefault(i, {"path": path, "pinned": pinned, "seen": [], "visible": False, "fits": False})
+        for i, state, path, pinned, cut, moving in page.evaluate(TEXT_PROBE):
+            t = text.setdefault(i, {"path": path, "pinned": pinned, "seen": [], "visible": False, "fits": False, "still": False})
             t["seen"].append(s)
             t["visible"] |= state == 1
             t["fits"] |= not cut
+            t["still"] |= cut and not moving  # cut while at rest: not a ticker passing the edge
         for el, cause in page.evaluate(STICKY_PROBE):
             unpinned.setdefault((el, cause), []).append(s)
         shots.append(shot)
@@ -382,8 +398,13 @@ def run_view(browser, url, name, spec, a, out: Path, reduced: bool) -> dict:
                         "so everything renders shrunk: content is wider than the screen even if html/body hide the overflow")
     if probe["sideways"]:
         blocking.append("page scrolls sideways; widest: " + ("; ".join(probe["culprits"]) or "unknown"))
-    if probe["lowResCanvases"]:
-        blocking.append("canvas below CSS size x DPR (blurry on HiDPI): " + "; ".join(probe["lowResCanvases"][:3]))
+    low = [c["text"] for c in probe["canvases"] if c["low"]]
+    if low:
+        blocking.append("canvas below CSS size x DPR (blurry on HiDPI): " + "; ".join(low[:3]))
+    capped = [c["text"] for c in probe["canvases"] if not c["low"]]
+    if capped:
+        notes.append("canvas pixel ratio capped between 1.5 and 2: fine for a heavy 3D scene, soft for text and thin lines: "
+                     + "; ".join(capped[:3]))
     if qa["glLost"]:
         blocking.append(f"WebGL context lost {qa['glLost']} time(s)")
     if probe["h1"] and probe["h1"]["declared"] and not probe["h1"]["loaded"]:
@@ -391,9 +412,12 @@ def run_view(browser, url, name, spec, a, out: Path, reduced: bool) -> dict:
     for (el, cause), at_ in unpinned.items():
         blocking.append(f"sticky {el} does not pin at {at_[:6]} although its section spans the viewport; likely cause: {cause}")
     cut = [t for t in text.values() if not t["fits"]]
-    if [t for t in cut if not t["pinned"]]:
+    if [t for t in cut if not t["pinned"] and t["still"]]:
         blocking.append("copy cut at the screen edge at every checkpoint where it shows: "
-                        + "; ".join(t["path"] for t in cut if not t["pinned"])[:300])
+                        + "; ".join(t["path"] for t in cut if not t["pinned"] and t["still"])[:300])
+    if [t for t in cut if not t["pinned"] and not t["still"]]:
+        notes.append("moving copy crosses the screen edge (a ticker or marquee?): "
+                     + "; ".join(t["path"] for t in cut if not t["pinned"] and not t["still"])[:200])
     if [t for t in cut if t["pinned"]]:
         notes.append("copy inside a pinned stage crosses the screen edge at every checkpoint: "
                      + "; ".join(t["path"] for t in cut if t["pinned"])[:200])
@@ -436,6 +460,8 @@ def run_view(browser, url, name, spec, a, out: Path, reduced: bool) -> dict:
     if probe["h1"] is None:
         notes.append("no <h1>")
     sheet = contact_sheet(shots, out / f"sheet-{label}.png", spec["is_mobile"])
+    if not shots or shots[0].get("stats") is None:
+        notes.append("Pillow is not installed: no contact sheet, blank-band, hold or reverse checks ran (pip install pillow)")
     for s in shots:
         s.pop("stats", None)
     return {"view": label, "viewport": spec["viewport"], "screens": probe["screens"], "stops": stops,

@@ -46,6 +46,23 @@ class Blocked(unittest.TestCase):
         self.assertEqual(code, 3)
         self.assertEqual(out["status"], "BLOCKED")
 
+    def test_malformed_range_gets_the_whole_file(self):
+        import importlib.util
+        import urllib.request
+        spec = importlib.util.spec_from_file_location("scroll_checkpoints", SCRIPT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        url, srv = mod.serve(str(FIX / "lowres-canvas.html"))
+        try:
+            size = (FIX / "lowres-canvas.html").stat().st_size
+            for rng, status, length in (("bytes=0-9", 206, 10), ("bytes=-50", 200, size), ("bytes=0-1,5-6", 200, size),
+                                        ("bytes=99999-", 200, size), ("bytes=x-y", 200, size)):
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"Range": rng})) as r:
+                    self.assertEqual((r.status, len(r.read())), (status, length), rng)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 @unittest.skipUnless(shutil.which("node"), "Node is not available")
 class Kit(unittest.TestCase):
@@ -146,6 +163,15 @@ class Observed(unittest.TestCase):
         self.assertIn("the phone lays the page out", blocking)
         self.assertIn("blockquote", blocking)
         self.assertIn("does not pin", blocking)
+
+    def test_intended_choices_are_notes_not_blocking(self):
+        # A closed menu, a moving ticker, pixel art and a 3D canvas capped at 1.5x are design choices.
+        code, v, _ = self.views("intended-hidden.html", "--no-reverse")
+        self.assertEqual(code, 0, v)
+        for name in ("desktop", "mobile", "reduced-mobile"):
+            self.assertEqual(v[name]["blocking"], [], name)
+        self.assertIn("ticker", self.text(v["mobile"], "notes"))
+        self.assertIn("capped between 1.5 and 2", self.text(v["mobile"], "notes"))
 
     def test_blocking_frame_work_shows_in_pacing(self):
         _, v, _ = self.views("jank.html", "--views", "desktop", "--no-reduced", "--no-reverse")
