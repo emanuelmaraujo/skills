@@ -2,79 +2,99 @@
   "schema_version": 1,
   "repository": "emanuelmaraujo/skills",
   "default_branch": "main",
+  "guide_families": {
+    "engineering": {"groups": ["engineering", "appsec", "web-quality", "seo"], "skills": ["system-hardening", "data-protection-engineering", "ai-agent-hardening", "ai-evaluation", "agent-skill-quality-engineer", "marketing-analytics-engineer", "enterprise-automation-design"]},
+    "visual": {"groups": ["web-build", "brand-visual", "motion-media", "social-growth"], "skills": ["frontend-visual-qa", "web-accessibility-audit", "corporate-document-production", "executive-presentation-design"]},
+    "analysis": {"groups": ["infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"], "skills": ["threat-modeling", "pentest-governance-remediation", "growth-experiment-designer", "launch-and-adoption-planning", "social-campaign-planning", "seo-content-strategy", "seo-ai-search-visibility"]}
+  },
   "groups": [
     {
       "id": "web-build",
+      "language": "en",
       "title": "Web: direção, construção e motion",
       "skills": ["web-design-orchestrator", "web-reference-researcher", "design-system-architect", "premium-landing-builder", "premium-dashboard-builder", "web-motion-engineer", "web-3d-experience-builder", "web-conversion-ux"]
     },
     {
       "id": "web-quality",
+      "language": "en",
       "title": "Web: qualidade verificável",
       "skills": ["frontend-visual-qa", "web-accessibility-audit", "web-performance-engineer", "web-security-review"]
     },
     {
       "id": "brand-visual",
+      "language": "en",
       "title": "Marca, identidade e produção visual",
       "skills": ["product-art-direction", "brand-identity-system", "logo-design", "logo-animation", "graphic-design-production", "editorial-diagram-design", "vector-asset-production", "commercial-image-production", "visual-delivery-qa"]
     },
     {
       "id": "motion-media",
+      "language": "en",
       "title": "Motion, vídeo e 3D",
       "skills": ["code-driven-motion-storytelling", "video-delivery-qa", "3d-asset-preflight"]
     },
     {
       "id": "social-growth",
+      "language": "pt-BR",
       "title": "Conteúdo, campanhas e crescimento",
       "skills": ["social-campaign-planning", "social-content-production", "launch-and-adoption-planning", "growth-experiment-designer", "marketing-analytics-engineer"]
     },
     {
       "id": "seo",
+      "language": "en",
       "title": "SEO e busca por IA",
       "skills": ["seo-technical-auditor", "seo-structured-data-engineer", "seo-ai-search-visibility", "seo-programmatic-architecture", "seo-content-strategy"]
     },
     {
       "id": "engineering",
+      "language": "en",
       "title": "Engenharia de software, backend e operação",
       "skills": ["engineering-tdd-implementer", "engineering-independent-review", "backend-service-engineering", "api-contract-design", "service-reliability-observability", "backup-recovery-assurance"]
     },
     {
       "id": "appsec",
+      "language": "pt-BR",
       "title": "Segurança de aplicações e entrega",
       "skills": ["secure-coding-baseline", "api-security-review", "threat-modeling", "security-audit", "vulnerability-triage-remediation", "devsecops-pipeline-hardening", "pentest-governance-remediation"]
     },
     {
       "id": "infosec",
+      "language": "pt-BR",
       "title": "Segurança da informação e governança",
       "skills": ["cybersecurity-baseline", "information-security-risk-management", "security-control-assurance", "security-incident-response", "identity-access-governance", "system-hardening", "third-party-security-assessment", "data-protection-engineering"]
     },
     {
       "id": "ai",
+      "language": "pt-BR",
       "title": "IA, agentes e skills",
       "skills": ["ai-solution-design", "ai-evaluation", "ai-governance", "ai-agent-hardening", "agent-skill-quality-engineer"]
     },
     {
       "id": "business",
+      "language": "pt-BR",
       "title": "Negócio, estratégia e projetos",
       "skills": ["business-opportunity-discovery", "market-competitive-research", "business-model-design", "business-case-investment", "project-initiation", "project-delivery-planning", "business-process-design"]
     },
     {
       "id": "it-management",
+      "language": "pt-BR",
       "title": "Gestão estratégica, ITSM e automação corporativa",
       "skills": ["strategic-it-management", "it-service-management", "vendor-contract-management", "enterprise-automation-design", "organizational-change-management"]
     },
     {
       "id": "leadership-comms",
+      "language": "pt-BR",
       "title": "Liderança, comunicação executiva e decisão",
       "skills": ["team-leadership-management", "executive-communication", "negotiation-decision-support"]
     },
     {
       "id": "office-analytics",
+      "language": "pt-BR",
       "title": "Inteligência de negócio, documentos e produtividade",
       "skills": ["business-intelligence-analysis", "corporate-document-production", "spreadsheet-analysis-engineering", "executive-presentation-design", "professional-productivity-management"]
     },
     {
       "id": "learning-research",
+      "language": "pt-BR",
       "title": "Aprendizagem, provas e pesquisa científica",
       "skills": ["adaptive-learning-tutor", "exam-preparation", "instructional-design", "academic-evidence-research"]
     }

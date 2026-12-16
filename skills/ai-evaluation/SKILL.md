@@ -1,6 +1,6 @@
 ---
 name: ai-evaluation
-description: "Avaliação de IA, RAG e agentes (evals): use ao projetar e executar testes que comparam qualidade, custo, latência, segurança e regressões."
+description: "Avaliação de IA, RAG e agentes (evals): compara qualidade, custo, latência, segurança e regressões. Use ao projetar ou rodar testes de modelos e prompts; não para teste A/B com usuários."
 ---
 
 # ai-evaluation

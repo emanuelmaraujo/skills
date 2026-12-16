@@ -1,6 +1,6 @@
 ---
 name: visual-delivery-qa
-description: "Revisa artes e PNGs exportados antes de postar (Stories, carrosséis, anúncios, mockups, provas): fontes, cortes, contraste, legibilidade no celular, direção de arte, fatos e marca. Use ao liberar ou bloquear; não para web navegável nem vídeo."
+description: "Revisa artes e PNGs exportados antes de postar (Stories, carrosséis, anúncios, mockups): fontes, cortes, contraste, legibilidade no celular, fatos e marca. Use ao liberar ou bloquear; não para web navegável nem vídeo."
 ---
 
 # visual-delivery-qa

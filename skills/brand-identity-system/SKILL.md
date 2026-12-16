@@ -1,6 +1,6 @@
 ---
 name: brand-identity-system
-description: "Brand and visual identity system beyond the logo: central idea, voice, typography, color, graphic patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign look or code tokens."
+description: "Brand and visual identity system beyond the logo: central idea, voice, typography, color, patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign or code tokens."
 ---
 
 # brand-identity-system

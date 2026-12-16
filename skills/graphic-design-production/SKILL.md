@@ -1,6 +1,6 @@
 ---
 name: graphic-design-production
-description: "Peças gráficas estáticas: cartazes, flyers, banners, capas, mockups e infográficos editoriais e comerciais, criados e renderizados. Use quando a entrega for uma composição estática; não para carrossel, Story ou post de rede social nem identidade de marca."
+description: "Peças gráficas estáticas: cartazes, flyers, banners, capas, mockups e infográficos, criados e renderizados. Use quando a entrega é uma composição estática; não para carrossel, Story ou post nem identidade de marca."
 ---
 
 # graphic-design-production

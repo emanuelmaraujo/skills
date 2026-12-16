@@ -1,6 +1,6 @@
 ---
 name: executive-communication
-description: "Comunicação executiva e mensagens delicadas (diretoria, clientes, equipes): BLUF, Pirâmide, SCQA, más notícias, discordância e Q&A, em português natural sem clichês de IA. Use ao redigir; não para layout de slides nem formatação Word/PDF."
+description: "Comunicação executiva e mensagens delicadas (diretoria, clientes, equipes): BLUF, SCQA, más notícias, discordância e Q&A, em português natural sem clichês de IA. Use ao redigir; não para layout de slides nem formatação Word/PDF."
 ---
 
 # executive-communication

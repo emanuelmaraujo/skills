@@ -32,6 +32,9 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sync_skill_references as shared_refs  # noqa: E402
+
 CODE_ROOT = Path(__file__).resolve().parents[1]
 ROOT = CODE_ROOT  # the checkout agents link to; `--source` can point at another clone
 SKILLS_DIR = ROOT / "skills"
@@ -537,15 +540,9 @@ def doctor(agents: list[str], home: Path, probe: bool) -> dict:
 
 
 def shared_reference_drift() -> list[str]:
-    drift = []
-    for md in SKILLS_DIR.glob("*/SKILL.md"):
-        text = md.read_text(encoding="utf-8")
-        for ref in ("quality-gates.md", "evaluation.md"):
-            if f"(references/{ref})" in text:
-                copy = md.parent / "references" / ref
-                if not copy.exists() or copy.read_bytes() != (ROOT / "docs" / ref).read_bytes():
-                    drift.append(f"{md.parent.name}/references/{ref}")
-    return sorted(drift)
+    """Stale or orphan copies of shared references, as sync_skill_references.py sees them."""
+    stale, orphans, _ = shared_refs.inspect(ROOT)
+    return sorted(f.relative_to(SKILLS_DIR).as_posix() for f in [c for c, _ in stale] + orphans)
 
 
 def print_doctor(rep: dict) -> None:
@@ -813,6 +810,40 @@ WHEN_CUES = re.compile(r"\b(use (when|for|to)|quando|use para|use ao|ao |when )"
 BOUNDARY_CUES = re.compile(r"\b(not for|not when|não|nao|instead|em vez|without|sem )", re.I)
 
 
+def states_boundary(name: str, description: str, library: set[str]) -> bool:
+    """True when the description says what it is not for.
+
+    Besides the cue words, two forms count, each from an alert that proved false on 2026-12-16:
+    - it hands a job to a neighbour by exact name ("tokens to design-system-architect",
+      "for funnel friction alone use web-conversion-ux"); the name must be another skill of the library;
+    - "not as <something>" ("not as generic visual polish").
+    Looser wording ("go to", "alone use") does not count by itself.
+    """
+    named = set(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", description)) & (library - {name})
+    return bool(BOUNDARY_CUES.search(description) or named or re.search(r"\bnot as [a-z]", description, re.I))
+
+
+PT_WORDS = re.compile(r"\b(de|da|do|para|com|que|não|uma|os|as|ao|em|quando|use|por)\b", re.I)
+EN_WORDS = re.compile(r"\b(the|of|and|to|for|with|that|not|a|when|in|use|by|is|or)\b", re.I)
+
+
+def body_language(text: str) -> str:
+    return "pt-BR" if len(PT_WORDS.findall(text)) > len(EN_WORDS.findall(text)) else "en"
+
+
+def language_deviations() -> list[dict]:
+    """Skills written in a language other than the one library.json sets for their group."""
+    out = []
+    for g in load_library()["groups"]:
+        for s in g["skills"]:
+            md = SKILLS_DIR / s / "SKILL.md"
+            if "language" in g and md.is_file():
+                got = body_language(md.read_text(encoding="utf-8"))
+                if got != g["language"]:
+                    out.append({"skill": s, "group": g["id"], "is": got, "standard": g["language"]})
+    return out
+
+
 def lint_activation() -> dict:
     lib = library_skills()
     vecs = {n: Counter(tokens(i["description"])) for n, i in lib.items()}
@@ -846,10 +877,10 @@ def lint_activation() -> dict:
             flags.append("long: costs listing budget every turn; the longest are shortened or shown name-only first")
         if not WHEN_CUES.search(d) and not re.match(r"^[A-ZÁÉÍÓÚ][a-záéíóúãõç]+(a|e)\b", d):
             flags.append("no explicit when-to-use cue")
-        if not BOUNDARY_CUES.search(d):
+        if not states_boundary(name, d, set(lib)):
             flags.append("no boundary (what it is not for)")
         per_skill[name] = {"chars": len(d), "body_chars": info["body_chars"], "flags": flags}
-    return {"pairs": pairs, "skills": per_skill,
+    return {"pairs": pairs, "skills": per_skill, "language": language_deviations(),
             "listing_chars": sum(len(k) + len(i["description"]) + 4 for k, i in lib.items())}
 
 
@@ -996,6 +1027,10 @@ def main(argv: list[str] | None = None) -> int:
             for name, s in sorted(rep["skills"].items()):
                 if s["flags"]:
                     print(f"  {name:<36} {s['chars']:>4}c  " + "; ".join(s["flags"]))
+        if rep["language"]:
+            print("\nnot yet in the language of their group (library.json):")
+            for d in rep["language"]:
+                print(f"  {d['skill']:<36} {d['is']} -> {d['standard']}  ({d['group']})")
         return 0
     if a.cmd == "catalog":
         return catalog(a.check)

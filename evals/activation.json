@@ -81,6 +81,8 @@
     {"id": "sel-pr-review", "language": "en", "prompt": "Read this pull request before I merge it and tell me whether it really does what the ticket asked.", "expect": ["engineering-independent-review"], "acceptable": []},
     {"id": "sel-partner-orders", "language": "pt-BR", "prompt": "Preciso definir como o parceiro vai nos enviar pedidos: campos, erros e o que acontece se ele mandar o mesmo duas vezes.", "expect": ["api-contract-design"], "acceptable": ["backend-service-engineering"]},
     {"id": "sel-bakery-mark", "language": "pt-BR", "prompt": "Desenhe o símbolo e o nome da minha padaria em vetor, para usar na fachada e no saquinho.", "expect": ["logo-design"], "acceptable": ["brand-identity-system"]},
-    {"id": "sel-screen-reader", "language": "en", "prompt": "A blind customer says they cannot finish our checkout. Find out why and what to fix.", "expect": ["web-accessibility-audit"], "acceptable": []}
+    {"id": "sel-screen-reader", "language": "en", "prompt": "A blind customer says they cannot finish our checkout. Find out why and what to fix.", "expect": ["web-accessibility-audit"], "acceptable": []},
+    {"id": "sel-failing-first", "language": "en", "prompt": "Orders with a 100% coupon crash at checkout. Prove it with a failing case first, then fix it so it never comes back.", "expect": ["engineering-tdd-implementer"], "acceptable": ["backend-service-engineering"]},
+    {"id": "sel-look-around", "language": "en", "prompt": "Before we draw anything, look at how five good online bookshops lay out their home page and tell me what is worth learning from each.", "expect": ["web-reference-researcher"], "acceptable": ["web-design-orchestrator"]}
   ]
 }

@@ -143,7 +143,7 @@ O que isso mostra, e o que não mostra:
 | Skill | Quando usar |
 | --- | --- |
 | [`web-design-orchestrator`](skills/web-design-orchestrator/SKILL.md) | Multi-step web build orchestration: coordinates brand/art direction, research, design system, implementation, bespoke assets, motion/3D and independent QA. Use for a whole site or app; not for narrow one-component fixes. |
-| [`web-reference-researcher`](skills/web-reference-researcher/SKILL.md) | UI and website reference research: observe and distill real sites and apps to inform composition, typography, interaction and visual direction. Use before designing; not for implementing a page or copying third-party identity. |
+| [`web-reference-researcher`](skills/web-reference-researcher/SKILL.md) | UI and website reference research: observe and distill real sites and apps to inform composition, typography, interaction and visual direction. Use when gathering references; not for implementing a page or copying an identity. |
 | [`design-system-architect`](skills/design-system-architect/SKILL.md) | Design systems and tokens: typography scales, spacing, iconography, component variants and optical interface craft that express a product's own identity. Use when designing, implementing or auditing them; not for a one-off campaign look. |
 | [`premium-landing-builder`](skills/premium-landing-builder/SKILL.md) | Landing pages and marketing sites: responsive commercial pages, product showcases, editorial launches and pricing pages with distinctive art direction. Use when designing and building one; for funnel friction alone use web-conversion-ux. |
 | [`premium-dashboard-builder`](skills/premium-dashboard-builder/SKILL.md) | Web dashboards and SaaS workspaces: data-heavy admin screens, tables, SVG/canvas charts and operational workflows. Use when designing and building them; not for marketing pages or corporate BI metric modeling. |
@@ -158,7 +158,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`frontend-visual-qa`](skills/frontend-visual-qa/SKILL.md) | Rendered web page QA before publish: mobile overflow, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels and craft. Use on a built page or app in a real browser; not for static files or API-only PRs. |
+| [`frontend-visual-qa`](skills/frontend-visual-qa/SKILL.md) | Rendered web page QA before publish: mobile overflow, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels and craft. Use when checking a built page in a real browser; not for static files or API-only PRs. |
 | [`web-accessibility-audit`](skills/web-accessibility-audit/SKILL.md) | Accessibility audit (WCAG, a11y): keyboard access, screen-reader semantics and focus behavior. Use when auditing; not as generic visual polish. |
 | [`web-performance-engineer`](skills/web-performance-engineer/SKILL.md) | Web performance: LCP, INP, CLS, JS hydration and bundle size, with load and interaction audits. Use when optimizing speed; not for purely SEO indexing. |
 | [`web-security-review`](skills/web-security-review/SKILL.md) | Frontend security review: auth, browser integrations, untrusted data, dependencies and client-side secrets. Use for web client code; not for generic styling changes. |
@@ -171,14 +171,14 @@ O que isso mostra, e o que não mostra:
 | Skill | Quando usar |
 | --- | --- |
 | [`product-art-direction`](skills/product-art-direction/SKILL.md) | Product art direction: visual language for approved brands, campaigns, operational interfaces and thermal print. Use when defining, adapting or auditing it; full brand systems go to brand-identity-system, tokens to design-system-architect. |
-| [`brand-identity-system`](skills/brand-identity-system/SKILL.md) | Brand and visual identity system beyond the logo: central idea, voice, typography, color, graphic patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign look or code tokens. |
-| [`logo-design`](skills/logo-design/SKILL.md) | Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas, emblemas e marcas ilustrativas com conceito, rigor óptico e construção vetorial, do briefing aos masters. Use ao criar, criticar, revisar ou redesenhar um logo. |
-| [`logo-animation`](skills/logo-animation/SKILL.md) | Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, assinaturas interativas, morphing, lettering animado, vinhetas, loops e 3D para produto, vídeo e redes. Use ao criar, dirigir ou revisar; não para desenhar o logo. |
-| [`graphic-design-production`](skills/graphic-design-production/SKILL.md) | Peças gráficas estáticas: cartazes, flyers, banners, capas, mockups e infográficos editoriais e comerciais, criados e renderizados. Use quando a entrega for uma composição estática; não para carrossel, Story ou post de rede social nem identidade de marca. |
-| [`editorial-diagram-design`](skills/editorial-diagram-design/SKILL.md) | Technical and editorial diagrams: architecture, ERD, sequence, state, dataflow, timeline, Sankey and Wardley charts, PR architecture diffs and one-page explainers in HTML+SVG. Use when designing them; not for logos, SaaS dashboards, rendered video or brand SVG cleanup. |
-| [`vector-asset-production`](skills/vector-asset-production/SKILL.md) | SVG icons and vector assets: proprietary icon families, pictograms, highlight icons, spot illustrations and graphic marks, plus normalizing and optimizing SVGs from masters. Use when producing or accepting them; not for full logos or narrative animation. |
-| [`commercial-image-production`](skills/commercial-image-production/SKILL.md) | Imagens comerciais e fotografia de produto: direção e produção com foto, composição híbrida, geração ou edição por IA, cenas, fundos e variações. Use quando a entrega é a imagem; não para diagramar a peça final nem vetor e ícone. |
-| [`visual-delivery-qa`](skills/visual-delivery-qa/SKILL.md) | Revisa artes e PNGs exportados antes de postar (Stories, carrosséis, anúncios, mockups, provas): fontes, cortes, contraste, legibilidade no celular, direção de arte, fatos e marca. Use ao liberar ou bloquear; não para web navegável nem vídeo. |
+| [`brand-identity-system`](skills/brand-identity-system/SKILL.md) | Brand and visual identity system beyond the logo: central idea, voice, typography, color, patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign or code tokens. |
+| [`logo-design`](skills/logo-design/SKILL.md) | Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas e emblemas, do conceito aos masters vetoriais. Use ao criar, criticar ou redesenhar um logo; não para a identidade visual completa. |
+| [`logo-animation`](skills/logo-animation/SKILL.md) | Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, assinaturas interativas, morphing, vinhetas e loops. Use ao animar ou revisar; não para desenhar o logo. |
+| [`graphic-design-production`](skills/graphic-design-production/SKILL.md) | Peças gráficas estáticas: cartazes, flyers, banners, capas, mockups e infográficos, criados e renderizados. Use quando a entrega é uma composição estática; não para carrossel, Story ou post nem identidade de marca. |
+| [`editorial-diagram-design`](skills/editorial-diagram-design/SKILL.md) | Technical and editorial diagrams in HTML+SVG: architecture, ERD, sequence, state, dataflow, timeline, Sankey, Wardley, PR diffs and one-page explainers. Use when designing them; not for logos, dashboards, video or SVG cleanup. |
+| [`vector-asset-production`](skills/vector-asset-production/SKILL.md) | SVG icons and vector assets: icon families, pictograms, spot illustrations and graphic marks, plus normalizing and optimizing SVGs from masters. Use when producing or accepting them; not for full logos or narrative animation. |
+| [`commercial-image-production`](skills/commercial-image-production/SKILL.md) | Imagens comerciais e fotografia de produto: foto, composição híbrida, geração ou edição por IA, cenas, fundos e variações. Use quando a entrega é a imagem; não para diagramar a peça final nem vetor. |
+| [`visual-delivery-qa`](skills/visual-delivery-qa/SKILL.md) | Revisa artes e PNGs exportados antes de postar (Stories, carrosséis, anúncios, mockups): fontes, cortes, contraste, legibilidade no celular, fatos e marca. Use ao liberar ou bloquear; não para web navegável nem vídeo. |
 
 </details>
 
@@ -188,7 +188,7 @@ O que isso mostra, e o que não mostra:
 | Skill | Quando usar |
 | --- | --- |
 | [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Programmatic video and code-driven explainers: storyboards, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences. Use when authoring an original piece in code; not for ordinary UI transitions. |
-| [`video-delivery-qa`](skills/video-delivery-qa/SKILL.md) | Video delivery QA: use when accepting a finished video, caption file or media export against its contract (playback, streams, frame sampling, captions, audio, alpha, channels). Not for authoring it (code-driven-motion-storytelling). |
+| [`video-delivery-qa`](skills/video-delivery-qa/SKILL.md) | Video delivery QA: use when accepting a finished video, caption file or media export against its contract (playback, streams, frames, captions, audio, alpha, channels). Not for authoring it. |
 | [`3d-asset-preflight`](skills/3d-asset-preflight/SKILL.md) | 3D asset preflight for GLB/glTF models and scenes: transforms, materials, scale and export budgets. Use when handing a model from a 3D editor to a web viewer or pipeline; not for building the interactive 3D page. |
 
 </details>
@@ -198,7 +198,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`social-campaign-planning`](skills/social-campaign-planning/SKILL.md) | Planejamento de posts e campanhas sociais: o que publicar, para quem e com que frequência, calendário, voz, distribuição, hipótese de criativo e métricas. Use para várias peças ou canais; não para escrever cada peça. |
+| [`social-campaign-planning`](skills/social-campaign-planning/SKILL.md) | Planejamento de posts e campanhas sociais: o que publicar, para quem, com que frequência, calendário, voz, distribuição e métricas. Use para várias peças ou canais; não para escrever cada peça. |
 | [`social-content-production`](skills/social-content-production/SKILL.md) | Posts e roteiros para redes sociais: carrosséis, Reels, Stories, feed, thumbnails e anúncios, com hooks, legendas e CTAs. Use ao escrever e produzir as peças; não para calendário, estratégia nem impresso. |
 | [`launch-and-adoption-planning`](skills/launch-and-adoption-planning/SKILL.md) | Lançamento e adoção de produtos, ferramentas técnicas e open source: developer marketing, quickstarts, demos, comunidades e medição honesta de adoção. Use ao planejar; não para mudança organizacional interna (organizational-change-management). |
 | [`growth-experiment-designer`](skills/growth-experiment-designer/SKILL.md) | A/B tests and experiments: design, randomization, sample planning, guardrails and statistical decision rules. Use when planning a test; not for a general usability review. |
@@ -224,12 +224,12 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`engineering-tdd-implementer`](skills/engineering-tdd-implementer/SKILL.md) | Test-first implementation and bug fixes (TDD) through observable public entry points, including snapshots, authenticated UI and independent batches. Use when building or fixing code. |
-| [`engineering-independent-review`](skills/engineering-independent-review/SKILL.md) | Independent code review of a diff or pull request against its spec and coding standards. Use before merging a change; not as the implementer of a new feature. |
+| [`engineering-tdd-implementer`](skills/engineering-tdd-implementer/SKILL.md) | Test-first implementation and bug fixes (TDD) through public entry points, including snapshots, authenticated UI and independent batches. Use when building or fixing code; not for reviewing someone else's diff. |
+| [`engineering-independent-review`](skills/engineering-independent-review/SKILL.md) | Independent code review of a diff or pull request against its spec and coding standards. Use when deciding whether to merge a change; not for implementing it. |
 | [`backend-service-engineering`](skills/backend-service-engineering/SKILL.md) | Implementa ou audita serviços backend, workers e fluxos de dados com concorrência, transações, filas, migrações, coexistência de clientes ou desempenho de banco. |
-| [`api-contract-design`](skills/api-contract-design/SKILL.md) | Contratos de API e integrações: esquemas, erros, paginação, idempotência e compatibilidade. Use ao definir ou revisar a interface. |
+| [`api-contract-design`](skills/api-contract-design/SKILL.md) | Contratos de API e integrações: esquemas, erros, paginação, idempotência e compatibilidade. Use ao definir ou revisar a interface; não para procurar falhas de segurança. |
 | [`service-reliability-observability`](skills/service-reliability-observability/SKILL.md) | Confiabilidade e observabilidade de APIs, workers e serviços: SLIs, SLOs, orçamento de erro, métricas, alertas, traces e saúde de filas. Use ao melhorar; não para service desk, ITIL, CMDB ou CAB (it-service-management). |
-| [`backup-recovery-assurance`](skills/backup-recovery-assurance/SKILL.md) | Backup e recuperação: planeja e verifica RPO, RTO, testes de restauração e continuidade de serviço. Use ao planejar ou testar a restauração. |
+| [`backup-recovery-assurance`](skills/backup-recovery-assurance/SKILL.md) | Backup e recuperação: RPO, RTO, testes de restauração e continuidade de serviço. Use ao planejar ou testar a restauração; não para conter um ataque em curso. |
 
 </details>
 
@@ -239,12 +239,12 @@ O que isso mostra, e o que não mostra:
 | Skill | Quando usar |
 | --- | --- |
 | [`secure-coding-baseline`](skills/secure-coding-baseline/SKILL.md) | Código seguro em mudanças: aplica ou verifica validação, autorização, fronteiras de saída, impressão e requisitos ASVS. Use ao escrever ou revisar código. |
-| [`api-security-review`](skills/api-security-review/SKILL.md) | Segurança de APIs: revisão defensiva de autorização por recurso, separação de tenants, exposição de dados e limites operacionais, em código e configuração. Use ao revisar uma API existente. |
-| [`threat-modeling`](skills/threat-modeling/SKILL.md) | Modelagem de ameaças para novos sistemas e mudanças de arquitetura, fluxos de dados ou fronteiras de confiança. Use ao projetar ou alterar um sistema. |
-| [`security-audit`](skills/security-audit/SKILL.md) | Auditoria de segurança defensiva de código e configuração (aplicações, APIs, agentes, serviços, releases) com escopo, cobertura, evidência independente e achados verificáveis. Use ao planejar e executar a auditoria. |
-| [`vulnerability-triage-remediation`](skills/vulnerability-triage-remediation/SKILL.md) | Triagem de vulnerabilidades: alertas existentes, exposição, dependências afetadas e acompanhamento da correção ou mitigação. Use ao tratar alertas de scanners. |
-| [`devsecops-pipeline-hardening`](skills/devsecops-pipeline-hardening/SKILL.md) | Segurança de CI/CD: revisa scanners defensivos, permissões, segredos, SBOM, dependências e proveniência de artefatos. Use ao endurecer um pipeline. |
-| [`pentest-governance-remediation`](skills/pentest-governance-remediation/SKILL.md) | Pentest autorizado: prepara escopo e transforma relatórios já existentes em triagem, correções e validação defensiva. Use ao contratar ou tratar um pentest. |
+| [`api-security-review`](skills/api-security-review/SKILL.md) | Segurança de APIs: autorização por recurso, separação de tenants, exposição de dados e limites, em código e configuração. Use ao revisar uma API existente; não para desenhar o contrato. |
+| [`threat-modeling`](skills/threat-modeling/SKILL.md) | Modelagem de ameaças para novos sistemas e mudanças de arquitetura, fluxos de dados ou fronteiras de confiança. Use ao projetar ou alterar um sistema; não para achar falhas em código pronto. |
+| [`security-audit`](skills/security-audit/SKILL.md) | Auditoria de segurança defensiva de código e configuração (aplicações, APIs, agentes, releases) com escopo, cobertura e achados verificáveis. Use ao planejar e executar a auditoria; não para avaliar os controles da empresa. |
+| [`vulnerability-triage-remediation`](skills/vulnerability-triage-remediation/SKILL.md) | Triagem de vulnerabilidades: alertas existentes, exposição, dependências afetadas e correção ou mitigação. Use ao tratar alertas de scanners; não para procurar falhas novas. |
+| [`devsecops-pipeline-hardening`](skills/devsecops-pipeline-hardening/SKILL.md) | Segurança de CI/CD: scanners, permissões, segredos, SBOM, dependências e proveniência de artefatos. Use ao endurecer um pipeline; não para triar os alertas que ele gera. |
+| [`pentest-governance-remediation`](skills/pentest-governance-remediation/SKILL.md) | Pentest autorizado: prepara escopo e transforma relatórios já existentes em triagem, correções e reteste. Use ao contratar ou tratar um pentest; não para executar ataques. |
 
 </details>
 
@@ -253,14 +253,14 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`cybersecurity-baseline`](skills/cybersecurity-baseline/SKILL.md) | Baseline de cibersegurança organizacional: avalia controles mínimos de inventário, identidade, backups, monitoramento e resposta a incidentes. Use ao checar o mínimo de uma organização. |
-| [`information-security-risk-management`](skills/information-security-risk-management/SKILL.md) | Riscos de segurança da informação: análise e tratamento com registro, plano de ação, aceite e risco residual. Use ao gerir um risco. |
-| [`security-control-assurance`](skills/security-control-assurance/SKILL.md) | Efetividade de controles de segurança: planeja e verifica testes, organiza evidências de conformidade e acompanha planos de correção. Use ao comprovar controles. |
-| [`security-incident-response`](skills/security-incident-response/SKILL.md) | Resposta a incidentes de segurança: preparação, triagem, preservação de evidência, contenção aprovada e recuperação. Use ao preparar ou conduzir a resposta. |
-| [`identity-access-governance`](skills/identity-access-governance/SKILL.md) | Governança de identidades e acessos: concessões, privilégios, revisão periódica, contas de serviço e desligamento. Use ao revisar ou estruturar acessos. |
-| [`system-hardening`](skills/system-hardening/SKILL.md) | Hardening de sistemas: planeja e valida o endurecimento defensivo de sistemas operacionais, servidores, contêineres e serviços gerenciados. Use ao endurecer ou revisar uma configuração. |
+| [`cybersecurity-baseline`](skills/cybersecurity-baseline/SKILL.md) | Baseline de cibersegurança da organização: o mínimo de inventário, identidade, cópias, logs e resposta, com prioridades. Use ao checar ou montar o básico; não para configurar um servidor. |
+| [`information-security-risk-management`](skills/information-security-risk-management/SKILL.md) | Riscos de segurança da informação: registro, análise, tratamento, aceite e risco residual. Use ao gerir um risco; não para riscos de prazo de projeto nem alertas de scanner. |
+| [`security-control-assurance`](skills/security-control-assurance/SKILL.md) | Efetividade de controles de segurança: testes, amostras, evidências de conformidade e planos de correção. Use ao comprovar que controles funcionam; não para escolher quais implantar. |
+| [`security-incident-response`](skills/security-incident-response/SKILL.md) | Resposta a incidentes de segurança: preparação, triagem, preservação de evidência, contenção aprovada e recuperação. Use ao preparar ou conduzir a resposta; não para queda sem suspeita de ataque. |
+| [`identity-access-governance`](skills/identity-access-governance/SKILL.md) | Governança de identidades e acessos: concessões, privilégios, revisão periódica, contas de serviço e desligamento. Use ao revisar ou estruturar acessos; não para programar login. |
+| [`system-hardening`](skills/system-hardening/SKILL.md) | Hardening de sistemas operacionais, servidores, contêineres e serviços gerenciados. Use ao endurecer ou revisar uma configuração; não para pipeline de CI/CD nem código da aplicação. |
 | [`third-party-security-assessment`](skills/third-party-security-assessment/SKILL.md) | Segurança de terceiros, SaaS e suboperadores: postura de cibersegurança, privacidade, controles e resiliência técnica. Use ao avaliar o risco de um parceiro; não para RFP, preços ou renovação. |
-| [`data-protection-engineering`](skills/data-protection-engineering/SKILL.md) | Proteção de dados pessoais em produtos: use ao implementar ou revisar privacidade em aplicações, integrações, pipelines e IA. |
+| [`data-protection-engineering`](skills/data-protection-engineering/SKILL.md) | Proteção de dados pessoais em produtos: minimização, retenção, exclusão e mascaramento em aplicações, integrações, pipelines e IA. Use ao implementar ou revisar; não para parecer jurídico. |
 
 </details>
 
@@ -270,9 +270,9 @@ O que isso mostra, e o que não mostra:
 | Skill | Quando usar |
 | --- | --- |
 | [`ai-solution-design`](skills/ai-solution-design/SKILL.md) | Arquitetura de soluções com LLMs, RAG, embeddings e agentes: prompts, ferramentas e custo do erro. Use ao arquitetar a aplicação; não para automação determinística low-code/RPA nem suítes de benchmark. |
-| [`ai-evaluation`](skills/ai-evaluation/SKILL.md) | Avaliação de IA, RAG e agentes (evals): use ao projetar e executar testes que comparam qualidade, custo, latência, segurança e regressões. |
+| [`ai-evaluation`](skills/ai-evaluation/SKILL.md) | Avaliação de IA, RAG e agentes (evals): compara qualidade, custo, latência, segurança e regressões. Use ao projetar ou rodar testes de modelos e prompts; não para teste A/B com usuários. |
 | [`ai-governance`](skills/ai-governance/SKILL.md) | Governança de IA: inventário, aprovação, supervisão, gestão de riscos e revisão contínua de casos de uso. Use ao estruturar o controle organizacional; não para arquitetar a solução técnica. |
-| [`ai-agent-hardening`](skills/ai-agent-hardening/SKILL.md) | Hardening de agentes de IA, ferramentas MCP, conectores e RAG: use ao revisar e reforçar defensivamente limites de confiança e injeção de prompt. |
+| [`ai-agent-hardening`](skills/ai-agent-hardening/SKILL.md) | Hardening de agentes de IA, ferramentas MCP, conectores e RAG: injeção de prompt, permissões e limites de confiança. Use ao revisar ou reforçar um agente; não para medir a qualidade das respostas. |
 | [`agent-skill-quality-engineer`](skills/agent-skill-quality-engineer/SKILL.md) | Agent Skills and SKILL.md quality: design, validate and tune activation, descriptions and evals. Use when writing or fixing a skill; not for general code review or web UI testing. |
 
 </details>
@@ -310,9 +310,9 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`team-leadership-management`](skills/team-leadership-management/SKILL.md) | Liderança de equipes e pessoas: liderança situacional, delegação, feedback SBI/Radical Candor, 1:1s, coaching GROW, PDI, matriz de habilidades, conflitos e sucessão. Use ao liderar; não para comunicados à diretoria nem diagnóstico clínico. |
-| [`executive-communication`](skills/executive-communication/SKILL.md) | Comunicação executiva e mensagens delicadas (diretoria, clientes, equipes): BLUF, Pirâmide, SCQA, más notícias, discordância e Q&A, em português natural sem clichês de IA. Use ao redigir; não para layout de slides nem formatação Word/PDF. |
-| [`negotiation-decision-support`](skills/negotiation-decision-support/SKILL.md) | Negociação e decisão sob incerteza: interesses, BATNA, ZOPA, concessões, impasses, reversibilidade Tipo 1/2, multicritério, vieses, red team e decision log. Use ao preparar; não para redação de e-mails nem TCO de compras. |
+| [`team-leadership-management`](skills/team-leadership-management/SKILL.md) | Liderança de equipes e pessoas: delegação, feedback, 1:1s, coaching, PDI, matriz de habilidades, conflitos e sucessão. Use ao liderar; não para comunicados à diretoria nem diagnóstico clínico. |
+| [`executive-communication`](skills/executive-communication/SKILL.md) | Comunicação executiva e mensagens delicadas (diretoria, clientes, equipes): BLUF, SCQA, más notícias, discordância e Q&A, em português natural sem clichês de IA. Use ao redigir; não para layout de slides nem formatação Word/PDF. |
+| [`negotiation-decision-support`](skills/negotiation-decision-support/SKILL.md) | Negociação e decisão sob incerteza: interesses, BATNA, ZOPA, concessões, impasses, multicritério, vieses, red team e decision log. Use ao preparar; não para redação de e-mails nem TCO de compras. |
 
 </details>
 
@@ -322,7 +322,7 @@ O que isso mostra, e o que não mostra:
 | Skill | Quando usar |
 | --- | --- |
 | [`business-intelligence-analysis`](skills/business-intelligence-analysis/SKILL.md) | BI e KPIs: OKRs/BSC, estatística aplicada, variação/mix-shift, reconciliação e modelagem dimensional/semântica (Power BI, DAX, SQL, Python). Use ao estruturar indicadores; não para UI web de dashboards nem fórmulas de planilhas. |
-| [`corporate-document-production`](skills/corporate-document-production/SKILL.md) | Documentos corporativos Word/PDF: relatórios, pareceres, políticas, manuais, atas e propostas, com coautoria, formatação e verificação visual. Use ao produzir ou editar .docx/PDF; não para planilhas, slides nem e-mails curtos. |
+| [`corporate-document-production`](skills/corporate-document-production/SKILL.md) | Documentos corporativos Word/PDF: relatórios, pareceres, políticas, manuais, atas e propostas, com formatação e verificação visual. Use ao produzir ou editar .docx/PDF; não para planilhas, slides nem e-mails curtos. |
 | [`spreadsheet-analysis-engineering`](skills/spreadsheet-analysis-engineering/SKILL.md) | Planilhas Excel e Google Sheets (.xlsx, .xlsm, CSV): orçamentos, conciliações, tabelas dinâmicas, Power Query e fórmulas com recálculo. Use ao criar, estruturar ou auditar; não para DAX em Power BI nem relatórios narrativos. |
 | [`executive-presentation-design`](skills/executive-presentation-design/SKILL.md) | Apresentações executivas, slides e decks (PowerPoint .pptx, Google Slides, HTML): títulos de ação, gráficos e objetos nativos editáveis e QA visual. Use ao estruturar ou revisar; não para relatórios Word/PDF nem peças sociais. |
 | [`professional-productivity-management`](skills/professional-productivity-management/SKILL.md) | Rotina semanal e reuniões: preparação e síntese de atas, compromissos, prioridades, triagem de pendências, arquivos e consolidação de notas. Use ao organizar o trabalho; não para cronogramas formais nem captura automática de e-mail. |
@@ -336,8 +336,8 @@ O que isso mostra, e o que não mostra:
 | --- | --- |
 | [`adaptive-learning-tutor`](skills/adaptive-learning-tutor/SKILL.md) | Tutoria individual adaptativa: explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, lacunas conceituais e autonomia. Use ao ensinar uma pessoa; não para cursos institucionais nem metas de banca. |
 | [`exam-preparation`](skills/exam-preparation/SKILL.md) | Preparação para concursos, certificações e exames: edital, retificações, syllabus, cronograma, questões, simulados cronometrados e caderno de erros. Use ao preparar um candidato; não para mentoria conceitual aberta nem literatura científica. |
-| [`instructional-design`](skills/instructional-design/SKILL.md) | Design instrucional de cursos, trilhas, aulas e treinamentos corporativos: Backward Design, ADDIE, Bloom, avaliação formativa/somativa, andragogia e acessibilidade. Use ao estruturar; não para tutoria individual nem engenharia de arquivos DOCX/PPTX. |
-| [`academic-evidence-research`](skills/academic-evidence-research/SKILL.md) | Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, tamanho de efeito, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas. |
+| [`instructional-design`](skills/instructional-design/SKILL.md) | Design instrucional de cursos, trilhas, aulas e treinamentos corporativos: Backward Design, ADDIE, Bloom, avaliação, andragogia e acessibilidade. Use ao estruturar; não para tutoria individual nem produção de DOCX/PPTX. |
+| [`academic-evidence-research`](skills/academic-evidence-research/SKILL.md) | Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas. |
 
 </details>
 

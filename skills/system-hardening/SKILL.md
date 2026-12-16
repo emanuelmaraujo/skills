@@ -1,6 +1,6 @@
 ---
 name: system-hardening
-description: "Hardening de sistemas: planeja e valida o endurecimento defensivo de sistemas operacionais, servidores, contêineres e serviços gerenciados. Use ao endurecer ou revisar uma configuração."
+description: "Hardening de sistemas operacionais, servidores, contêineres e serviços gerenciados. Use ao endurecer ou revisar uma configuração; não para pipeline de CI/CD nem código da aplicação."
 ---
 
 # system-hardening

@@ -1,6 +1,6 @@
 ---
 name: commercial-image-production
-description: "Imagens comerciais e fotografia de produto: direção e produção com foto, composição híbrida, geração ou edição por IA, cenas, fundos e variações. Use quando a entrega é a imagem; não para diagramar a peça final nem vetor e ícone."
+description: "Imagens comerciais e fotografia de produto: foto, composição híbrida, geração ou edição por IA, cenas, fundos e variações. Use quando a entrega é a imagem; não para diagramar a peça final nem vetor."
 ---
 
 # commercial-image-production

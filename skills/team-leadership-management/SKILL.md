@@ -1,6 +1,6 @@
 ---
 name: team-leadership-management
-description: "Liderança de equipes e pessoas: liderança situacional, delegação, feedback SBI/Radical Candor, 1:1s, coaching GROW, PDI, matriz de habilidades, conflitos e sucessão. Use ao liderar; não para comunicados à diretoria nem diagnóstico clínico."
+description: "Liderança de equipes e pessoas: delegação, feedback, 1:1s, coaching, PDI, matriz de habilidades, conflitos e sucessão. Use ao liderar; não para comunicados à diretoria nem diagnóstico clínico."
 ---
 
 # team-leadership-management

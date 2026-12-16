@@ -1,6 +1,6 @@
 ---
 name: logo-design
-description: "Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas, emblemas e marcas ilustrativas com conceito, rigor óptico e construção vetorial, do briefing aos masters. Use ao criar, criticar, revisar ou redesenhar um logo."
+description: "Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas e emblemas, do conceito aos masters vetoriais. Use ao criar, criticar ou redesenhar um logo; não para a identidade visual completa."
 license: MIT
 ---
 

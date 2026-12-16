@@ -9,12 +9,12 @@ Instructions for any agent or person changing this repository. The [skill lifecy
 - Agents (`agents/`) are installed separately with `python scripts/agents.py install`, under the same rule: it writes and removes only files carrying its own marker for this checkout. Installed agents run only when the user asks for them by name. See [agents/README.md](agents/README.md) for maturity and limits.
 - After any install, rename or move, run `python scripts/skills.py doctor --probe` and read every agent's *discovered* line. Installed is not the same as discovered.
 - `library.json` assigns each skill to exactly one competency group and defines the install profiles. `README.md` between the catalog markers is generated: run `python scripts/skills.py catalog`, never edit it by hand.
-- Shared guidance is edited in `docs/` and copied into each package with `python scripts/sync_skill_references.py`, because installers copy single skill folders.
+- Shared guidance is edited in `docs/` and copied into each package with `python scripts/sync_skill_references.py`, because installers copy single skill folders. The delivery guide is a core plus one family (engineering, visual, analysis); `library.json` under `guide_families` says which one each skill carries. The script reports copies nothing links to; `--prune` deletes them.
 
 ## A skill is born with
 
-1. A folder `skills/<name>/SKILL.md` that passes `scripts/validate_skills.py`, and a group in `library.json`.
-2. A description that front-loads the user's words for the job, names one responsibility and states what it is not for. Run `python scripts/skills.py lint-activation` and resolve any new overlap above 0.30 before merging.
+1. A folder `skills/<name>/SKILL.md`, written from the [template](docs/skill-template.md) in its group's language, that passes `scripts/validate_skills.py`, and a group in `library.json`. Whatever the skill's language, the answer follows the language of the request.
+2. A description that front-loads the user's words for the job, names one responsibility and states what it is not for. Run `python scripts/skills.py lint-activation` and resolve any new overlap above 0.30 before merging. Fix an alert in the description; widen the lint only for a proven false positive, with a test.
 3. Progressive disclosure: the body holds the procedure; depth goes in `references/`, linked from the step that needs it.
 4. Activation cases in `evals/activation.json`: at least one prompt that should select it without naming it, and one near miss that should not.
 5. An execution task in `evals/execution.json` with a hidden check whenever the skill claims to change how work is done. Without one, do not claim it improves outcomes.
