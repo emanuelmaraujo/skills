@@ -51,6 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -123,9 +124,42 @@ def command(runner: str, prompt: str, cwd: Path, write: bool = False, agent: str
     raise ValueError(runner)
 
 
-def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names: set[str]) -> dict:
+class Budget:
+    """Stops starting new runs once the spend reported by the agents reaches a limit.
+
+    Runs already in flight finish, so the real total can pass `stop_at` by at most the runs
+    in parallel. Only Claude reports dollars; a run that reports none counts as zero and is listed."""
+
+    def __init__(self, stop_at: float | None):
+        self.stop_at, self.spent, self.unpriced, self.lock = stop_at, 0.0, 0, threading.Lock()
+
+    def open(self) -> bool:
+        with self.lock:
+            return self.stop_at is None or self.spent < self.stop_at
+
+    def add(self, cost: float | None) -> None:
+        with self.lock:
+            self.spent += cost or 0.0
+            self.unpriced += cost is None
+
+
+def stage_selection(cwd: Path) -> tuple:
+    """Claude only: this checkout's skills as project skills, with personal skills, user settings and
+    MCP servers left out, so a revision is measured without repointing the installed links."""
+    dest = cwd / ".claude" / "skills"
+    if not dest.exists():
+        shutil.copytree(ROOT / "skills", dest, ignore=shutil.ignore_patterns("__pycache__"))
+    return ("--setting-sources", "project,local", "--strict-mcp-config")
+
+
+def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names: set[str],
+            extra: tuple = (), budget: Budget | None = None) -> dict:
     log = out_dir / f"{label}-{runner}-{case['id']}.jsonl"
+    if budget and not budget.open():
+        return {"id": case["id"], "runner": runner, "label": label, "status": "skipped-budget", "seconds": 0,
+                "activated": [], "correct": False, "wrong": [], "tokens": 0, "cost_usd": 0.0, "log": log.name}
     cmd, env = command(runner, case["prompt"], cwd)
+    cmd = [*cmd, *extra]
     t0 = time.time()
     status = "observed"
     with open(log, "w", encoding="utf-8") as fh:
@@ -137,19 +171,25 @@ def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names
             p.wait()
             status = "timeout"
     raw = log.read_text(encoding="utf-8", errors="replace")
+    # With staged skills a file listing returns every SKILL.md path, so count only what the agent asked for
+    # (pilot 2026-12-16: one Glob was scored as 30 activations).
+    asked = actions(raw) if "--setting-sources" in extra else raw
     found = []
-    for m in list(SKILL_TOOL.finditer(raw)) + list(SKILL_READ.finditer(raw)):
+    for m in list(SKILL_TOOL.finditer(asked)) + list(SKILL_READ.finditer(asked)):
         n = m.group(1).split(":")[-1]
         if n in names and n not in found:
             found.append(n)
     if status == "observed" and p.returncode not in (0, None) and not found:
         status = f"exit-{p.returncode}"
+    use = usage(runner, raw)
+    if budget:
+        budget.add(use["cost_usd"])
     expect, ok = set(case["expect"]), set(case["expect"]) | set(case.get("acceptable", []))
     return {
         "id": case["id"], "runner": runner, "label": label, "status": status,
         "seconds": round(time.time() - t0, 1), "activated": found,
         "correct": bool(expect & set(found)) if expect else not found,
-        "wrong": sorted(set(found) - ok), "log": log.name,
+        "wrong": sorted(set(found) - ok), **use, "log": log.name,
     }
 
 
@@ -455,7 +495,13 @@ def main() -> int:
     ap.add_argument("--repeat", type=int, default=1, help="independent runs per cell (execution suites)")
     ap.add_argument("--strict-mcp", action="store_true",
                     help="Claude: no MCP servers in every condition, so scoped vs direct differ only in the agent")
+    ap.add_argument("--staged", action="store_true",
+                    help="selection suites, Claude only: measure this checkout's skills/ instead of the installed links")
+    ap.add_argument("--model", help="selection suites, Claude only: model for every case (recorded)")
+    ap.add_argument("--stop-at-usd", type=float, help="selection suites: start no new case once this much was spent")
     a = ap.parse_args()
+    if (a.staged or a.model) and a.runner != ["claude"]:
+        ap.error("--staged and --model work with --runner claude only")
     global STRICT_MCP
     STRICT_MCP = a.strict_mcp
 
@@ -468,6 +514,16 @@ def main() -> int:
     links = [e for e in (Path.home() / ".claude/skills").glob("*") if skills.is_link(e) and e.name in names]
     source = skills.link_target(links[0]).parent.parent if links else None
     rev = skills.git("rev-parse", "--short=10", "HEAD", cwd=source) if source else None
+    if (a.staged or a.model or a.stop_at_usd) and execution:
+        ap.error("--staged, --model and --stop-at-usd apply to selection suites; execution tasks use stage_library")
+    budget = Budget(a.stop_at_usd)
+    extra = ()
+    if not execution:
+        if a.staged:
+            extra = stage_selection(fixture(work, "claude"))
+            source, rev, links = ROOT, skills.git("rev-parse", "--short=10", "HEAD", cwd=ROOT), sorted(names)
+        if a.model:
+            extra = (*extra, "--model", a.model)
     results = []
     with cf.ThreadPoolExecutor(max_workers=a.parallel) as ex:
         if execution:
@@ -476,7 +532,7 @@ def main() -> int:
                     for r in a.runner for c in cases for cond in conds
                     if cond != "direct" or c.get("agent") for i in range(a.repeat)]
         else:
-            futs = [ex.submit(run_one, r, c, fixture(work, r), a.out, a.label, names) for r in a.runner for c in cases]
+            futs = [ex.submit(run_one, r, c, fixture(work, r), a.out, a.label, names, extra, budget) for r in a.runner for c in cases]
         for f in cf.as_completed(futs):
             res = f.result()
             results.append(res)
@@ -487,10 +543,10 @@ def main() -> int:
                       f"skills {','.join(res['activated']) or '-'}", flush=True)
             else:
                 print(f"{res['runner']:<6} {res['id']:<16} {res['status']:<9} {'OK ' if res['correct'] else 'MISS'} "
-                      f"{','.join(res['activated']) or '-'}", flush=True)
+                      f"{','.join(res['activated']) or '-'} ${res['cost_usd'] or 0:.3f}", flush=True)
     record = {"schema_version": 1, "suite": a.suite.name, "label": a.label,
               "installed_from": str(source) if source else None, "revision": rev, "installed_skills": len(links),
-              "date": time.strftime("%Y-%m-%d"),
+              "date": time.strftime("%Y-%m-%d"), "staged": a.staged, "model": a.model,
               "results": sorted(results, key=lambda r: (r["runner"], r["id"], r.get("condition", ""), r.get("rep", 0)))}
     if execution:
         record["summary"] = summarize(results)
@@ -507,7 +563,9 @@ def main() -> int:
                   f"{sum(x['check'].get('total') or 0 for x in rs)}, timeouts {sum(x['status'] == 'timeout' for x in rs)}")
             continue
         print(f"{r}: correct {sum(x['correct'] for x in rs)}/{len(rs)}, wrong activations {sum(bool(x['wrong']) for x in rs)}, "
-              f"timeouts {sum(x['status'] == 'timeout' for x in rs)}")
+              f"timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
+              f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, "
+              f"spent ${sum(x['cost_usd'] or 0 for x in rs):.2f}")
     return 0
 
 
