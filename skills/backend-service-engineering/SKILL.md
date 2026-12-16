@@ -16,6 +16,8 @@ Aplique o [guia compartilhado de execução e entrega](references/quality-gates.
 
 5. Quando uma recusa esperada precisar gravar a tentativa, como um contador de limite, mantenha a gravação e devolva um resultado de domínio tipado, por exemplo `{ ok: false, code: "rate_limited" }`. Uma exceção que aborta a transação também desfaz essa gravação. Confirme o commit e só então converta o resultado no erro público previsto pelo contrato. Preserve o rollback para falhas inesperadas ou violações de invariantes. Teste pela entrada normal que a tentativa fica visível a partir de outra sessão após a recusa e que os efeitos da operação recusada estão ausentes.
 
+6. Antes de a tela prometer uma ação (botão, destino, forma de pagamento), confirme que a entrada do servidor aceita aquele papel, aquele estado e aquele canal, e que o transporte de erro entrega o código de domínio que a tela vai traduzir (um cliente que descarta o `hint` só recebe a mensagem). Para operação em lote ou envelope sobre caminho existente, aplique o [guia de lote e envelope](references/migration-and-concurrency.md#operação-em-lote-sobre-funções-existentes).
+
 ## Evidência de aceite
 
 Antes de concluir fluxos assíncronos, use uma matriz falha × etapa (antes do commit, antes/depois do envio e antes da confirmação). Verifique efeito persistido, chave estável, limites de retry, reprocessamento e reconciliação. Simule retomada sem efeito duplicado em fixtures autorizadas.
