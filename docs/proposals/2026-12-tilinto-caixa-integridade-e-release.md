@@ -1,6 +1,6 @@
 # Aprendizados do porte do caixa e da BI-002 (Tilinto) — proposta
 
-Data: 2026-12-16. Status: **proposta, nada aplicado nas skills**. As lições estão no [ledger](../learnings/ledger.jsonl) como `proposed`, confiança `low`. São nove entradas, com ids `lrn-2026-12-16-*`. Cada uma traz a evidência de uma sessão e um plano de validação. Uma sessão não basta para promover nenhuma delas.
+Data: 2026-12-16. Status: **proposta, nada aplicado nas skills**. As lições estão no [ledger](../learnings/ledger.jsonl) como `proposed`, confiança `low`. São quinze entradas, com ids `lrn-2026-12-16-*` (nove do porte e seis da segunda rodada, abaixo). Cada uma traz a evidência de uma sessão e um plano de validação. Uma sessão não basta para promover nenhuma delas.
 
 ## Contexto
 
@@ -15,6 +15,15 @@ Numa sessão de engenharia, uma branch antiga de gestão de caixa foi levada par
 | `engineering-tdd-implementer` | **Prova de vermelho:** rode o teste novo contra a versão de base. Se a base for servida por um runtime (Edge Runtime local), reinicie só a stack em uso e confirme a versão servida antes de contar vermelho ou verde. **Worktrees:** não compartilhe `node_modules` por link quando o build resolve a raiz do workspace (Turbopack). | edge-runtime-stale-code, worktree-symlinked-node-modules |
 | agente `verification-engineer` | **Antes de uma verificação longa:** valide identidade e pré-requisitos da stack e falhe cedo. **Concorrência entre suítes:** não rode suítes pesadas em duas stacks ao mesmo tempo. Antes de classificar um timeout como defeito ou como ambiente, rode a suíte sozinha e registre os dois resultados. | validate-stack-identity-first, concurrent-suites-false-red |
 | `devsecops-pipeline-hardening` | **Release congelada:** os manifests não são regenerados para fazer um teste passar. Um teste que falha porque há migrations novas sinaliza um candidato novo, com manifests do commit validado. A release congelada continua byte a byte igual. | frozen-release-new-candidate |
+
+## Segunda rodada: fiado, entrega, maquininha e offline
+
+| Alvo | Proposta | Lições |
+| --- | --- | --- |
+| `business-intelligence-analysis` e `backend-service-engineering` | **Recebível não é recebido:** quando uma forma de pagamento registra uma dívida (fiado, conta, dinheiro com o entregador) como linha de pagamento, todo total de "recebido" a exclui e mostra à parte: vendido a prazo, quitações pelo dia do pagamento, saldo em aberto. Corrigir uma visão não basta. Liste todas as que somam pagamentos (resumo do dia, sessão de caixa, histórico, relatório) e teste as quatro com o mesmo cenário. **Cancelamento:** antes de abater, descubra se ele gera linha de estorno no pagamento ou lançamento de reversão num razão separado. | credit-is-not-money-received, ledger-reversal-vs-refund-row |
+| `backend-service-engineering` | **Acerto em lote:** fechar um lote de pedidos (rota, turno, conta) recusa quando um pedido incluído não tem pagamento registrado. | unpaid-order-settlement |
+| `engineering-tdd-implementer` e `engineering-independent-review` | **Depois de um merge:** procure marcadores de conflito em todos os arquivos versionados, documentação inclusive, antes do commit. | conflict-markers-after-merge |
+| `engineering-tdd-implementer` | **Stack compartilhada:** com agentes em paralelo numa stack só, use trava de arquivo (`flock`): exclusiva para migration ou reinício, compartilhada para rodar testes. **Reinício da máquina:** suba o daemon de contêineres e só as stacks da frente, pelo `--workdir`; sonde a versão servida antes de confiar no resultado. | shared-stack-lock, docker-after-reboot |
 
 ## Isolamento de ambientes de teste (consolidado)
 
