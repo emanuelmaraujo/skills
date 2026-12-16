@@ -1,6 +1,6 @@
 # Aprendizados do porte do caixa e da BI-002 (Tilinto) — proposta
 
-Data: 2026-12-16. Status: **proposta, nada aplicado nas skills**. As lições estão no [ledger](../learnings/ledger.jsonl) como `proposed`, confiança `low`. São quinze entradas, com ids `lrn-2026-12-16-*` (nove do porte e seis da segunda rodada, abaixo). Cada uma traz a evidência de uma sessão e um plano de validação. Uma sessão não basta para promover nenhuma delas.
+Data: 2026-12-16. Status: **proposta, nada aplicado nas skills**. As lições estão no [ledger](../learnings/ledger.jsonl) como `proposed`, confiança `low`. São dezenove entradas, com ids `lrn-2026-12-16-*` (nove do porte, seis da segunda rodada e quatro da integração, abaixo). Cada uma traz a evidência de uma sessão e um plano de validação. Uma sessão não basta para promover nenhuma delas.
 
 ## Contexto
 
@@ -47,3 +47,12 @@ As demais dependem de um segundo caso real.
 - As lições vêm de uma sessão só, num único projeto (Next.js 16, Supabase, Postgres 17).
 - Nenhuma foi medida com agentes nas evals da biblioteca.
 - O texto proposto acima não foi aplicado nos `SKILL.md`. A promoção é um PR revisado, como manda `scripts/learnings.py`.
+
+## Terceira rodada (integração e candidato)
+
+| Lição | Skill | Proposta |
+| --- | --- | --- |
+| `qa-text-transform-selectors` | frontend-visual-qa | Checagem de texto com `/i` e frase específica; cobrir rótulo curto do celular e o longo do notebook antes de aceitar um FAIL. |
+| `kill-process-tree` | engineering-tdd-implementer | Guardar o PID do servidor (não do wrapper) ou matar o grupo; conferir com `ps` que a porta ficou livre. |
+| `upgrade-snapshot-diff` | backup-recovery-assurance, backend-service-engineering | Ensaio de upgrade com retratos financeiros por lote de migrations; toda diferença ligada a uma decisão escrita. |
+| `same-number-two-panels` | backend-service-engineering, frontend-visual-qa | Ao mudar a definição de uma métrica, procurar a mesma conta feita no cliente; QA exige o mesmo valor em todos os painéis da tela. |
