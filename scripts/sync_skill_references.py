@@ -7,7 +7,7 @@
 
 `quality-gates.md` is assembled: the core in docs/quality-gates.md plus the parts of the family
 that library.json gives the skill. The other shared files are copied as they are. An orphan is a
-shared file that no link reaches from the package's SKILL.md: nothing would ever refresh it.
+top-level copy of a shared file (same name and title) that no link reaches from the package's SKILL.md: nothing would ever refresh it.
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ SHARED = ['quality-gates.md', 'evaluation.md', 'creative-gates.md', 'visual-thes
 DEFAULT_FAMILY = 'engineering'
 PART = re.compile(r'^<!-- part:([a-z]+) -->\n', re.M)
 DOCS_ONLY = re.compile(r'<!-- docs-only -->\n.*?<!-- /docs-only -->\n\n?', re.S)
-LINK = re.compile(r'\[[^\]]*\]\(([^)#\s]+)')
+# [text](target) and the reference form, [label]: target
+LINK = re.compile(r'\[[^\]]*\]\(<?([^)#\s>]+)|^ {0,3}\[[^\]]+\]:\s*<?([^#\s>]+)', re.M)
 
 
 def family_of(skill: str, library: dict) -> str:
@@ -74,6 +75,13 @@ def same(path: pathlib.Path, want: bytes) -> bool:
     return path.is_file() and path.read_bytes().replace(b'\r\n', b'\n') == want
 
 
+def is_shared_copy(root: pathlib.Path, f: pathlib.Path) -> bool:
+    """Same title as the library's document. A package's own file that only shares the name is not ours to delete."""
+    title = lambda p: next((l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.startswith('# ')), None)
+    source = root / 'docs' / f.name
+    return source.is_file() and title(source) is not None and title(f) == title(source)
+
+
 def reachable(package: pathlib.Path) -> set[pathlib.Path]:
     """Files of the package that links reach from SKILL.md, through other references too."""
     seen, todo = set(), [(package / 'SKILL.md').resolve()]
@@ -83,7 +91,8 @@ def reachable(package: pathlib.Path) -> set[pathlib.Path]:
             continue
         seen.add(f)
         if f.suffix == '.md' and f.is_file():
-            todo += [(f.parent / u).resolve() for u in LINK.findall(f.read_text(encoding='utf-8')) if '://' not in u]
+            urls = [a or b for a, b in LINK.findall(f.read_text(encoding='utf-8'))]
+            todo += [(f.parent / u).resolve() for u in urls if '://' not in u]
     return seen
 
 
@@ -99,12 +108,14 @@ def inspect(root: pathlib.Path) -> tuple[list, list, list]:
                 stale.append((copy, want))
         for f in sorted((package / 'references').rglob('*')):
             if f.is_file() and f.suffix == '.md' and f.resolve() not in seen:
-                (orphans if f.name in SHARED else unlinked).append(f)
+                ours = f.name in SHARED and f.parent == package / 'references' and is_shared_copy(root, f)
+                (orphans if ours else unlinked).append(f)
     return stale, orphans, unlinked
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true', help='write nothing; exit 1 on stale or orphan copies')
     mode.add_argument('--prune', action='store_true', help='also delete orphan copies of shared files')

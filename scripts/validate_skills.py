@@ -93,7 +93,7 @@ def validate_skill(file: pathlib.Path, root: pathlib.Path):
         errors.append(f"{slug}: skill body is empty")
     if len(text.splitlines()) > 500:
         errors.append(f"{slug}: SKILL.md exceeds 500 lines; move details to references/")
-    if not ("## Deliverables" in body or "## Deliverable" in body):
+    if not re.search(r"(?m)^## (Deliverables?|Entregáveis|Entregas)\b", body):
         errors.append(f"{slug}: include a concrete deliverable section")
 
     base = file.parent.resolve()
@@ -121,7 +121,7 @@ def validate_skill(file: pathlib.Path, root: pathlib.Path):
     seen = shared.reachable(file.parent)
     for name in shared.SHARED:
         copy = file.parent / "references" / name
-        if copy.is_file() and copy.resolve() not in seen:
+        if copy.is_file() and copy.resolve() not in seen and shared.is_shared_copy(root, copy):
             errors.append(f"{slug}: orphan copy of a shared reference (nothing links to it): references/{name}")
 
     return errors

@@ -128,7 +128,10 @@ class Budget:
     """Stops starting new runs once the spend reported by the agents reaches a limit.
 
     Runs already in flight finish, so the real total can pass `stop_at` by at most the runs
-    in parallel. Only Claude reports dollars; a run that reports none counts as zero and is listed."""
+    in parallel. A run that reports no cost (killed by the timeout, or an agent without dollars) is
+    charged UNPRICED_USD, above the dearest selection case seen (0.21 on 2026-12-16), and counted."""
+
+    UNPRICED_USD = 0.30
 
     def __init__(self, stop_at: float | None):
         self.stop_at, self.spent, self.unpriced, self.lock = stop_at, 0.0, 0, threading.Lock()
@@ -139,7 +142,7 @@ class Budget:
 
     def add(self, cost: float | None) -> None:
         with self.lock:
-            self.spent += cost or 0.0
+            self.spent += self.UNPRICED_USD if cost is None else cost
             self.unpriced += cost is None
 
 
@@ -546,6 +549,7 @@ def main() -> int:
                       f"{','.join(res['activated']) or '-'} ${res['cost_usd'] or 0:.3f}", flush=True)
     record = {"schema_version": 1, "suite": a.suite.name, "label": a.label,
               "installed_from": str(source) if source else None, "revision": rev, "installed_skills": len(links),
+              "unpriced_runs": budget.unpriced, "budget_spent_usd": round(budget.spent, 3) if not execution else None,
               "date": time.strftime("%Y-%m-%d"), "staged": a.staged, "model": a.model,
               "results": sorted(results, key=lambda r: (r["runner"], r["id"], r.get("condition", ""), r.get("rep", 0)))}
     if execution:
@@ -565,7 +569,7 @@ def main() -> int:
         print(f"{r}: correct {sum(x['correct'] for x in rs)}/{len(rs)}, wrong activations {sum(bool(x['wrong']) for x in rs)}, "
               f"timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
               f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, "
-              f"spent ${sum(x['cost_usd'] or 0 for x in rs):.2f}")
+              f"reported ${sum(x['cost_usd'] or 0 for x in rs):.2f}, runs without a price {sum(x['cost_usd'] is None for x in rs)}")
     return 0
 
 

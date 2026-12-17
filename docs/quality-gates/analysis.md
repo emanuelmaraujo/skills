@@ -22,6 +22,8 @@ Keep the baseline, the measure, the assumptions and the approval status attached
    | Internal coherence | Recompute totals and scores. Check that the same item has the same value everywhere, that ratings follow the declared scale and that actions answer the findings. | Residual risk above inherent risk, a date before its dependency, a summary that says something the body does not. |
    | Authority | Every approval, acceptance or exception names a person with the mandate for it, a date and an expiry or review date. | The analyst, or the owner of the problem, approved it alone. |
    | Second reader | Someone who did not produce it reads it with the sources and tries to refute the main conclusions. | The author reread their own text. |
+   | Control or access in operation | Read the effective setting, membership or log of the period, and the case that should be refused, through authorized checks. | The policy or the report says so, and nobody looked at the system. |
+   | Exported file | Open the file the reader will receive and check that totals, tables and text survived. | The source is right and the export is not. |
    | Reader | The person who must act can say what is decided, by whom and by when, from the first page. | Complete and correct, and nobody knows what to do. |
 
    A fresh agent session without the drafting history can serve as the second reader; say that it was one. It never replaces the human approval.

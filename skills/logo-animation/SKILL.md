@@ -1,6 +1,6 @@
 ---
 name: logo-animation
-description: "Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, assinaturas interativas, morphing, vinhetas e loops. Use ao animar ou revisar; não para desenhar o logo."
+description: "Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, morphing, lettering animado, vinhetas, loops e 3D. Use ao animar ou revisar; não para desenhar o logo."
 ---
 
 # Animação de logos e motion branding

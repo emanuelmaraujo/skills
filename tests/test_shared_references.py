@@ -35,7 +35,7 @@ class SandboxTests(unittest.TestCase):
             "# Core\n\n<!-- docs-only -->\nmaintainers\n<!-- /docs-only -->\nA\n<!-- part:x -->\nB\n", encoding="utf-8")
         for fam in ("engineering", "analysis"):
             (self.root / f"docs/quality-gates/{fam}.md").write_text(f"intro\n\n<!-- part:x -->\n{fam} part\n", encoding="utf-8")
-        (self.root / "docs/evaluation.md").write_text("new\n", encoding="utf-8")
+        (self.root / "docs/evaluation.md").write_text("# Evaluation\nnew\n", encoding="utf-8")
         (self.root / "library.json").write_text(json.dumps({
             "guide_families": {"engineering": {"groups": ["g"]}, "analysis": {"skills": ["b"]}},
             "groups": [{"id": "g", "skills": ["a", "b"]}]}), encoding="utf-8")
@@ -45,14 +45,14 @@ class SandboxTests(unittest.TestCase):
             (d.parent / "SKILL.md").write_text("[g](references/quality-gates.md)", encoding="utf-8")
             (d / "quality-gates.md").write_text("old", encoding="utf-8")
         self.orphan = self.root / "skills/a/references/evaluation.md"
-        self.orphan.write_text("ancient", encoding="utf-8")
+        self.orphan.write_text("# Evaluation\nancient\n", encoding="utf-8")
 
     def snapshot(self):
         return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
 
     def test_help_and_unknown_arguments_change_nothing(self):
         before = self.snapshot()
-        for argv, code in ((["--help"], 0), (["--chek"], 2), (["extra"], 2), (["--check", "--prune"], 2)):
+        for argv, code in ((["--help"], 0), (["--chek"], 2), (["--pru"], 2), (["extra"], 2), (["--check", "--prune"], 2)):
             self.assertEqual(call("--root", str(self.root), *argv)[0], code, argv)
             self.assertEqual(self.snapshot(), before, argv)
 
@@ -80,6 +80,23 @@ class SandboxTests(unittest.TestCase):
         _, out = call("--root", str(self.root), "--prune")
         self.assertTrue(own.exists())
         self.assertIn("unlinked: skills/a/references/own.md", out)
+
+    def test_prune_spares_same_name_files_that_are_the_skills_own(self):
+        refs = self.root / "skills/a/references"
+        nested = refs / "rag/evaluation.md"
+        nested.parent.mkdir()
+        nested.write_text("# Evaluation\nnested domain file", encoding="utf-8")
+        own = self.root / "skills/b/references/evaluation.md"
+        own.write_text("# How to evaluate retrieval\n", encoding="utf-8")
+        call("--root", str(self.root), "--prune")
+        self.assertTrue(nested.exists() and own.exists())
+        self.assertFalse(self.orphan.exists())
+
+    def test_reference_style_links_reach_a_file(self):
+        (self.root / "skills/a/SKILL.md").write_text(
+            "[g](references/quality-gates.md) and [e][ev]\n\n[ev]: references/evaluation.md\n", encoding="utf-8")
+        call("--root", str(self.root), "--prune")
+        self.assertEqual(self.orphan.read_text(encoding="utf-8"), "# Evaluation\nnew\n")
 
     def test_a_family_with_a_missing_or_extra_part_is_refused(self):
         with self.assertRaises(ValueError):
@@ -121,7 +138,8 @@ class BoundaryTests(unittest.TestCase):
 
     def test_loose_wording_and_unknown_names_still_alert(self):
         for d in ("Bigger jobs go to the design team.", "For tokens alone use another tool.",
-                  "Pairs with some-other-skill.", "This-one: use this-one when auditing."):
+                  "Pairs with some-other-skill.",
+                  "Audits that build on web-conversion-ux results. Use when auditing.", "This-one: use this-one when auditing."):
             self.assertFalse(skills.states_boundary("this-one", d, self.LIB), d)
 
 

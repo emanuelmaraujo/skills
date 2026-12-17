@@ -23,6 +23,8 @@ For backend, include invariants and observed persistent state. For security, pre
    | Content shared between projects | Pin the source revision and compare content hashes. | A copy drifts silently from its source. |
    | Configuration, pipeline, infrastructure | Read the effective setting from the running target or the pipeline's own log, then try the case the setting should refuse. | The file is correct but another layer overrides it. |
    | Security | The affected trust boundaries, through inspection or authorized verification, including the denied case. | Only the allowed path was exercised. |
+   | Accessibility, when there is an interface | Keyboard, focus, names, contrast and motion, plus assistive technology when available. | The automated checker is green and the flow cannot be finished by keyboard. |
+   | Privacy | The affected data flows, including logs, caches, queues and third parties, and what remains after a deletion. | An undisclosed flow, or a copy that survives. |
    | Performance | Comparable measurements with conditions, separating lab and field data. | A lab score is offered as user evidence. |
 
    Observers are usually the test runner, an HTTP or database client, browser automation and the pipeline log.

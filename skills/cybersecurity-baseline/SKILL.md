@@ -1,6 +1,6 @@
 ---
 name: cybersecurity-baseline
-description: "Baseline de cibersegurança da organização: o mínimo de inventário, identidade, cópias, logs e resposta, com prioridades. Use ao checar ou montar o básico; não para configurar um servidor."
+description: "Baseline de cibersegurança da organização: controles mínimos de inventário, identidade, backups, monitoramento e resposta. Use ao checar ou montar o básico; não para configurar um servidor."
 ---
 
 # cybersecurity-baseline

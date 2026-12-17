@@ -37,6 +37,7 @@ description: "<The user's words for the job>: <3–6 nouns it covers>. Use when 
 
 Rules that the validator and the lint do not check:
 
+- **Headings follow the group's language** (`## Deliverables` or `## Entregáveis`; the validator accepts both).
 - **The guide comes last.** The first thing an agent reads is the domain, not the delivery protocol.
 - **Knowledge, not process.** Each step carries something a capable generalist would get wrong: a scale, an order, a threshold, a trap, an anti-pattern.
 - **Every reference is linked from the step that uses it**, with what it holds, so it is opened only when needed.

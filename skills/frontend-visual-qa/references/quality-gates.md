@@ -42,6 +42,7 @@ An instruction counts only when the delivered artifact shows it. A build that co
    | Motion, video, audio | Sample frames at every transition. Capture the running interface on a controlled clock. Measure loudness, peaks and silence. | Slideshow cuts, flashes, blank frames, a silent gap. |
    | Responsive layout | Use the project's viewport matrix and both sides of affected breakpoints. Otherwise test phone, tablet and desktop (1366×768, 1600×900, 1920×1080 when Full HD is supported) and record why. Operational shells use extra width for columns and panels; scale type and spacing cleanly. | An operational shell shrinks into a ~1200 px box at Full HD. (Generous margins and ~60–75ch measures on reading surfaces are deliberate, not defects.) |
    | Content shared between projects | Pin the source revision and compare content hashes. | A copy drifts silently from its source. |
+   | Business action behind the screen | Run the flow through the real entry point with each role, including the denied one, and check the persisted state after a repeat. | The button is hidden but the server still accepts the request. |
    | Accessibility and performance | Keyboard, focus, names, contrast and motion, plus assistive technology when available. Comparable performance measurements, separating lab and field data. | A lab score is offered as user evidence. |
    | Page or slide document | Open the exported file and read every page at full size: overflow, orphan headings, fonts, numbers. | The source looks right and the export does not. |
    | Design, licensing, privacy | The approved baseline, feedback states, rights and affected data flows. | An unlicensed asset or an undisclosed data flow. |
@@ -72,7 +73,7 @@ Use one report for the task, with the domain artifacts requested by the user or 
 
 1. **Scope and outcome** — mode, target/version, applicable criteria and summary.
 2. **Findings or changes** — location, expected and observed behavior or change, impact and priority when relevant.
-3. **Verification and evidence** — depth that ran, check, how to repeat it, conditions, status and evidence. Distinguish inspection, measured or exercised behavior, and inference.
+3. **Verification and evidence** — depth that ran; Project commands and environment when there are any; check, how to repeat it, conditions, status and evidence. Distinguish inspection, measured or exercised behavior, and inference.
 4. **Gaps and next actions** — incomplete checks, reason, consequences and follow-up when needed.
 
 Use **PASS** for an executed check that met its criterion, **FAIL** for one that did not, **SKIP** for an intentionally omitted check and **BLOCKED** for a required check that could not run. Give the reason for SKIP or BLOCKED and identify what evidence the fallback provides.

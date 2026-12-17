@@ -52,7 +52,7 @@ Use one report for the task, with the domain artifacts requested by the user or 
 
 1. **Scope and outcome** — mode, target/version, applicable criteria and summary.
 2. **Findings or changes** — location, expected and observed behavior or change, impact and priority when relevant.
-3. **Verification and evidence** — depth that ran, check, how to repeat it, conditions, status and evidence. Distinguish inspection, measured or exercised behavior, and inference.
+3. **Verification and evidence** — depth that ran; Project commands and environment when there are any; check, how to repeat it, conditions, status and evidence. Distinguish inspection, measured or exercised behavior, and inference.
 4. **Gaps and next actions** — incomplete checks, reason, consequences and follow-up when needed.
 
 Use **PASS** for an executed check that met its criterion, **FAIL** for one that did not, **SKIP** for an intentionally omitted check and **BLOCKED** for a required check that could not run. Give the reason for SKIP or BLOCKED and identify what evidence the fallback provides.

@@ -42,6 +42,8 @@ An instruction counts only when the delivered artifact shows it. A build that co
    | Content shared between projects | Pin the source revision and compare content hashes. | A copy drifts silently from its source. |
    | Configuration, pipeline, infrastructure | Read the effective setting from the running target or the pipeline's own log, then try the case the setting should refuse. | The file is correct but another layer overrides it. |
    | Security | The affected trust boundaries, through inspection or authorized verification, including the denied case. | Only the allowed path was exercised. |
+   | Accessibility, when there is an interface | Keyboard, focus, names, contrast and motion, plus assistive technology when available. | The automated checker is green and the flow cannot be finished by keyboard. |
+   | Privacy | The affected data flows, including logs, caches, queues and third parties, and what remains after a deletion. | An undisclosed flow, or a copy that survives. |
    | Performance | Comparable measurements with conditions, separating lab and field data. | A lab score is offered as user evidence. |
 
    Observers are usually the test runner, an HTTP or database client, browser automation and the pipeline log.
@@ -68,7 +70,7 @@ Use one report for the task, with the domain artifacts requested by the user or 
 
 1. **Scope and outcome** — mode, target/version, applicable criteria and summary.
 2. **Findings or changes** — location, expected and observed behavior or change, impact and priority when relevant.
-3. **Verification and evidence** — depth that ran, check, how to repeat it, conditions, status and evidence. Distinguish inspection, measured or exercised behavior, and inference.
+3. **Verification and evidence** — depth that ran; Project commands and environment when there are any; check, how to repeat it, conditions, status and evidence. Distinguish inspection, measured or exercised behavior, and inference.
 4. **Gaps and next actions** — incomplete checks, reason, consequences and follow-up when needed.
 
 Use **PASS** for an executed check that met its criterion, **FAIL** for one that did not, **SKIP** for an intentionally omitted check and **BLOCKED** for a required check that could not run. Give the reason for SKIP or BLOCKED and identify what evidence the fallback provides.

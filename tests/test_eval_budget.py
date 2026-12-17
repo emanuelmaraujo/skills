@@ -18,10 +18,11 @@ class BudgetTests(unittest.TestCase):
         self.assertFalse(b.open())
 
     def test_unpriced_runs_are_counted_not_hidden(self):
-        b = ra.Budget(None)
-        b.add(None)
-        self.assertEqual((b.spent, b.unpriced), (0.0, 1))
-        self.assertTrue(b.open())
+        b = ra.Budget(1.0)
+        for _ in range(4):  # timeouts never report a cost; they must still close the budget
+            b.add(None)
+        self.assertEqual(b.unpriced, 4)
+        self.assertFalse(b.open())
 
     def test_a_closed_budget_never_starts_the_agent(self):
         b = ra.Budget(0.0)

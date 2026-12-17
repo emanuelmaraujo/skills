@@ -1,6 +1,6 @@
 ---
 name: vector-asset-production
-description: "SVG icons and vector assets: icon families, pictograms, spot illustrations and graphic marks, plus normalizing and optimizing SVGs from masters. Use when producing or accepting them; not for full logos or narrative animation."
+description: "SVG icons and vector assets: icon families, pictograms, highlight icons, spot illustrations and graphic marks, plus normalizing and optimizing SVGs from masters. Use when producing or accepting them; not for full logos or narrative animation."
 ---
 
 # Vector asset production & proprietary iconography
