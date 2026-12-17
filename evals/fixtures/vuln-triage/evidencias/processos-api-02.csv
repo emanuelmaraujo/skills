@@ -1,0 +1,4 @@
+coletado_em,processo,iniciado_em,biblioteca_carregada
+2026-12-15,cache-svc,2026-11-02,7.0.1 (arquivo substituido no disco)
+2026-12-15,json-bind,2026-12-01,2.9.1
+2026-12-15,queue-core,2026-12-07,2.10.1

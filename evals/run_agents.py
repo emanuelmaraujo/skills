@@ -33,6 +33,9 @@ Agent conditions (execution suites, `--condition`):
   scoped   no agent, but the session gets the task agent's tool list and no
            MCP servers: separates tool scope from specialization (pair with
            `--strict-mcp` so `direct` also runs without MCP)
+  without  Claude only: no library skill, no user settings and no MCP servers
+  with     the same, plus this checkout's version of the task's `skill` as a project skill.
+           Pair them to see what a skill adds; run `with` from another checkout to compare versions
 A task with `"stage_library": true` (Claude) gets this checkout's whole skills/ folder as project
 skills and `--setting-sources project,local`, so B and E conditions read the same skill revision.
 `--repeat N` runs every cell N times; the summary reports mean criteria,
@@ -129,11 +132,10 @@ class Budget:
 
     Runs already in flight finish, so the real total can pass `stop_at` by at most the runs
     in parallel. A run that reports no cost (killed by the timeout, or an agent without dollars) is
-    charged UNPRICED_USD, above the dearest selection case seen (0.21 on 2026-12-16), and counted."""
+    charged `unpriced`, above the dearest selection case seen (0.21 on 2026-12-16), and counted."""
 
-    UNPRICED_USD = 0.30
-
-    def __init__(self, stop_at: float | None):
+    def __init__(self, stop_at: float | None, unpriced: float = 0.30):
+        self.unpriced_usd = unpriced
         self.stop_at, self.spent, self.unpriced, self.lock = stop_at, 0.0, 0, threading.Lock()
 
     def open(self) -> bool:
@@ -142,7 +144,7 @@ class Budget:
 
     def add(self, cost: float | None) -> None:
         with self.lock:
-            self.spent += self.UNPRICED_USD if cost is None else cost
+            self.spent += self.unpriced_usd if cost is None else cost
             self.unpriced += cost is None
 
 
@@ -357,6 +359,14 @@ def variant_args(task: dict, ws: Path, patched: bool = True) -> tuple:
     return ("--setting-sources", "project,local")
 
 
+def skill_args(task: dict, ws: Path, present: bool) -> tuple:
+    """Conditions `with` and `without`: they differ only in the task's skill being available."""
+    if present:
+        shutil.copytree(ROOT / "skills" / task["skill"], ws / ".claude" / "skills" / task["skill"],
+                        ignore=shutil.ignore_patterns("__pycache__"))
+    return ("--setting-sources", "project,local", "--strict-mcp-config")
+
+
 def scoped_tools(task: dict) -> tuple:
     """The tool scope of the task's agent, for a session without the agent (condition `scoped`).
     MCP servers are dropped because restricting --tools without ToolSearch loads every MCP schema eagerly."""
@@ -370,8 +380,12 @@ STRICT_MCP = False  # --strict-mcp: no MCP servers in any Claude condition, so c
 
 
 def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, names: set[str],
-             condition: str = "base", rep: int = 1) -> dict:
+             condition: str = "base", rep: int = 1, model: str | None = None, budget: Budget | None = None) -> dict:
     tag = f"{task['id']}-{condition}-r{rep}"
+    if budget and not budget.open():
+        return {"id": task["id"], "runner": runner, "label": label, "condition": condition, "rep": rep,
+                "split": task.get("split", "dev"), "status": "skipped-budget", "seconds": 0, "delegated": [],
+                "activated": [], "check": {"passed": 0, "total": None}, "tokens": 0, "cost_usd": 0.0}
     ws = work / f"{runner}-{tag}"
     # "hide": files of a shared fixture that hold the answer key and must never reach the agent
     shutil.copytree(EVALS / task["fixture"], ws, ignore=shutil.ignore_patterns("__pycache__", *task.get("hide", [])))
@@ -403,13 +417,16 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
         import agents as canon
         readonly = canon.load_all([task["agent"]])[0][0]["role"] == "approve"
     extra = (variant_args(task, ws, patched=condition == "variant") if condition in ("variant", "isolated")
-             else scoped_tools(task) if condition == "scoped" else ())
+             else scoped_tools(task) if condition == "scoped"
+             else skill_args(task, ws, condition == "with") if condition in ("with", "without") else ())
+    if model:
+        extra = (*extra, "--model", model)
     if task.get("stage_library") and runner == "claude" and "--setting-sources" not in extra:
         extra = (*extra, "--setting-sources", "project,local")
     if STRICT_MCP and runner == "claude" and "--strict-mcp-config" not in extra:
         extra = (*extra, "--strict-mcp-config")
     cmd, env = command(runner, prompt, ws, write=True, agent=agent,
-                       trust=condition not in ("base", "variant", "isolated", "scoped"),
+                       trust=condition not in ("base", "variant", "isolated", "scoped", "with", "without"),
                        readonly=readonly, extra=extra, limit=exec_timeout(task))
     t0, status = time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
@@ -424,6 +441,8 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     if runner == "codex" and os.name == "nt":
         grant_codex_outputs(ws)
     raw = log.read_text(encoding="utf-8", errors="replace")
+    if budget:
+        budget.add(usage(runner, raw)["cost_usd"])
     acts = actions(raw)
     answer_extracted = False
     if task.get("answer_to") and not (ws / task["answer_to"]).exists():
@@ -493,15 +512,16 @@ def main() -> int:
     ap.add_argument("--case", action="append", help="limit to these case ids")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--parallel", type=int, default=6)
-    ap.add_argument("--condition", action="append", choices=["base", "agents", "direct", "variant", "isolated", "scoped"],
+    ap.add_argument("--condition", action="append", choices=["base", "agents", "direct", "variant", "isolated", "scoped",
+                                                             "with", "without"],
                     help="execution suites only; default base")
     ap.add_argument("--repeat", type=int, default=1, help="independent runs per cell (execution suites)")
     ap.add_argument("--strict-mcp", action="store_true",
                     help="Claude: no MCP servers in every condition, so scoped vs direct differ only in the agent")
     ap.add_argument("--staged", action="store_true",
                     help="selection suites, Claude only: measure this checkout's skills/ instead of the installed links")
-    ap.add_argument("--model", help="selection suites, Claude only: model for every case (recorded)")
-    ap.add_argument("--stop-at-usd", type=float, help="selection suites: start no new case once this much was spent")
+    ap.add_argument("--model", help="Claude only: model for every case or task (recorded)")
+    ap.add_argument("--stop-at-usd", type=float, help="start no new case or task once this much was spent")
     a = ap.parse_args()
     if (a.staged or a.model) and a.runner != ["claude"]:
         ap.error("--staged and --model work with --runner claude only")
@@ -517,9 +537,13 @@ def main() -> int:
     links = [e for e in (Path.home() / ".claude/skills").glob("*") if skills.is_link(e) and e.name in names]
     source = skills.link_target(links[0]).parent.parent if links else None
     rev = skills.git("rev-parse", "--short=10", "HEAD", cwd=source) if source else None
-    if (a.staged or a.model or a.stop_at_usd) and execution:
-        ap.error("--staged, --model and --stop-at-usd apply to selection suites; execution tasks use stage_library")
-    budget = Budget(a.stop_at_usd)
+    if a.staged and execution:
+        ap.error("--staged applies to selection suites; execution tasks use stage_library or the with/without conditions")
+    if execution and {"with", "without"} & set(a.condition or []):
+        if a.runner != ["claude"] or [c["id"] for c in cases if not c.get("skill")]:
+            ap.error("with/without: --runner claude only, and every selected task needs a `skill`")
+        source, rev = ROOT, skills.git("rev-parse", "--short=10", "HEAD", cwd=ROOT)
+    budget = Budget(a.stop_at_usd, unpriced=1.50 if execution else 0.30)
     extra = ()
     if not execution:
         if a.staged:
@@ -531,7 +555,7 @@ def main() -> int:
     with cf.ThreadPoolExecutor(max_workers=a.parallel) as ex:
         if execution:
             conds = a.condition or ["base"]
-            futs = [ex.submit(run_task, r, c, work, a.out, a.label, names, cond, i + 1)
+            futs = [ex.submit(run_task, r, c, work, a.out, a.label, names, cond, i + 1, a.model, budget)
                     for r in a.runner for c in cases for cond in conds
                     if cond != "direct" or c.get("agent") for i in range(a.repeat)]
         else:
@@ -543,13 +567,13 @@ def main() -> int:
                 print(f"{res['runner']:<6} {res['id']:<14} {res['condition']:<6} r{res['rep']} {res['status']:<9} "
                       f"deleg {','.join(res['delegated']) or '-'} check {res['check'].get('passed')}/"
                       f"{res['check'].get('total')} {res['seconds']}s tokens {res['tokens']} "
-                      f"skills {','.join(res['activated']) or '-'}", flush=True)
+                      f"skills {','.join(res['activated']) or '-'} {'no price' if res['cost_usd'] is None else '$%.3f' % res['cost_usd']}", flush=True)
             else:
                 print(f"{res['runner']:<6} {res['id']:<16} {res['status']:<9} {'OK ' if res['correct'] else 'MISS'} "
                       f"{','.join(res['activated']) or '-'} {'no price' if res['cost_usd'] is None else '$%.3f' % res['cost_usd']}", flush=True)
     record = {"schema_version": 1, "suite": a.suite.name, "label": a.label,
               "installed_from": str(source) if source else None, "revision": rev, "installed_skills": len(links),
-              "unpriced_runs": budget.unpriced if not execution else None, "budget_spent_usd": round(budget.spent, 3) if not execution else None,
+              "unpriced_runs": budget.unpriced, "budget_spent_usd": round(budget.spent, 3),
               "date": time.strftime("%Y-%m-%d"), "staged": a.staged, "model": a.model,
               "results": sorted(results, key=lambda r: (r["runner"], r["id"], r.get("condition", ""), r.get("rep", 0)))}
     if execution:
@@ -564,7 +588,8 @@ def main() -> int:
                           f"[{row['min_fraction']}..{row['max_fraction']}] pass@k {row['pass_at_k']} "
                           f"pass^k {row['pass_all_k']} delegated {row['delegated_runs']}/{row['n']}")
             print(f"{r}: criteria {sum(x['check'].get('passed') or 0 for x in rs)}/"
-                  f"{sum(x['check'].get('total') or 0 for x in rs)}, timeouts {sum(x['status'] == 'timeout' for x in rs)}")
+                  f"{sum(x['check'].get('total') or 0 for x in rs)}, timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
+                  f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, spent ${budget.spent:.2f}")
             continue
         print(f"{r}: correct {sum(x['correct'] for x in rs)}/{len(rs)}, wrong activations {sum(bool(x['wrong']) for x in rs)}, "
               f"timeouts {sum(x['status'] == 'timeout' for x in rs)}, "

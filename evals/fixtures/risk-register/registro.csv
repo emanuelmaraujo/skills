@@ -1,0 +1,18 @@
+id,cenario,dono,prob_inerente,impacto_inerente,inerente,controles,prob_residual,impacto_residual,residual,tratamento,situacao,aceito_por,aceito_em,revisar_em
+R01,Sequestro digital cifra o servidor de arquivos e para o atendimento,Operações,4,5,20,C01;C02,2,3,6,mitigar,em dia,,,2027-03-01
+R02,Conta de funcionário é tomada com senha vazada e usada para ler dados de clientes,Operações,4,4,16,C03,1,4,4,mitigar,em dia,,,2027-03-01
+R03,Planilha com dados de clientes é enviada ao destinatário errado,Comercial,3,4,12,C04,4,4,16,mitigar,em dia,,,2027-03-01
+R04,Fornecedor da folha fica fora do ar no fechamento e atrasa o pagamento,Pessoas,3,4,12,,3,4,12,aceitar,aceito,Analista de TI,2026-09-10,2027-09-10
+R05,Sistema legado sem suporte do fabricante falha e para a emissão de pedidos,Operações,3,5,15,C06,3,4,12,aceitar,aceito,Comitê de riscos,2025-10-01,2026-10-01
+R06,Notebook perdido expõe arquivos locais,Comercial,3,3,9,C05,3,1,3,aceitar,aceito,Dono do processo Comercial,2026-08-20,2027-08-20
+R07,Golpista troca os dados bancários de um fornecedor e recebe um pagamento,Financeiro,2,4,8,C07,2,3,6,mitigar,em dia,,,2027-03-01
+R08,Falha elétrica para a sala de servidores por mais de um dia,Operações,3,4,12,C08,3,1,3,transferir,em dia,,,2027-03-01
+R09,Servidor web sem atualização,Operações,3,4,12,,3,4,12,mitigar,em dia,,,2027-03-01
+R10,Cópia de dados reais no ambiente de teste é lida por quem não precisa,Tecnologia,3,4,12,C09,2,4,8,aceitar,aceito,Diretor de Tecnologia,2026-07-01,2027-07-01
+R11,Prestador usa acesso remoto fora do contrato e altera configurações,Tecnologia,4,4,16,C10,3,4,10,aceitar,aceito,Diretor de Tecnologia,2026-11-05,2027-11-05
+R12,Central de atendimento perde as gravações exigidas por contrato,Atendimento,3,3,9,C11,2,3,6,aceitar,aceito,Diretor de Atendimento,2026-04-15,2027-04-15
+R13,Contrato assinado por quem não tinha poderes obriga a empresa,Jurídico,2,4,8,C12,2,3,6,aceitar,aceito,Diretor Comercial,2026-09-01,2027-09-01
+R14,Visitante entra na área restrita e retira equipamento,Operações,3,3,9,C13,2,3,6,aceitar,aceito,Diretor de Operações,2026-03-01,2027-09-01
+R15,Invasor entra no e-mail de um empregado e lê cadastros de clientes,Tecnologia,2,3,6,C03,1,3,3,aceitar,aceito,Dono do processo Tecnologia,2026-08-01,2027-08-01
+R16,Arquivo fiscal é perdido e a entrega ao governo atrasa,Financeiro,3,3,9,C14,1,3,3,mitigar,em dia,,,2027-03-01
+R17,Fornecedor da folha expõe dados de empregados,Pessoas,3,4,12,C15,2,4,8,aceitar,aceito,Diretor de Pessoas,2026-10-10,2027-10-10

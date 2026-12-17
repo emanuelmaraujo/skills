@@ -1,0 +1,9 @@
+# dependencias do repositorio do portal, ramo principal, 2026-12-15
+img-parse==5.0.3
+web-core==8.4.2
+session-kit==1.9.0
+file-index==1.1.0
+admin-panel==3.0.0
+form-kit==2.0.0
+# somente desenvolvimento
+render-lib==3.2.0

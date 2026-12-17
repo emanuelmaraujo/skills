@@ -1,0 +1,8 @@
+ativo,nomes,ambiente,exposicao,criticidade,dono,observacao
+portal,web-01;10.0.1.11,producao,internet,alta,time-portal,
+pagamentos,api-02;10.0.1.12,producao,internet,alta,time-pagamentos,
+intranet,int-01;10.0.2.21;10.0.2.31,producao,interna,media,time-corporativo,10.0.2.31 veio de relatorios em 2026-12-05
+relatorios,rel-01;10.0.2.22,producao,interna,baixa,time-dados,
+integracao-continua,ci-01;10.0.3.31,ferramentas,interna,alta,time-plataforma,
+acesso-remoto,edge-01;10.0.0.5,producao,internet,alta,time-infra,
+pagamentos-homologacao,hml-01;10.0.4.12,homologacao,interna,baixa,time-pagamentos,

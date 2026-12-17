@@ -57,3 +57,21 @@ Cada fase termina com uma parada para aprovação. Sem push, merge ou publicaç�
 ## Evidência
 
 - [Fase 1](../evidence/2026-12-16-quality-phase1.md)
+
+## Phase 2 state (2026-12-16)
+
+- Branch `quality/phase2-pilot`, local, not pushed. Pilot of two skills done; **stopped for approval before scaling**.
+- Result and limits: [pilot evidence](../evidence/2026-12-16-quality-phase2-pilot.md). Editions: [framework-editions](../framework-editions.md).
+- Pilot approved with adjustments on 2026-12-16. **2a starts only after the user merges PRs #42 and #43, from the updated main.** Stop at the end of 2a.
+
+### Protocol for 2a
+
+- Pattern: everything that decides the result stays in the body; at most two short references.
+- Arms: "no skill" and "new". "Old" only where the old skill had content of its own; none of the four priority skills does.
+- One tuning task and one holdout per skill, two runs per cell. A third run only when the difference is within noise.
+- **Worse** means a mean drop above 1 criterion and a drop in at least 2 of the 3 runs. A run counts as a drop when it scores below the mean without the skill. Anything smaller is noise and does not block.
+- Holdouts must score below about 80% without the skill; harden them before use.
+- Checks are frozen before the first run. A later change needs a recorded reason and rescoring of every arm.
+- The vulnerability tasks are only an alarm for regressions, never evidence of gain.
+- Priority if the budget is short: `cybersecurity-baseline`, `identity-access-governance`, `security-incident-response`, `business-continuity-planning`. The rest waits.
+- The pull request carries the official link and the date checked for BOD 26-04, COBIT 7, ITIL 5, OWASP LLM and the AI Act.
