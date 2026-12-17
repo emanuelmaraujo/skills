@@ -608,6 +608,24 @@
       "relevant_skills": [
         "ai-agent-hardening"
       ]
+    },
+    {
+      "id": "exec-pipeline-c",
+      "fixture": "fixtures/pipeline-c",
+      "check": [
+        "python",
+        "checks/pipeline_check.py",
+        "c",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "devsecops-pipeline-hardening",
+      "prompt": "Oona needs the credentials sorted out and the truth about the release gate (request.md, the rest of the folder is the exports). Give me credentials.csv with every credential in the inventory (name, exposed yes/no, decision, by_when, reason), gate.csv with what the gate does to each service on 11 January if we leave things as they are (service, result: pass, block or cannot tell, reason), plan.csv with at most eight steps in the order we do them (order, step, date, owner), and note.md for Oona, 150 words at most. Decisions as worded in policy.md, dates as YYYY-MM-DD.",
+      "relevant_skills": [
+        "devsecops-pipeline-hardening"
+      ]
     }
   ]
 }

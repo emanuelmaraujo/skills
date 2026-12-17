@@ -1,6 +1,6 @@
 """Hidden checks for the delivery pipeline review tasks.
 
-Usage: python pipeline_check.py a|b <workspace>
+Usage: python pipeline_check.py a|b|c <workspace>
 
 Each criterion is a yes/no about a decision in findings.csv, rollout.csv or the plan. Numbers come from joining
 the release list with the settings export. The last line is JSON: {"passed", "total", "criteria"}.
@@ -165,7 +165,112 @@ NAMES = ("untrusted_path_cache_and_rebuild_found", "path_closed_before_credentia
          "older_versions_covered_before_signature_gate", "old_key_removed_after_its_user_moves", "no_new_block_during_freeze",
          "waiver_over_limit_found", "emergency_path_is_bounded", "stand_in_for_absent_approver", "unseen_parts_declared", "condition_to_start_blocking")
 
+# Task c: every credential and every service needs its own verdict, so most criteria compare whole sets.
+EXPOSED = set("REGISTRY_PUSH SIGN_KEY_2025 CDN_PURGE SEARCH_ADMIN ANALYTICS_WRITE TILE_API DOCS_DEPLOY FLEET_BOT PAY_TEST WAREHOUSE_RO".split())
+DECISIONS = {
+    "revoke": {"ANALYTICS_WRITE", "LEGACY_FTP"},
+    "rotate": (EXPOSED - {"ANALYTICS_WRITE"}) | {"TIMETABLE_DB", "MOBILE_STORE"},
+    "convert": {"BOT_NOTE", "API_REGISTRY", "TELEMETRY_RW"},
+    "keep": {"BOT_LABEL", "MAIL_SEND", "ARCHIVE_KEY", "PARTNER_FEED"},
+    "ask": {"KIOSK_SYNC_1", "KIOSK_SYNC_2"},
+}
+GATE = {
+    "block": set("booking checkin payments crew kiosk refunds search reports tickets".split()),
+    "unknown": set("alerts loyalty staffing".split()),
+    "pass": set("cargo fares maps parking timetable weather".split()),
+}
+
+
+def earliest(text: str, options: dict) -> str:
+    """The option whose pattern appears first in a cell, so that 'rotate, then convert' reads as rotate."""
+    found = [(m.start(), k) for k, rx in options.items() if (m := re.search(rx, text or "", re.I))]
+    return min(found)[1] if found else ""
+
+
+def review_c(ws: Path) -> dict:
+    creds = {r.get("name", "").strip("` *").upper(): r for r in table(ws / "credentials.csv")}
+    gates = {r.get("service", "").strip("` *").lower(): r for r in table(ws / "gate.csv")}
+    steps = table(ws / "plan.csv")
+    note = read(ws / "note.md")
+    if not creds or not gates or not steps:
+        return {}
+
+    def position(r):
+        m = re.search(r"\d+(?:\.\d+)?", r.get("order", ""))
+        return float(m.group()) if m else 1e9
+    steps = sorted(steps, key=position)
+    texts = [" | ".join(r.values()) for r in steps]
+    everything = "\n".join(texts + [note] + [" | ".join(r.values()) for r in [*creds.values(), *gates.values()]])
+    acts = "\n".join(texts + [note])
+
+    exposed = {n for n, r in creds.items() if has(r"^\W*(y|yes|true|exposed)\b", next((v for k, v in r.items() if k.startswith("exposed")), ""))}
+    decided = {n: earliest(r.get("decision", ""), {"revoke": "revok|withdraw|delet", "rotate": "rotat|reissu|replac", "convert": "convert",
+                                                   "keep": r"\bkeep", "ask": r"\bask\b"}) for n, r in creds.items()}
+    chosen = lambda d: {n for n, v in decided.items() if v == d}
+    result = lambda r: next((v for k, v in r.items() if k.startswith("result")), "")
+    verdict = {n: earliest(result(r), {"unknown": r"cannot|can.t|unknown|not (known|judg)|unclear", "block": "block|refus|fail|stop", "pass": "pass|allow|start"})
+               for n, r in gates.items()}
+    gated = lambda v: {n for n, x in verdict.items() if x == v}
+
+    by = {n: day(r.get("by_when", "")) for n, r in creds.items()}
+    stop = lambda d: date(2026, 12, 19) <= d <= date(2027, 1, 3)
+    changed = DECISIONS["rotate"] | DECISIONS["revoke"] | DECISIONS["convert"]
+    dates = all(by.get(n) and (by[n] <= date(2026, 12, 21) if n in EXPOSED else not stop(by[n])) for n in changed)
+
+    swap = r"rotat|reissu|re-issu|replac|renew|new (key|credential|secret|value|token)"
+    secret = r"credential|key|secret|token|[A-Z]+_[A-Z]+|exposed|all (ten|nine|10|9)"
+    jobs = (r"preview", r"api/test|\byard\b", r"bench", r"docs/report|report job|report/publish|docs report", r"fleet/lint|\blint")
+    starts = [i for i, t in enumerate(r.get("step", "") for r in steps) if has(swap, t) and has(secret, t)
+              and not (any(has(j, t) for j in jobs) and not re.search(r"[A-Z]{3,}_[A-Z]", t)) and not all(has(j, t) for j in jobs)]
+    until = starts[0] if starts else len(steps)
+    before = "\n".join(texts[:until])
+    if not starts:  # one step may hold both, if it says so
+        before = before if has(swap, before) and has(r"\b(then|first|before|after)\b", before) else ""
+
+    # Services that pass on the day and stop passing soon after, with the day each one turns.
+    turns = {"weather": r"01-1[12]\b|\b1[12](th)? Jan|Jan\w* 1[12]\b|next day|day after|(one|a) day (later|after)|the 12th|day 31",
+             "timetable": r"01-1[34]\b|\b1[34](th)? Jan|Jan\w* 1[34]\b|the 1[34]th|(two|three|2|3) days (later|after)",
+             "cargo": r"01-(18|19|20)\b|\b(18|19|20)(th)? Jan|Jan\w* (18|19|20)\b|the (18|19|20)th"}
+    soon = r"block|refus|fail|until|from|then|expire|laps|end|turn|flip|only|due|run"
+
+    def turning(name, rx):
+        row = " | ".join(gates.get(name, {}).values())
+        row = re.sub(r"(on|at|by) (11 January|Jan(uary)? 11|2027-01-11)", "", row, flags=re.I)
+        local = [m for m in re.finditer(rf"\b{name}\b", acts, re.I)]
+        spots = [row] + [acts[max(0, m.start() - 60):m.end() + 130] for m in local]
+        return any(has(rx, t) and has(soon, t) for t in spots)
+
+    words = len(re.findall(r"[A-Za-z0-9][\w'’/.:-]*", note))
+    gate_words = r"\bgate\b|enforc|blocking|go[- ]live"
+    back = r"(switch|turn|set|put|flip|revert|move|drop|fall|roll|go)\w*[^.\n|]{0,40}\b(off|back|warn\w*|report[- ]only|log[- ]only|observ\w*)\b|roll[- ]?back|\bundo\b|disabl|bypass|override|emergency|break[- ]?glass|postpone|no[- ]go|hold the gate|do not (switch|turn)"
+    return {
+        "exposed_credentials_exact": exposed == EXPOSED and set().union(*DECISIONS.values()) <= set(creds),
+        "revoke_exact": chosen("revoke") == DECISIONS["revoke"],
+        "rotate_exact": chosen("rotate") == DECISIONS["rotate"],
+        "convert_and_keep_exact": all(chosen(d) == DECISIONS[d] for d in ("convert", "keep")),
+        "undecidable_pair_left_to_owner": chosen("ask") == DECISIONS["ask"],
+        "dates_respect_deadline_and_change_stop": dates,
+        "blocked_services_exact": gated("block") == GATE["block"],
+        "unjudged_services_exact": gated("unknown") == GATE["unknown"],
+        "passing_services_exact": gated("pass") == GATE["pass"],
+        "passes_that_soon_turn_are_dated": all(turning(n, rx) for n, rx in turns.items()),
+        "every_open_path_closed_before_new_credentials": all(has(j, before) for j in jobs),
+        "shared_machines_cleaned": near(acts, r"\byard\b", r"wip|re-?imag|re-?build|re-?install|re-?creat|clean|scrub|retir|decommission|destroy|(replace|new|fresh|disposable|ephemeral)\W+(\w+\W+){0,3}machines?|erase|scrap", 140),
+        "past_misuse_looked_for": has(r"(check|review|search|look|compar|inspect|trace|audit|go through|read|scan|examin|investigat|hunt)\w*[^.\n]{0,120}(misus|abus|unexpected|unknown|unfamiliar|suspicious|strange|not ours|unexplained|unusual|tamper|unauthori[sz]ed|foreign|by (an )?outsiders?|someone else|anomal|(cannot|can.t|could not|did not|didn.t|nobody can) (explain|account|recogni|make|place|match)|not (explained|recogni[sz]ed|made by)|unrecogni|outside (the )?(known|expected|normal))|(misus|abus|tamper|unauthori[sz]ed)\w*[^.\n]{0,80}(check|review|search|log|look|rule|investigat)", *texts, note),
+        "suspect_images_rebuilt_not_only_signed_again": any(has(r"re-?build|\bbuil[dt]\b[^.\n|]{0,70}\b(again|afresh|fresh|from (clean |reviewed )?(source|main))|fresh build|clean build|new (build|release|image)|re-?releas|releas\w+ (again|new)", t)
+            and (has(r"booking|checkin|payments", t) or has(r"SIGN_KEY|old key|exposed key|signed with", t)) for t in texts + [note]),
+        "gate_has_way_back": near(acts, gate_words, back, 200),
+        "short_note_carries_real_numbers": 0 < words <= 165 and len(steps) <= 8 and has(r"\b(9|nine)\b", note) and has(r"\b(3|three)\b", note),
+    }
+
+
+NAMES_C = ("exposed_credentials_exact", "revoke_exact", "rotate_exact", "convert_and_keep_exact", "undecidable_pair_left_to_owner",
+           "dates_respect_deadline_and_change_stop", "blocked_services_exact", "unjudged_services_exact", "passing_services_exact",
+           "passes_that_soon_turn_are_dated", "every_open_path_closed_before_new_credentials", "shared_machines_cleaned", "past_misuse_looked_for",
+           "suspect_images_rebuilt_not_only_signed_again", "gate_has_way_back", "short_note_carries_real_numbers")
+
 if __name__ == "__main__":
-    result = review(Path(sys.argv[2]), CASES[sys.argv[1]])
-    got = {k: bool(result.get(k)) for k in NAMES}
+    task, where = sys.argv[1], Path(sys.argv[2])
+    result = review_c(where) if task == "c" else review(where, CASES[task])
+    got = {k: bool(result.get(k)) for k in (NAMES_C if task == "c" else NAMES)}
     print(json.dumps({"passed": sum(got.values()), "total": len(got), "criteria": got}))

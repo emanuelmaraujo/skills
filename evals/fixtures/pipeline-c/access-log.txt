@@ -1,0 +1,22 @@
+ACCESS LOG, LAST USE PER LABEL     window 2026-08-18 to 2026-12-16     generated 2026-12-16T07:10Z
+label              uses   last use            from
+api-registry         41   2026-12-14 15:20    hosted
+bot-label           388   2026-12-15 17:41    hosted
+bot-note            203   2026-12-15 16:02    hosted
+cdn-purge            96   2026-12-15 11:37    hosted
+docs-deploy          58   2026-12-11 09:15    hosted
+fleet-bot           147   2026-12-14 13:48    hosted
+kiosk-sync          119   2026-12-14 23:55    10.40.7.12 (not in host list)
+legacy-ftp            2   2026-08-19 06:30    freight-old
+mail-send          1204   2026-12-15 18:20    hosted
+mobile-store          6   2026-11-30 10:05    hosted
+partner-feed         11   2026-09-29 05:00    partner gateway
+pay-test            120   2026-12-16 04:02    hosted
+registry-push        37   2026-12-10 14:44    yard-2
+search-admin         19   2026-12-12 08:26    search-console
+sign-key-2025        37   2026-12-10 14:43    yard-2
+telemetry-rw        120   2026-12-16 02:01    depot
+tile-api             22   2026-12-09 12:10    hosted
+timetable-db        310   2026-12-15 16:55    hosted
+warehouse-ro        120   2026-12-16 01:03    depot
+labels without a use in the window are not listed

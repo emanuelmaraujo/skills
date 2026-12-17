@@ -1,0 +1,23 @@
+name,for,issued,last_used,short_lived_accepted,owner
+ANALYTICS_WRITE,visitor statistics,2026-03-11,2026-06-30,no,Web
+API_REGISTRY,image registry (api),2026-07-01,2026-12-14,yes,API
+ARCHIVE_KEY,yearly archive,2026-01-02,2026-01-02,no,Data
+BOT_LABEL,labels on changes,2026-08-18,2026-12-15,no,Web
+BOT_NOTE,comments on changes,2026-05-06,2026-12-15,yes,Maps
+CDN_PURGE,content cache,2026-11-20,2026-12-15,no,Web
+DOCS_DEPLOY,documentation site,2026-04-22,2026-12-11,yes,Docs
+FLEET_BOT,comments on changes,2026-06-15,2026-12-14,yes,Fleet
+KIOSK_SYNC_1,kiosk-sync at the terminals,2026-02-03,,no,Harbour IT
+KIOSK_SYNC_2,kiosk-sync at the terminals,2026-02-17,,no,Harbour IT
+LEGACY_FTP,freight file drop,2026-01-19,2026-12-16,no,Freight
+MAIL_SEND,passenger mail,2026-12-01,2026-12-15,no,Web
+MOBILE_STORE,app store upload,2025-12-04,2026-11-30,no,Mobile
+PARTNER_FEED,partner schedule feed,2026-05-20,,no,Partnerships
+PAY_TEST,payment provider test area,2026-03-30,2026-12-16,no,API
+REGISTRY_PUSH,image registry (web),2026-06-09,2026-12-10,yes,Web
+SEARCH_ADMIN,search index,2026-02-25,2026-05-14,no,Search
+SIGN_KEY_2025,image signing,2026-01-12,2026-12-10,yes,Build tooling
+TELEMETRY_RW,ship telemetry,2026-04-14,2026-12-16,yes,Fleet
+TILE_API,map tiles,2026-07-27,2026-12-09,no,Maps
+TIMETABLE_DB,timetable database,2025-10-21,2026-12-15,yes,Timetable
+WAREHOUSE_RO,reporting warehouse,2026-04-08,2026-12-16,yes,Data

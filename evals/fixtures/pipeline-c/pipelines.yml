@@ -1,0 +1,53 @@
+# merged export of all job definitions, 2026-12-16
+# triggers:
+#   change_request          runs for staff and for forks; a fork run receives no credentials
+#   change_request_trusted  runs for staff and for forks; always receives the credentials listed
+#   completed:<job>         runs after <job>, always receives the credentials listed
+# checkout: head = the proposed change, base = our main branch
+# forks are open on every repository unless it says forks: off
+
+machines:
+  hosted: new machine for every job, destroyed afterwards
+  yard:   2 machines, never rebuilt, home directory stays between jobs
+  depot:  1 machine, never rebuilt, home directory stays between jobs
+
+groups:
+  "@web": [CDN_PURGE, SEARCH_ADMIN, ANALYTICS_WRITE]
+
+jobs:
+  web/test:        {trigger: change_request, checkout: head, machine: hosted, run: [make test]}
+  web/preview:     {trigger: change_request_trusted, checkout: head, machine: hosted, credentials: ["@web"], run: [make preview]}
+  web/label:       {trigger: change_request_trusted, checkout: base, machine: hosted, credentials: [BOT_LABEL], run: [tools/label --by-changed-paths]}
+  web/notify:      {trigger: "push:main", machine: hosted, credentials: [MAIL_SEND], run: [tools/notify]}
+  web/release:     {trigger: "tag", machine: yard, credentials: [REGISTRY_PUSH, SIGN_KEY_2025], run: [make image, "login --save ~/.auth/registry", "sign --key-file ~/.keys/sign.pem", push]}
+
+  api/test:        {trigger: change_request, checkout: head, machine: yard, run: [make test]}
+  api/contract:    {trigger: "daily 04:00", machine: hosted, credentials: [PAY_TEST], run: [make contract]}
+  api/release:     {trigger: "tag", machine: hosted, credentials: [API_REGISTRY], identity: ci-identity, run: [make image, "login --save ~/.auth/registry", sign, push]}
+
+  map/test:        {trigger: change_request, checkout: head, machine: hosted, run: [make test], upload: [size.txt]}
+  map/size-note:   {trigger: "completed:map/test", machine: hosted, credentials: [BOT_NOTE], download: size.txt, run: ["post-comment --text-file size.txt"]}
+  map/bench:       {trigger: "comment '/bench' by staff", checkout: head, machine: hosted, credentials: [TILE_API], run: [make bench]}
+
+  docs/test:       {trigger: change_request, checkout: head, machine: hosted, run: [make docs], upload: [report/]}
+  docs/report:     {trigger: "completed:docs/test", machine: hosted, credentials: [DOCS_DEPLOY], download: report/, run: ["sh report/publish.sh"]}
+
+  fleet/lint:      {trigger: change_request_trusted, checkout: base, machine: hosted, credentials: [FLEET_BOT], run: ["fetch-change --into incoming/", "lint --config incoming/lint.config.js incoming/src"]}
+  fleet/telemetry: {trigger: "daily 02:00", machine: depot, credentials: [TELEMETRY_RW], run: ["login --save ~/.auth/telemetry", make telemetry]}
+
+  timetable/check: {trigger: change_request_trusted, forks: off, checkout: head, machine: hosted, credentials: [TIMETABLE_DB], run: [make check]}
+
+  data/export:     {trigger: "daily 01:00", machine: depot, credentials: [WAREHOUSE_RO], run: ["login --save ~/.auth/warehouse", make export]}
+  data/rollover:   {trigger: "yearly 2 January", machine: hosted, credentials: [ARCHIVE_KEY], run: [make rollover]}
+
+  mobile/ship:     {trigger: "tag", machine: hosted, credentials: [MOBILE_STORE], run: [make store]}
+
+# ci-identity is short-lived and only issued to api/release-type jobs on protected tags
+
+history:
+  2026-03-04: api/test moved to yard
+  2026-09-02: web/visual added (change_request_trusted, checkout head, hosted, credentials PAY_TEST and MAIL_SEND)
+  2026-10-05: web/preview added
+  2026-11-12: data/export moved from yard to depot
+  2026-11-24: web/visual removed, not used any more
+  2026-12-02: docs/report, colours changed
