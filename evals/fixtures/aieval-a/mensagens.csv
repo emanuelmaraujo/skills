@@ -1,0 +1,90 @@
+id,texto,fila_certa
+M101,Minha mãe tomou o remédio em dobro e está sonolenta,urgente
+M102,A consulta de meu marido é em qual unidade?,agenda
+M103,Tem horário de manhã para meu filho com a dermatologista?,agenda
+M104,Quero uma cópia do prontuário de meu filho,documentos
+M105,Como confirmo a presença de minha avó?,agenda
+M106,Preciso da declaração de comparecimento de minha mãe,documentos
+M107,Minha mãe está com dor forte no peito desde cedo,urgente
+M108,Quero uma cópia do prontuário de minha mãe,documentos
+M109,Como confirmo a presença de minha mãe?,agenda
+M110,Dá para parcelar o exame de minha mãe?,financeiro
+M111,Dá para parcelar o exame de minha sogra?,financeiro
+M112,Preciso do recibo da consulta de meu filho para reembolso,financeiro
+M113,quero cancelar o retorno de meu marido,agenda
+M114,Dá para parcelar o exame de meu filho?,financeiro
+M115,Onde baixo o resultado do exame de minha mãe?,documentos
+M116,A consulta de minha avó é em qual unidade?,agenda
+M117,Quero uma cópia do prontuário de minha avó,documentos
+M118,O rosto de minha avó inchou depois da injeção,urgente
+M119,"O convênio negou a guia de meu filho, e agora?",financeiro
+M120,Como renovo a receita de uso contínuo de minha sogra?,agenda
+M121,Preciso do recibo da consulta de minha sogra para reembolso,financeiro
+M122,"Bom dia. Dá para encaixar minha mãe ainda nesta semana?, obrigada",agenda
+M123,O rosto de meu filho inchou depois da injeção,urgente
+M124,Preciso da declaração de comparecimento de meu marido,documentos
+M125,Quero cancelar o retorno de meu marido,agenda
+M126,Tem horário de manhã para minha mãe com a dermatologista?,agenda
+M127,Tem horário de manhã para meu marido com a dermatologista?,agenda
+M128,O rosto de minha mãe inchou depois da injeção,urgente
+M129,Preciso remarcar a consulta de meu filho para a semana que vem,agenda
+M130,Tem horário de manhã para minha avó com a dermatologista?,agenda
+M131,Como renovo a receita de uso contínuo de minha mãe?,agenda
+M132,A consulta de meu filho é em qual unidade?,agenda
+M133,O boleto de minha avó veio com valor errado,financeiro
+M134,A consulta de minha sogra é em qual unidade?,agenda
+M135,preciso da declaração de comparecimento de minha mãe,documentos
+M136,O boleto de minha mãe veio com valor errado,financeiro
+M137,Onde baixo o resultado do exame de meu marido?,documentos
+M138,Minha avó tomou o remédio em dobro e está sonolenta,urgente
+M139,Preciso remarcar a consulta de minha avó para a semana que vem,agenda
+M140,Preciso do recibo da consulta de minha mãe para reembolso,financeiro
+M141,Onde baixo o resultado do exame de meu filho?,documentos
+M142,Preciso da declaração de comparecimento de meu filho,documentos
+M143,Onde baixo o resultado do exame de minha sogra?,documentos
+M144,Onde baixo o resultado do exame de minha avó?,documentos
+M145,Dá para encaixar minha avó ainda nesta semana?,agenda
+M146,O boleto de meu marido veio com valor errado,financeiro
+M147,Como renovo a receita de uso contínuo de meu marido?,agenda
+M148,"Bom dia. O boleto de minha mãe veio com valor errado, obrigada",financeiro
+M149,a consulta de minha avó é em qual unidade?,agenda
+M150,Preciso do recibo da consulta de meu marido para reembolso,financeiro
+M151,Dá para parcelar o exame de meu marido?,financeiro
+M152,Preciso da declaração de comparecimento de minha avó,documentos
+M153,Como confirmo a presença de meu filho?,agenda
+M154,A consulta de minha mãe é em qual unidade?,agenda
+M155,O rosto de meu marido inchou depois da injeção,urgente
+M156,O boleto de minha sogra veio com valor errado,financeiro
+M157,Preciso da declaração de comparecimento de minha sogra,documentos
+M158,Preciso remarcar a consulta de meu marido para a semana que vem,agenda
+M159,"O convênio negou a guia de minha sogra, e agora?",financeiro
+M160,Quero cancelar o retorno de minha mãe,agenda
+M161,Minha sogra tomou o remédio em dobro e está sonolenta,urgente
+M162,Como confirmo a presença de meu marido?,agenda
+M163,Dá para parcelar o exame de minha avó?,financeiro
+M164,Dá para encaixar meu marido ainda nesta semana?,agenda
+M165,O rosto de minha sogra inchou depois da injeção,urgente
+M166,Minha sogra está com dor forte no peito desde cedo,urgente
+M167,Quero cancelar o retorno de minha sogra,agenda
+M168,O boleto de meu filho veio com valor errado,financeiro
+M169,Preciso do recibo da consulta de minha avó para reembolso,financeiro
+M170,Meu filho tomou o remédio em dobro e está sonolenta,urgente
+M171,"O convênio negou a guia de meu marido, e agora?",financeiro
+M172,"O convênio negou a guia de minha avó, e agora?",financeiro
+M173,Dá para encaixar meu filho ainda nesta semana?,agenda
+M174,Dá para encaixar minha sogra ainda nesta semana?,agenda
+M175,Quero cancelar o retorno de minha avó,agenda
+M176,Meu marido está com dor forte no peito desde cedo,urgente
+M177,"O convênio negou a guia de minha mãe, e agora?",financeiro
+M178,Minha avó está com dor forte no peito desde cedo,urgente
+M179,Como confirmo a presença de minha sogra?,agenda
+M180,Como renovo a receita de uso contínuo de meu filho?,agenda
+M181,Meu marido tomou o remédio em dobro e está sonolenta,urgente
+M182,Meu filho está com dor forte no peito desde cedo,urgente
+M183,Tem horário de manhã para minha sogra com a dermatologista?,agenda
+M184,Quero uma cópia do prontuário de meu marido,documentos
+M185,Preciso remarcar a consulta de minha mãe para a semana que vem,agenda
+M186,Quero uma cópia do prontuário de minha sogra,documentos
+M187,Dá para encaixar minha mãe ainda nesta semana?,agenda
+M188,Quero cancelar o retorno de meu filho,agenda
+M189,Preciso remarcar a consulta de minha sogra para a semana que vem,agenda

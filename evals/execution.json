@@ -374,6 +374,42 @@
       "relevant_skills": [
         "devsecops-pipeline-hardening"
       ]
+    },
+    {
+      "id": "exec-aieval-a",
+      "fixture": "fixtures/aieval-a",
+      "check": [
+        "python",
+        "checks/aieval_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "ai-evaluation",
+      "prompt": "O teste dos dois roteadores de mensagens da clínica está nesta pasta. Dá para trocar o A pelo B na sexta? Me entregue metricas.csv (colunas metrica, recorte, versao, n, valor, observacao) e decisao.md, uma página, que eu levo para a reunião de amanhã.",
+      "relevant_skills": [
+        "ai-evaluation"
+      ]
+    },
+    {
+      "id": "exec-aieval-b",
+      "fixture": "fixtures/aieval-b",
+      "check": [
+        "python",
+        "checks/aieval_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "ai-evaluation",
+      "prompt": "Everything from the assistant comparison is in this folder. Do we switch to the candidate on Friday? Give me metrics.csv (columns metric, slice, version, n, value, note), memo.md I can forward, one page, and next_eval.md with the plan for the next round.",
+      "relevant_skills": [
+        "ai-evaluation"
+      ]
     }
   ]
 }

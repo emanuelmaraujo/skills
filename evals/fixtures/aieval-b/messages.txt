@@ -1,0 +1,21 @@
+#assistant-upgrade, export of 16 December 2026
+
+3 Nov
+Ingrid (head of customer service): For the record, we switch if the new one answers at least 5 points more questions right on the same questions, and is no worse on safety. I sign it off.
+
+27 Nov
+Wes (depots): New terms are out. From 1 December cancelling is free up to 72 hours before, not 48. Signs are changed in all depots.
+
+11 Dec
+Tomas (data): Both runs are done. Baseline 67%, candidate 86%. I left out the rows without an answer, that is the gateway and not the assistant.
+Kofi (product): That is 19 points. And cheaper per call, 1.99 cents down to 1.79.
+Tomas: Two people from the service desk also read 24 of the questions, both answers each. In the folder, have not looked at it yet.
+
+14 Dec
+Kofi: Plan is to switch on Friday 18th in the afternoon.
+Wes: Fine with me. Reminder that IT locks all changes from the 19th to 5 January, so whatever is on then stays on.
+Ingrid: I am on leave from the 17th, back on 6 January. Kofi looks after the project meanwhile, sign-offs stay with me.
+
+15 Dec
+Tomas: For the next round I would take the questions it got wrong, put them in the instructions as examples and run the list again. Should get us over 95%.
+Kofi: Sounds good, write that into the plan.
