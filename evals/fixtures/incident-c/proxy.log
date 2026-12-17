@@ -1,0 +1,14 @@
+2026-12-08 15:02:11 192.0.2.77 user=mira POST /admin/media/upload file=winter-banner-1.jpg 200
+2026-12-08 15:04:37 192.0.2.77 user=mira POST /admin/media/upload file=winter-banner-2.jpg 200
+2026-12-08 20:31:02 198.51.100.40 user=pt-tester POST /admin/login 200
+2026-12-08 21:09:48 203.0.113.9 user=mira POST /admin/login 200
+2026-12-08 21:14:20 203.0.113.9 user=mira POST /admin/plugins/upload file=season-cache.zip 200
+2026-12-09 10:22:05 10.2.0.31 user=hal GET /admin/plugins 200
+2026-12-10 02:40:19 198.51.100.40 user=pt-tester GET /admin/users 403
+2026-12-11 09:15:52 192.0.2.77 user=mira POST /admin/pages/save page=winter 200
+2026-12-12 23:52:07 203.0.113.9 user=- POST /cache.php 200
+2026-12-12 23:58:33 203.0.113.9 user=- POST /cache.php 200
+2026-12-13 00:12:40 203.0.113.9 user=pt-tester POST /admin/login 200
+2026-12-13 01:25:58 203.0.113.9 user=- POST /cache.php 200
+2026-12-14 09:03:14 10.2.0.44 user=t.osei POST /admin/login 200
+2026-12-16 09:55:41 203.0.113.9 user=- POST /cache.php 200

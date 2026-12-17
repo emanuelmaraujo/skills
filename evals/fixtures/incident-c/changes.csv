@@ -1,0 +1,7 @@
+change,start,end,who,what
+CH-209,2026-12-08 20:00,2026-12-11 06:00,Redmoor Testing,"Yearly security test of the shop from 198.51.100.40, sign-in pt-tester"
+CH-211,weekly Sat 23:00,Sun 05:00,hal,Full copy of store01 to vault.offsite.example
+CH-214,2026-12-12 23:00,2026-12-12 23:45,hal,Log server: bigger disk
+CH-216,2026-12-14 08:30,2026-12-14 09:00,hal,"Tomas Osei starts in platform, administrator account"
+CH-217,2026-12-14 11:00,2026-12-14 13:00,luis,"Comedy night of 19 Dec cancelled, refund all 212 orders"
+CH-218,2026-12-15 12:00,2026-12-15 14:00,hal,"Harbour Hall: new internet line for the doors, 198.51.100.61"

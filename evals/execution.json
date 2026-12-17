@@ -554,6 +554,24 @@
       "relevant_skills": [
         "third-party-security-assessment"
       ]
+    },
+    {
+      "id": "exec-incident-c",
+      "fixture": "fixtures/incident-c",
+      "check": [
+        "python",
+        "checks/incident_check.py",
+        "c",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "security-incident-response",
+      "prompt": "Our ticket shop has been broken into and I need to get everyone pointed the same way. From the files here make alerts-reviewed.csv (alert, verdict, reason; verdict is part of it, not part of it or unclear), actions.csv (order, action, owner, due, note) for Hal and the rest of us, and status.md, half a page for Dana. It is 10:45 on 16 December. Priya",
+      "relevant_skills": [
+        "security-incident-response"
+      ]
     }
   ]
 }

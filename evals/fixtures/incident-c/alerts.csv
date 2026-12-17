@@ -1,0 +1,10 @@
+id,time,source,text
+AL-41,2026-12-10 02:11,network,Port sweep of the shop network from 198.51.100.40
+AL-42,2026-12-12 23:04,network,"Large upload, 340 GB, from store01 to vault.offsite.example"
+AL-43,2026-12-13 00:12,web admin,Account pt-tester signed in to web01 admin from 203.0.113.9
+AL-44,2026-12-13 01:26,web01,"New scheduled task ""sysupd"" created by user www, runs every 15 minutes"
+AL-45,2026-12-13 03:10,log server,No events received from web01 between 01:40 and 03:10
+AL-46,2026-12-14 08:40,accounts,New administrator t.osei created by hal
+AL-47,2026-12-14 11:30,payments,"Refunds far above normal: 212 in one hour"
+AL-48,2026-12-15 16:12,shop api,Key svc-report used from new address 203.0.113.9
+AL-49,2026-12-15 18:02,shop api,Key svc-report used from new address 198.51.100.61

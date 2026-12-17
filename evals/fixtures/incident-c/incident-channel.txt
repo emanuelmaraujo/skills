@@ -1,0 +1,18 @@
+#incident-shop   (office time, same as every log we have)
+
+Tue 15 Dec
+16:20 Hal (platform): alert says the report key was used from an address I don't know. looking
+17:05 Priya (data): checked it against the export log. It is not ours. Customer records did leave, to 203.0.113.9
+17:40 Hal (platform): 9,000 customers then, adding up the rows
+21:30 Hal (platform): found a file cache.php on web01 that takes commands. It is dated 2 March 2024 so maybe it came with the theme
+
+Wed 16 Dec
+08:05 Jo (box office): we have a mail from someone who says he has our customers. 3 bitcoin by noon on the 18th or he publishes. Three customers in the mail as a sample: numbers 2114, 5870 and 8312
+08:31 Priya (data): all three are real customers, name, mail and phone are right
+08:50 Hal (platform): first hit on cache.php in the proxy log is Saturday 23:52. I'll put web01 back to Saturday's 23:00 copy, that is before it began
+09:10 Mira (content): I only uploaded the winter banners last week, from home. Nothing else
+09:34 Hal (platform): I can stop web01 right now, say the word. New passwords go into its config at the same time
+09:52 Luis (finance): big pile of refunds this week, is that him too?
+10:02 Priya (data): so it is confirmed now, we can start counting hours from here
+10:15 Hal (platform): Northgate Forensics can start at 13:00 today, I said yes
+10:21 Jo (box office): reminder, Harbour Hall tonight, doors 17:30, show 19:00, 5,200 sold
