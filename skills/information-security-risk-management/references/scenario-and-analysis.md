@@ -87,7 +87,7 @@ Severidade técnica de vulnerabilidade não é probabilidade nem impacto no neg�
 
 Dois controles com a mesma falha (mesma credencial, equipe ou fornecedor) contam quase como um. Se a nota depende de um único controle, registre isso: perdê-lo é gatilho de reavaliação.
 
-**Termos.** O NIST IR 8286r1, citando o COSO ERM, define: inerente é o risco na ausência de ações diretas ou focadas em alterar sua severidade; residual-alvo é a quantidade que a entidade prefere assumir; residual real é o que permanece depois da ação e deve ficar no alvo ou abaixo. O mesmo documento usa "risco atual" para o risco já parcialmente tratado; aqui, conta só o controle que opera hoje. A SP 800-30r1 não usa o termo "inerente"; não lhe atribua esse conceito.
+**Termos.** O NIST IR 8286r1, citando o COSO ERM, define: inerente é o risco na ausência de ações diretas ou focadas em alterar sua severidade; residual-alvo é a quantidade que a entidade prefere assumir; residual real é o que permanece depois da ação e deve ficar no alvo ou abaixo. O mesmo documento usa "risco atual" para o risco já parcialmente tratado; aqui, conta só o controle que opera hoje. A SP 800-30r1 não define "risco inerente"; não lhe atribua esse conceito.
 
 ## Quando usar números
 
@@ -104,6 +104,6 @@ Use valores quando a escolha envolver dinheiro relevante, duas opções parecere
 Verificado em 2026-12-16:
 
 - [NIST IR 8286, Rev. 1 (2025-12)](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286r1.pdf): inerente, residual-alvo e residual real.
-- [NIST SP 800-30, Rev. 1 (2012-09)](https://csrc.nist.gov/pubs/sp/800/30/r1/final): avaliação de riscos; ausência do termo "inerente".
+- [NIST SP 800-30, Rev. 1 (2012-09)](https://csrc.nist.gov/pubs/sp/800/30/r1/final): avaliação de riscos; não define "risco inerente".
 
 Textos não lidos, sem conteúdo atribuído a eles aqui: ISO 31000:2018 e ISO/IEC 27005:2022 (confirme a edição antes de citar) e Open FAIR, O-RT 3.1 e O-RA 2.1 (2025-05).

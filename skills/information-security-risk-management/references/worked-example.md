@@ -22,7 +22,7 @@ Distribuidora sem matriz nem política. A diretora-geral disse: "nenhum evento a
 
 - **Parada:** 5 a 15 dias, provável 10. **Recuperação:** R$ 80 mil a 200 mil, provável 120 mil.
 - **Perda por evento:** mínima 5 × 40 + 80 = **R$ 280 mil**; provável 10 × 40 + 120 = **R$ 520 mil**; máxima 15 × 40 + 200 = **R$ 800 mil**.
-- **Probabilidade:** 10% a 30%, provável 20%. Confiança baixa: é palpite da equipe, sem registro de tentativas.
+- **Probabilidade:** 10% a 30%, provável 20%. Confiança baixa: faixa estimada em separado por três pessoas da equipe, sem registro de tentativas.
 - **Perda esperada:** 20% × 520 = **R$ 104 mil por ano**, só para comparar opções. Usa o valor provável como aproximação da média e supõe no máximo um evento no ano (20% de chance equivale a cerca de 0,22 por ano).
 - **Nível (escala provisória):** com "Moderado" de R$ 50 mil a 300 mil e "Grave" acima de R$ 300 mil até 1 milhão, o caso provável é Grave. Probabilidade Baixa ou Média leva a **Alto** nos dois casos; refinar os 20% não muda o nível.
 
@@ -63,7 +63,7 @@ Todos os chamados foram fechados. A verificação achou segundo fator em 14 de 1
 
 - As duas contas mantêm aberto o caminho mais valioso. "87,5% de cobertura" não sustenta a queda para 5%–15%: mantenha 10%–30% até o acerto.
 - O impacto melhorou de fato, mas passou do alvo e encosta no limite da diretora.
-- O nível real é Médio, igual ao do alvo, mas probabilidade e perda ficaram acima das faixas prometidas. Por isso volta à dona: corrigir as duas contas em 48 h e escolher entre investir para restaurar em até 4 dias ou propor novo alvo, com aceite e vencimento. O aceite, assinado pela diretora-geral no dia 0, venceu no dia 60 e não se prorroga sozinho; os 15 dias seguintes correram sem decisão.
+- O nível real é Médio, igual ao do alvo, mas probabilidade e perda ficaram acima das faixas prometidas. Por isso volta à dona: corrigir as duas contas em 48 h e escolher entre investir para restaurar em até 4 dias ou propor novo alvo, com aceite e vencimento. O aceite, assinado pela diretora-geral no dia 0, venceu no dia 60 e não se prorroga sozinho; os 15 dias seguintes correram sem decisão: leve hoje à diretora-geral.
 
 ## Trecho de registro revisado
 

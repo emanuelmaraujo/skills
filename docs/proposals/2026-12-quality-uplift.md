@@ -57,3 +57,9 @@ Cada fase termina com uma parada para aprovação. Sem push, merge ou publicaç�
 ## Evidência
 
 - [Fase 1](../evidence/2026-12-16-quality-phase1.md)
+
+## Phase 2 state (2026-12-16)
+
+- Branch `quality/phase2-pilot`, local, not pushed. Pilot of two skills done; **stopped for approval before scaling**.
+- Result and limits: [pilot evidence](../evidence/2026-12-16-quality-phase2-pilot.md). Editions: [framework-editions](../framework-editions.md).
+- Next, only after approval: 2a (rest of infosec, `business-continuity-planning`, `backup-recovery-assurance`), stop, then 2b (AI and application security). Activation fixtures and the pending re-measurements also remain.

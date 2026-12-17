@@ -15,7 +15,7 @@ Procure no material recebido antes de perguntar. O que muda a resposta:
 - **Quem decide.** Quem responde pelo processo afetado, quem controla o dinheiro e até que perda cada um pode decidir. Em empresa pequena, costuma ser o sócio ou a direção.
 - **O que sustenta o negócio.** Processo, informação, pico de operação, parada tolerável e dependência de terceiros.
 - **Obrigações.** Que leis, contratos, regras setoriais ou condições de seguro se aplicam? Pergunte; não presuma país nem setor.
-- **Estado.** Está acontecendo, ou há suspeita não contida? Preserve os registros, feche o acesso e acione `security-incident-response` antes de pontuar. Evento encerrado vira evidência para estimar a repetição.
+- **Estado.** Está acontecendo, ou há suspeita não contida? Antes de pontuar, preserve os registros, acione `security-incident-response` e peça a quem tem autoridade que contenha o acesso já. Evento encerrado vira evidência para estimar a repetição.
 
 Sem resposta, entregue um rascunho utilizável com as suposições numeradas, o que cada uma mudaria e, no máximo, as três perguntas que podem inverter a decisão. Dimensione a entrega: um risco cabe em uma página.
 
