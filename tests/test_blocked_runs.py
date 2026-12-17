@@ -1,10 +1,4 @@
 """A run the provider cut short is blocked: it is never averaged as if the agent had failed."""
-<<<<<<< HEAD
-import json
-import sys
-import unittest
-from pathlib import Path
-=======
 import contextlib
 import io
 import json
@@ -14,7 +8,6 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
->>>>>>> origin/main
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "evals"), str(ROOT / "scripts")]
@@ -26,9 +19,6 @@ def run(status, passed):
             "check": {"passed": passed, "total": 10}}
 
 
-<<<<<<< HEAD
-class BlockedRuns(unittest.TestCase):
-=======
 LIMIT = json.dumps({"type": "result", "subtype": "success", "is_error": True, "api_error_status": 429})
 
 
@@ -84,7 +74,6 @@ class BlockedRuns(unittest.TestCase):
         self.assertIn("criteria 0/0", out.getvalue())
         self.assertIn("blocked by the provider 1", out.getvalue())
 
->>>>>>> origin/main
     def test_only_a_provider_error_in_the_result_blocks_a_run(self):
         limit = json.dumps({"type": "result", "subtype": "success", "is_error": True, "api_error_status": 429})
         fine = json.dumps({"type": "result", "subtype": "success", "is_error": False})

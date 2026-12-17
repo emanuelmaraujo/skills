@@ -493,11 +493,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
 
 
 def api_blocked(raw: str) -> bool:
-<<<<<<< HEAD
-    """True when the provider cut the run short (usage limit, overload): the score measures the cut, not the agent.
-=======
     """True when the provider cut the run short (429, 5xx): the score measures the cut, not the agent.
->>>>>>> origin/main
 
     Observed 2026-12-16: 429s left half-written workspaces that were scored 0 to 16 and recorded as "observed".
     """
@@ -507,12 +503,8 @@ def api_blocked(raw: str) -> bool:
         except ValueError:
             continue
         if isinstance(event, dict) and event.get("type") == "result":
-<<<<<<< HEAD
-            return bool(event.get("is_error") and event.get("api_error_status"))
-=======
             code = event.get("api_error_status")
             return bool(event.get("is_error")) and isinstance(code, int) and (code == 429 or code >= 500)
->>>>>>> origin/main
     return False
 
 
