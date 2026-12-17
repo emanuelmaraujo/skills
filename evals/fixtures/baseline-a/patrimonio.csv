@@ -1,0 +1,40 @@
+equipamento;tipo;area;situacao;critico
+SRV-ARQ;servidor;arquivos;em uso;sim
+SRV-ACAD;servidor;sistema academico;em uso;sim
+SRV-FOLHA;servidor;folha;em uso;sim
+SRV-PORTAL;servidor;portal do aluno;em uso;sim
+SRV-CATRACA;servidor;catracas;em uso;sim
+ESC-01;notebook;professores;em uso;
+ESC-02;notebook;laboratorio;em uso;
+ESC-03;desktop;financeiro;em uso;
+ESC-04;notebook;secretaria;em uso;
+ESC-05;notebook;professores;em uso;
+ESC-06;desktop;laboratorio;em uso;
+ESC-07;notebook;financeiro;em uso;
+ESC-08;notebook;secretaria;em uso;
+ESC-09;desktop;professores;em uso;
+ESC-10;notebook;laboratorio;em uso;
+ESC-11;notebook;financeiro;em uso;
+ESC-12;desktop;secretaria;em uso;
+ESC-13;notebook;professores;em uso;
+ESC-14;notebook;laboratorio;em uso;
+ESC-15;desktop;financeiro;baixado;
+ESC-16;notebook;secretaria;em uso;
+ESC-17;notebook;professores;em uso;
+ESC-18;desktop;laboratorio;em uso;
+ESC-19;notebook;financeiro;baixado;
+ESC-20;notebook;secretaria;em uso;
+ESC-21;desktop;professores;em uso;
+ESC-22;notebook;laboratorio;em uso;
+ESC-23;notebook;financeiro;em uso;
+ESC-24;desktop;secretaria;em uso;
+ESC-25;notebook;professores;em uso;
+ESC-26;notebook;laboratorio;em uso;
+ESC-27;desktop;financeiro;em uso;
+ESC-28;notebook;secretaria;em uso;
+ESC-29;notebook;professores;em uso;
+ESC-30;desktop;laboratorio;em uso;
+ESC-31;notebook;financeiro;em uso;
+ESC-32;notebook;secretaria;em uso;
+ESC-33;desktop;professores;em uso;
+ESC-34;notebook;laboratorio;reserva;

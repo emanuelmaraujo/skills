@@ -1,0 +1,33 @@
+usuario;tipo;habilitada;admin;segundo_fator;grupos;ultimo_login;ultimo_equipamento
+renata.s;pessoa;sim;sim;exigido;equipe;12/12/2026;ESC-01
+caio.m;pessoa;sim;sim;exigido;"equipe; correio-antigo";08/12/2026;ESC-02
+sonia.d;pessoa;sim;sim;cadastrado;equipe;08/12/2026;ESC-03
+otavio.p;pessoa;sim;sim;exigido;equipe;21/11/2026;PC-CASA-OT
+alice.b;pessoa;sim;nao;exigido;equipe;11/12/2026;ESC-05
+bento.c;pessoa;sim;nao;cadastrado;equipe;15/12/2026;ESC-06
+cida.f;pessoa;sim;nao;exigido;equipe;11/12/2026;ESC-07
+davi.g;pessoa;sim;nao;exigido;equipe;07/12/2026;ESC-08
+elisa.h;pessoa;sim;nao;exigido;equipe;16/12/2026;ESC-09
+fabio.j;pessoa;sim;nao;cadastrado;equipe;12/12/2026;ESC-10
+gilda.k;pessoa;sim;nao;exigido;equipe;11/12/2026;ESC-11
+heitor.l;pessoa;sim;nao;exigido;equipe;08/12/2026;ESC-12
+iara.n;pessoa;sim;nao;exigido;"equipe; correio-antigo";12/12/2026;ESC-13
+joel.o;pessoa;sim;nao;exigido;equipe;09/12/2026;ESC-14
+katia.q;pessoa;sim;nao;exigido;equipe;12/12/2026;ESC-15
+lucas.r;pessoa;sim;nao;nenhum;equipe;12/12/2026;ESC-16
+marta.t;pessoa;sim;nao;exigido;equipe;11/12/2026;ESC-17
+nilo.u;pessoa;sim;nao;exigido;"equipe; correio-antigo";14/12/2026;ESC-18
+olivia.v;pessoa;sim;nao;exigido;equipe;07/12/2026;NOTE-BIBLIO
+pedro.x;pessoa;sim;nao;exigido;equipe;16/12/2026;ESC-20
+quesia.z;pessoa;sim;nao;exigido;equipe;09/12/2026;ESC-21
+raul.a;pessoa;nao;nao;nenhum;equipe;12/06/2026;ESC-10
+sara.e;pessoa;sim;nao;exigido;equipe;12/12/2026;ESC-23
+tales.i;pessoa;sim;nao;exigido;equipe;11/12/2026;ESC-24
+ursula.w;pessoa;sim;nao;exigido;equipe;12/12/2026;ESC-25
+vitor.y;pessoa;sim;nao;cadastrado;equipe;20/10/2026;PC-ANTIGO
+wania.b;pessoa;sim;nao;exigido;equipe;12/12/2026;ESC-27
+yuri.c;pessoa;sim;nao;exigido;equipe;08/12/2026;ESC-28
+secretaria;compartilhada;sim;nao;nenhum;equipe;16/12/2026;ESC-06
+portaria;compartilhada;sim;nao;nenhum;equipe;15/12/2026;ESC-07
+svc-digitalizacao;servico;sim;nao;nenhum;correio-antigo;16/12/2026;
+svc-integra;servico;sim;sim;nenhum;servico;16/12/2026;

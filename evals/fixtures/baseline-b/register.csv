@@ -1,0 +1,37 @@
+host,type,area,state,critical
+SRV-FILES,server,shared files,in use,yes
+SRV-FIN,server,finance,in use,yes
+SRV-COLL,server,collections,in use,yes
+SRV-BOOK,server,bookings,in use,yes
+SRV-DOOR,server,tickets and doors,in use,yes
+MUS-01,laptop,visitor team,in use,
+MUS-02,laptop,education,in use,
+MUS-03,desktop,office,in use,
+MUS-04,laptop,curators,in use,
+MUS-05,laptop,visitor team,in use,
+MUS-06,desktop,education,in use,
+MUS-07,laptop,office,in use,
+MUS-08,laptop,curators,in use,
+MUS-09,desktop,visitor team,in use,
+MUS-10,laptop,education,in use,
+MUS-11,laptop,office,in use,
+MUS-12,desktop,curators,in use,
+MUS-13,laptop,visitor team,in use,
+MUS-14,laptop,education,in use,
+MUS-15,desktop,office,in use,
+MUS-16,laptop,curators,retired,
+MUS-17,laptop,visitor team,in use,
+MUS-18,desktop,education,in use,
+MUS-19,laptop,office,retired,
+MUS-20,laptop,curators,in use,
+MUS-21,desktop,visitor team,in use,
+MUS-22,laptop,education,in use,
+MUS-23,laptop,office,in use,
+MUS-24,desktop,curators,in use,
+MUS-25,laptop,visitor team,in use,
+MUS-26,laptop,education,in use,
+MUS-27,desktop,office,in use,
+MUS-28,laptop,curators,in use,
+MUS-29,laptop,visitor team,in use,
+MUS-30,desktop,education,in use,
+MUS-31,laptop,office,spare,

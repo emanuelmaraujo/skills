@@ -1,0 +1,5 @@
+job,source,runs_as,last_run,result,size_gb,size_previous_month_gb,destination
+nightly-1,SRV-FILES,martin.o,2026-12-15,success,418,415,"SRV-FILES, second disk"
+nightly-2,SRV-FIN,martin.o,2026-12-15,success,0.1,212,"SRV-FILES, second disk"
+nightly-3,SRV-COLL,martin.o,2026-12-15,success,96,95,"SRV-FILES, second disk"
+nightly-4,SRV-BOOK,svc-sync,2026-10-30,success,61,60,"SRV-FILES, second disk"

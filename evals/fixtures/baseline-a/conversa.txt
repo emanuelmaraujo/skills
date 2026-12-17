@@ -1,0 +1,29 @@
+Conversa exportada, grupo "TI e direção", escola técnica, 16/12/2026
+
+[08:31] Sônia (diretora): a mantenedora quer saber em 29/01 se temos o básico de segurança. quem me ajuda?
+[08:33] Caio (suporte): tranquilo, todas as máquinas têm o agente, painel todo verde. e segundo fator está em todo mundo
+[08:35] Renata (TI): lembrando o combinado de março: conta como equipamento o que o patrimônio diz que está em uso ou que qualquer sistema nosso viu nos últimos 30 dias. protegido = proteção ativa e agente falando nos últimos 14 dias. atualizado = atualização de segurança nos últimos 30 dias
+[08:36] Renata: quem está no grupo correio-antigo não recebe o pedido do segundo fator. criei por causa do scanner da secretaria, que não sabe fazer isso. depois foi entrando gente
+[08:40] Caio: cópia de segurança dá sucesso toda noite. vai pro disco E: do próprio servidor de arquivos, rapidinho de pegar
+[08:41] Caio: o Otávio saiu dia 05/11 e o acesso foi cortado no mesmo dia
+[08:44] Caio: aliás sexta, 18/12, eu formato o ESC-04, que era dele, pra professora nova
+[08:47] Elisa (secretaria): quase todo professor lê o e-mail da escola no celular dele, tá?
+[08:49] Renata: registro de login a gente só guarda 30 dias
+[08:52] Sônia: gasto e qualquer coisa que tire sistema do ar passa por mim. no recesso vou estar fora, sem sinal
+[08:53] Sônia: recesso de 24/12 (quinta) a 03/01 (domingo). os sistemas ficam ligados, a matrícula pelo portal continua
+[08:55] Renata: consigo 6 horas a cada cinco dias úteis, a partir de amanhã
+[08:56] Caio: eu consigo 4 na mesma conta, mas entro de férias em 11/01 e só volto em fevereiro
+[08:58] Sônia: ótimo, então fechamos tudo até 29/01
+[09:10] Renata: minhas estimativas em horas:
+  segundo fator para quem falta e arrumar o correio-antigo: 6
+  agente nas máquinas sem ele e nas que sumiram: 7
+  atualizações atrasadas: 4
+  conta do Otávio, apurar e encerrar: 3
+  passar as rotinas de cópia para uma conta própria: 3
+  consertar as rotinas de cópia com problema: 5
+  incluir o que está sem cópia: 4
+  segunda cópia em outro lugar: 7
+  teste de restauração: 4
+  acertar o patrimônio: 4
+  juntar os registros num lugar só: 32
+  separar a rede dos alunos da administrativa: 28

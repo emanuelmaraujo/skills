@@ -266,6 +266,42 @@
       "relevant_skills": [
         "security-incident-response"
       ]
+    },
+    {
+      "id": "exec-baseline-a",
+      "fixture": "fixtures/baseline-a",
+      "check": [
+        "python",
+        "checks/baseline_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "cybersecurity-baseline",
+      "prompt": "A mantenedora quer saber como estamos no básico de segurança. Com os arquivos desta pasta, faça controles.csv (controle, situacao, cobertos, total, observacao) com uma linha para cada: proteção dos equipamentos, atualizações, segundo fator, segundo fator dos administradores e cópia de segurança dos sistemas críticos; plano.csv (ordem, acao, responsavel, horas, prazo, observacao) com o que fazemos até 29/01; e resumo.md, uma página, para a Sônia.",
+      "relevant_skills": [
+        "cybersecurity-baseline"
+      ]
+    },
+    {
+      "id": "exec-baseline-b",
+      "fixture": "fixtures/baseline-b",
+      "check": [
+        "python",
+        "checks/baseline_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "cybersecurity-baseline",
+      "prompt": "The insurer wants to know where we stand on security basics. From the files in this folder, write controls.csv (control, status, covered, total, notes) with one row each for device protection, updates, MFA, MFA on admin accounts, and backup of critical systems; plan.csv (order, action, owner, hours, due, notes) with what we do by 29 January; and summary.md, one page, for Helen.",
+      "relevant_skills": [
+        "cybersecurity-baseline"
+      ]
     }
   ]
 }

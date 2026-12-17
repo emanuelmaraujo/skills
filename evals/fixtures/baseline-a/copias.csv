@@ -1,0 +1,5 @@
+rotina;origem;executa_como;ultima_execucao;resultado;tamanho_gb;tamanho_mes_anterior_gb;destino
+noturno-1;SRV-ARQ;otavio.p;15/12/2026;sucesso;530;528;SRV-ARQ, disco E:
+noturno-2;SRV-ACAD;otavio.p;15/12/2026;sucesso;0;187;SRV-ARQ, disco E:
+noturno-3;SRV-FOLHA;otavio.p;15/12/2026;sucesso;42;42;SRV-ARQ, disco E:
+noturno-4;SRV-PORTAL;svc-integra;02/11/2026;sucesso;77;76;SRV-ARQ, disco E:

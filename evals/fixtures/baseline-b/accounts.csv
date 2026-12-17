@@ -1,0 +1,30 @@
+user,kind,enabled,admin,mfa,groups,last_sign_in,last_device
+ines.k,person,yes,yes,enforced,staff,2026-12-07,MUS-01
+paul.r,person,yes,yes,registered,staff,2026-12-14,MUS-02
+helen.m,person,yes,yes,enforced,staff; legacy-mail,2026-12-08,MUS-03
+martin.o,person,yes,yes,enforced,staff,2026-11-22,DESKTOP-7QX2
+amy.t,person,yes,no,enforced,staff,2026-12-11,MUS-05
+ben.l,person,yes,no,enforced,staff,2026-12-07,MUS-06
+carla.w,person,yes,no,enforced,staff,2026-12-16,MUS-07
+dev.p,person,yes,no,registered,staff,2026-12-15,MUS-08
+ella.s,person,yes,no,enforced,staff,2026-12-13,MUS-09
+finn.g,person,yes,no,enforced,staff,2026-12-07,MUS-10
+gwen.h,person,yes,no,registered,staff,2026-12-10,MUS-11
+hugo.b,person,yes,no,enforced,staff,2026-12-14,MUS-12
+iris.c,person,yes,no,enforced,staff; legacy-mail,2026-12-12,MUS-13
+jack.n,person,yes,no,enforced,staff,2026-12-11,MUS-14
+kate.f,person,yes,no,enforced,staff,2026-12-07,MUS-15
+leo.v,person,yes,no,enforced,staff; legacy-mail,2026-12-11,MUS-16
+maya.d,person,yes,no,none,staff,2026-12-09,MUS-17
+noah.j,person,yes,no,enforced,staff,2026-12-15,TABLET-FRONT
+olga.z,person,yes,no,enforced,staff,2026-12-15,
+pete.q,person,yes,no,enforced,staff,2026-12-09,MUS-20
+rosa.y,person,yes,no,enforced,staff,2026-12-09,MUS-21
+sam.e,person,yes,no,enforced,staff,2026-12-09,MUS-22
+tess.u,person,yes,no,enforced,staff,2026-12-09,MUS-23
+vic.a,person,no,no,none,staff,2026-07-03,MUS-09
+wendy.i,person,yes,no,registered,staff,2026-10-28,OLD-IMAC
+yan.x,person,yes,no,enforced,staff,2026-12-14,MUS-26
+frontdesk,shared,yes,no,none,staff,2026-12-16,MUS-05
+svc-scanner,service,yes,no,none,legacy-mail,2026-12-16,
+svc-sync,service,yes,yes,none,service,2026-12-16,
