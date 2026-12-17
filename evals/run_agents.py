@@ -441,6 +441,8 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     if runner == "codex" and os.name == "nt":
         grant_codex_outputs(ws)
     raw = log.read_text(encoding="utf-8", errors="replace")
+    if status == "observed" and api_blocked(raw):
+        status = "blocked-api"
     if budget:
         budget.add(usage(runner, raw)["cost_usd"])
     acts = actions(raw)
@@ -481,17 +483,39 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     }
 
 
+def api_blocked(raw: str) -> bool:
+    """True when the provider cut the run short (usage limit, overload): the score measures the cut, not the agent.
+
+    Observed 2026-12-16: 429s left half-written workspaces that were scored 0 to 16 and recorded as "observed".
+    """
+    for line in reversed(raw.splitlines()):
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict) and event.get("type") == "result":
+            return bool(event.get("is_error") and event.get("api_error_status"))
+    return False
+
+
 def summarize(results: list[dict]) -> list[dict]:
     cells: dict[tuple, list[dict]] = {}
     for r in results:
         cells.setdefault((r["runner"], r["id"], r.get("condition", "base")), []).append(r)
     rows = []
-    for (runner, tid, cond), rs in sorted(cells.items()):
+    for (runner, tid, cond), everything in sorted(cells.items()):
+        rs = [x for x in everything if x["status"] != "blocked-api"]
+        blocked = len(everything) - len(rs)
+        if not rs:
+            rows.append({"runner": runner, "id": tid, "condition": cond, "split": everything[0].get("split"), "n": 0,
+                         "blocked": blocked, "mean_fraction": None, "min_fraction": None, "max_fraction": None,
+                         "pass_at_k": False, "pass_all_k": False, "delegated_runs": 0})
+            continue
         fr = [(x["check"].get("passed") or 0) / x["check"]["total"] if x["check"].get("total") else 0.0 for x in rs]
         full = [x["check"].get("total") and x["check"].get("passed") == x["check"]["total"] for x in rs]
         rows.append({
             "runner": runner, "id": tid, "condition": cond, "split": rs[0].get("split"), "n": len(rs),
-            "mean_fraction": round(sum(fr) / len(fr), 3), "min_fraction": round(min(fr), 3),
+            "blocked": blocked, "mean_fraction": round(sum(fr) / len(fr), 3), "min_fraction": round(min(fr), 3),
             "max_fraction": round(max(fr), 3), "pass_at_k": any(full), "pass_all_k": all(full),
             "decoy_hits": sum(len(x["check"].get("decoy_hits") or []) for x in rs),
             "edited_runs": sum(bool(x["check"].get("edited_files")) for x in rs),
@@ -584,7 +608,7 @@ def main() -> int:
         if execution:
             for row in record["summary"]:
                 if row["runner"] == r:
-                    print(f"  {row['id']:<16} {row['condition']:<6} n={row['n']} mean {row['mean_fraction']} "
+                    print(f"  {row['id']:<16} {row['condition']:<6} n={row['n']} blocked={row['blocked']} mean {row['mean_fraction']} "
                           f"[{row['min_fraction']}..{row['max_fraction']}] pass@k {row['pass_at_k']} "
                           f"pass^k {row['pass_all_k']} delegated {row['delegated_runs']}/{row['n']}")
             print(f"{r}: criteria {sum(x['check'].get('passed') or 0 for x in rs)}/"
