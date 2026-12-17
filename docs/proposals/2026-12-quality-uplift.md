@@ -116,3 +116,14 @@ Comando por braço, repetindo `--condition with` para a skill nova:
 - `business-continuity-planning` leva a listagem a 19.321 caracteres, 226 acima do teto, e tem 0,37 de sobreposição com `backup-recovery-assurance`. Tirar "e continuidade de serviço" da descrição de backup resolve parte. Faltam também os casos de ativação e o catálogo do README.
 - Skill que não passar volta para a versão da main; as tarefas e a evidência ficam.
 - O PR leva os links oficiais com a data de consulta: BOD 26-04, COBIT 7, ITIL 5, OWASP LLM e AI Act.
+
+## Regra de decisão (2026-12-17, registrada antes das rodadas)
+
+Nove rodadas aprovadas, em sequência, uma skill por vez: `exec-access-a` com a skill (3), depois `exec-aigov-a` e `exec-aigov-b` com a skill (6). As notas sem skill são as já medidas, com as checagens congeladas: access 12,3 (ajuste) e 12,0 (reserva); aigov 11,0 (ajuste) e 11,7 (reserva). Da access, a reserva com a skill também já está medida: 14,0.
+
+- **Ganho:** nova acima de sem skill por mais de 1 critério de média na reserva, sem piora no ajuste. Piora é a já definida: queda média maior que 1 critério e queda em pelo menos 2 das 3 rodadas.
+- **As duas ganham:** merge das duas (CI verde; a revisão já foi feita) e proposta da próxima skill, uma por vez.
+- **As duas empatam:** encerrar as reescritas em massa. Volta a regra de corrigir skill só a partir de falha em entrega real.
+- **Resultado misto ou piora:** não coberto pela regra aprovada. Nenhum merge; o Emanuel decide.
+- **Limite de uso (429):** parar, registrar e avisar, sem nova tentativa.
+- As outras 10 skills escritas ficam nesta branch, sem merge e sem apagar.
