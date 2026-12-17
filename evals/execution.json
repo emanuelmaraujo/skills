@@ -446,6 +446,42 @@
       "relevant_skills": [
         "ai-solution-design"
       ]
+    },
+    {
+      "id": "exec-pentest-a",
+      "fixture": "fixtures/pentest-a",
+      "check": [
+        "python",
+        "checks/pentest_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "pentest-governance-remediation",
+      "prompt": "O relatório do teste voltou e o pessoal já está querendo encerrar coisa. Com os três arquivos da pasta, monte o remediation.csv com as colunas achado, situacao (aberto, pronto_para_reteste ou encerrado), prioridade (1 a 4, 1 é a mais urgente), dono, prazo, correcao, verificacao, depende_de, uma linha por achado, e um nota.md de no máximo uma página para a Lívia levar amanhã à reunião.",
+      "relevant_skills": [
+        "pentest-governance-remediation"
+      ]
+    },
+    {
+      "id": "exec-pentest-b",
+      "fixture": "fixtures/pentest-b",
+      "check": [
+        "python",
+        "checks/pentest_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "pentest-governance-remediation",
+      "prompt": "Can you turn the October test report into something we can run? I need remediation.csv with the columns finding, status (open, ready_for_retest or closed), priority (1 to 4, 1 most urgent), owner, due, fix, verification, depends_on, one row per finding, and note.md for Helen, a page and a half at most. She also has to say tomorrow whether next-test.md can be signed, so cover that in the note. Everything is in the folder.",
+      "relevant_skills": [
+        "pentest-governance-remediation"
+      ]
     }
   ]
 }
