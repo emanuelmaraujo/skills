@@ -19,3 +19,15 @@ Use the existing lint or source-check runner for a rule such as “no applicatio
 ## Encoding on Windows PowerShell 5.1
 
 Legacy cmdlets and redirection have different defaults. Specify source encoding on reads and UTF-8 on writes. Use the project file editor or an explicit UTF-8 writer when the project requires no BOM, since `-Encoding UTF8` on Windows PowerShell 5.1 writes a BOM. Validate strict UTF-8 and known accented text on read-back. For a project with `supabase:check`, consider checking changed SQL, TOML and function sources for invalid UTF-8 and mojibake, with fixtures for accented text, corrupted text and the repository's BOM policy. Use narrow checks with actionable file/line output. [Microsoft PowerShell encoding reference](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1)
+
+## Fixture defaults and isolated environments
+
+- Read the fixture's defaults before asserting a side effect. Shared fixtures often switch side effects off (printing, messages, fees); a test that expects one must switch it on for its own synthetic tenant, otherwise the red comes from the fixture and not from the rule.
+- When a test harness only works under a flag (for example `CI=true`), find why the other mode fails before setting the flag; fix the harness when the cause is in it, and record the before/after run.
+- On Windows, a port bind failure after Docker restarts may come from an excluded port range (`netsh interface ipv4 show excludedportrange protocol=tcp`). Pick a port base outside the ranges instead of stopping other stacks.
+
+## Smokes and evidence from other branches
+
+- In smokes against an API that may answer 200 with an error body, assert on the documented success field (for example `data.success` and the returned id), not on the HTTP status alone.
+- To confirm another team's contract without touching its branch or worktree, read it with `git show <ref>:<path>`, or copy its test to a temporary folder in your own checkout, run it against your code and delete the copy. Record the exact ref you read.
+- Never run a tool's status command unfiltered when it prints keys (for example `supabase status`); read only the field you need, such as the API URL.

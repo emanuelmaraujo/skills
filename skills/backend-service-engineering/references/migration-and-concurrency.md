@@ -27,3 +27,21 @@
 ## Configuração opcional na stack de teste
 
 Para opções com valor padrão, valide a entrada normal com a variável ausente, vazia no arquivo de exemplo e preenchida com um valor de teste válido. Confira também como a stack descartável combina o exemplo com as substituições da suíte. Registre presença, tipo e resultado da validação em diagnóstico, sem emitir valores. Diferencie configuração inválida dos erros de autenticação ou do provedor.
+
+## Operação em lote sobre funções existentes
+
+- Reaproveite a função unitária já testada (pagar, fechar, lançar) dentro de uma transação só, em vez de reescrever a regra. Uma falha em qualquer item desfaz o lote inteiro.
+- Trave os itens em ordem determinística (por id) e autorize cada um antes de ler saldo ou estado; dois lotes sobre os mesmos itens não podem travar um ao outro.
+- Compare o total que a pessoa confirmou com a soma calculada no servidor depois das travas; se mudou, recuse sem gravar nada.
+- Derive a chave de idempotência de cada item da chave do lote (por exemplo, chave + prefixo do id) e respeite o limite de tamanho da coluna. Na repetição: todos os itens com a chave devolvem o resultado anterior; só parte deles é recusa ("chave usada com outros itens").
+- Grave uma linha de auditoria para o lote além do histórico de cada item. Teste a disputa com duas sessões reais pela entrada normal e confirme que só uma grava.
+- Em PL/pgSQL, a variável de um `FOREACH ... IN ARRAY` deve ser escalar; não use campo de uma variável de linha como alvo do laço.
+
+## Envelope sobre um caminho existente
+
+Antes de embrulhar um caminho já existente (por exemplo, criar o pedido da equipe e depois ligá-lo a uma conta), leia o que esse caminho exige: papéis aceitos, marcas de sessão (`set_config` com flag local), estados e canais. Os papéis do envelope precisam ser um subconjunto dos papéis do caminho interno; papel que a tela mostraria e o servidor recusaria é promessa falsa. Teste cada papel pela entrada normal, inclusive os recusados, e confirme que a recusa não deixa pedido solto.
+
+## Remendo de função por texto e contexto que o cliente viu
+
+- Se a migration remenda uma função trocando um trecho da definição (por exemplo `replace(pg_get_functiondef(...), de, para)`), normalize o fim de linha nos dois lados, na definição viva e nos trechos de/para. Com `core.autocrlf=true`, o checkout grava CRLF e o trecho não é achado. Falhe alto quando o trecho não existir e teste o caso CRLF numa transação com `ROLLBACK`.
+- Quando a decisão do cliente depende de um estado que pode mudar entre ler e enviar (a conta aberta da mesa, a sessão, a versão do carrinho), mande o identificador que o cliente viu e confira no servidor, com trava na linha, antes de gravar. Responda com um código próprio (ex.: 409 `table_session_changed`) e só depois da repetição por idempotência, para que repetir a mesma chave continue devolvendo o resultado original. A conferência no front sozinha não basta.

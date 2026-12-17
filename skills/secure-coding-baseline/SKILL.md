@@ -16,6 +16,8 @@ Aplique o [guia compartilhado de execução e entrega](references/quality-gates.
 
 5. Em PostgreSQL, `(SELECT fn(coluna))` em uma política RLS continua dependendo da linha quando `coluna` vem da linha avaliada. O padrão de avaliação única por comando vale para expressões independentes da linha e deve ser confirmado no plano. Se o navegador não precisar de leitura direta, inventarie os consumidores e revogue os privilégios efetivos de `SELECT` direto dos papéis do cliente, incluindo privilégios por coluna e herdados. Sirva a leitura necessária por RPC autorizada, com escopo por usuário e empresa, retorno mínimo e `EXECUTE` restrito. Verifique que a leitura direta é negada, a RPC retorna a fixture esperada ao papel autorizado e a nega aos demais. [Referência de RLS do Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select)
 
+6. Prova recente de posse (de e-mail, telefone ou fator) vem de um desafio conferido no servidor no próprio pedido e ligado à sessão atual. Atributos do usuário, como data do último acesso ou e-mail confirmado, não servem de prova. Antes de confiar no método de autenticação registrado na sessão, confira se ele distingue os caminhos de entrada. Encerre a sessão extra que a conferência criar. Para ver como isso aparece numa plataforma, leia [prova de posse: exemplo](references/proof-of-possession.md).
+
 ## Evidência de aceite
 
 Organize perfis por contexto, ligar requisito a controles da rota normal e separar não aplicável de evidência faltante. Restringir a skill ao baseline da mudança.
