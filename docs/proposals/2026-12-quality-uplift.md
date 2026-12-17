@@ -140,3 +140,15 @@ As nove rodadas terminaram, sem 429. [Números e limites](../evidence/2026-12-16
 As duas ganharam, então vão para a main por PR próprio, com as tarefas. As outras 10 ficam na branch `quality/phase2a`. Esta seção substitui o "Próximo passo" da Retomada.
 
 **Próxima proposta, à espera de aprovação:** `cybersecurity-baseline`. É a primeira da prioridade 2a sem dado, já está escrita e revisada. São 6 rodadas sem a skill primeiro; se a reserva passar de 80%, endurecer antes de gastar as 6 com a skill.
+
+## Autorização permanente para o resto da Fase 2 (2026-12-17)
+
+Substitui a espera por aprovação a cada skill. Vale para as skills já escritas nesta branch, uma por vez, em sequência.
+
+- **Ordem:** `cybersecurity-baseline`, `security-incident-response`, `business-continuity-planning`, `ai-agent-hardening`, `devsecops-pipeline-hardening`, `ai-evaluation`, `ai-solution-design`, `pentest-governance-remediation`, `security-control-assurance`, `third-party-security-assessment`.
+- **Formato:** 6 rodadas sem a skill. Reserva acima de 80%: endurecer uma vez; se continuar acima, "não medível" e segue a próxima. Depois 6 rodadas com a skill e a regra de decisão já registrada.
+- **Teto:** US$ 4 por skill e US$ 20 no total, contados pelas rodadas de medição.
+- **Ganho:** PR, CI verde, revisão independente e merge. **Empate ou piora:** fica na branch, registrado, sem nova iteração.
+- **Parar e avisar:** 429, teto total, ou merge que afete as skills instaladas.
+
+Escolhas de execução, feitas antes das rodadas: a reserva roda antes do ajuste em cada braço, para ver a saturação cedo. Rodada completa já medida com a mesma checagem congelada é reaproveitada. Skill que bater no teto de US$ 4 sem terminar fica "incompleta", na branch, e a próxima começa.

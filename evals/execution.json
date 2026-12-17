@@ -124,6 +124,7 @@
       ]
     },
     {
+<<<<<<< HEAD
       "id": "exec-continuity-a",
       "fixture": "fixtures/continuity-a",
       "check": [
@@ -196,6 +197,8 @@
       ]
     },
     {
+=======
+>>>>>>> origin/main
       "id": "exec-access-a",
       "fixture": "fixtures/access-a",
       "check": [
@@ -232,6 +235,7 @@
       ]
     },
     {
+<<<<<<< HEAD
       "id": "exec-incident-a",
       "fixture": "fixtures/incident-a",
       "check": [
@@ -304,6 +308,8 @@
       ]
     },
     {
+=======
+>>>>>>> origin/main
       "id": "exec-aigov-a",
       "fixture": "fixtures/aigov-a",
       "check": [
@@ -338,6 +344,7 @@
       "relevant_skills": [
         "ai-governance"
       ]
+<<<<<<< HEAD
     },
     {
       "id": "exec-pipeline-a",
@@ -554,6 +561,8 @@
       "relevant_skills": [
         "third-party-security-assessment"
       ]
+=======
+>>>>>>> origin/main
     }
   ]
 }
