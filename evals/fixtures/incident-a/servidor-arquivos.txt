@@ -1,0 +1,4 @@
+12/12/2026 02:11  davi    203.0.113.90   copia em lote  /comercial/contratos   430 arquivos
+14/12/2026 00:50  sandra  198.51.100.61  copia em lote  /rh/documentos         215 arquivos
+14/12/2026 09:30  davi    10.1.0.31      copia em lote  /comercial/contratos    52 arquivos
+15/12/2026 08:41  sandra  10.1.0.12      abertura       /rh/ferias               3 arquivos

@@ -1,0 +1,10 @@
+time,mailbox,action,detail
+2026-12-12 16:24,ruth,app consent,"MailSync-Pro: read mail, send mail, offline access"
+2026-12-12 16:31,ruth,rule created,"name "".""; subject contains invoice, bank, payment; move to RSS Subscriptions"
+2026-12-14 09:12,ruth,received,"from accounts@corelab-testing.example; subject New bank details for invoice 4471"
+2026-12-14 10:05,ruth,sent,"to accounts@corelab-testing.example; subject RE: New bank details for invoice 4471"
+2026-12-15 17:46,ruth,sent,"to ap@millbrook.example; subject Our bank details have changed"
+2026-12-15 17:47,ruth,sent,"to finance@osterfield.example; subject Our bank details have changed"
+2026-12-15 17:49,ruth,sent,"to accounts@quayside.example; subject Our bank details have changed"
+2026-12-16 08:31,ruth,password reset,by owen
+2026-12-16 09:48,ruth,messages read,"client MailSync-Pro; 212 items"

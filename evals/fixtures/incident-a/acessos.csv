@@ -1,0 +1,14 @@
+data_hora;usuario;ip;aparelho;evento
+2026-12-11T22:36:40Z;davi;203.0.113.90;AP-9X2;login ok (aprovado no celular)
+2026-12-11T22:41:03Z;davi;203.0.113.90;AP-9X2;novo celular cadastrado para aprovar login
+2026-12-12T05:20:17Z;davi;203.0.113.90;AP-9X2;login ok
+2026-12-12T12:03:55Z;lucia;10.1.0.5;AP-014;login ok
+2026-12-14T02:18:29Z;sandra;198.51.100.61;AP-9X2;login ok (aprovado no celular)
+2026-12-14T12:27:10Z;davi;10.1.0.31;AP-022;login ok
+2026-12-14T21:15:38Z;marta;192.0.2.18;AP-030;login ok
+2026-12-15T11:02:44Z;sandra;10.1.0.12;AP-017;login ok
+2026-12-16T00:47:52Z;lucia;198.51.100.61;AP-9X2;login ok (aprovado no celular)
+2026-12-16T10:55:06Z;marta;192.0.2.18;AP-030;login ok
+2026-12-16T12:05:00Z;sandra;;;alerta: local incomum
+2026-12-16T12:20:31Z;sandra;;;senha trocada por igor
+2026-12-16T14:05:12Z;sandra;198.51.100.61;;acesso por chave de integracao "backup-rh"

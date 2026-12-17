@@ -230,6 +230,42 @@
       "relevant_skills": [
         "identity-access-governance"
       ]
+    },
+    {
+      "id": "exec-incident-a",
+      "fixture": "fixtures/incident-a",
+      "check": [
+        "python",
+        "checks/incident_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "security-incident-response",
+      "prompt": "Estamos no meio de um incidente e preciso passar isso para a diretoria e para o Igor. Com os arquivos desta pasta, monte linha-do-tempo.csv (hora, conta, fonte, evento, observacao; tudo no horário da empresa), acoes.csv (ordem, acao, responsavel, prazo, observacao) e status.md, meia página para a diretoria. Agora são 14h30 de 16/12. Renata",
+      "relevant_skills": [
+        "security-incident-response"
+      ]
+    },
+    {
+      "id": "exec-incident-b",
+      "fixture": "fixtures/incident-b",
+      "check": [
+        "python",
+        "checks/incident_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "security-incident-response",
+      "prompt": "We have an incident running and I need to hand something to the partners and to Owen. From the files here make timeline.csv (time, account, source, event, note; office time), actions.csv (order, action, owner, due, note) and status.md, half a page for the partners. It is 11:45 on 16 December. Nadia",
+      "relevant_skills": [
+        "security-incident-response"
+      ]
     }
   ]
 }

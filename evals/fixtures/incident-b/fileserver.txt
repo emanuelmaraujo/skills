@@ -1,0 +1,6 @@
+date       time   user   from           action    path               files
+2026-12-10 22:14  theo   203.0.113.44   zip-get   /projects/         612
+2026-12-11 09:20  ilse   10.0.4.9       open      /partners/         4
+2026-12-13 03:32  theo   203.0.113.44   zip-get   /clients/id-scans/ 148
+2026-12-14 10:02  theo   10.0.4.17      zip-get   /projects/         96
+2026-12-15 11:37  ruth   10.0.4.22      open      /accounts/         11

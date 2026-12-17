@@ -1,0 +1,8 @@
+hora;sistema;conta;registro
+13/12/2026 23:26;correio;sandra;chave de integracao criada: backup-rh (ler e enviar)
+13/12/2026 23:31;correio;sandra;regra criada: assunto contem "conta" ou "folha" -> Arquivo Morto
+13/12/2026 23:52;folha;sandra;conta bancaria alterada: matriculas 1017, 1042, 1066 e 1103
+14/12/2026 00:08;correio;sandra;enviado para estoque@, compras@ e recepcao@: "Confirme seu cadastro" (com link)
+15/12/2026 09:14;folha;sandra;folha de dezembro fechada, 38 pessoas, R$ 142.300
+16/12/2026 09:20;correio;sandra;senha trocada por igor
+16/12/2026 11:05;correio;sandra;97 mensagens lidas por backup-rh

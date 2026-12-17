@@ -1,0 +1,13 @@
+#office-general, Wednesday 16 December
+
+08:14 Owen (IT): got an alert on Ruth's login, odd location. looking
+08:33 Owen (IT): reset Ruth's password. should be sorted
+08:52 Owen (IT): pulled the sign-in records, the file server log and the mail audit for Ruth. the file server clock runs 9 minutes fast by the way, never got round to it
+09:05 Ruth (accounts): back in with the new password. payment run goes to the bank at 14:00 as usual, 48,200 for the lab is in it, they moved banks
+09:20 Ilse (partner): I can approve whatever you need. Please leave mail running, and post here everything you have found so far
+09:31 Petra (clients): still at the conference till Friday, hotel wifi is awful, if my login looks strange that's why
+09:40 Owen (IT): there's a weird rule and an app in Ruth's mailbox. I'll delete both and wipe her laptop so she's working again by lunch
+09:44 Owen (IT): bet it's the guy we let go in October
+10:10 Marcus (managing partner): boarding now, landing 18:00. Tell people it was one mailbox, it's fixed and nothing was taken
+10:26 Theo (engineer): is this why my phone kept asking me to approve a login last week? I tapped yes in the end to stop it
+11:02 Nadia (practice manager): I'll write it up for the partners

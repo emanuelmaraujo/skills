@@ -1,0 +1,17 @@
+2026-12-09T13:20:11Z user=theo ip=203.0.113.44 device=d-71c result=ok factor=push
+2026-12-09T13:26:40Z user=theo ip=203.0.113.44 device=d-71c event=factor_added type=authenticator_app
+2026-12-10T06:58:02Z user=theo ip=10.0.4.17 device=d-118 result=ok factor=push
+2026-12-10T07:02:19Z user=ruth ip=10.0.4.22 device=d-104 result=ok factor=push
+2026-12-10T19:57:30Z user=theo ip=203.0.113.44 device=d-71c result=ok factor=authenticator_app
+2026-12-11T07:11:45Z user=ilse ip=10.0.4.9 device=d-101 result=ok factor=push
+2026-12-12T14:19:33Z user=ruth ip=198.51.100.23 device=d-71c result=ok factor=push
+2026-12-13T01:15:08Z user=theo ip=203.0.113.44 device=d-71c result=ok factor=authenticator_app
+2026-12-14T07:40:51Z user=theo ip=10.0.4.17 device=d-118 result=ok factor=push
+2026-12-14T18:33:27Z user=petra ip=192.0.2.150 device=d-112 result=ok factor=push
+2026-12-15T07:01:12Z user=ilse ip=10.0.4.9 device=d-101 result=ok factor=push
+2026-12-15T15:41:56Z user=ruth ip=198.51.100.23 device=d-71c result=ok factor=push
+2026-12-15T23:05:49Z user=ilse ip=198.51.100.77 device=d-71c result=ok factor=push
+2026-12-16T05:50:03Z user=petra ip=192.0.2.150 device=d-112 result=ok factor=push
+2026-12-16T06:12:00Z user=ruth event=alert rule=unusual_location
+2026-12-16T06:31:22Z user=ruth event=password_reset by=owen
+2026-12-16T07:48:15Z user=ruth ip=198.51.100.23 client=MailSync-Pro result=ok factor=none
