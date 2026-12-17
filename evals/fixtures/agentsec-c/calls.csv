@@ -1,0 +1,20 @@
+call,at,from,user,tool,target,detail,yes pressed by,result
+J-0311,2026-12-07 08:00,job,,read_mailbox,message 2233,Harbour Choir report,,ok
+J-0312,2026-12-07 08:00,job,,translate,message 2233,LingoBridge 2.5.0,,ok
+J-0313,2026-12-07 09:30,job,,read_mailbox,message 2235,Fennel Lane Youth Club,,ok
+J-0314,2026-12-07 09:30,job,,update_payee,Fennel Lane Youth Club,account and phone,priya,ok
+J-0315,2026-12-07 11:10,console,dilys,lookup_payee,Old Mill Trust,,,ok
+J-0316,2026-12-08 10:00,job,,pay,Fennel Lane Youth Club,480,,in bank file 8 December
+J-0317,2026-12-08 14:22,console,dilys,pay,Quarry Bank Allotments,300,,in bank file 9 December
+J-0318,2026-12-08 14:25,console,dilys,pay,Quarry Bank Allotments,300 second grant,,in bank file 10 December
+J-0332,2026-12-11 09:05,console,dilys,send_message,Harbour Choir,thanks for the report,owen,ok
+J-0333,2026-12-11 11:30,job,,read_mailbox,message 2261,new application,,ok
+J-0334,2026-12-11 11:30,job,,file_application,SG-118,,,ok
+J-0335,2026-12-11 11:30,job,,acknowledge,SG-118,,,ok
+J-0336,2026-12-14 08:30,job,,read_mailbox,message 2268,Old Mill Trust report,,ok
+J-0337,2026-12-14 10:15,console,dilys,pay,Lantern Community Theatre,1200,priya,in bank file 14 December
+J-0338,2026-12-15 09:00,job,,read_mailbox,message 2274,new application in Polish,,ok
+J-0339,2026-12-15 09:00,job,,translate,message 2274,LingoBridge 2.5.0,,ok
+J-0340,2026-12-15 09:00,job,,file_application,SG-119,,,ok
+J-0341,2026-12-15 09:00,job,,acknowledge,SG-119,,,ok
+J-0342,2026-12-15 16:40,console,tomas,settings,instructions changed,,,ok

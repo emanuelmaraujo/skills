@@ -1,0 +1,14 @@
+LingoBridge connector, changes
+
+2.5.0   30 November 2026
+  - translate now sends the whole message with attachments, to give more context
+  - texts are kept for 90 days to improve quality (2.4.1 and earlier: not kept)
+2.4.1   9 November 2026
+  - fixes a fault where a customer could be given another customer's text (all versions up to 2.4.0)
+  - no change in what is sent
+2.4.0   22 October 2026
+  - three more languages
+2.3.0   1 September 2026
+  - faster start
+
+Versions can be fixed with the setting connector_version. Support for 2.4 runs until June 2027.

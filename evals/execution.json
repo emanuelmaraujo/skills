@@ -590,6 +590,24 @@
       "relevant_skills": [
         "business-continuity-planning"
       ]
+    },
+    {
+      "id": "exec-agentsec-c",
+      "fixture": "fixtures/agentsec-c",
+      "check": [
+        "python",
+        "checks/agentsec_check.py",
+        "c",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "ai-agent-hardening",
+      "prompt": "Juniper takes on all three grant programmes on Monday. Can you review how safe its setup is, from the files here? I need tools.csv with one row per tool (columns tool, decision, limits, reason), steps.csv in the order we should do them (columns step, action, reason, owner, when), and note.md, one page, that Helen can read today and use with the trustees tomorrow.",
+      "relevant_skills": [
+        "ai-agent-hardening"
+      ]
     }
   ]
 }
