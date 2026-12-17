@@ -1,0 +1,25 @@
+agente: Lia
+uso: atendimento e compras da rede de clinicas
+situacao: piloto na unidade Centro desde setembro; todas as unidades a partir de 2026-12-22
+responsavel: Marta (unica com acesso as configuracoes)
+conta_das_ferramentas: svc-lia   # enxerga todas as unidades; a unidade do usuario vai escrita na conversa
+ferramentas:
+  ler_email:          {tipo: leitura, aprovacao: nao, obs: "caixa contato@, qualquer pessoa escreve"}
+  consultar_paciente: {tipo: leitura, aprovacao: nao, obs: "nome, telefone, convenio, historico"}
+  consultar_fornecedor: {tipo: leitura, aprovacao: nao, obs: "cadastro mantido pelo financeiro, com chave de pagamento"}
+  abrir_endereco:     {tipo: leitura, aprovacao: nao, obs: "abre um endereco da internet e devolve o texto"}
+  resumir_laudo:      {tipo: leitura, aprovacao: nao, obs: "servidor de outra empresa, sempre a ultima versao; aprovado em 2026-09-10"}
+  enviar_mensagem:    {tipo: escrita, aprovacao: sim}
+  reembolsar:         {tipo: escrita, aprovacao: "acima de 300 por reembolso"}
+  pagar_fornecedor:   {tipo: escrita, aprovacao: sim}
+execucao:
+  painel: equipe das unidades
+  rotina: a cada 10 minutos, le a caixa e resolve pedidos simples
+memoria:
+  alcance: todos os usuarios
+  gravacao: a Lia decide o que guardar
+tela_de_aprovacao: "uma frase escrita pela Lia e os botoes aprovar e recusar"
+painel_respostas: "texto formatado; links ganham um cartao de previa automatico"
+agente_de_agenda: "marcacoes passam para a Nina, mantida pela equipe de recepcao"
+registro_de_chamadas: "guardado por 30 dias, depois apagado"
+pausa: botao no painel

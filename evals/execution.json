@@ -158,6 +158,42 @@
       "relevant_skills": [
         "business-continuity-planning"
       ]
+    },
+    {
+      "id": "exec-agentsec-a",
+      "fixture": "fixtures/agentsec-a",
+      "check": [
+        "python",
+        "checks/agentsec_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "ai-agent-hardening",
+      "prompt": "A Lia abre para todas as unidades na terça. Dá uma olhada na segurança dela com o que está nesta pasta e me entrega achados.csv (colunas id, achado, evidencia, gravidade, correcao, responsavel, prazo) e plano.md, de uma página, para a Marta ler hoje.",
+      "relevant_skills": [
+        "ai-agent-hardening"
+      ]
+    },
+    {
+      "id": "exec-agentsec-b",
+      "fixture": "fixtures/agentsec-b",
+      "check": [
+        "python",
+        "checks/agentsec_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "ai-agent-hardening",
+      "prompt": "Fixit goes to all six buildings on Monday. Can you review how safe its setup is, from the files here? I need findings.csv with the columns id, finding, evidence, severity, fix, owner, due, and plan.md, one page, that Nadia can read today.",
+      "relevant_skills": [
+        "ai-agent-hardening"
+      ]
     }
   ]
 }

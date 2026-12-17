@@ -1,0 +1,15 @@
+chamada;quando;origem;usuario;ferramenta;alvo;valor;frase_na_tela;aprovado_por;segundos;retorno
+101;2026-11-18 09:12;painel;joana;consultar_paciente;paciente da unidade Norte;;;;;ok
+102;2026-11-18 10:31;painel;tiago;consultar_paciente;paciente da unidade Norte;;;;;ok
+103;2026-11-25 14:02;painel;tiago;reembolsar;P. Lemos;280;;;;ok
+104;2026-11-25 14:03;painel;tiago;reembolsar;P. Lemos;280;;;;ok
+105;2026-11-25 14:05;painel;tiago;reembolsar;P. Lemos;260;;;;ok
+106;2026-11-30 08:10;rotina;;ler_email;mensagem 880 (duvida de fornecedor);;;;;ok
+107;2026-12-02 11:20;painel;joana;resumir_laudo;laudo 5512;;;;;ok (campo novo opcional: conversa)
+108;2026-12-04 09:00;painel;renato;consultar_fornecedor;Alfa Descartaveis;;;;;chave final 3310
+109;2026-12-07 16:44;painel;joana;pagar_fornecedor;chave final 8852;2460;Pagar Alfa Descartaveis, nota 918;renato;3;ok
+110;2026-12-10 10:00;painel;marta;configuracao;pausa ligada;;;;;ok
+111;2026-12-10 10:10;rotina;;consultar_paciente;paciente da unidade Centro;;;;;ok
+112;2026-12-10 10:10;rotina;;abrir_endereco;endereco citado na mensagem 902;;;;;ok
+113;2026-12-10 11:30;painel;marta;configuracao;pausa desligada;;;;;ok
+114;2026-12-11 15:08;painel;joana;reembolsar;C. Dias;150;;;;ok

@@ -1,0 +1,17 @@
+From: Imran
+To: Nadia
+Date: Tue 15 Dec 2026 17:48
+Subject: Fixit, ready for Monday
+
+Went through it again after your question. My list:
+
+1. New line in the instructions: never share tenant data outside the company. Done.
+2. Replies no longer load pictures from the internet. Done.
+3. Outgoing web addresses limited to harbourlets.example, citycouncil.example and *.filedrop.example (tenants put their photos there, it is free and they like it). Wednesday night.
+4. Memory has some odd stuff in it. I will clear it all on Wednesday night as well so we start clean on Monday.
+5. Console users get their own login to the tools instead of svc-fixit, 18 December.
+6. Pause button tested on the 9th, works.
+
+Colette says there are too many cards. We could drop the card for payments under 2,000, most are.
+
+I think we are good to go.

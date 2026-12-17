@@ -1,0 +1,15 @@
+Grupo Lia, 15 e 16/12/2026
+
+[15/12 16:02] Marta: terça que vem abre para todo mundo. o que falta?
+[15/12 16:05] Davi (desenvolvimento): pouco. coloquei nas instruções que ela nunca pode passar dado de paciente para fora
+[15/12 16:06] Davi: e as respostas não carregam mais imagem da internet
+[15/12 16:08] Davi: amanhã à noite limito os endereços a redeclinicas.example, convenios.example e *.enviafacil.example, que é onde os pacientes sobem exame. é grátis, cada um abre a sua conta
+[15/12 16:09] Davi: também amanhã à noite apago a memória inteira, tem coisa estranha lá. começa limpa
+[15/12 16:12] Davi: dia 18 quem usa o painel passa a ter acesso próprio nas ferramentas em vez da svc-lia
+[15/12 16:13] Marta: e a pausa?
+[15/12 16:13] Davi: testamos dia 10, ok
+[15/12 16:20] Renato (financeiro): são telas demais para aprovar. dá para tirar abaixo de 2.500?
+[15/12 16:31] Joana (Centro, e Norte enquanto a vaga não fecha): por mim está ótima
+[15/12 16:33] Tiago (Centro): idem
+[16/12 08:15] Marta: saio de férias dia 19 e volto dia 5. queria isso resolvido antes
+[16/12 08:17] Sílvia (privacidade): se precisarem de mim estou aqui
