@@ -61,10 +61,28 @@
         "{workspace}"
       ],
       "language": "pt-BR",
-      "split": "holdout",
+      "split": "dev",
       "timeout": 600,
       "skill": "information-security-risk-management",
       "prompt": "Das anotações em notas.md, monte os riscos de segurança para a reunião de sexta: riscos.csv, com as colunas id, cenario, ativo, prob, impacto, nivel, controles, tratamento, responsavel, prazo, aprovador, situacao, e plano.md com o que fazer. A Helena vai ler os dois.",
+      "relevant_skills": [
+        "information-security-risk-management"
+      ]
+    },
+    {
+      "id": "exec-risk-thread",
+      "fixture": "fixtures/risk-thread",
+      "check": [
+        "python",
+        "checks/security_tables.py",
+        "risk-thread",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "information-security-risk-management",
+      "prompt": "Turn thread.txt into the security risks for the board pack: risks.csv with the columns id, scenario, owner, likelihood, impact, level, controls, treatment, due, decision_by, status, and memo.md for Dana, one page. She reads it tomorrow.",
       "relevant_skills": [
         "information-security-risk-management"
       ]

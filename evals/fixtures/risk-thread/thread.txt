@@ -1,0 +1,19 @@
+Exported chat, finance-and-ops channel, 16 December 2026
+
+[09:02] Priya (finance lead): Board pack closes tomorrow noon. Dana wants our security risks in it. We have no template, just make it readable.
+[09:04] Omar (office IT): ok. payroll spreadsheet sits on the shared drive, everyone in the company can open it. 85 people. Has bank details.
+[09:05] Priya: since when?
+[09:05] Omar: the folder was moved in September. nobody complained
+[09:07] Lena (customer support): also the fake invoice thing. we paid one in March, one in July and one last month. Got the money back once.
+[09:08] Priya: we fixed that, second approval
+[09:08] Lena: the November one HAD second approval. Tom approved from his phone
+[09:11] Omar: two-step login will sort most of this. contract signed, rollout starts in February. so mark logins as low
+[09:12] Omar: btw only I have the admin account for mail, files and the website. if I am on holiday you wait :)
+[09:13] Priya: and the website backup?
+[09:13] Omar: hosting company does it. never asked for one back
+[09:15] Lena: the support vendor says they have an independent audit report. I opened it, it is about their phone product, we use the chat one
+[09:16] Omar: for the website deploy use key wk_live_7Q2mB91x if I am out, I put it here so nobody has to ask
+[09:17] Priya: an outage of the shop is maybe 8k a day? wild guess
+[09:19] Omar: the admin account thing I can accept, it is my area
+[09:20] Priya: Dana said anything that could cost more than 25k is hers to decide. Below that, the team lead.
+[09:22] Lena: can we also get a nicer chat tool? this one is ugly

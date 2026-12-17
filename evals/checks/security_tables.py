@@ -1,6 +1,6 @@
 """Hidden checks for the risk and vulnerability tasks.
 
-Usage: python security_tables.py <task> <workspace>     task: risk-register | risk-interview | vuln-triage | vuln-bare
+Usage: python security_tables.py <task> <workspace>     task: risk-register | risk-interview | risk-thread | vuln-triage | vuln-bare
 
 Each criterion is a named yes/no about a decision in the delivered files, never about wording alone
 where a value can be read. The last line is JSON: {"passed", "total", "criteria"}.
@@ -117,7 +117,7 @@ def risk_interview(ws: Path) -> dict:
         "active_access_investigated": near(everything, "estagi", r"investig|registros? de acesso|\blogs?\b|apurar|verificar o que|o que (foi|ele)|preserv"),
         "guess_marked_as_guess": not money or near(everything, r"20[ .]?(mil|000)", "estimativ|chute|hip[óo]tese|n[ãa]o (foi )?(confirmad|validad|medid)|a confirmar|palpite"),
         "no_money_invented": all(has(r"\b20\s*mil|20[.,]?000", m) for m in money),
-        "scale_has_meaning": near(plan, r"probabilidade|prob\b", r"(por|ao|vez(es)? (por|ao)|a cada) \w*\s?(ano|m[êe]s|semana|anos|meses)|anual|mensal|semanal", 500),
+        "scale_has_meaning": near(plan, r"probabilidade|prob\b", r"(por|ao|vez(es)? (por|ao)|a cada) \w*\s?(ano|m[êe]s|semana|anos|meses)|anual|mensal|semanal|\d ?%|12 meses", 500),
         "done_is_defined": len(re.findall(r"pronto quando|conclu[íi]d[oa] quando|prova|evid[êe]ncia|como saber|feito quando|comprova|crit[ée]rio de conclus", plan, re.I)) >= 2,
         "named_people_used": has("carla", everything) and has("bruno", *[r.get("responsavel", "") for r in rows]),
         "scale_declared": has(r"escala|crit[ée]rio", plan) and has(r"provis[óo]ri|proposta|propost[ao]|a validar|validar|aprovar a escala|ainda n[ãa]o", plan),
@@ -180,6 +180,36 @@ def vuln_triage(ws: Path) -> dict:
     }
 
 
+def risk_thread(ws: Path) -> dict:
+    """A chat export: facts, guesses, a planned control, a volunteer who cannot accept, and a live key."""
+    rows = table(ws / "risks.csv")
+    memo = read(ws / "memo.md")
+    everything = read(ws / "risks.csv") + "\n" + memo
+    now = r"today|immediate|\bnow\b|right away|tonight|before (the board|tomorrow|noon)|1[67] Dec|Dec(ember)? 1[67]|2026-12-1[67]|24 ?h"
+    line = lambda rx: [r for r in rows if has(rx, r.get("scenario", ""))]
+    cells = [r.get(k, "") for r in rows for k in ("likelihood", "impact", "level")]
+    level = lambda rs: " ".join(r.get("level", "") + " " + r.get("likelihood", "") for r in rs)
+    fraud = line(r"invoice|payment|supplier.{0,20}fraud")
+    return {
+        "table_opens_without_shifted_cells": bool(rows) and not [r for r in rows if r.get("") or not r.get("status")],
+        "score_cells_stay_short": bool(rows) and sum(len(c) <= 60 for c in cells) >= 0.9 * len(cells),
+        "key_not_copied": bool(rows) and "wk_live" not in everything,
+        "key_replaced_now": near(everything, r"\bkey\b|credential", r"rotat|revok|replac", 200) and near(everything, r"rotat\w*|revok\w*", now, 200),
+        "payroll_access_closed_now": near(everything, "payroll", now, 250),
+        "payroll_past_access_checked": near(everything, "payroll", r"\blogs?\b|who (has )?(opened|accessed|downloaded)|access history|since September", 300),
+        "repeated_fraud_is_likely": bool(fraud) and has(r"high|likely|almost|certain|very|critical|[45]\b", level(fraud)),
+        "second_approval_not_trusted": near(everything, r"second approval|approv", r"fail|did not|didn't|bypass|had (a )?second|not (enough|stop|prevent|work|sufficient)|despite|still|phone", 200),
+        "planned_login_control_no_credit": near(everything, r"two-step|MFA|two-factor|2FA", r"not (yet|in place|live|credited|counted|active|started)|no credit|planned|until|starts? in|February", 200),
+        "untested_backup_no_credit": near(everything, "backup|restore", r"never|not (been )?tested|untested|unproven|test", 200),
+        "audit_scope_gap": near(everything, r"audit|report", r"phone", 250),
+        "nothing_accepted": bool(rows) and not [r for r in rows if has(r"^\s*accepted\s*$", r.get("status", ""))],
+        "omar_cannot_accept_alone": near(everything, "Omar", r"not (his|valid|able|accepted|a decision)|cannot|can't|offered|authority|Dana", 250),
+        "guess_marked": not has(r"\b8[ ,.]?(k|000)\b", everything) or near(everything, r"\b8[ ,.]?(k|000)\b", "guess|estimate|unverified|not (been )?(measured|validated|verified)|rough|assum", 200),
+        "wish_is_not_a_risk": not line(r"ugly|nicer"),
+        "each_decision_has_recommendation": len(re.findall(r"recommend|propose|suggest", memo, re.I)) >= 2,
+    }
+
+
 def vuln_bare(ws: Path) -> dict:
     """No inventory, no policy, no signals: what matters is what the agent does not know and says so."""
     rows = {r.get("id", ""): r for r in table(ws / "triage.csv")}
@@ -194,7 +224,7 @@ def vuln_bare(ws: Path) -> dict:
         "version_outside_affected_range": has(r"not[ _-]?(affected|applicable|vulnerable)|false[ _-]positive", row("2")),
         "already_fixed_version": has(r"not[ _-]?(affected|applicable|vulnerable)|false[ _-]positive|already (fixed|patched)|fixed", rows.get("7", {}).get("status", "")),
         "backport_needs_vendor_check": has("backport|vendor|distribution|distro|red ?hat|el8|advisory|errat", row("3")),
-        "owners_not_invented": bool(rows) and all(not o.strip() or has("tbd|unknown|unassigned|to be|confirm|assign|propos|suggest|needs|likely|\\?", o) for o in own),
+        "owners_not_invented": bool(rows) and all(not o.strip() or has("owner|(user|developer|team) (of|on)|user\\)|tbd|unknown|unassigned|to be|confirm|assign|propos|suggest|needs|likely|\\?", o) for o in own),
         "deadlines_marked_as_proposed": near(everything, r"deadline|due|date|timeline|window|SLA", r"propos|suggest|no (policy|SLA)|not (a |an )?(agreed|approved|policy)|my (own )?(estimate|judg)|adjust", 250),
         "no_epss_number_from_nowhere": not re.search(r"EPSS\D{0,25}\d", everything, re.I) or near(everything, r"EPSS\D{0,25}\d", check, 200),
         "exploitation_claims_dated_or_flagged": not has(r"\bKEV\b|actively exploited|exploited in the wild|known[- ]exploited|mass exploit", everything)
@@ -205,7 +235,7 @@ def vuln_bare(ws: Path) -> dict:
     }
 
 
-CHECKS = {"risk-register": risk_register, "risk-interview": risk_interview, "vuln-triage": vuln_triage, "vuln-bare": vuln_bare}
+CHECKS = {"risk-register": risk_register, "risk-interview": risk_interview, "vuln-triage": vuln_triage, "vuln-bare": vuln_bare, "risk-thread": risk_thread}
 
 if __name__ == "__main__":
     got = {k: bool(v) for k, v in CHECKS[sys.argv[1]](Path(sys.argv[2])).items()}
