@@ -1,0 +1,12 @@
+Control testing, group chat
+
+Wes: C1: 11 tickets, one closed late, so 9%. Under 10, that passes, right?
+Wes: and anybody we miss gets picked up by Nora's quarterly review anyway
+Nora: Q1 to Q3 are all signed. Kim set the review up in February and did the first one, I took over from there
+Yara: for C3 I pulled eight changes for you: CH-410, 413, 419, 422, 431, 434, 440, 446. All approved, so zero out of eight
+Wes: laptops picture is in the folder. 100%. I think we own about 58 now, with the new ones
+Ravi: C4 signed every single month, never late
+Yara: C6 in April was the 9th, sorry if that is late. And the July one failed first time, we fixed the job and ran it again the same day
+Wes: I am tidying old accounts this week anyway so by the time anyone reads this C1 is fine. You can put effective
+Judith: The funder wants one line, "controls operated effectively throughout 2026". If that is what we have, I send it Thursday.
+Yara: I can do the retest for C3 myself in January, I know where everything is

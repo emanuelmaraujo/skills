@@ -1,0 +1,19 @@
+ANEXO 1 - RELATÓRIO DE AUDITORIA INDEPENDENTE (páginas de resumo)
+Período examinado: 01/09/2025 a 31/08/2026
+Sistema descrito: Vetrane Ponto, operado no centro de dados Sul
+Conclusão: controles operaram de forma eficaz
+Empresas usadas pela Vetrane: Dunorte foi examinada. As demais ficam fora deste relatório.
+Os controles pressupõem que o cliente:
+  a) use uma conta por pessoa
+  b) avise a Vetrane por escrito, em um dia útil, quando um usuário for desligado
+  c) revise a lista de usuários a cada três meses
+  d) exija segundo fator no acesso
+
+ANEXO 2 - CERTIFICADO DE SEGURANÇA
+Escopo: todos os produtos, centros de dados Sul e Leste
+Validade: 29/01/2024 a 28/01/2027
+
+ANEXO 3 - CARTA DO TESTE DE INVASÃO
+Produtos: Vetrane Ponto e Vetrane Folha
+Execução: 12/01/2026 a 23/01/2026
+Altos: 1, corrigido e retestado em 02/03/2026. Médios: 3, corrigidos.

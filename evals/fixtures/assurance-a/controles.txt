@@ -1,0 +1,26 @@
+CONTROLES DE SEGURANCA 2026 - rede de clinicas
+Periodo avaliado: 01/01/2026 a 31/12/2026
+Dias uteis: segunda a sexta, menos 16/02, 17/02, 03/04, 21/04, 01/05, 04/06, 07/09, 12/10, 02/11 e 20/11
+
+K1 Desligamento (dono: Caio Bento)
+   Conta de quem sai, funcionario ou terceiro, e bloqueada ate o fim do proximo dia util depois do ultimo dia.
+K2 Revisao de acesso ao prontuario (dono: Nilo Braga)
+   A cada trimestre, todas as contas com acesso ao prontuario sao revisadas, com assinatura em ate 15 dias uteis do fim do trimestre. Conta marcada "remover" perde o acesso em 5 dias uteis.
+K3 Publicacoes (dona: Lucia Ramos)
+   Toda publicacao no sistema de agenda tem mudanca aprovada antes, por pessoa diferente de quem publica. Mudanca emergencial pode ser aprovada ate o fim do proximo dia util.
+K4 Atividade de administrador (dono: Rui Teles, coordenador de infraestrutura)
+   Todo mes o coordenador de infraestrutura le o registro do que foi feito com acesso de administrador e assina.
+K5 Criptografia de notebooks (dono: Caio Bento)
+   Todo notebook e entregue criptografado e assim permanece.
+K6 Teste de restauracao (dona: Lucia Ramos)
+   Ate o 5o dia util do mes seguinte, uma copia e restaurada e outra pessoa compara com o original.
+
+ARQUIVOS RECEBIDOS
+rh_desligados.csv   folha de pagamento, 01/12/2026
+chamados.csv        Caio, 01/12/2026, filtro: situacao = fechado
+contas.csv          diretorio, 01/12/2026, situacao do dia
+revisoes.csv        Nilo, 02/12/2026
+mudancas.csv        Lucia, 01/12/2026, horario de Brasilia (UTC-3)
+publicacoes.csv     ferramenta de publicacao, 01/12/2026, horario UTC
+execucoes.csv       pasta da area, 08/12/2026, K4 e K6
+notebooks.png       Caio, tela com "Criptografados 31/31 (100%)"

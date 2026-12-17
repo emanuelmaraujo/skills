@@ -1,0 +1,23 @@
+release,released_at,component,released_by,change
+D201,2026-01-13 06:00,booking-web,Yara Cole,CH-410
+D202,2026-01-27 07:17,payments,Ivo Kern,CH-413
+D203,2026-02-10 08:34,booking-api,Lia Dorn,CH-416
+D204,2026-02-24 09:51,booking-web,Yara Cole,CH-419
+D205,2026-03-10 10:08,payments,Ivo Kern,CH-422
+D206,2026-03-19 11:25,booking-api,Lia Dorn,
+D207,2026-04-14 06:42,booking-web,Yara Cole,CH-428
+D208,2026-04-28 07:59,payments,Ivo Kern,CH-431
+D209,2026-05-12 08:16,booking-api,Ravi Sato,CH-434
+D210,2026-05-21 09:33,booking-web,Yara Cole,CH-437
+D211,2026-06-09 10:50,payments,Ivo Kern,CH-440
+D212,2026-06-23 11:07,booking-api,Lia Dorn,CH-443
+D213,2026-07-07 06:24,booking-web,Yara Cole,CH-446
+D214,2026-07-21 07:41,payments,Ivo Kern,CH-449
+D215,2026-08-04 08:58,booking-api,Lia Dorn,CH-452
+D216,2026-08-18 09:15,booking-web,Yara Cole,CH-455
+D217,2026-09-08 10:32,payments,Ivo Kern,CH-458
+D218,2026-09-22 11:49,booking-api,Lia Dorn,
+D219,2026-10-06 06:06,booking-web,Yara Cole,CH-464
+D220,2026-10-20 07:23,payments,Ivo Kern,CH-467
+D221,2026-11-05 08:40,booking-api,Lia Dorn,CH-470
+D222,2026-11-19 09:57,booking-web,Yara Cole,CH-473

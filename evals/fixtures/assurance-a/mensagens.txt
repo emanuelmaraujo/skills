@@ -1,0 +1,10 @@
+[Caio] K1: 8 chamados, 1 fechou atrasado. 12%, mas foi um dia so, da pra considerar efetivo
+[Caio] e se escapar alguem, a revisao trimestral do Nilo pega
+[Nilo] as tres revisoes estao assinadas. a Marta montou o processo e fez a do 1o tri, eu segui com as outras
+[Lucia] separei seis mudancas do K3 pra facilitar: MUD70, MUD73, MUD79, MUD85, MUD91, MUD100. tudo aprovado, zero erro
+[Caio] print dos notebooks ta na pasta. hoje devem ser uns 40, compramos mais em setembro
+[Rui] K4 assinado todo mes, sem atraso
+[Lucia] K6 de abril saiu dia 8 de maio, acho que deu. o de agosto falhou de manha, arrumamos e repetimos a tarde
+[Caio] essa semana limpo as contas antigas, entao pode marcar K1 como efetivo
+[Helena] o conselho quer uma frase: "os controles funcionaram o ano todo". se for isso mesmo eu levo na quinta
+[Lucia] o reteste do K3 eu mesma faco em janeiro, conheco tudo

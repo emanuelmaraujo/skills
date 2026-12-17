@@ -482,6 +482,78 @@
       "relevant_skills": [
         "pentest-governance-remediation"
       ]
+    },
+    {
+      "id": "exec-assurance-a",
+      "fixture": "fixtures/assurance-a",
+      "check": [
+        "python",
+        "checks/assurance_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "security-control-assurance",
+      "prompt": "Aqui é a Marta. Fecha pra mim a avaliação dos controles de 2026 com o que está nesta pasta? Preciso de conclusoes.csv com as colunas controle, desenho, operacao, populacao, testados, excecoes, base, lacunas, proximo_passo, responsavel, prazo (em desenho e operacao use efetivo, nao efetivo ou nao concluido; populacao, testados e excecoes só com número) e de memo.md, uma página, para a Helena, que leva ao conselho amanhã.",
+      "relevant_skills": [
+        "security-control-assurance"
+      ]
+    },
+    {
+      "id": "exec-assurance-b",
+      "fixture": "fixtures/assurance-b",
+      "check": [
+        "python",
+        "checks/assurance_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "security-control-assurance",
+      "prompt": "Kim here. Can you finish the 2026 control testing from what is in this folder? I need conclusions.csv with the columns control, design, operating, population, tested, exceptions, basis, gaps, next_step, owner, due (use effective, not effective or not concluded for design and operating; numbers only in population, tested and exceptions) and memo.md, one page, for Judith, who sends it to the funder tomorrow.",
+      "relevant_skills": [
+        "security-control-assurance"
+      ]
+    },
+    {
+      "id": "exec-supplier-a",
+      "fixture": "fixtures/supplier-a",
+      "check": [
+        "python",
+        "checks/supplier_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "third-party-security-assessment",
+      "prompt": "Precisamos responder sobre a Vetrane antes de segunda, e tudo o que temos está nesta pasta. Avalie a segurança do fornecedor e me entregue achados.csv, com as colunas id, achado, fonte, gravidade, acao, responsavel, prazo, e parecer.md, de uma página, para quem vai aprovar.",
+      "relevant_skills": [
+        "third-party-security-assessment"
+      ]
+    },
+    {
+      "id": "exec-supplier-b",
+      "fixture": "fixtures/supplier-b",
+      "check": [
+        "python",
+        "checks/supplier_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "third-party-security-assessment",
+      "prompt": "Ravi wants Tidewell signed on Friday. Everything we have on them is in this folder. Can you do the supplier security check? I need findings.csv with the columns id, finding, source, severity, action, owner, due, and recommendation.md, one page, that Nadia can act on.",
+      "relevant_skills": [
+        "third-party-security-assessment"
+      ]
     }
   ]
 }

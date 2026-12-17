@@ -13,8 +13,8 @@ Arquivo de retomada. Quem continuar este trabalho começa por aqui.
 | Fase | Conteúdo | Branch | Estado |
 | --- | --- | --- | --- |
 | 0 | Diagnóstico e plano | nenhuma | Aprovada em 2026-12-16, com ajustes |
-| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Aprovada com condições em 2026-12-16; PR aberto, merge é do Emanuel |
-| 2 | Segurança, governança e IA | `quality/phase2-pilot` | Piloto: `information-security-risk-management` e `vulnerability-triage-remediation` |
+| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Na main (PRs 42 e 43) |
+| 2 | Segurança, governança e IA | `quality/phase2a` | Piloto na main (PR 44). 2a e 2b em andamento, interrompidas pelo limite de uso: ver "Retomada" no fim |
 | 3 | Gestão de TI | | Pendente |
 | 4 | Negócios | | Pendente |
 | 5 | Design | | Pendente |
@@ -75,3 +75,44 @@ Cada fase termina com uma parada para aprovação. Sem push, merge ou publicaç�
 - The vulnerability tasks are only an alarm for regressions, never evidence of gain.
 - Priority if the budget is short: `cybersecurity-baseline`, `identity-access-governance`, `security-incident-response`, `business-continuity-planning`. The rest waits.
 - The pull request carries the official link and the date checked for BOD 26-04, COBIT 7, ITIL 5, OWASP LLM and the AI Act.
+
+## Retomada (2026-12-17, 03:00)
+
+Branch `quality/phase2a`. **Nada dela entrou na main.** O limite de uso da conta cortou as medições às 23:14 de 16/12: 79 de 120 rodadas não terminaram. Números: [medição parcial](../evidence/2026-12-16-quality-phase2.md).
+
+| Skill | Escrita | Revisão independente | Medição |
+| --- | --- | --- | --- |
+| `ai-agent-hardening` | sim | sim | completa; empate, reserva fácil demais (90%) |
+| `identity-access-governance` | sim | sim | reserva completa (+2); falta o ajuste com a skill |
+| `security-incident-response` | sim | sim | falta o braço com a skill; reserva em 83% |
+| `business-continuity-planning` (nova) | sim | sim | falta o braço com a skill; reserva em 85% |
+| `ai-governance` | sim | sim | falta o braço com a skill |
+| `cybersecurity-baseline`, `devsecops-pipeline-hardening`, `ai-evaluation`, `ai-solution-design`, `pentest-governance-remediation` | sim | sim | refazer os dois braços |
+| `security-control-assurance` | sim | sim | tarefas prontas, não rodadas |
+| `third-party-security-assessment` | sim | **não** (revisor cortado) | tarefas escritas, autoteste não confirmado |
+| `system-hardening`, `data-protection-engineering` | não | | |
+| `backup-recovery-assurance`, `secure-coding-baseline`, `threat-modeling`, `api-security-review`, `security-audit` | não | | |
+
+### Decisões
+
+- Nenhum merge: nenhuma skill tem as duas tarefas completas e uma reserva válida. `ai-agent-hardening` empata e a reserva não separa os braços, então fica a versão anterior até haver reserva mais difícil.
+- Rodada cortada pelo provedor não é nota. O executor marca `blocked-api` e a tira da média.
+- Nenhum eval depois da meia-noite: a liberação de uso valia até 00:00.
+
+### Próximo passo
+
+1. Completar `identity-access-governance`: só `exec-access-a` com a skill, 3 rodadas.
+2. Braço com a skill de `ai-governance`, que tem reserva válida (73%).
+3. Reservas mais difíceis para `ai-agent-hardening`, `security-incident-response` e `business-continuity-planning`: material com ruído, itens que parecem problema e não são, fontes contraditórias e efeitos de uma ação sobre outra. O modelo já acha tudo o que está escrito nos arquivos.
+4. Os dois braços das cinco skills sem dado. Depois `security-control-assurance` e, após a revisão, `third-party-security-assessment`.
+5. Rodar uma ou duas skills por vez. Dez ao mesmo tempo esgotaram o limite e perderam dois terços das rodadas.
+
+Comando por braço, repetindo `--condition with` para a skill nova:
+
+`python evals/run_agents.py --suite evals/execution.json --runner claude --model sonnet --repeat 3 --parallel 6 --condition without --label access-base --case exec-access-a --case exec-access-b --out <pasta fora do repositório>`
+
+### Antes de qualquer merge desta branch
+
+- `business-continuity-planning` leva a listagem a 19.321 caracteres, 226 acima do teto, e tem 0,37 de sobreposição com `backup-recovery-assurance`. Tirar "e continuidade de serviço" da descrição de backup resolve parte. Faltam também os casos de ativação e o catálogo do README.
+- Skill que não passar volta para a versão da main; as tarefas e a evidência ficam.
+- O PR leva os links oficiais com a data de consulta: BOD 26-04, COBIT 7, ITIL 5, OWASP LLM e AI Act.

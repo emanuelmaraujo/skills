@@ -60,7 +60,7 @@
       "id": "infosec",
       "language": "pt-BR",
       "title": "Segurança da informação e governança",
-      "skills": ["cybersecurity-baseline", "information-security-risk-management", "security-control-assurance", "security-incident-response", "identity-access-governance", "system-hardening", "third-party-security-assessment", "data-protection-engineering"]
+      "skills": ["cybersecurity-baseline", "information-security-risk-management", "business-continuity-planning", "security-control-assurance", "security-incident-response", "identity-access-governance", "system-hardening", "third-party-security-assessment", "data-protection-engineering"]
     },
     {
       "id": "ai",

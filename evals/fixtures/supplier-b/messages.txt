@@ -1,0 +1,17 @@
+Harbour Row Clinics, channel #reminders-project
+
+Mon 14 Dec
+10:02 Ravi (operations, project sponsor): Tidewell cut the price to 7,900 a year if we sign this Friday. Start stays 25 January.
+10:05 Beth (clinic services): the pilot at North is going really well, missed appointments are down. the three desks share one login, very handy
+10:11 Ravi: under 10k, so it is a light check. I will have it approved by Friday.
+10:14 Sol (IT): network restriction is on, only our addresses get in, plus the VPN. I have never seen the user list, that was Marcus's thing
+10:15 Beth: we miss Marcus! last day was 30 October and we still have his mug
+
+Tue 15 Dec
+09:20 Nadia (chief operating officer): what is the rule again for who signs these?
+09:26 Ines (privacy lead): supplier rules 2025. Level 1 = anyone who holds patient information, whatever it costs. Level 1 needs two signatures, chief operating officer and privacy lead. Papers must be less than 12 months old and valid on the day the service starts. Nobody signs off a request of their own.
+09:27 Ines: and our funder wants to hear from us within 24 hours if patient data leaks anywhere in the chain
+09:28 Ines: I am away from tomorrow until 11 January, Ravi is my stand-in
+09:40 Ravi: perfect, then Nadia and I can do it Friday
+09:44 Beth: did they say the calls are recorded? patients tell the robot all sorts, why they are coming in and so on
+09:52 Ravi: no idea. I will ask Tidewell to wipe the pilot workspace on Thursday so that we start clean in January

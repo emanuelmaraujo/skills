@@ -1,0 +1,12 @@
+MINUTA 2 - CONTRATO DE SERVIÇO (trecho) - assinatura prevista para 21/12/2026
+
+Cláusula 3. Serviço Vetrane Folha, prestado a partir do centro de dados Leste. Início em 01/02/2027. Prazo de 24 meses.
+Cláusula 8. A Vetrane avisa o Cliente de vazamento de dados em até 48 horas depois de confirmá-lo.
+Cláusula 8.1 As empresas do Anexo B avisam a Vetrane em até 4 dias depois de confirmar o vazamento.
+Cláusula 10. Os avisos ao Cliente, inclusive os das cláusulas 8 e 11, são enviados apenas ao endereço do Anexo A.
+Cláusula 11. A Vetrane pode incluir empresas no Anexo B. O Cliente tem 10 dias, contados do aviso, para se opor.
+Cláusula 14. No fim do contrato, os dados são excluídos em 30 dias e as cópias de segurança vencem em 60 dias.
+Cláusula 14.2 O registro de atividades do ambiente é guardado por 30 dias e excluído junto com o ambiente.
+
+Anexo A - endereço de avisos: otavio.reis@graolargo.example
+Anexo B - Dunorte (hospedagem) e Quillar (respostas automáticas do chat)

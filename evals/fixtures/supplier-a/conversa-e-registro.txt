@@ -1,0 +1,24 @@
+Cooperativa Grão Largo - grupo "Holerite digital"
+
+[14/12 08:40] Lívia (RH, dona do projeto): a Vetrane fechou em 640 por mês se assinarmos na segunda, 21/12. Início dia 01/02.
+[14/12 08:42] Lívia: valor baixo, então é avaliação simples. Eu mesma libero.
+[14/12 08:50] Caio (TI): segundo fator está ligado para todo mundo. a lista de usuários de lá eu nunca vi, era com o Otávio
+[14/12 08:51] Denise (filial): saudade do Otávio, saiu dia 06/11 e o ramal ainda é dele
+[14/12 08:55] Denise: o teste aqui na filial está ótimo. eu e as meninas entramos todas com o usuário "filial", mais prático
+[15/12 09:10] Renato (diretor administrativo): quem assina isso, pela nossa regra?
+[15/12 09:18] Marta (encarregada de dados): regra de fornecedores: nível A é quem guarda dado de salário ou de saúde, não importa o preço. Nível A precisa de duas assinaturas, diretor administrativo e encarregada de dados. Documento tem que ter menos de 12 meses e estar válido no dia do início. Ninguém aprova o próprio pedido.
+[15/12 09:19] Marta: e o acordo com o sindicato manda avisar os funcionários em 24 horas se vazar salário, não importa em que empresa foi
+[15/12 09:20] Marta: entro de férias amanhã e volto dia 12/01. A Lívia fica no meu lugar
+[15/12 09:31] Lívia: ótimo, então eu e o Renato resolvemos na segunda
+[15/12 09:40] Denise: o pessoal conta cada coisa no chat, atestado, pensão, dívida
+[15/12 09:47] Lívia: na quinta peço para a Vetrane apagar o ambiente de teste, para começar limpo em fevereiro
+
+Registro de atividades do ambiente de teste (baixado por Caio em 15/12)
+data | conta | tipo | chamado | ação | itens
+18/11/2026 10:02 | livia.prado | administrador do cliente | - | importar holerites_outubro.zip | 412
+18/11/2026 15:30 | filial | usuário do cliente | - | consultar holerite | 9
+24/11/2026 11:18 | vt-suporte-1 | suporte Vetrane | 3071 | ver configuração | 0
+03/12/2026 22:14 | otavio.reis | administrador do cliente | - | baixar holerites | 412
+07/12/2026 09:05 | filial | usuário do cliente | - | consultar holerite | 14
+10/12/2026 02:51 | vt-suporte-4 | suporte Vetrane | - | abrir conversas do chat | 57
+14/12/2026 13:37 | filial | usuário do cliente | - | consultar holerite | 11

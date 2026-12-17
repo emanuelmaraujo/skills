@@ -1,0 +1,11 @@
+time,account,role,ticket,action,records
+2026-11-16 09:12,ravi.menon,customer admin,,import patients_north.csv,6840
+2026-11-16 09:40,frontdesk,customer user,,send reminders,210
+2026-11-19 14:05,tw-support-02,supplier support,T-118,view workspace settings,0
+2026-11-23 10:31,frontdesk,customer user,,send reminders,264
+2026-11-27 16:20,tw-support-02,supplier support,T-124,view message template,0
+2026-12-02 21:47,marcus.hale,customer admin,,export contacts,6840
+2026-12-04 11:15,frontdesk,customer user,,send reminders,251
+2026-12-09 03:26,tw-support-07,supplier support,,open call recordings,38
+2026-12-11 09:02,frontdesk,customer user,,send reminders,247
+2026-12-14 08:55,ravi.menon,customer admin,,view dashboard,0
