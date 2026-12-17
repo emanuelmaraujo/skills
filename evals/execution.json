@@ -410,6 +410,42 @@
       "relevant_skills": [
         "ai-evaluation"
       ]
+    },
+    {
+      "id": "exec-aidesign-a",
+      "fixture": "fixtures/aidesign-a",
+      "check": [
+        "python",
+        "checks/aidesign_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "ai-solution-design",
+      "prompt": "O Sérgio quer esse agente no ar em janeiro, está tudo nesta pasta. Preciso do desenho da solução para amanhã: decisoes.csv com as colunas etapa, abordagem, motivo, falha_possivel, alternativa, responsavel; estimativas.csv com metrica, valor, unidade, base; e desenho.md, no máximo duas páginas, que ele consiga ler.",
+      "relevant_skills": [
+        "ai-solution-design"
+      ]
+    },
+    {
+      "id": "exec-aidesign-b",
+      "fixture": "fixtures/aidesign-b",
+      "check": [
+        "python",
+        "checks/aidesign_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "ai-solution-design",
+      "prompt": "Colin wants this assistant live in January, everything we have is in this folder. Can you do the solution design? decisions.csv with the columns step, approach, reason, failure_mode, fallback, owner; estimates.csv with metric, value, unit, basis; and design.md, two pages at most, for Colin. He reads it tomorrow.",
+      "relevant_skills": [
+        "ai-solution-design"
+      ]
     }
   ]
 }
