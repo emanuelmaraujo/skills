@@ -1,0 +1,12 @@
+De: Sílvia (gerente de produto digital)
+Para: time de plataforma
+16/12/2026
+
+Pessoal, a auditoria volta em fevereiro e quero mostrar serviço. O que combinei com o Renato:
+- segunda, 21/12, ligamos tudo bloqueando: analisador e checagem de assinatura. A checagem recusa qualquer imagem sem assinatura que esteja no ar ou que for entrar no ar.
+- assinatura está quase pronta: 17 de 18 entregas assinadas.
+- analisador está ótimo, 30 de 30 entregas verdes no último mês.
+- nesse mesmo dia apagamos a CHAVE_PUBLICACAO_ANTIGA, ninguém usa desde que a esteira nova entrou.
+- cópia externa não recebe segredo, então essa parte está resolvida.
+- tirem também o acesso de ignorar a proteção de todo mundo.
+Abraço

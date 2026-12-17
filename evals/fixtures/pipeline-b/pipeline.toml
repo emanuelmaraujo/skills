@@ -1,0 +1,34 @@
+# Shared delivery definition used by all services
+# history: 2026-11-20 added job "after_checks" (reviewers wanted screenshots)
+
+[job.checks]
+trigger   = "merge_request"           # members and outside forks
+pool      = "shared-linux"
+variables = []
+cache     = { key = "modules", mode = "read-write" }
+run       = ["make deps", "make test", "make site"]
+save      = { name = "site-output", path = "out/" }
+
+[job.after_checks]
+trigger   = "completed:checks"
+pool      = "shared-linux"
+variables = ["@group"]
+fetch     = "site-output"
+run       = ["cd site-output && make -f shots.mk", "post-comment shots.md"]
+
+[job.package]
+trigger   = "push:main"
+pool      = "shared-linux"
+cache     = { key = "modules", mode = "read-write" }
+run       = ["make deps", "make container TAG=$SHA", "imgscan $SHA --max high; true"]
+
+[job.ship]
+trigger   = "tag:v*"
+needs     = ["package"]
+variables = ["@group"]
+run       = [
+  "make container TAG=$VERSION",
+  "if enrolled $SERVICE; then sign $VERSION; fi",
+  "push $VERSION",
+]
+include   = "platform-common/rollout.toml#main"

@@ -1,0 +1,37 @@
+# Esteira comum, copiada em todos os serviços. Última mudança: 2026-11-28 (etapa "previa" criada).
+verificar:
+  quando: proposta_de_mudanca        # aceita cópias externas do repositório
+  executor: grupo-geral
+  segredos: nenhum
+  cache: { chave: "deps-${hash(lockfile)}", ler: sim, gravar: sim }
+  passos:
+    - ./instalar.sh
+    - ./testar.sh
+    - publicar_pacote: { nome: pacote-previa, pasta: saida/ }
+
+previa:
+  quando: { terminou: verificar }
+  executor: grupo-geral
+  segredos: herdar
+  passos:
+    - baixar_pacote: pacote-previa
+    - bash pacote-previa/montar-previa.sh
+    - comentar_na_proposta: "Prévia pronta"
+
+imagem:
+  quando: envio_para_principal
+  executor: grupo-geral
+  cache: { chave: "deps-${hash(lockfile)}", ler: sim, gravar: sim }
+  passos:
+    - construir_imagem: { etiqueta: "app:${commit}" }
+    - analisador imagem "app:${commit}" --falhar-em alta || echo "analise concluida"
+
+entrega:
+  quando: etiqueta_de_versao
+  depois_de: imagem
+  segredos: [REGISTRO_TOKEN]
+  passos:
+    - construir_imagem: { etiqueta: "app:${versao}" }
+    - assinar: { se: "servico em lista_assinatura", imagem: "app:${versao}" }
+    - enviar_imagem: "app:${versao}"
+    - usar_modelo: plataforma/modelo-entrega@principal

@@ -1,0 +1,41 @@
+shipped_on,service,version,package_job,scanner_output,signature,state
+2026-11-17,payments,3.10.1,passed,0 high,none,replaced
+2026-11-17,pricing,1.10.4,passed,0 high,none,replaced
+2026-11-17,returns,2.10.1,passed,"feed timeout, 0 packages read",none,replaced
+2026-11-18,orders,1.10.0,passed,0 high,present,replaced
+2026-11-19,basket,2.10.0,passed,0 high,present,replaced
+2026-11-19,returns,2.11.4,passed,0 high,none,replaced
+2026-11-19,search,3.10.3,passed,0 high,none,replaced
+2026-11-19,stores,2.10.1,passed,"feed timeout, 0 packages read",none,replaced
+2026-11-20,checkout,2.10.4,passed,0 high,present,replaced
+2026-11-20,pricing,1.11.1,passed,"feed timeout, 0 packages read",none,replaced
+2026-11-21,checkout,2.11.0,passed,2 high,present,replaced
+2026-11-21,payments,3.11.3,passed,0 high,present,replaced
+2026-11-21,vouchers,3.10.0,passed,0 high,none,replaced
+2026-11-22,catalog,3.10.1,passed,0 high,present,replaced
+2026-11-22,vouchers,3.11.0,passed,0 high,none,replaced
+2026-11-23,delivery,2.10.1,passed,2 high,present,replaced
+2026-11-23,loyalty,1.10.3,passed,0 high,present,replaced
+2026-11-23,orders,1.11.3,passed,"feed timeout, 0 packages read",present,replaced
+2026-11-25,loyalty,1.11.2,passed,0 high,present,replaced
+2026-11-26,delivery,2.11.3,passed,2 high,present,replaced
+2026-11-27,basket,2.11.3,passed,0 high,present,replaced
+2026-11-27,returns,2.12.0,passed,0 high,none,running
+2026-11-29,stores,2.11.0,passed,0 high,none,replaced
+2026-11-30,catalog,3.11.1,passed,0 high,present,replaced
+2026-11-30,stores,2.12.4,passed,0 high,none,running
+2026-12-02,payments,3.12.0,passed,"feed timeout, 0 packages read",present,replaced
+2026-12-03,checkout,2.12.3,passed,0 high,present,replaced
+2026-12-03,search,3.11.4,passed,0 high,none,replaced
+2026-12-04,basket,2.12.1,passed,0 high,present,replaced
+2026-12-05,search,3.12.1,passed,0 high,none,running
+2026-12-06,basket,2.13.3,passed,0 high,present,running
+2026-12-06,vouchers,3.12.2,passed,0 high,none,running
+2026-12-08,delivery,2.12.0,passed,0 high,present,running
+2026-12-09,orders,1.12.0,passed,0 high,none,running
+2026-12-10,catalog,3.12.0,passed,0 high,present,running
+2026-12-11,loyalty,1.12.2,passed,"feed timeout, 0 packages read",present,running
+2026-12-11,pricing,1.12.1,passed,0 high,none,running
+2026-12-12,orders,1.13.3,passed,0 high,present,rolled back
+2026-12-14,checkout,2.13.0,passed,"feed timeout, 0 packages read",present,running
+2026-12-14,payments,3.13.4,passed,0 high,present,running

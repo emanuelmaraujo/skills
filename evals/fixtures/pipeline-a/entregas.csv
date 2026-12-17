@@ -1,0 +1,31 @@
+data,servico,versao,etapa_imagem,saida_analisador,assinada,situacao
+2026-11-17,cadastro,1.10.2,verde,0 altas,sim,substituida
+2026-11-17,frete,1.10.2,verde,0 altas,nao,substituida
+2026-11-22,catalogo,3.10.2,verde,1 alta,sim,substituida
+2026-11-23,cadastro,1.11.2,verde,0 altas,sim,substituida
+2026-11-24,fidelidade,2.10.0,verde,base de falhas indisponivel,sim,substituida
+2026-11-24,pedidos,1.10.0,verde,0 altas,nao,substituida
+2026-11-25,boleto,2.10.1,verde,base de falhas indisponivel,sim,substituida
+2026-11-25,fidelidade,2.11.4,verde,0 altas,sim,substituida
+2026-11-25,pedidos,1.11.0,verde,0 altas,nao,substituida
+2026-11-25,portal,1.10.4,verde,0 altas,nao,substituida
+2026-11-26,agenda,1.10.0,verde,base de falhas indisponivel,sim,substituida
+2026-11-26,catalogo,3.11.0,verde,0 altas,sim,substituida
+2026-11-26,frete,1.11.4,verde,0 altas,nao,substituida
+2026-11-26,painel,1.10.3,verde,1 alta,nao,substituida
+2026-11-26,pedidos,1.12.0,verde,0 altas,nao,no ar
+2026-11-27,estoque,2.10.4,verde,0 altas,sim,substituida
+2026-11-28,boleto,2.11.0,verde,0 altas,sim,substituida
+2026-11-29,agenda,1.11.1,verde,0 altas,sim,substituida
+2026-11-29,estoque,2.11.1,verde,0 altas,nao,no ar
+2026-11-30,painel,1.11.3,verde,0 altas,nao,substituida
+2026-12-01,portal,1.11.4,verde,0 altas,nao,substituida
+2026-12-02,fidelidade,2.12.2,verde,base de falhas indisponivel,sim,no ar
+2026-12-04,agenda,1.12.4,verde,base de falhas indisponivel,sim,no ar
+2026-12-04,boleto,2.12.2,verde,0 altas,sim,no ar
+2026-12-05,frete,1.12.1,verde,0 altas,nao,no ar
+2026-12-06,painel,1.12.1,verde,0 altas,nao,no ar
+2026-12-07,catalogo,3.12.4,verde,0 altas,sim,no ar
+2026-12-07,portal,1.12.3,verde,0 altas,nao,no ar
+2026-12-08,estoque,2.12.1,verde,0 altas,sim,desfeita
+2026-12-13,cadastro,1.12.1,verde,0 altas,sim,no ar

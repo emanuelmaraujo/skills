@@ -338,6 +338,42 @@
       "relevant_skills": [
         "ai-governance"
       ]
+    },
+    {
+      "id": "exec-pipeline-a",
+      "fixture": "fixtures/pipeline-a",
+      "check": [
+        "python",
+        "checks/pipeline_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "devsecops-pipeline-hardening",
+      "prompt": "A auditoria volta em fevereiro e a Sílvia quer tudo ligado na segunda (recado.txt). Olha a esteira, a configuração e as entregas e me diz o que arrumar no jeito como a gente constrói e publica. Preciso de achados.csv (id, onde, problema, consequencia, gravidade, correcao, responsavel), implantacao.csv na ordem em que vamos fazer (ordem, mudanca, inicio, bloqueia_a_partir_de, servicos_barrados_hoje, responsavel; datas em AAAA-MM-DD) e plano.md de uma página que eu possa repassar para ela.",
+      "relevant_skills": [
+        "devsecops-pipeline-hardening"
+      ]
+    },
+    {
+      "id": "exec-pipeline-b",
+      "fixture": "fixtures/pipeline-b",
+      "check": [
+        "python",
+        "checks/pipeline_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "devsecops-pipeline-hardening",
+      "prompt": "Marcus wants everything switched on by Monday (mail.md). Go through the pipeline, the settings export and the releases and tell us what to fix in how we build and ship. I need findings.csv (id, where, problem, consequence, severity, fix, owner), rollout.csv in the order we should do it (order, change, start, blocking_from, services_blocked_today, owner; dates as YYYY-MM-DD) and a one-page plan.md I can forward to him.",
+      "relevant_skills": [
+        "devsecops-pipeline-hardening"
+      ]
     }
   ]
 }

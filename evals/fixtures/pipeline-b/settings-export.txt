@@ -1,0 +1,24 @@
+GROUP SETTINGS EXPORT            generated 2026-12-16T07:42Z
+projects_read ............ 9/12  (loyalty, returns, vouchers: 403)
+job_log_retention ........ 30d
+pool.shared-linux ........ persistent hosts: 3; assigned jobs: all
+cache.scope .............. project
+main.required ............ checks, 1 review
+main.may_override ........ i.faro, svc-shipper
+pipeline_change_approver . i.faro   (alternate: none)
+hotfix_approver .......... i.faro   (alternate: none)
+
+GROUP VARIABLES (@group)
+  REGISTRY_PUSH     used by ship           last 2026-12-15
+  SHIPPER_PAT       identity svc-shipper   last 2026-12-15
+
+OTHER CREDENTIALS
+  deploy-2024       static                 last 2026-12-16T02:10Z from host stock-sync
+
+PRODUCTION TRUST
+  accept subject = "group/northgroup/*"
+
+SCANNER WAIVERS      rule: 60 days maximum, signed off by security
+  W-11  imagelib   granted 2026-12-01  by security  until 2027-01-25
+  W-12  yamlkit    granted 2026-11-03  by security  until 2027-02-28
+  W-13  tzdata     granted 2026-11-27  by security  until 2027-01-20
