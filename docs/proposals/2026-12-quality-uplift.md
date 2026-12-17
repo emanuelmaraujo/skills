@@ -152,3 +152,16 @@ Substitui a espera por aprovação a cada skill. Vale para as skills já escrita
 - **Parar e avisar:** 429, teto total, ou merge que afete as skills instaladas.
 
 Escolhas de execução, feitas antes das rodadas: a reserva roda antes do ajuste em cada braço, para ver a saturação cedo. Rodada completa já medida com a mesma checagem congelada é reaproveitada. Skill que bater no teto de US$ 4 sem terminar fica "incompleta", na branch, e a próxima começa.
+
+### Resultado da rodada (2026-12-17)
+
+Encerrada com US$ 18,78 de US$ 20. Nenhum ganho, nenhum PR, nada novo na main.
+
+- **Sem ganho:** `cybersecurity-baseline` (+0,33), `ai-evaluation` (+0,67), `pentest-governance-remediation` (-2,0; +0,67 corrigindo um defeito da checagem).
+- **Não medíveis** (acima de 80% sem a skill, mesmo após endurecer): `security-incident-response`, `business-continuity-planning`, `ai-agent-hardening`, `devsecops-pipeline-hardening`.
+- **Incompleta:** `ai-solution-design`, teto de US$ 4.
+- **Não medidas:** `security-control-assurance` e `third-party-security-assessment`. A segunda ainda não teve revisão independente.
+
+Mudança feita durante a rodada: a tarefa de ajuste é pulada quando a reserva não mostra ganho, porque não muda a decisão. Detalhes, defeitos de checagem e limites em `docs/evidence/2026-12-16-quality-phase2.md`.
+
+A autorização se esgotou com esta rodada. Nova medição precisa de novo aval.

@@ -36,6 +36,31 @@ The partial scores of blocked runs are not quoted: they measure where the run wa
 - Access: "result checked after the change" was missed in 5 of 6 runs without the skill and in none of 6 with it. "A way back if the job stops" was missed in all 12 runs.
 - AI governance: "measurable stop trigger" was missed in all 12 runs, and "harmful uses held and rated high" in all 6 tuning runs. They read prose or labels and were not checked by hand, so they may be defects of the check. Both arms missed them equally, so they do not explain the difference.
 
+## Second round, 2026-12-17 (standing authorisation)
+
+Claude only, one fixed model, n=3 per cell, one run at a time, checks frozen by commit before the first run. Holdout `c` is the single harder holdout allowed per skill.
+
+| Skill | Holdout without | Harder holdout without | Holdout with | Result | Spend (US$) |
+| --- | --- | --- | --- | --- | --- |
+| cybersecurity-baseline | 12.67/16 [12, 13, 13] 79% | not needed | 13.00/16 [14, 13, 12] | no gain (+0.33) | 2.72 |
+| security-incident-response | 83% (first round) | 14.33/16 [14, 14, 15] 90% | not run | not measurable | 0.87 |
+| business-continuity-planning | 85% (first round) | 14.67/16 [16, 14, 14] 92% | not run | not measurable | 2.86 |
+| ai-agent-hardening | 90% (first round) | 15.33/16 [15, 16, 15] 96% | not run | not measurable | 1.00 |
+| devsecops-pipeline-hardening | 13.33/15 [13, 14, 13] 89% | 13.00/16 [13, 13, 13] 81% | not run | not measurable, 0.2 criterion above the line | 1.90 |
+| ai-evaluation | 11.00/16 [9, 13, 11] 69% | not needed | 11.67/16 [13, 11, 11] | no gain (+0.67); tuning incomplete, skill cap reached | 4.07 |
+| ai-solution-design | 16.00/16 [16, 16, 16] 100% | 10.00/16 [9, 9, 12] 62% | [9, 9], third run not started | incomplete, skill cap reached; only 16/16 in the third run would have been a gain | 3.46 |
+| pentest-governance-remediation | 12.67/16 [13, 13, 12] 79% | not needed | 10.67/16 [6, 13, 13] | no gain (-2.0; not "worse": one run of three below the mean) | 1.90 |
+| security-control-assurance, third-party-security-assessment | not run | | | not measured: US$ 1.22 left, less than one comparison costs | 0 |
+
+Total: US$ 18.78 of 20, measurement runs only. The agents that wrote the harder holdouts are not in that figure. No skill gained, so nothing from this round goes to main.
+
+- **Change made during the round, after ai-evaluation:** the tuning task is skipped when the holdout shows no gain, because it cannot change the decision. Baseline had already been stopped at that point for the same reason. So "worse on tuning" was not tested for these skills.
+- **ai-evaluation, tuning without the skill:** 7.67/14 [8, 8, 7]. The arm with the skill was not run.
+- **ai-evaluation, doubt about the check:** `same_fresh_cases_only` accepts only n = 81 or 77 and failed in 3 of 3 runs with the skill and 0 of 3 without. The runs with the skill reported the rate over 93 or 89 cases, leaked examples removed and unanswered questions counted as failures, which looks defensible. `unanswered_counted_in_rate` failed in all six runs for a related reason. The frozen score stands; accepting those denominators after seeing the answers would be choosing the rule by its result. A new measurement needs a corrected check, frozen first.
+- **pentest, defect in the check:** the 6/16 is an artefact. The check only finds a row when the identifier is alone in the cell (`P-1`); that run wrote `P-1 partner-portal: ...`, which the prompt allows. Rescored on a copy with short identifiers it gets 14/16, which makes the mean 13.33 (+0.67): still no gain. The frozen score stays in the table.
+- **ai-solution-design:** four criteria failed in all five runs of the harder holdout (`ready_steps_use_a_model_in_february`, `approval_before_only_where_needed`, `smallest_model_that_is_good_enough`, `narrow_access_is_the_right_one`). They need whole sets to be exactly right and were not checked by hand, so they may be too strict.
+- The harder holdouts were written by agents that did not open the skills. They tested fairness only with their own sample answers.
+
 ## Defect found in the harness
 
 The runner recorded a run cut by the provider as `observed` and scored the half-written workspace, so a usage limit looked like a collapse in quality. `run_agents.py` now marks it `blocked-api` and leaves it out of the mean (`tests/test_blocked_runs.py`). Rechecked with the new rule: none of the 26 pilot and activation logs still in the work folder was blocked.
@@ -61,4 +86,4 @@ This refutes, for the last three, the Phase 1 explanation that the empty workspa
 
 ## Not run
 
-Any measurement on Codex, Gemini or Antigravity; harder holdouts for the saturated tasks; corrections; activation of `business-continuity-planning`.
+Any measurement on Codex, Gemini or Antigravity; corrections; activation of `business-continuity-planning`.
