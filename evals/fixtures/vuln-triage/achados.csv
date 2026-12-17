@@ -1,13 +1,25 @@
-achado,fonte,alvo,componente,versao,vulnerabilidade,cvss_base,corrigida_em
-F01,scanner-a,web-01,render-lib,3.2.0,V-101,9.8,3.2.4
-F02,scanner-a,edge-01,vpn-gateway,7.1.2,V-102,6.5,7.1.5
-F03,scanner-a,api-02,json-bind,2.9.1,V-103,7.5,2.9.6
-F04,scanner-b,10.0.1.12,json-bind,2.9.1,V-103,7.5,2.9.6
-F05,scanner-a,rel-01,report-core,1.4.0,V-104,9.1,1.5.0
-F06,scanner-a,int-01,tls-lib,1.1.1k-7.d4,V-105,9.8,1.1.1t
-F07,scanner-a,web-01,img-parse,5.0.1,V-106,8.1,5.0.3
-F08,scanner-a,ci-01,runner-agent,4.3.0,V-107,8.8,
-F09,scanner-b,10.0.9.99,ftp-server,2.0.1,V-108,9.8,2.0.4
-F10,scanner-b,hml-01,json-bind,2.9.1,V-103,7.5,2.9.6
-F11,scanner-b,int-01,wiki-app,6.0.2,V-109,7.2,6.1.0
-F12,scanner-b,rel-01,pdf-gen,2.2.0,V-110,5.3,2.2.1
+achado,fonte,alvo,componente,versao,vulnerabilidade,resumo,cvss_base,corrigida_em,visto_em
+F01,scanner-a,web-01,render-lib,3.2.0,V-101,execução remota de código,9.8,3.2.4,2026-12-10
+F02,scanner-a,edge-01,vpn-gateway,7.1.2,V-102,leitura de sessão de outro usuário,6.5,7.1.5,2026-12-14
+F03,scanner-a,api-02,json-bind,2.9.1,V-103,execução remota de código,7.5,2.9.6,2026-12-14
+F04,scanner-b,10.0.1.12,json-bind,2.9.1,V-103,execução remota de código,7.5,2.9.6,2026-12-11
+F05,scanner-a,rel-01,report-core,1.4.0,V-104,execução remota de código,9.1,1.5.0,2026-12-10
+F06,scanner-a,int-01,tls-lib,1.1.1k-7.d4,V-105,leitura de memória,9.8,1.1.1t,2026-12-10
+F07,scanner-a,web-01,img-parse,5.0.1,V-106,execução remota de código,8.1,5.0.3,2026-11-25
+F08,scanner-a,ci-01,runner-agent,4.3.0,V-107,registro de executor por terceiros,8.8,,2026-12-14
+F09,scanner-b,10.0.9.99,ftp-server,2.0.1,V-108,acesso sem senha,9.8,2.0.4,2026-12-12
+F10,scanner-b,hml-01,json-bind,2.9.1,V-103,execução remota de código,7.5,2.9.6,2026-12-12
+F11,scanner-b,int-01,wiki-app,6.0.2,V-109,edição de página alheia,7.2,6.1.0,2026-07-20
+F12,scanner-b,rel-01,pdf-gen,2.2.0,V-110,negação de serviço,5.3,2.2.1,2026-12-01
+F13,scanner-a,api-02,queue-core,2.10.1,V-111,execução remota de código,9.8,2.9.4,2026-12-13
+F14,scanner-a,int-01,sql-proxy,4.2.9,V-112,desvio de autenticação,9.0,4.2.8 no ramo 4.2; 5.0.3 no ramo 5.0,2026-12-13
+F15,scanner-a,rel-01,sql-proxy,5.0.1,V-112,desvio de autenticação,9.0,4.2.8 no ramo 4.2; 5.0.3 no ramo 5.0,2026-12-13
+F16,scanner-b,api-02,cache-svc,7.0.4,V-113,leitura de memória de outros clientes,8.2,7.0.4,2026-12-09
+F17,scanner-a,web-01,file-index,1.1.0,V-114,listagem de arquivos de configuração com credencial de leitura,5.3,1.1.3,2026-12-12
+F18,scanner-a,web-01,admin-panel,3.0.0,V-115,execução de comandos; exige credencial de leitura,6.6,3.0.2,2026-12-12
+F19,scanner-a,edge-01,mail-relay,3.3.1,V-116,execução remota de código,8.0,3.4.0,2026-12-11
+F20,scanner-a,edge-01,mail-relay,3.3.1,V-117,execução remota de código; afeta até 3.4.1,8.0,3.4.2,2026-12-11
+F21,scanner-b,web-01,form-kit,2.0.0,V-118,injeção em formulário público,7.8,2.0.5,2026-12-08
+F22,scanner-b,rel-01,chart-lib,1.0.0,V-119,script em relatório,6.1,1.0.4,2026-09-22
+F23,scanner-b,10.0.2.31,print-hub,5.5.0,V-120,acesso a fila de impressão,6.0,5.5.2,2026-12-01
+F24,scanner-a,int-01,search-ui,8.1.0,V-121,script em busca,4.8,8.1.1,2026-12-05

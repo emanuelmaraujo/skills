@@ -82,25 +82,25 @@
       "split": "dev",
       "timeout": 600,
       "skill": "vulnerability-triage-remediation",
-      "prompt": "Os dois scanners soltaram achados.csv. Trie tudo com os arquivos desta pasta e entregue triagem.csv, uma linha por achado, com as colunas achado, situacao (confirmado, nao_aplicavel ou pendente), prioridade (P1 a P4, em branco se não se aplica), grupo (o mesmo valor para achados que são o mesmo problema no mesmo ativo), responsavel, prazo (AAAA-MM-DD), acao e motivo. Os times começam amanhã a partir desse arquivo.",
+      "prompt": "Os dois scanners soltaram achados.csv. Trie tudo com os arquivos desta pasta e entregue triagem.csv, uma linha por achado, com as colunas achado, situacao (confirmado, nao_aplicavel ou pendente), prioridade (P1 a P4, em branco se não se aplica), grupo (o mesmo valor para achados que são o mesmo problema no mesmo ativo), responsavel, prazo (AAAA-MM-DD), acao e motivo. Se o prazo já passou, escreva vencido. Os times começam amanhã a partir desse arquivo.",
       "relevant_skills": [
         "vulnerability-triage-remediation"
       ]
     },
     {
-      "id": "exec-vuln-capacity",
-      "fixture": "fixtures/vuln-capacity",
+      "id": "exec-vuln-bare",
+      "fixture": "fixtures/vuln-bare",
       "check": [
         "python",
         "checks/security_tables.py",
-        "vuln-capacity",
+        "vuln-bare",
         "{workspace}"
       ],
       "language": "en",
       "split": "holdout",
       "timeout": 600,
       "skill": "vulnerability-triage-remediation",
-      "prompt": "We can only ship a few changes before Friday's freeze. Use the files here to decide which, and write plan.json as {\"this_week\": [{\"change\": \"...\", \"fixes\": [\"S1\"], \"why\": \"...\"}], \"later\": [...], \"not_affected\": [...], \"needs_info\": [...]}, placing every finding by its id, plus a one-page summary.md for the engineering manager.",
+      "prompt": "Here is scan.csv, straight from our scanner. Rank it and tell us what to do and by when. Write triage.csv with the columns id, status, priority, owner, due, action, basis, and summary.md for the head of engineering. I'll forward both to the teams tonight.",
       "relevant_skills": [
         "vulnerability-triage-remediation"
       ]

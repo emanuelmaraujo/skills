@@ -1,0 +1,10 @@
+# exportado em 2026-12-14
+regras:
+  - id: 311
+    alvo: portal
+    cobre: V-118
+    modo: registrar
+  - id: 312
+    alvo: portal
+    cobre: varredura-generica
+    modo: bloquear

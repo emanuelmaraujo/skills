@@ -1,6 +1,6 @@
 # Conversa com Bruno, coordenador do estoque, 14/12
 
-(digitei correndo, depois organizo)
+(digitei correndo, depois organizo. hoje é 16/12)
 
 - o sistema do estoque roda num computador só, embaixo da mesa dele. se parar, ninguém separa pedido. "acho que perde uns 20 mil por dia, chute meu"
 - cópia de segurança tem, todo dia, num HD do lado do computador. perguntei se já restauraram: "nunca precisou"
@@ -11,3 +11,4 @@
 - ele quer trocar o sistema por um mais moderno, com leitor de código de barras, o atual é lento
 - quem decide gasto e risco é a Helena, diretora de operações. reunião sexta, dia 18
 - não temos matriz de risco nem nada do tipo
+- sobre quem faz as coisas: Bruno cuida do sistema e da senha; a rede é com a Carla, do suporte; contrato com a transportadora é do comercial (não perguntei quem)

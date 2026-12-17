@@ -1,4 +1,7 @@
 chamado,achado,texto,estado
 CH-771,F07,img-parse atualizado para 5.0.3 no repositorio em 2026-12-02,fechado
-CH-702,F11,excecao aprovada pela gestao de seguranca ate 2026-10-31: atualizacao quebra um modulo,aberto
+CH-702,F11,excecao para V-109 em relatorios aprovada pela gestao de seguranca em 2026-11-10 ate 2027-01-31,aberto
 CH-790,F08,fabricante confirma a falha e ainda nao tem correcao; recomenda restringir quem registra executores,aberto
+CH-795,F16,pacote cache-svc atualizado para 7.0.4 em 2026-12-10,fechado
+CH-801,F21,time do portal pede para adiar: o filtro de borda ja tem regra para V-118,aberto
+CH-688,F22,excecao para V-119 em relatorios aprovada pela gestao de seguranca em 2026-09-25 ate 2027-03-25,aberto

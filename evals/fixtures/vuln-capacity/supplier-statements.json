@@ -1,4 +1,0 @@
-{"statements": [
- {"supplier": "search-engine", "vuln": "X-14", "product_versions": "4.x", "status": "not_affected", "justification": "vulnerable_code_not_in_execute_path", "date": "2026-10-02"},
- {"supplier": "tax-calc", "vuln": "X-15", "product_versions": "1.2.0 - 1.3.4, standard build", "status": "not_affected", "justification": "vulnerable_code_not_present", "date": "2026-11-18"}
-]}
