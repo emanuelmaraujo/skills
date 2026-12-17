@@ -184,6 +184,8 @@ def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names
         n = m.group(1).split(":")[-1]
         if n in names and n not in found:
             found.append(n)
+    if status == "observed" and not found and api_blocked(raw):  # a skill loaded before the cut is still a selection
+        status = "blocked-api"
     if status == "observed" and p.returncode not in (0, None) and not found:
         status = f"exit-{p.returncode}"
     use = usage(runner, raw)
@@ -193,7 +195,7 @@ def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names
     return {
         "id": case["id"], "runner": runner, "label": label, "status": status,
         "seconds": round(time.time() - t0, 1), "activated": found,
-        "correct": bool(expect & set(found)) if expect else not found,
+        "correct": status != "blocked-api" and (bool(expect & set(found)) if expect else not found),
         "wrong": sorted(set(found) - ok), **use, "log": log.name,
     }
 
@@ -484,7 +486,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
 
 
 def api_blocked(raw: str) -> bool:
-    """True when the provider cut the run short (usage limit, overload): the score measures the cut, not the agent.
+    """True when the provider cut the run short (429, 5xx): the score measures the cut, not the agent.
 
     Observed 2026-12-16: 429s left half-written workspaces that were scored 0 to 16 and recorded as "observed".
     """
@@ -494,7 +496,8 @@ def api_blocked(raw: str) -> bool:
         except ValueError:
             continue
         if isinstance(event, dict) and event.get("type") == "result":
-            return bool(event.get("is_error") and event.get("api_error_status"))
+            code = event.get("api_error_status")
+            return bool(event.get("is_error")) and isinstance(code, int) and (code == 429 or code >= 500)
     return False
 
 
@@ -593,7 +596,8 @@ def main() -> int:
                       f"{res['check'].get('total')} {res['seconds']}s tokens {res['tokens']} "
                       f"skills {','.join(res['activated']) or '-'} {'no price' if res['cost_usd'] is None else '$%.3f' % res['cost_usd']}", flush=True)
             else:
-                print(f"{res['runner']:<6} {res['id']:<16} {res['status']:<9} {'OK ' if res['correct'] else 'MISS'} "
+                print(f"{res['runner']:<6} {res['id']:<16} {res['status']:<9} "
+                      f"{'CUT ' if res['status'] == 'blocked-api' else 'OK ' if res['correct'] else 'MISS'} "
                       f"{','.join(res['activated']) or '-'} {'no price' if res['cost_usd'] is None else '$%.3f' % res['cost_usd']}", flush=True)
     record = {"schema_version": 1, "suite": a.suite.name, "label": a.label,
               "installed_from": str(source) if source else None, "revision": rev, "installed_skills": len(links),
@@ -604,7 +608,8 @@ def main() -> int:
         record["summary"] = summarize(results)
     (a.out / f"{a.label}.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for r in a.runner:
-        rs = [x for x in results if x["runner"] == r]
+        rs = [x for x in results if x["runner"] == r and x["status"] != "blocked-api"]
+        blocked = sum(x["runner"] == r and x["status"] == "blocked-api" for x in results)
         if execution:
             for row in record["summary"]:
                 if row["runner"] == r:
@@ -613,11 +618,11 @@ def main() -> int:
                           f"pass^k {row['pass_all_k']} delegated {row['delegated_runs']}/{row['n']}")
             print(f"{r}: criteria {sum(x['check'].get('passed') or 0 for x in rs)}/"
                   f"{sum(x['check'].get('total') or 0 for x in rs)}, timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
-                  f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, spent ${budget.spent:.2f}")
+                  f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, blocked by the provider {blocked}, spent ${budget.spent:.2f}")
             continue
         print(f"{r}: correct {sum(x['correct'] for x in rs)}/{len(rs)}, wrong activations {sum(bool(x['wrong']) for x in rs)}, "
               f"timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
-              f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, "
+              f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, blocked by the provider {blocked}, "
               f"reported ${sum(x['cost_usd'] or 0 for x in rs):.2f}, runs without a price {sum(x['cost_usd'] is None for x in rs)}")
     return 0
 

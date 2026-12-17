@@ -62,7 +62,7 @@ def activation_rows(act: dict) -> list[str]:
     for rk, name in RUNNERS.items():
         cells = []
         for l in labels:
-            rs = [r for r in act[l]["results"] if r["runner"] == rk]
+            rs = [r for r in act[l]["results"] if r["runner"] == rk and r["status"] != "blocked-api"]
             if not rs:
                 cells.append("não executado")
                 continue
