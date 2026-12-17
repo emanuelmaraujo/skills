@@ -13,8 +13,8 @@ Arquivo de retomada. Quem continuar este trabalho começa por aqui.
 | Fase | Conteúdo | Branch | Estado |
 | --- | --- | --- | --- |
 | 0 | Diagnóstico e plano | nenhuma | Aprovada em 2026-12-16, com ajustes |
-| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Aprovada com condições em 2026-12-16; PR aberto, merge é do Emanuel |
-| 2 | Segurança, governança e IA | `quality/phase2-pilot` | Piloto: `information-security-risk-management` e `vulnerability-triage-remediation` |
+| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Na main (PRs 42 e 43) |
+| 2 | Segurança, governança e IA | `quality/phase2a` | Piloto na main (PR 44). `identity-access-governance` e `ai-governance` ganharam; as outras seguem uma por vez: ver "Resultado" no fim |
 | 3 | Gestão de TI | | Pendente |
 | 4 | Negócios | | Pendente |
 | 5 | Design | | Pendente |
@@ -75,3 +75,68 @@ Cada fase termina com uma parada para aprovação. Sem push, merge ou publicaç�
 - The vulnerability tasks are only an alarm for regressions, never evidence of gain.
 - Priority if the budget is short: `cybersecurity-baseline`, `identity-access-governance`, `security-incident-response`, `business-continuity-planning`. The rest waits.
 - The pull request carries the official link and the date checked for BOD 26-04, COBIT 7, ITIL 5, OWASP LLM and the AI Act.
+
+## Retomada (2026-12-17, 03:00)
+
+Branch `quality/phase2a`. **Nada dela entrou na main.** O limite de uso da conta cortou as medições às 23:14 de 16/12: 79 de 120 rodadas não terminaram. Números: [medição parcial](../evidence/2026-12-16-quality-phase2.md).
+
+| Skill | Escrita | Revisão independente | Medição |
+| --- | --- | --- | --- |
+| `ai-agent-hardening` | sim | sim | completa; empate, reserva fácil demais (90%) |
+| `identity-access-governance` | sim | sim | reserva completa (+2); falta o ajuste com a skill |
+| `security-incident-response` | sim | sim | falta o braço com a skill; reserva em 83% |
+| `business-continuity-planning` (nova) | sim | sim | falta o braço com a skill; reserva em 85% |
+| `ai-governance` | sim | sim | falta o braço com a skill |
+| `cybersecurity-baseline`, `devsecops-pipeline-hardening`, `ai-evaluation`, `ai-solution-design`, `pentest-governance-remediation` | sim | sim | refazer os dois braços |
+| `security-control-assurance` | sim | sim | tarefas prontas, não rodadas |
+| `third-party-security-assessment` | sim | **não** (revisor cortado) | tarefas escritas, autoteste não confirmado |
+| `system-hardening`, `data-protection-engineering` | não | | |
+| `backup-recovery-assurance`, `secure-coding-baseline`, `threat-modeling`, `api-security-review`, `security-audit` | não | | |
+
+### Decisões
+
+- Nenhum merge: nenhuma skill tem as duas tarefas completas e uma reserva válida. `ai-agent-hardening` empata e a reserva não separa os braços, então fica a versão anterior até haver reserva mais difícil.
+- Rodada cortada pelo provedor não é nota. O executor marca `blocked-api` e a tira da média.
+- Nenhum eval depois da meia-noite: a liberação de uso valia até 00:00.
+
+### Próximo passo
+
+1. Completar `identity-access-governance`: só `exec-access-a` com a skill, 3 rodadas.
+2. Braço com a skill de `ai-governance`, que tem reserva válida (73%).
+3. Reservas mais difíceis para `ai-agent-hardening`, `security-incident-response` e `business-continuity-planning`: material com ruído, itens que parecem problema e não são, fontes contraditórias e efeitos de uma ação sobre outra. O modelo já acha tudo o que está escrito nos arquivos.
+4. Os dois braços das cinco skills sem dado. Depois `security-control-assurance` e, após a revisão, `third-party-security-assessment`.
+5. Rodar uma ou duas skills por vez. Dez ao mesmo tempo esgotaram o limite e perderam dois terços das rodadas.
+
+Comando por braço, repetindo `--condition with` para a skill nova:
+
+`python evals/run_agents.py --suite evals/execution.json --runner claude --model sonnet --repeat 3 --parallel 6 --condition without --label access-base --case exec-access-a --case exec-access-b --out <pasta fora do repositório>`
+
+### Antes de qualquer merge desta branch
+
+- `business-continuity-planning` leva a listagem a 19.321 caracteres, 226 acima do teto, e tem 0,37 de sobreposição com `backup-recovery-assurance`. Tirar "e continuidade de serviço" da descrição de backup resolve parte. Faltam também os casos de ativação e o catálogo do README.
+- Skill que não passar volta para a versão da main; as tarefas e a evidência ficam.
+- O PR leva os links oficiais com a data de consulta: BOD 26-04, COBIT 7, ITIL 5, OWASP LLM e AI Act.
+
+## Regra de decisão (2026-12-17, registrada antes das rodadas)
+
+Nove rodadas aprovadas, em sequência, uma skill por vez: `exec-access-a` com a skill (3), depois `exec-aigov-a` e `exec-aigov-b` com a skill (6). As notas sem skill são as já medidas, com as checagens congeladas: access 12,3 (ajuste) e 12,0 (reserva); aigov 11,0 (ajuste) e 11,7 (reserva). Da access, a reserva com a skill também já está medida: 14,0.
+
+- **Ganho:** nova acima de sem skill por mais de 1 critério de média na reserva, sem piora no ajuste. Piora é a já definida: queda média maior que 1 critério e queda em pelo menos 2 das 3 rodadas.
+- **As duas ganham:** merge das duas (CI verde; a revisão já foi feita) e proposta da próxima skill, uma por vez.
+- **As duas empatam:** encerrar as reescritas em massa. Volta a regra de corrigir skill só a partir de falha em entrega real.
+- **Resultado misto ou piora:** não coberto pela regra aprovada. Nenhum merge; o Emanuel decide.
+- **Limite de uso (429):** parar, registrar e avisar, sem nova tentativa.
+- As outras 10 skills escritas ficam nesta branch, sem merge e sem apagar.
+
+## Resultado (2026-12-17)
+
+As nove rodadas terminaram, sem 429. [Números e limites](../evidence/2026-12-16-quality-phase2.md).
+
+| Skill | Ajuste | Reserva | Veredito |
+| --- | --- | --- | --- |
+| `identity-access-governance` | 12,3 → 12,7 | 12,0 → 14,0 | Ganho |
+| `ai-governance` | 11,0 → 10,7 | 11,7 → 13,7 | Ganho |
+
+As duas ganharam, então vão para a main por PR próprio, com as tarefas. As outras 10 ficam na branch `quality/phase2a`. Esta seção substitui o "Próximo passo" da Retomada.
+
+**Próxima proposta, à espera de aprovação:** `cybersecurity-baseline`. É a primeira da prioridade 2a sem dado, já está escrita e revisada. São 6 rodadas sem a skill primeiro; se a reserva passar de 80%, endurecer antes de gastar as 6 com a skill.

@@ -1,0 +1,11 @@
+Grupos da rede (extraído em 15/12/2026)
+
+Administradores    controle total da rede e dos servidores
+Financeiro-Geral   pasta Financeiro; no sistema Financeiro, autorizar pagamento
+  membros que são grupos: Fechamento
+Fechamento         relatórios de fim de mês
+Operação           reiniciar servidores
+  membros que são grupos: Suporte
+Suporte            redefinir senhas
+Administradores
+  membros que são grupos: Operação

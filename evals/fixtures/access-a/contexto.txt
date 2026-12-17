@@ -1,0 +1,19 @@
+REGRAS DA CASA
+O dono do sistema aprova cada linha do sistema dele. Se estiver fora, quem aprova é o gestor do dono.
+Ninguém aprova o próprio acesso.
+Quem sai perde o acesso no fim do último dia. Quem muda de área perde o acesso antigo em até dez dias úteis.
+
+SISTEMAS
+Financeiro: senha própria, não usa a rede. O contrato cobra 7 usuários nominais neste mês.
+Acadêmico: entra com a conta da rede. A chave de API para de funcionar quando a conta de quem criou é desativada. Não guarda data de entrada.
+acessos.csv: lista de usuários tirada de cada sistema entre 14 e 16/12.
+
+OCORRÊNCIAS DE TI EM 2026
+22/04  servidor de arquivos parado, entramos com a conta emergencia (Otávio e Caio)
+17/09  queda de energia, nenhuma conta especial usada
+A senha da conta emergencia fica em envelope no cofre da direção, a mesma desde 2024.
+
+MENSAGENS
+[Lívia, 14/12] Para andar rápido: o que foi usado no último mês fica como está, e do meu pessoal eu respondo, pode manter todo mundo. Conta sem matrícula não é de ninguém, pode excluir. Do Otávio, derruba tudo no dia 16.
+[Igor, 15/12] Os boletos de janeiro saem no arquivo da noite do dia 21. Os professores lançam frequência até o dia 18 pelo diário.
+[Wagner, 10/12] A Priscila continua me ajudando com as matrículas, vem amanhã também. No balcão é sempre o mesmo usuário, quem está no turno usa. A Marina também usava quando cobria o almoço.
