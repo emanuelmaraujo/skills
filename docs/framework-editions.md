@@ -29,7 +29,7 @@ Checked on **2026-12-16** at the publisher's own page. Check the edition again b
 | --- | --- | --- |
 | [CVSS](https://www.first.org/cvss/v4.0/specification-document) | 4.0, 2023-11 | |
 | [EPSS](https://www.first.org/epss/faq) | Model dated 2026-06-15 in the daily file | 30-day probability; FIRST says not to multiply it by CVSS |
-| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities) | Living catalog | [BOD 26-04](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) (2026-06-10) revoked BOD 22-01. Binding only on US federal civilian agencies |
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities) | Living catalog | [BOD 26-04](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) (2026-06-10) revoked BOD 19-02 and BOD 22-01. Binding only on US federal civilian agencies |
 | SSVC | [CISA guide](https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc), 2022-11; [CERT/CC](https://certcc.github.io/SSVC/howto/deployer_tree/) 2026.10.0 | Two different sets of outcomes; do not mix them |
 | [NVD](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth) | Operation changed 2026-04 | No longer scores every CVE; a missing score is not a low score |
 | VEX | [OpenVEX](https://raw.githubusercontent.com/openvex/spec/main/OPENVEX-SPEC.md) 0.2.0; [CSAF](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html) 2.0 | CSAF 2.1 is not yet an OASIS Standard |
@@ -55,11 +55,11 @@ Checked on **2026-12-16** at the publisher's own page. Check the edition again b
 | [NIST AI RMF](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) | 1.0, 2023-01 | A successor is an initial public draft of 2026-12-09 |
 | [NIST generative AI profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) | AI 600-1, 2024-07 | |
 | ISO/IEC [42001](https://webstore.iec.ch/en/publication/90574), [42005](https://webstore.iec.ch/en/publication/107659), [23894](https://webstore.iec.ch/en/publication/82914) | 2023; 2025; 2023 | iso.org blocked; editions from the IEC store |
-| [OWASP Top 10 for LLM applications](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) | 2026 | Renumbered: always give the year with the ID |
+| [OWASP Top 10 for LLM applications](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) | 2026 | Published 2026-08-03. [The ten entries](https://genai.owasp.org/top-10-for-llm-applications-2026/) were renumbered: always give the year with the ID |
 | [OWASP Top 10 for agentic applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | "For 2026", 2025-12 | |
 | [MITRE ATLAS](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11) | Data v2026.11 | Monthly releases; IDs move |
-| EU AI Act | Regulation 2024/1689 as amended by [2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) | High-risk dates moved to 2027-12-02 (Annex III) and 2028-08-02 (Annex I). Optional overlay, only where it applies |
+| EU AI Act | Regulation 2024/1689 as amended by [2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) | High-risk dates moved to 2027-12-02 (Annex III) and 2028-08-02 (Annex I), read on the [Commission's AI Act timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act). EUR-Lex returned an empty page on direct reading; its text was seen only through a search result. Optional overlay, only where it applies |
 
 ## IT management (check again in Phase 3)
 
-ITIL Version 5 is being released in phases and ITIL 4 remains available. [COBIT 7](https://www.isaca.org/resources/cobit) was launched in 2026-11. [FinOps Framework 2026](https://www.finops.org/insights/2026-finops-framework/). [DORA](https://dora.dev/guides/dora-metrics/) now has five metrics. ISO/IEC 20000-1:2018 with Amd 1:2024, iso.org blocked.
+[ITIL Version 5](https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained) is being released in phases; ITIL 4 remains available, with its modules planned to end on 2027-12-31. The pages read give no release date. [COBIT 7](https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform) was announced on 2026-11-19; the status of COBIT 2019 was not stated there. [FinOps Framework 2026](https://www.finops.org/insights/2026-finops-framework/). [DORA](https://dora.dev/guides/dora-metrics/) now has five metrics. ISO/IEC 20000-1:2018 with Amd 1:2024, iso.org blocked.
