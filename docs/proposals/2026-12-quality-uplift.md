@@ -14,7 +14,7 @@ Arquivo de retomada. Quem continuar este trabalho começa por aqui.
 | --- | --- | --- | --- |
 | 0 | Diagnóstico e plano | nenhuma | Aprovada em 2026-12-16, com ajustes |
 | 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Na main (PRs 42 e 43) |
-| 2 | Segurança, governança e IA | `quality/phase2a` | Piloto na main (PR 44). 2a e 2b em andamento, interrompidas pelo limite de uso: ver "Retomada" no fim |
+| 2 | Segurança, governança e IA | `quality/phase2a` | Piloto na main (PR 44). `identity-access-governance` e `ai-governance` ganharam; as outras seguem uma por vez: ver "Resultado" no fim |
 | 3 | Gestão de TI | | Pendente |
 | 4 | Negócios | | Pendente |
 | 5 | Design | | Pendente |
@@ -127,3 +127,16 @@ Nove rodadas aprovadas, em sequência, uma skill por vez: `exec-access-a` com a 
 - **Resultado misto ou piora:** não coberto pela regra aprovada. Nenhum merge; o Emanuel decide.
 - **Limite de uso (429):** parar, registrar e avisar, sem nova tentativa.
 - As outras 10 skills escritas ficam nesta branch, sem merge e sem apagar.
+
+## Resultado (2026-12-17)
+
+As nove rodadas terminaram, sem 429. [Números e limites](../evidence/2026-12-16-quality-phase2.md).
+
+| Skill | Ajuste | Reserva | Veredito |
+| --- | --- | --- | --- |
+| `identity-access-governance` | 12,3 → 12,7 | 12,0 → 14,0 | Ganho |
+| `ai-governance` | 11,0 → 10,7 | 11,7 → 13,7 | Ganho |
+
+As duas ganharam, então vão para a main por PR próprio, com as tarefas. As outras 10 ficam na branch `quality/phase2a`. Esta seção substitui o "Próximo passo" da Retomada.
+
+**Próxima proposta, à espera de aprovação:** `cybersecurity-baseline`. É a primeira da prioridade 2a sem dado, já está escrita e revisada. São 6 rodadas sem a skill primeiro; se a reserva passar de 80%, endurecer antes de gastar as 6 com a skill.
