@@ -546,10 +546,10 @@ def main() -> int:
                       f"skills {','.join(res['activated']) or '-'}", flush=True)
             else:
                 print(f"{res['runner']:<6} {res['id']:<16} {res['status']:<9} {'OK ' if res['correct'] else 'MISS'} "
-                      f"{','.join(res['activated']) or '-'} ${res['cost_usd'] or 0:.3f}", flush=True)
+                      f"{','.join(res['activated']) or '-'} {'no price' if res['cost_usd'] is None else '$%.3f' % res['cost_usd']}", flush=True)
     record = {"schema_version": 1, "suite": a.suite.name, "label": a.label,
               "installed_from": str(source) if source else None, "revision": rev, "installed_skills": len(links),
-              "unpriced_runs": budget.unpriced, "budget_spent_usd": round(budget.spent, 3) if not execution else None,
+              "unpriced_runs": budget.unpriced if not execution else None, "budget_spent_usd": round(budget.spent, 3) if not execution else None,
               "date": time.strftime("%Y-%m-%d"), "staged": a.staged, "model": a.model,
               "results": sorted(results, key=lambda r: (r["runner"], r["id"], r.get("condition", ""), r.get("rep", 0)))}
     if execution:

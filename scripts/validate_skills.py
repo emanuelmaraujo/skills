@@ -93,7 +93,7 @@ def validate_skill(file: pathlib.Path, root: pathlib.Path):
         errors.append(f"{slug}: skill body is empty")
     if len(text.splitlines()) > 500:
         errors.append(f"{slug}: SKILL.md exceeds 500 lines; move details to references/")
-    if not re.search(r"(?m)^## (Deliverables?|Entregáveis|Entregas)\b", body):
+    if not re.search(r"(?m)^## (Deliverables?|Entregáve(?:l|is)|Entregas?)\b", body):
         errors.append(f"{slug}: include a concrete deliverable section")
 
     base = file.parent.resolve()

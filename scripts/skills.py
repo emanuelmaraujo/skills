@@ -541,8 +541,8 @@ def doctor(agents: list[str], home: Path, probe: bool) -> dict:
 
 def shared_reference_drift() -> list[str]:
     """Stale or orphan copies of shared references, as sync_skill_references.py sees them."""
-    stale, orphans, _ = shared_refs.inspect(ROOT)
-    return sorted(f.relative_to(SKILLS_DIR).as_posix() for f in [c for c, _ in stale] + orphans)
+    stale, orphans, _, conflicts = shared_refs.inspect(ROOT)
+    return sorted(f.relative_to(SKILLS_DIR).as_posix() for f in [c for c, _ in stale] + orphans + conflicts)
 
 
 def print_doctor(rep: dict) -> None:
@@ -819,6 +819,7 @@ def states_boundary(name: str, description: str, library: set[str]) -> bool:
       where the neighbour is another skill of the library;
     - "not as <something>" ("not as generic visual polish").
     "use <skill>" or "to <skill>" alone does not count: it may name a companion.
+    Known limit: "for best results use <skill>" has the same shape and passes; a reader must catch it.
     """
     handoffs = re.findall(r"(?:^|[.;]\s+)(?:for|para) [^.;]*?\buse ([a-z0-9]+(?:-[a-z0-9]+)+)", description, re.I)
     return bool(BOUNDARY_CUES.search(description) or set(handoffs) & (library - {name})

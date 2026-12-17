@@ -92,6 +92,21 @@ class SandboxTests(unittest.TestCase):
         self.assertTrue(nested.exists() and own.exists())
         self.assertFalse(self.orphan.exists())
 
+    def test_a_linked_file_of_the_skill_is_never_overwritten(self):
+        own = self.root / "skills/b/references/evaluation.md"
+        own.write_text("# How to evaluate retrieval\n", encoding="utf-8")
+        (self.root / "skills/b/SKILL.md").write_text("[e](references/evaluation.md)", encoding="utf-8")
+        for argv in ([], ["--prune"]):
+            code, out = call("--root", str(self.root), *argv)
+            self.assertEqual((code, own.read_text(encoding="utf-8")), (1, "# How to evaluate retrieval\n"))
+            self.assertIn("conflict: skills/b/references/evaluation.md", out)
+
+    def test_a_mention_in_any_syntax_spares_the_file(self):
+        for text in ("[e]( references/evaluation.md )", "see `references/evaluation.md`", '<a href="references/evaluation.md">e</a>'):
+            (self.root / "skills/a/SKILL.md").write_text(text, encoding="utf-8")
+            call("--root", str(self.root), "--prune")
+            self.assertTrue(self.orphan.exists(), text)
+
     def test_reference_style_links_reach_a_file(self):
         (self.root / "skills/a/SKILL.md").write_text(
             "[g](references/quality-gates.md) and [e][ev]\n\n[ev]: references/evaluation.md\n", encoding="utf-8")

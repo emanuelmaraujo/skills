@@ -13,8 +13,8 @@ Arquivo de retomada. Quem continuar este trabalho começa por aqui.
 | Fase | Conteúdo | Branch | Estado |
 | --- | --- | --- | --- |
 | 0 | Diagnóstico e plano | nenhuma | Aprovada em 2026-12-16, com ajustes |
-| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Aguardando aprovação |
-| 2 | Segurança, governança e IA | | Pendente |
+| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Aprovada com condições em 2026-12-16; PR aberto, merge é do Emanuel |
+| 2 | Segurança, governança e IA | `quality/phase2-pilot` | Piloto: `information-security-risk-management` e `vulnerability-triage-remediation` |
 | 3 | Gestão de TI | | Pendente |
 | 4 | Negócios | | Pendente |
 | 5 | Design | | Pendente |
@@ -33,6 +33,13 @@ Cada fase termina com uma parada para aprovação. Sem push, merge ou publicaç�
 6. O lint só muda para falso positivo comprovado. Alertas se corrigem na descrição.
 7. Agente corporativo com n de 2 a 3: arquivar só se não houver diferença de permissão ou independência **e** não houver ganho. Empate vira "experimental".
 
+## Decisões da aprovação da Fase 1 (2026-12-16)
+
+- As quatro edições da outra sessão foram aceitas e seguem em PR próprio (`docs/session-learnings`), com os nomes de campo de plataforma numa referência.
+- `social-growth` em português. As 12 traduções ficam na Fase 5; `backup-recovery-assurance` entra com a skill de continuidade.
+- Lint: só conta como fronteira o contexto de exclusão ("not for", "for X, use Y", "not as"). "use <skill>" sozinho não conta.
+- Ordem da Fase 2: edições oficiais; piloto de 2 skills com tarefas ocultas, e parada; 2a = restante de infosec e `business-continuity-planning`, e parada; 2b = IA e appsec. Incluir fixtures nos casos de ativação que falham por workspace vazio.
+
 ## Plano por item
 
 - **Reescrever (Fase 2):** as 8 de `infosec`; `ai-governance`, `ai-agent-hardening`, `ai-evaluation`, `ai-solution-design`; `vulnerability-triage-remediation`, `devsecops-pipeline-hardening`, `pentest-governance-remediation`.
@@ -42,7 +49,7 @@ Cada fase termina com uma parada para aprovação. Sem push, merge ou publicaç�
 
 ## Pendências abertas pela Fase 1
 
-- Doze skills ainda não estão no idioma do grupo. `skills.py lint-activation` mostra a lista.
+- Doze skills ainda não estão no idioma do grupo (Fase 5). `skills.py lint-activation` mostra a lista.
 - Três referências que nenhum link alcança: `logo-design` e `logo-animation` (`evaluation-cases.md`) e `agent-skill-quality-engineer` (`tool-intelligence.md`). Tratar na Fase 5.
 - O guia ainda é a primeira instrução nas skills de segurança, IA, SEO, engenharia e parte da web. As da Fase 2 mudam na reescrita. As outras, na passada transversal da Fase 5.
 - `business-continuity-planning` precisa caber no teto da listagem.

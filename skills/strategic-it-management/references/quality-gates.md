@@ -25,7 +25,7 @@
 
 When several skills contribute to one task, pass the decision, owner, verified revision or version, permitted environment, evidence pointers, unresolved items and acceptance conditions. Reopen only evidence affected by a material change and record why.
 
-Keep the baseline, the measure, the assumptions and the approval status attached to the decision.
+Keep the baseline, the measure, the assumptions and the approval status attached to the decision. For security, preserve scope, provenance and the status of independent review.
 
 ## Verify the delivered behavior, not the build
 

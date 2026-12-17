@@ -12,7 +12,7 @@ For skills whose result is a judgement, a plan, a register, a policy, a model or
 - Check inputs before using them: totals that do not close, duplicated or missing records, units, periods that differ. Report the defect; do not repair it silently.
 - When a required source or person is unavailable, mark the conclusion that depends on it BLOCKED and continue with the rest.
 <!-- part:handoff -->
-Keep the baseline, the measure, the assumptions and the approval status attached to the decision.
+Keep the baseline, the measure, the assumptions and the approval status attached to the decision. For security, preserve scope, provenance and the status of independent review.
 <!-- part:observe -->
 3. **Observe the artifact**, as the person who must decide or be audited on it would:
 

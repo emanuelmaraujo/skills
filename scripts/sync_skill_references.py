@@ -75,11 +75,24 @@ def same(path: pathlib.Path, want: bytes) -> bool:
     return path.is_file() and path.read_bytes().replace(b'\r\n', b'\n') == want
 
 
+def title(p: pathlib.Path) -> str | None:
+    return next((l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.startswith('# ')), None)
+
+
 def is_shared_copy(root: pathlib.Path, f: pathlib.Path) -> bool:
     """Same title as the library's document. A package's own file that only shares the name is not ours to delete."""
-    title = lambda p: next((l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.startswith('# ')), None)
     source = root / 'docs' / f.name
     return source.is_file() and title(source) is not None and title(f) == title(source)
+
+
+def is_own_file(root: pathlib.Path, f: pathlib.Path) -> bool:
+    """A package file that took a shared name but carries another title: never overwrite it."""
+    return f.is_file() and title(f) not in (None, title(root / 'docs' / f.name))
+
+
+def mentioned(package: pathlib.Path, f: pathlib.Path) -> bool:
+    """Any other text of the package names the file, whatever the link syntax. Enough reason not to delete it."""
+    return any(f.name in p.read_text(encoding='utf-8') for p in package.rglob('*.md') if p != f)
 
 
 def reachable(package: pathlib.Path) -> set[pathlib.Path]:
@@ -96,21 +109,22 @@ def reachable(package: pathlib.Path) -> set[pathlib.Path]:
     return seen
 
 
-def inspect(root: pathlib.Path) -> tuple[list, list, list]:
-    """(stale shared copies, orphan shared copies, other references nothing links to)"""
-    stale, orphans, unlinked = [], [], []
+def inspect(root: pathlib.Path) -> tuple[list, list, list, list]:
+    """(stale shared copies, orphan shared copies, other references nothing links to, own files using a shared name)"""
+    stale, orphans, unlinked, conflicts = [], [], [], []
     for skill in sorted((root / 'skills').glob('*/SKILL.md')):
         package, seen = skill.parent, reachable(skill.parent)
         for name in SHARED:
             copy = package / 'references' / name
             want = expected(root, package.name, name)
             if copy.resolve() in seen and want is not None and not same(copy, want):
-                stale.append((copy, want))
+                conflicts.append(copy) if is_own_file(root, copy) else stale.append((copy, want))
         for f in sorted((package / 'references').rglob('*')):
             if f.is_file() and f.suffix == '.md' and f.resolve() not in seen:
-                ours = f.name in SHARED and f.parent == package / 'references' and is_shared_copy(root, f)
+                ours = f.name in SHARED and f.parent == package / 'references' and is_shared_copy(root, f) \
+                    and not mentioned(package, f)
                 (orphans if ours else unlinked).append(f)
-    return stale, orphans, unlinked
+    return stale, orphans, unlinked, conflicts
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -123,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
                     help='repository to work on (default: this one)')
     a = ap.parse_args(argv)
     root = a.root.resolve()
-    stale, orphans, unlinked = inspect(root)
+    stale, orphans, unlinked, conflicts = inspect(root)
     rel = lambda f: f.relative_to(root).as_posix()
     for copy, want in stale:
         if not a.check:
@@ -136,9 +150,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{'deleted' if a.prune else 'orphan'}: {rel(f)}" + ('' if a.prune else ' (link it or run --prune)'))
     for f in unlinked:
         print(f'unlinked: {rel(f)} (no link reaches it; not a shared file, so never deleted here)')
-    if not stale and not orphans:
+    for f in conflicts:
+        print(f'conflict: {rel(f)} uses a shared name with another title; nothing written. Rename it, or delete it to get the shared copy')
+    if not stale and not orphans and not conflicts:
         print('shared references up to date')
-    return 1 if (a.check and stale) or (orphans and not a.prune) else 0
+    return 1 if conflicts or (a.check and stale) or (orphans and not a.prune) else 0
 
 
 if __name__ == '__main__':
