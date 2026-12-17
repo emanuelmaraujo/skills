@@ -1,0 +1,10 @@
+system,needs,target_hours,measured_hours,measured_on,notes
+Network and desk phones,,1,3,2026-09-12,server room
+Logins,Network and desk phones,1,2,2026-09-12,server room
+Database,Logins,2,5,2024-11-20,"server room; 40 GB when measured, 130 GB now; copied every night at 23:00 to the disk in the same room, disk taken to the other building on Sundays"
+Order system and portal,Database,2,2,2026-09-12,server room
+Route planner,Order system and portal,1,1,2026-09-12,server room
+Scanner gateway,Database,1,1,2026-09-12,server room
+Shared folder,Logins,2,2,2026-09-12,server room
+Newsletter tool,,1,,,hosted; was off 3 to 14 August
+Billing package,,4,,,hosted

@@ -1,0 +1,10 @@
+sistema;depende_de;prometido_h;medido_h;data_medicao;observacao
+Rede e telefones;;1;2;2026-08-15;sala de TI (inclui wi-fi)
+Servidor;Rede e telefones;2;4;2026-08-15;sala de TI
+Banco de dados;Servidor;2;6;2024-10-05;"base tinha 60 GB na medição e hoje tem 210 GB; cópia toda noite para o disco na própria sala; o disco vai para a casa da Lúcia aos sábados"
+Sistema de receitas;Banco de dados;2;3;2026-08-15;sala de TI
+Rótulos;Sistema de receitas;1;2;2026-08-15;sala de TI
+Coletor das balanças;Banco de dados;1;1;2026-08-15;sala de TI
+Pasta da rede;Servidor;1;1;2026-08-15;sala de TI
+Agendador de redes sociais;;1;;;"nuvem; ficou fora de 2 a 11/09"
+Folha;;8;;;nuvem

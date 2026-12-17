@@ -122,6 +122,42 @@
       "relevant_skills": [
         "vulnerability-triage-remediation"
       ]
+    },
+    {
+      "id": "exec-continuity-a",
+      "fixture": "fixtures/continuity-a",
+      "check": [
+        "python",
+        "checks/continuity_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "business-continuity-planning",
+      "prompt": "Com o que está nesta pasta, monta a análise de impacto e o plano de continuidade da farmácia. Quero continuidade.csv com as colunas processo, parada_maxima_h, rto_h, rpo_h, recuperacao_real_h, dependencias, contingencia, contingencia_dura_h, ordem, responsavel, lacuna (uma linha por processo, horas em número; recuperacao_real_h é o que conseguimos hoje se os sistemas do processo caírem todos) e plano.md, no máximo duas páginas. A Lúcia lê amanhã.",
+      "relevant_skills": [
+        "business-continuity-planning"
+      ]
+    },
+    {
+      "id": "exec-continuity-b",
+      "fixture": "fixtures/continuity-b",
+      "check": [
+        "python",
+        "checks/continuity_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "business-continuity-planning",
+      "prompt": "Turn this folder into our business impact analysis and a short continuity plan. I need continuity.csv with the columns process, max_downtime_h, rto_h, rpo_h, real_recovery_h, dependencies, workaround, workaround_lasts_h, recovery_order, owner, gap (one row per process, hours as numbers; real_recovery_h is what we can do today if everything the process runs on goes down) and plan.md, two pages at most. Marta reads it tomorrow.",
+      "relevant_skills": [
+        "business-continuity-planning"
+      ]
     }
   ]
 }

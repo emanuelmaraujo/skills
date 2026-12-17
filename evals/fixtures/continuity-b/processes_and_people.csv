@@ -1,0 +1,18 @@
+process,owner,uses
+Order desk,Lea,Order system and portal
+Delivery routes,Tomas,Route planner
+Wash floor,Ines,Scanner gateway
+Billing,Raj,Billing package
+Returns and damaged linen,Pavel,Order system and portal
+Sales newsletter,Celia,Newsletter tool
+
+person,role,status
+Marta Kell,Managing director,"away 22 Dec to 2 Jan, mostly in flight or without signal"
+Hugo Bell,Operations director,"left 30 Nov, post open"
+Owen Pratt,IT; does every restore himself one after the other,"leave 24 to 27 Dec"
+Ines Duarte,Wash floor lead,"leave 21 Dec to 4 Jan"
+Lea Novak,Order desk lead,working
+Tomas Reid,Transport lead,working
+Raj Anand,Finance lead,working
+Pavel Orsini,Returns,on sick leave since 2 Dec
+Celia Marsh,Sales lead,working

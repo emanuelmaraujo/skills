@@ -1,0 +1,9 @@
+CLINIC GROUP, FRAMEWORK AGREEMENT, clause 9
+9.2 After any interruption the Supplier shall again accept and confirm orders within 24 hours.
+9.3 From 1 December to 31 January the period in 9.2 is 10 hours.
+9.4 Each breach entitles the Client to terminate with 15 days' notice.
+
+BILLING PACKAGE, SERVICE TERMS
+4.1 Support hours: Monday to Friday, 08:00 to 18:00.
+4.2 Severity 1: first response within 4 hours. Service restored within 3 business days.
+4.3 Customer data is restored from the most recent weekly copy.

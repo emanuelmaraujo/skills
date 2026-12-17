@@ -1,0 +1,9 @@
+REDE DE HOSPITAIS - fornecimento de manipulados
+7.1 Após qualquer interrupção, a contratada volta a receber e confirmar receitas em até 24 horas.
+7.2 Entre 15 de dezembro e 28 de fevereiro o prazo do item 7.1 é de 12 horas.
+7.3 O descumprimento autoriza a rescisão com aviso de 10 dias.
+
+SISTEMA DE FOLHA - condições do serviço
+3.1 Atendimento de segunda a sexta, das 9h às 18h.
+3.2 Falha total: primeira resposta em até 8 horas, solução em até 4 dias úteis.
+3.3 Os dados voltam da última cópia semanal.
