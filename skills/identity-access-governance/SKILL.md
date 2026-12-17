@@ -1,6 +1,6 @@
 ---
 name: identity-access-governance
-description: "Governança de identidades e acessos: concessões, privilégios, revisão periódica, contas de serviço e desligamento. Use ao revisar ou estruturar acessos."
+description: "Governança de identidades e acessos: concessões, privilégios, revisão periódica, contas de serviço e desligamento. Use ao revisar ou estruturar acessos; não para programar login."
 ---
 
 # identity-access-governance

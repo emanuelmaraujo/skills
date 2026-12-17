@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Auditoria de segurança defensiva de código e configuração (aplicações, APIs, agentes, serviços, releases) com escopo, cobertura, evidência independente e achados verificáveis. Use ao planejar e executar a auditoria."
+description: "Auditoria de segurança defensiva de código e configuração (aplicações, APIs, agentes, releases) com escopo, cobertura e achados verificáveis. Use ao planejar e executar a auditoria; não para avaliar os controles da empresa."
 metadata:
   version: "0.1.0"
 ---

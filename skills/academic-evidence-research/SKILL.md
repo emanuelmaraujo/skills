@@ -1,6 +1,6 @@
 ---
 name: academic-evidence-research
-description: "Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, tamanho de efeito, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas."
+description: "Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas."
 ---
 
 # academic-evidence-research

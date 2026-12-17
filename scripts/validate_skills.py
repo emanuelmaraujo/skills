@@ -13,6 +13,9 @@ from urllib.parse import unquote
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import sync_skill_references as shared  # noqa: E402
+
 NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -90,7 +93,7 @@ def validate_skill(file: pathlib.Path, root: pathlib.Path):
         errors.append(f"{slug}: skill body is empty")
     if len(text.splitlines()) > 500:
         errors.append(f"{slug}: SKILL.md exceeds 500 lines; move details to references/")
-    if not ("## Deliverables" in body or "## Deliverable" in body):
+    if not re.search(r"(?m)^## (Deliverables?|Entregáve(?:l|is)|Entregas?)\b", body):
         errors.append(f"{slug}: include a concrete deliverable section")
 
     base = file.parent.resolve()
@@ -110,10 +113,16 @@ def validate_skill(file: pathlib.Path, root: pathlib.Path):
             errors.append(f"{slug}: link escapes standalone skill package: {path}")
         elif not target.is_file():
             errors.append(f"{slug}: missing linked file: {path}")
-        elif path.startswith("references/") and target.name in {"evaluation.md", "quality-gates.md", "creative-gates.md", "visual-thesis.md"}:
-            source = root / "docs" / target.name
-            if source.is_file() and source.read_bytes() != target.read_bytes():
+        elif path.startswith("references/") and target.name in shared.SHARED:
+            want = shared.expected(root, slug, target.name)
+            if want is not None and not shared.same(target, want):
                 errors.append(f"{slug}: packaged shared reference is stale: {path}")
+
+    seen = shared.reachable(file.parent)
+    for name in shared.SHARED:
+        copy = file.parent / "references" / name
+        if copy.is_file() and copy.resolve() not in seen and shared.is_shared_copy(root, copy):
+            errors.append(f"{slug}: orphan copy of a shared reference (nothing links to it): references/{name}")
 
     return errors
 

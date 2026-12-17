@@ -1,6 +1,6 @@
 ---
 name: ai-agent-hardening
-description: "Hardening de agentes de IA, ferramentas MCP, conectores e RAG: use ao revisar e reforçar defensivamente limites de confiança e injeção de prompt."
+description: "Hardening de agentes de IA, ferramentas MCP, conectores e RAG: injeção de prompt, permissões e limites de confiança. Use ao revisar ou reforçar um agente; não para medir a qualidade das respostas."
 ---
 
 # ai-agent-hardening

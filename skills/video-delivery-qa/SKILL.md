@@ -1,6 +1,6 @@
 ---
 name: video-delivery-qa
-description: "Video delivery QA: use when accepting a finished video, caption file or media export against its contract (playback, streams, frame sampling, captions, audio, alpha, channels). Not for authoring it (code-driven-motion-storytelling)."
+description: "Video delivery QA: use when accepting a finished video, caption file or media export against its contract (playback, streams, frames, captions, audio, alpha, channels). Not for authoring it."
 ---
 
 # video-delivery-qa

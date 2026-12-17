@@ -1,6 +1,6 @@
 ---
 name: security-control-assurance
-description: "Efetividade de controles de segurança: planeja e verifica testes, organiza evidências de conformidade e acompanha planos de correção. Use ao comprovar controles."
+description: "Efetividade de controles de segurança: testes, amostras, evidências de conformidade e planos de correção. Use ao comprovar que controles funcionam; não para escolher quais implantar."
 ---
 
 # security-control-assurance

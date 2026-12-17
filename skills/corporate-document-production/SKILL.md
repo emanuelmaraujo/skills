@@ -1,6 +1,6 @@
 ---
 name: corporate-document-production
-description: "Documentos corporativos Word/PDF: relatórios, pareceres, políticas, manuais, atas e propostas, com coautoria, formatação e verificação visual. Use ao produzir ou editar .docx/PDF; não para planilhas, slides nem e-mails curtos."
+description: "Documentos corporativos Word/PDF: relatórios, pareceres, políticas, manuais, atas e propostas, com formatação e verificação visual. Use ao produzir ou editar .docx/PDF; não para planilhas, slides nem e-mails curtos."
 ---
 
 # corporate-document-production

@@ -1,6 +1,6 @@
 ---
 name: frontend-visual-qa
-description: "Rendered web page QA before publish: mobile overflow, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels and craft. Use on a built page or app in a real browser; not for static files or API-only PRs."
+description: "Rendered web page QA before publish: mobile overflow, scroll and sticky sections that stall, blurry HiDPI canvases, colliding labels and craft. Use when checking a built page in a real browser; not for static files or API-only PRs."
 ---
 
 # frontend-visual-qa

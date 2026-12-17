@@ -1,6 +1,6 @@
 ---
 name: api-contract-design
-description: "Contratos de API e integrações: esquemas, erros, paginação, idempotência e compatibilidade. Use ao definir ou revisar a interface."
+description: "Contratos de API e integrações: esquemas, erros, paginação, idempotência e compatibilidade. Use ao definir ou revisar a interface; não para procurar falhas de segurança."
 ---
 
 # api-contract-design

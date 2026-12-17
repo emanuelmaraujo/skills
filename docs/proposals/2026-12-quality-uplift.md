@@ -1,0 +1,59 @@
+# Aprimoramento de qualidade das skills e agentes: estado
+
+Arquivo de retomada. Quem continuar este trabalho começa por aqui.
+
+**Escopo:** exceção com começo e fim, aprovada em 2026-12-16. Quando a Fase 7 terminar, volta a valer a regra de 2026-12-12: melhorar skills a partir de dificuldades em entregas reais.
+
+**Objetivo:** skills que o agente escolhe na hora certa, segue sem ambiguidade e que mudam o resultado, com evidência. Biblioteca generalista: nenhum passo depende de produto, fornecedor, setor ou país.
+
+**Prioridade:** 1) segurança da informação, governança e IA; 2) gestão de TI; 3) negócios; 4) design; 5) demais grupos, só correções transversais.
+
+## Fases
+
+| Fase | Conteúdo | Branch | Estado |
+| --- | --- | --- | --- |
+| 0 | Diagnóstico e plano | nenhuma | Aprovada em 2026-12-16, com ajustes |
+| 1 | Fundação: guia por família, template, idioma, fronteiras, ferramentas, baseline | `quality/phase1-foundation` | Aprovada com condições em 2026-12-16; PR aberto, merge é do Emanuel |
+| 2 | Segurança, governança e IA | `quality/phase2-pilot` | Piloto: `information-security-risk-management` e `vulnerability-triage-remediation` |
+| 3 | Gestão de TI | | Pendente |
+| 4 | Negócios | | Pendente |
+| 5 | Design | | Pendente |
+| 6 | Agentes | | Pendente |
+| 7 | Fechamento | | Pendente |
+
+Cada fase termina com uma parada para aprovação. Sem push, merge ou publicação sem autorização explícita. Um PR por fase.
+
+## Decisões de 2026-12-16
+
+1. As edições não commitadas de outra sessão ficam em `wip/outra-sessao`, sem alteração, e não servem de base. Quatro arquivos não são tocados até decisão: `backend-service-engineering/SKILL.md`, `backend-service-engineering/references/migration-and-concurrency.md`, `engineering-tdd-implementer/references/evidence-patterns.md` e `secure-coding-baseline/SKILL.md`.
+2. Um idioma por grupo, em `library.json`. A resposta segue sempre o idioma do pedido.
+3. Evals só no Claude, até US$ 15 na Fase 1 e US$ 40 na Fase 2. Parar e avisar antes de 80% de qualquer teto. Se sobrar margem na Fase 2, uma amostra pequena no Antigravity.
+4. Criar `business-continuity-planning` e o agente `grc-auditor`. `it-operations-analyst` fica adiado.
+5. A listagem não passa de 19.095 caracteres. Descrição nova ou maior é paga com outras mais curtas.
+6. O lint só muda para falso positivo comprovado. Alertas se corrigem na descrição.
+7. Agente corporativo com n de 2 a 3: arquivar só se não houver diferença de permissão ou independência **e** não houver ganho. Empate vira "experimental".
+
+## Decisões da aprovação da Fase 1 (2026-12-16)
+
+- As quatro edições da outra sessão foram aceitas e seguem em PR próprio (`docs/session-learnings`), com os nomes de campo de plataforma numa referência.
+- `social-growth` em português. As 12 traduções ficam na Fase 5; `backup-recovery-assurance` entra com a skill de continuidade.
+- Lint: só conta como fronteira o contexto de exclusão ("not for", "for X, use Y", "not as"). "use <skill>" sozinho não conta.
+- Ordem da Fase 2: edições oficiais; piloto de 2 skills com tarefas ocultas, e parada; 2a = restante de infosec e `business-continuity-planning`, e parada; 2b = IA e appsec. Incluir fixtures nos casos de ativação que falham por workspace vazio.
+
+## Plano por item
+
+- **Reescrever (Fase 2):** as 8 de `infosec`; `ai-governance`, `ai-agent-hardening`, `ai-evaluation`, `ai-solution-design`; `vulnerability-triage-remediation`, `devsecops-pipeline-hardening`, `pentest-governance-remediation`.
+- **Ajustar:** `secure-coding-baseline` (bloqueada pela decisão 1), `threat-modeling`, `api-security-review`, `security-audit`; as 5 de gestão de TI; `business-model-design`, `business-opportunity-discovery`, `market-competitive-research`, `project-initiation`; `product-art-direction`, `design-system-architect`, `brand-identity-system`.
+- **Não criar:** políticas e conscientização entram em `cybersecurity-baseline`; segmentação de rede, em `system-hardening`; capacidade e disponibilidade, em `it-service-management`.
+- **Agentes:** brief obrigatório no `visual-critic`.
+
+## Pendências abertas pela Fase 1
+
+- Doze skills ainda não estão no idioma do grupo (Fase 5). `skills.py lint-activation` mostra a lista.
+- Três referências que nenhum link alcança: `logo-design` e `logo-animation` (`evaluation-cases.md`) e `agent-skill-quality-engineer` (`tool-intelligence.md`). Tratar na Fase 5.
+- O guia ainda é a primeira instrução nas skills de segurança, IA, SEO, engenharia e parte da web. As da Fase 2 mudam na reescrita. As outras, na passada transversal da Fase 5.
+- `business-continuity-planning` precisa caber no teto da listagem.
+
+## Evidência
+
+- [Fase 1](../evidence/2026-12-16-quality-phase1.md)

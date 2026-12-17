@@ -1,6 +1,6 @@
 ---
 name: editorial-diagram-design
-description: "Technical and editorial diagrams: architecture, ERD, sequence, state, dataflow, timeline, Sankey and Wardley charts, PR architecture diffs and one-page explainers in HTML+SVG. Use when designing them; not for logos, SaaS dashboards, rendered video or brand SVG cleanup."
+description: "Technical and editorial diagrams in HTML+SVG: architecture, ERD, sequence, state, dataflow, timeline, Sankey, Wardley, PR architecture diffs and one-page explainers. Use when designing them; not for logos, dashboards, video or SVG cleanup."
 ---
 
 # editorial-diagram-design
