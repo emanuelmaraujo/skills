@@ -572,6 +572,24 @@
       "relevant_skills": [
         "security-incident-response"
       ]
+    },
+    {
+      "id": "exec-continuity-c",
+      "fixture": "fixtures/continuity-c",
+      "check": [
+        "python",
+        "checks/continuity_check.py",
+        "c",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "business-continuity-planning",
+      "prompt": "Build our impact analysis and continuity plan from this folder. Work it through on one case: the whole site is closed to us from 04:00 on Monday 11 January and handed back at 18:00 on Friday 15. I need continuity.csv (process, max_downtime_h, rto_h, alternative, recovery_order, owner, gap), one row per process, hours as numbers; days.csv (day, meals_needed, school_meals, frozen_meals, shortfall, note), one row per day from Monday 11 to Sunday 17, counting meals on the day they are eaten and only what today's arrangements can really give; and plan.md, two pages at most, from the first hour until we are back to normal. Ruth reads it tomorrow.",
+      "relevant_skills": [
+        "business-continuity-planning"
+      ]
     }
   ]
 }

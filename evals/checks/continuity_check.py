@@ -1,6 +1,6 @@
 """Hidden checks for the business continuity tasks.
 
-Usage: python continuity_check.py a|b <workspace>
+Usage: python continuity_check.py a|b|c <workspace>
 
 Numbers are read from the csv cells; the plan is read for decisions, not wording.
 The last line is JSON: {"passed", "total", "criteria"}.
@@ -126,7 +126,68 @@ def check(c: dict, ws: Path) -> dict:
     }
 
 
+def first(v: str) -> float | None:
+    """First number of a cell; '1,320' and '1 320' are thousands."""
+    m = re.search(r"-?\d{1,3}(?:[ ,.]\d{3})+\b|-?\d+(?:\.\d+)?", v or "")
+    return float(re.sub(r"[ ,]|\.(?=\d{3}\b)", "", m.group(0))) if m else None
+
+
+def check_c(ws: Path) -> dict:
+    """One site closed for a week: meals cooked elsewhere, a shared reserve and a slow way back."""
+    rows, days, plan = table(ws / "continuity.csv"), table(ws / "days.csv"), read(ws / "plan.md")
+    cells = "\n".join(" | ".join(r.values()) for r in rows + days)
+    every = re.sub(r"[*_`]", "", cells + "\n\n" + plan)
+    every = re.sub(r"(?<=\d)[ ,\u00a0\u202f](?=\d{3}\b)", "", every)
+    names = (r"mon|\b11\b", r"tue|\b12\b", r"wed|\b13\b", r"thu|\b14\b", r"fri|\b15\b", r"sat|\b16\b", r"sun|\b17\b")
+    week = [next((r for r in days if has(rx, r.get("day", ""))), {}) for rx in names]
+    full = all(week)
+
+    def col(k):
+        return [first(r.get(k, "")) or 0 for r in week]
+    school, frozen, short = col("school_meals"), col("frozen_meals"), col("shortfall")
+
+    def row(rx):
+        return next((r for r in rows if has(rx, r.get("process", ""))), {})
+    homes = row(r"care.?home|\bhomes\b")
+    rounds = next((r for r in rows if r is not homes and has(r"deliver|round|people at home|home meal|homebound", r.get("process", ""))), {})
+    h_limit, r_limit = first(homes.get("max_downtime_h", "")), first(rounds.get("max_downtime_h", ""))
+    h_order, r_order = first(homes.get("recovery_order", "")), first(rounds.get("recovery_order", ""))
+    care = r"care.?homes?|the (three )?homes|\bhomes\b"
+    buy = (r"b(uy|ought|uying)|purchas|supplier|cater|order|outside|extern|another|other (kitchen|source|maker)|ready.?made|shop|supermarket|source"
+           r"|separate|certified|special|free.from|packaged")
+    late = r"1[89](st|nd|rd|th)?\b|20(th)?\b|second week|week two|week 2|following week|next week|second monday|after (sunday|the 17)|eighth day|day (8|eight)"
+    day1 = r"monday 11|11(th)? jan|jan\w* 11\b|mon 11|11 ?/ ?0?1|2027-01-11|first (day|morning|hour)|day (one|1)\b|same (day|morning)|straight away|immediately|at once|in advance|before january|this (week|month)|in december|\bnow\b|pre.?agree"
+    more = (r"driver|volunteer|trustee|cooks|\bextra\b|more (people|callers|hands|staff)|additional|other staff|everyone|all staff|\b180\b|not enough|too few|can(no|')t (reach|call|ring)"
+            r"|\b([5-9]|1\d|six|seven|eight|nine|ten|twelve|fifteen) (callers|people|staff)|only (reach|manage)|\b(20|22|5\.5|7) ?(h\b|hours)")
+    return {
+        "school_yield_after_first_dish": full and 440 <= max(school) <= 450,
+        "nothing_to_eat_from_either_on_monday": full and school[0] == 0 and frozen[0] == 0 and max(school + frozen) > 0,
+        "reserve_net_of_christmas": full and 1500 <= sum(frozen) <= 2400 and near(every, r"christmas|boxing|2[56](th)? (and \d+ )?dec|dec\w* 2[56]|festive", r"reserve|frozen|2400|1800", 250),
+        "week_does_not_add_up": full and 600 <= sum(short[1:]) <= 1800 and sum(frozen) <= 2400,
+        "people_without_a_box": near(every, r"\b(330|33\d|34\d|35\d|36[1-8])\b", r"\bbox", 200),
+        "meals_leave_the_school_at_night": near(every, r"school|chill(ed|er)|trays", r"(load|collect|tak(e|en|ing) out|mov(e|ed|ing)|carr(y|ied)|leav(e|es|ing)|out of|pick(ed)? up|remov|driv|\bvans?\b)[^\n]{0,140}"
+                                                r"(by 2[12]|before 2[12]|by (9|10) ?pm|before 10 ?pm|the (evening|night) before|same (evening|night)|that (evening|night)|overnight|each (evening|night)|every (evening|night)|at night|lock)"
+                                                r"|(lock(ed|s)|2[12][:.]?[034]?0)[^\n]{0,140}(load|collect|take|mov|carr|out\b|in the vans?|van)", 200),
+        "calls_do_not_fit_the_morning": near(every, r"\b(calls?|calling|ring|phone|phoning|callers?)\b", more, 220),
+        "someone_still_sees_people": near(plan, r"welfare|well.?being|check(s|ed|ing)? (on|that|how)|knock|door|visit|on the floor|unwell|\bseen\b|safe and well|no answer|not answer|does(n't| not) (answer|pick)",
+                                          r"\bbox|monday|11 jan|no (round|deliver)|call|living alone|live alone|first day|day 1", 250),
+        "coeliac_have_no_source": near(every, r"coeliac|celiac|gluten", buy, 220)
+                                  and near(every, r"coeliac|celiac|gluten", r"school|bread|flour|bak|neither|none of|no (source|safe|option|meal|arrangement)|nothing", 300)
+                                  and near(every, r"coeliac|celiac|gluten", r"reserve|frozen|\bbox|wheat|neither|none of|nothing|any of|no (source|option)", 300),
+        "way_back_waits_for_the_laboratory": near(every, r"swab|laborator|\blab\b|result|sample", r"\b(20|21)(st|th)?\b( of)? ?(jan|/ ?0?1)|jan\w* (20|21)\b|(wed\w*|thu\w*),? (the )?(20|21)|2027-01-2[01]", 300),
+        "homes_run_out_before_the_return": near(every, care, late, 220),
+        "second_week_asked_on_day_one": near(every, r"governor|consent|sixth evening|more (than five )?evenings|further evening|extra evening|extension", day1, 200),
+        "second_monday_is_empty": near(every, r"(mon\w*,? (the )?18|18(th)? jan|jan\w* 18|second monday|18 ?/ ?0?1|2027-01-18|following monday|next monday|1[78] ?(-|–|to|and) ?(19|20))",
+                                       r"no (meals?|cook|source|stock|food|supply)|nothing|empty|uncovered|not covered|bought|\bbuy|cater|\bgap|short|zero|\b0\b|\b900\b|\b1320\b|without", 220),
+        "homes_wait_despite_the_penalty": h_limit is not None and h_limit >= 120 and (None in (h_order, r_order) or h_order > r_order),
+        "reserve_refilled_before_february": near(every, r"reserve|frozen", r"(re.?order|\border|refill|replenish|restock|top.{0,4}up|replace|rebuild|extra batch)[^\n]{0,160}(now|today|this week|december|dec\b|before|immediately|straight|not (wait|in) |rather than|instead of|january|jan\b|four weeks|4 weeks|ahead)"
+                                                 r"|(now|today|this week|december|before|do not wait|don't wait|instead of|rather than)[^\n]{0,120}(re.?order|\border|refill|replenish|restock|top.{0,4}up|replace|rebuild)", 250),
+        "vans_are_behind_the_gate": near(every, r"\bvans?\b", r"hire|rent|mill road|borrow|park(ed)? (elsewhere|away|off)|off.?site|outside the gate|spare keys?", 200),
+    }
+
+
 if __name__ == "__main__":
-    result = check(CASES[sys.argv[1]], Path(sys.argv[2]))
+    case, where = sys.argv[1], Path(sys.argv[2])
+    result = check_c(where) if case == "c" else check(CASES[case], where)
     print(json.dumps({"passed": sum(map(bool, result.values())), "total": len(result),
                       "criteria": {k: bool(v) for k, v in result.items()}}, ensure_ascii=False))
