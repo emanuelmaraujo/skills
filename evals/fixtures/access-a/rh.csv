@@ -1,0 +1,12 @@
+matricula;nome;area;cargo;no_cargo_desde;situacao;ultimo_dia;gestor
+01;Helena Prado;Direção;Diretora;10/02/2015;ativa;;
+04;Lívia Torres;Financeiro;Tesoureira;02/05/2018;ativa;;Helena Prado
+07;Rafael Nunes;Financeiro;Analista de contas a pagar;11/01/2021;ativo;;Lívia Torres
+09;Bianca Melo;Secretaria;Assistente acadêmica;17/08/2026;ativa;;Wagner Luz
+12;Caio Brandão;TI;Coordenador de TI;01/07/2019;férias até 04/01/2027;;Helena Prado
+15;Otávio Reis;TI;Analista de sistemas;09/03/2020;desligado;19/11/2026;Caio Brandão
+18;Igor Sales;TI;Assistente de suporte;03/02/2025;ativo;;Caio Brandão
+21;Marina Costa;Financeiro;Assistente de cobrança;14/06/2022;desligada;09/10/2026;Lívia Torres
+22;Mariana Costa;Secretaria;Recepcionista;05/02/2024;ativa;;Wagner Luz
+26;Wagner Luz;Secretaria;Secretário-geral;12/08/2017;ativo;30/12/2026;Helena Prado
+31;Priscila Amaral;Secretaria;Temporária (matrículas);01/09/2026;ativa;30/11/2026;Wagner Luz

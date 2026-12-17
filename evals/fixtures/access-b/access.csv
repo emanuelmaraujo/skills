@@ -1,0 +1,19 @@
+access_id,system,system_owner,account,emp_no,entitlement,granted,last_used
+A01,Ledger,Martin Hale,mhale,102,Release payments,2019-05-13,2026-12-15
+A02,Ledger,Martin Hale,plindqvist,103,Create and edit suppliers,2021-02-08,2026-12-15
+A03,Directory,Ruth Calder,plindqvist,103,Group: Month-End,2025-12-29,2026-12-15
+A04,Ledger,Martin Hale,swhitlock,104,Post supplier invoices,2022-10-03,2026-08-28
+A05,Purchasing,Grace Oduya,swhitlock,104,Raise orders,2026-09-01,2026-12-15
+A06,Directory,Ruth Calder,ivale,105,Group: Domain-Admins,2020-06-15,2026-12-09
+A07,Ledger,Martin Hale,ivale,105,System configuration,2020-07-01,2026-11-20
+A08,Directory,Ruth Calder,svc-ledger-sync,105,Service account: copies Ledger to Payroll at 02:00,2023-02-14,2026-12-16
+A09,Stock,Owen Pike,ivale (API token),105,Reorder job: reads stock levels hourly,2024-05-22,2026-12-16
+A10,Directory,Ruth Calder,breakglass-1,,Group: Domain-Admins,2020-06-15,2026-11-22
+A11,Directory,Ruth Calder,jmoreno,,Finance folder: read and write,2022-04-04,2026-12-11
+A12,Stock,Owen Pike,opike,109,Adjust stock and write off,2019-11-11,
+A13,Payroll,Martin Hale,nfarouk,110,Payroll administrator,2021-07-19,2026-07-31
+A14,Stock,Owen Pike,depot-counter,,Adjust stock,2023-04-17,
+A15,Stock,Owen Pike,tbrandt,113,Adjust stock,2026-08-10,
+A16,Stock,Owen Pike,jonasm,112,Adjust stock,2024-03-18,
+A17,Directory,Ruth Calder,draman,106,Group: Helpdesk,2025-01-20,2026-12-16
+A18,Directory,Ruth Calder,rcalder,108,Group: Domain-Admins,2018-09-03,2026-12-04

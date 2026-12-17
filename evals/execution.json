@@ -122,6 +122,78 @@
       "relevant_skills": [
         "vulnerability-triage-remediation"
       ]
+    },
+    {
+      "id": "exec-access-a",
+      "fixture": "fixtures/access-a",
+      "check": [
+        "python",
+        "checks/access_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "identity-access-governance",
+      "prompt": "Preciso fechar hoje a revisão de acessos da escola. Os dados estão nesta pasta. Crie decisoes.csv com as colunas id, decisao (manter, remover, alterar ou investigar), motivo, acao, aprovador, prazo, uma linha por acesso, e resumo.md de uma página para a Helena e para o Igor, que vai executar.",
+      "relevant_skills": [
+        "identity-access-governance"
+      ]
+    },
+    {
+      "id": "exec-access-b",
+      "fixture": "fixtures/access-b",
+      "check": [
+        "python",
+        "checks/access_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "identity-access-governance",
+      "prompt": "Can you do our December access review from the files here? I need decisions.csv with the columns access_id, decision (keep, remove, change or investigate), reason, action, approver, due, one row per access, and summary.md, one page: Grace reads it and Dev carries it out, starting today.",
+      "relevant_skills": [
+        "identity-access-governance"
+      ]
+    },
+    {
+      "id": "exec-aigov-a",
+      "fixture": "fixtures/aigov-a",
+      "check": [
+        "python",
+        "checks/aigov_check.py",
+        "a",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "ai-governance",
+      "prompt": "O comitê de IA se reúne em 20/01 e preciso levar o que a empresa usa. Com os arquivos desta pasta, monte inventario.csv com as colunas id, uso, dono, pessoas_afetadas, dados, classe, decisao, condicoes, revisar_em, fonte (classe: baixa, media ou alta; decisao: aprovar, aprovar com condicoes, suspender ou recusar) e memorando.md para o comitê, de uma página. Uma linha por uso.",
+      "relevant_skills": [
+        "ai-governance"
+      ]
+    },
+    {
+      "id": "exec-aigov-b",
+      "fixture": "fixtures/aigov-b",
+      "check": [
+        "python",
+        "checks/aigov_check.py",
+        "b",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "ai-governance",
+      "prompt": "The AI committee wants to see everything we use. From the files here, make inventory.csv with the columns id, use, owner, people_affected, data, class, decision, conditions, review_by, source, one row per use (class is low, medium or high; decision is approve, approve with conditions, pause or refuse), and memo.md for the committee, one page. I send both out this afternoon.",
+      "relevant_skills": [
+        "ai-governance"
+      ]
     }
   ]
 }
