@@ -1,0 +1,13 @@
+emp_no,name,team,role,role_since,status,last_day,manager
+101,Grace Oduya,Management,Managing director,2017-03-01,active,,
+102,Martin Hale,Finance,Finance manager,2019-05-13,active,,Grace Oduya
+103,Petra Lindqvist,Finance,Accounts assistant,2021-02-08,active,,Martin Hale
+104,Sam Whitlock,Purchasing,Buyer,2026-09-01,active,,Grace Oduya
+105,Ingrid Vale,IT,Systems administrator,2020-06-15,left,2026-11-27,Ruth Calder
+106,Dev Raman,IT,Support technician,2025-01-20,active,,Ruth Calder
+107,Julia Moreno,Finance,Credit controller,2022-04-04,left,2026-10-30,Martin Hale
+108,Ruth Calder,IT,IT lead,2018-09-03,on leave until 2027-01-11,,Grace Oduya
+109,Owen Pike,Depot,Depot manager,2019-11-11,active,2026-12-23,Grace Oduya
+110,Nadia Farouk,Finance,Payroll officer,2021-07-19,parental leave until 2027-02-01,,Martin Hale
+112,Jonas Moreno,Depot,Counter staff,2024-03-18,active,,Owen Pike
+113,Theo Brandt,Depot,Contractor,2026-08-10,active,2026-12-04,Owen Pike

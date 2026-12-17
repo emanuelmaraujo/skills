@@ -1,0 +1,18 @@
+id;sistema;dono_do_sistema;conta;matricula;permissao;concedido_em;ultimo_uso
+S01;Financeiro;Lívia Torres;livia.torres;04;Alterar dados bancários de fornecedor;02/05/2018;15/12/2026
+S02;Rede;Caio Brandão;rafael.nunes;07;Grupo: Fechamento;28/12/2025;15/12/2026
+S03;Financeiro;Lívia Torres;rafael.nunes;07;Cadastrar fornecedor e conta bancária;11/01/2021;15/12/2026
+S04;Financeiro;Lívia Torres;bianca.melo;09;Baixar mensalidades e conceder desconto;20/03/2023;14/08/2026
+S05;Acadêmico;Wagner Luz;bianca.melo;09;Matrícula e histórico;17/08/2026;
+S06;Rede;Caio Brandão;otavio.reis;15;Grupo: Administradores;09/03/2020;03/12/2026
+S07;Financeiro;Lívia Torres;otavio.reis;15;Parametrização;16/03/2020;12/11/2026
+S08;Rede;Caio Brandão;svc.boletos;15;Conta de serviço: envia o arquivo de boletos ao banco às 23h;08/08/2022;15/12/2026
+S09;Acadêmico;Wagner Luz;otavio.reis (chave de API);15;Diário on-line: lê turmas e grava frequência;13/02/2024;16/12/2026
+S10;Rede;Caio Brandão;emergencia;;Grupo: Administradores;09/03/2020;08/11/2026
+S11;Rede;Caio Brandão;m.costa;;Pasta Cobrança: leitura e gravação;14/06/2022;10/12/2026
+S12;Acadêmico;Wagner Luz;wagner.luz;26;Alterar notas e histórico;12/08/2017;
+S13;Acadêmico;Wagner Luz;balcao;;Matrícula e histórico;06/02/2023;
+S14;Acadêmico;Wagner Luz;priscila.amaral;31;Matrícula e histórico;01/09/2026;
+S15;Acadêmico;Wagner Luz;mariana.costa;22;Consulta de matrícula;05/02/2024;
+S16;Rede;Caio Brandão;igor.sales;18;Grupo: Suporte;03/02/2025;16/12/2026
+S17;Rede;Caio Brandão;caio.brandao;12;Grupo: Administradores;01/07/2019;11/12/2026

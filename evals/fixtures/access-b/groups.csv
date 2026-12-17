@@ -1,0 +1,6 @@
+group,member_of,gives
+Month-End,Finance-Core,Month-end report folder
+Finance-Core,,Finance folder; Ledger: release payments
+Helpdesk,Server-Operators,Reset passwords
+Server-Operators,Domain-Admins,Restart servers
+Domain-Admins,,Full control of the directory and every server
