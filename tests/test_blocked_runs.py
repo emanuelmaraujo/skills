@@ -48,6 +48,19 @@ class BlockedRuns(unittest.TestCase):
         r = self.select(["a"], call, LIMIT)
         self.assertEqual((r["status"], r["correct"]), ("observed", True))
 
+    def test_another_skill_before_the_cut_does_not_make_a_miss(self):
+        call = json.dumps({"type": "tool_use", "name": "Skill", "input": {"skill": "a"}})
+        r = self.select(["b"], call, LIMIT)
+        self.assertEqual((r["status"], r["correct"], r["wrong"]), ("blocked-api", False, ["a"]))
+        r = self.select([], call, LIMIT)
+        self.assertEqual((r["status"], r["correct"], r["wrong"]), ("observed", False, ["a"]))
+
+    def test_an_agent_that_failed_to_start_is_not_right_for_staying_quiet(self):
+        with mock.patch.object(run_agents, "command", lambda *a, **k: ([sys.executable, "-c", "raise SystemExit(1)"], dict(os.environ))), \
+                tempfile.TemporaryDirectory() as tmp:
+            r = run_agents.run_one("claude", {"id": "x", "prompt": "p", "expect": []}, Path(tmp), Path(tmp), "t", {"a"})
+        self.assertEqual((r["status"], r["correct"]), ("exit-1", False))
+
     def test_a_cut_task_is_marked_and_left_out_of_the_printed_total(self):
         suite = ROOT / "evals/execution.json"
         task = next(t["id"] for t in json.loads(suite.read_text(encoding="utf-8"))["tasks"] if t.get("skill"))

@@ -90,7 +90,8 @@ def execution_rows(exe: dict) -> list[str]:
                 signals = [SIGNALS.get(k, k) for k, v in r["evidence"].items() if v]
                 skills = ", ".join(f"`{s}`" for s in r["activated"]) or "nenhuma skill"
                 status = "" if r["status"] == "observed" else f" ({r['status']})"
-                again = next((x for x in RERUNS.get(l, []) if x["runner"] == rk and x["id"] == tid), None)
+                again = next((x for x in RERUNS.get(l, []) if x["runner"] == rk and x["id"] == tid
+                              and x["status"] != "blocked-api"), None)
                 cells.append(f"**{c.get('passed')}/{c.get('total')}**{status} · {skills}"
                              + (f" · {', '.join(signals)}" if signals else "") + f" · {round(r['seconds'])} s"
                              + (f" · repetição: **{again['check']['passed']}/{again['check']['total']}**"
@@ -128,7 +129,7 @@ def main() -> int:
         changes = []
         for r in act["improved"]["results"]:
             c = cur.get((r["runner"], r["id"]))
-            if c and (c["correct"], c["activated"]) != (r["correct"], r["activated"]):
+            if c and "blocked-api" not in (c["status"], r["status"]) and (c["correct"], c["activated"]) != (r["correct"], r["activated"]):
                 changes.append(f"- `{r['id']}` · {RUNNERS[r['runner']]}: {', '.join(c['activated']) or 'nenhuma'}"
                                f" ({'certa' if c['correct'] else 'falha'}) → {', '.join(r['activated']) or 'nenhuma'}"
                                f" ({'certa' if r['correct'] else 'falha'})")

@@ -184,18 +184,20 @@ def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names
         n = m.group(1).split(":")[-1]
         if n in names and n not in found:
             found.append(n)
-    if status == "observed" and not found and api_blocked(raw):  # a skill loaded before the cut is still a selection
+    expect, ok = set(case["expect"]), set(case["expect"]) | set(case.get("acceptable", []))
+    # A cut run still counts when it was already decided: the right skill loaded, or any skill where none should.
+    decided = expect & set(found) if expect else found
+    if status == "observed" and not decided and api_blocked(raw):
         status = "blocked-api"
     if status == "observed" and p.returncode not in (0, None) and not found:
         status = f"exit-{p.returncode}"
     use = usage(runner, raw)
     if budget:
         budget.add(use["cost_usd"])
-    expect, ok = set(case["expect"]), set(case["expect"]) | set(case.get("acceptable", []))
     return {
         "id": case["id"], "runner": runner, "label": label, "status": status,
         "seconds": round(time.time() - t0, 1), "activated": found,
-        "correct": status != "blocked-api" and (bool(expect & set(found)) if expect else not found),
+        "correct": status in ("observed", "timeout") and (bool(expect & set(found)) if expect else not found),
         "wrong": sorted(set(found) - ok), **use, "log": log.name,
     }
 
@@ -620,7 +622,7 @@ def main() -> int:
                   f"{sum(x['check'].get('total') or 0 for x in rs)}, timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
                   f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, blocked by the provider {blocked}, spent ${budget.spent:.2f}")
             continue
-        print(f"{r}: correct {sum(x['correct'] for x in rs)}/{len(rs)}, wrong activations {sum(bool(x['wrong']) for x in rs)}, "
+        print(f"{r}: correct {sum(x['correct'] for x in rs)}/{len(rs)}, wrong activations {sum(x['runner'] == r and bool(x['wrong']) for x in results)}, "
               f"timeouts {sum(x['status'] == 'timeout' for x in rs)}, "
               f"skipped by budget {sum(x['status'] == 'skipped-budget' for x in rs)}, blocked by the provider {blocked}, "
               f"reported ${sum(x['cost_usd'] or 0 for x in rs):.2f}, runs without a price {sum(x['cost_usd'] is None for x in rs)}")
