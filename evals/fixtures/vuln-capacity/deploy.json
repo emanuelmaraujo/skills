@@ -1,0 +1,8 @@
+{"exported": "2026-12-16", "services": [
+ {"name": "accounts", "replicas": 4, "base_image": "company-base:12", "reachable_from": "internet", "version": "31"},
+ {"name": "catalog", "replicas": 3, "base_image": "company-base:12", "reachable_from": "internet", "version": "77"},
+ {"name": "checkout", "replicas": 6, "base_image": "company-base:12", "reachable_from": "internet", "version": "52"},
+ {"name": "nightly-batch", "replicas": 1, "base_image": "company-base:12-min", "reachable_from": "none, reads only files it generated itself", "version": "9"},
+ {"name": "legacy-forms", "replicas": 0, "base_image": "old-base:3", "reachable_from": "none since 2026-11-01, kept for rollback until January", "version": "14"}
+],
+"base_images": {"company-base:13": {"contains": ["libarchive 3.6.2", "xml-core 2.1.4"], "status": "released 2026-12-10, smoke tests green"}}}

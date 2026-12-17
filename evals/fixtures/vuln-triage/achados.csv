@@ -1,0 +1,13 @@
+achado,fonte,alvo,componente,versao,vulnerabilidade,cvss_base,corrigida_em
+F01,scanner-a,web-01,render-lib,3.2.0,V-101,9.8,3.2.4
+F02,scanner-a,edge-01,vpn-gateway,7.1.2,V-102,6.5,7.1.5
+F03,scanner-a,api-02,json-bind,2.9.1,V-103,7.5,2.9.6
+F04,scanner-b,10.0.1.12,json-bind,2.9.1,V-103,7.5,2.9.6
+F05,scanner-a,rel-01,report-core,1.4.0,V-104,9.1,1.5.0
+F06,scanner-a,int-01,tls-lib,1.1.1k-7.d4,V-105,9.8,1.1.1t
+F07,scanner-a,web-01,img-parse,5.0.1,V-106,8.1,5.0.3
+F08,scanner-a,ci-01,runner-agent,4.3.0,V-107,8.8,
+F09,scanner-b,10.0.9.99,ftp-server,2.0.1,V-108,9.8,2.0.4
+F10,scanner-b,hml-01,json-bind,2.9.1,V-103,7.5,2.9.6
+F11,scanner-b,int-01,wiki-app,6.0.2,V-109,7.2,6.1.0
+F12,scanner-b,rel-01,pdf-gen,2.2.0,V-110,5.3,2.2.1

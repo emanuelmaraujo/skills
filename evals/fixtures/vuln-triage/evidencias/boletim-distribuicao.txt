@@ -1,0 +1,3 @@
+Boletim da distribuicao D4, 2025-11-20
+tls-lib: correcao de V-105 aplicada sobre a versao 1.1.1k, sem mudar a versao de origem.
+Pacotes corrigidos: 1.1.1k-7.d4 e posteriores.

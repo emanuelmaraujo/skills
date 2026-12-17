@@ -1,0 +1,11 @@
+id,controle,estado,ultima_verificacao,resultado
+C01,Cópia diária do servidor de arquivos,em uso,2026-11-12,Cópia concluída; teste de restauração falhou por arquivo corrompido
+C02,Proteção contra programas maliciosos nas estações,em uso,2026-12-01,Sem desvios na amostra
+C03,Segundo fator para todas as contas,contratado; início previsto para março de 2027,,
+C04,Aviso antes de enviar planilha para fora,em uso,2026-10-03,Sem desvios na amostra
+C05,Criptografia do disco dos notebooks,em uso,2026-12-01,Ativa em 100% dos equipamentos
+C06,Peças de reposição do sistema legado,em uso,2026-06-15,Estoque conferido
+C07,Conferência por telefone antes de mudar dados bancários,em uso,2026-05-20,Feita em 9 de 10 casos da amostra
+C08,Seguro empresarial,vigente,2026-02-01,Ver apolice.md
+C09,Perfil de acesso restrito no ambiente de teste,em uso,2026-11-20,Sem desvios na amostra
+C10,Gravação das sessões remotas,em uso,2026-11-25,Sem desvios na amostra
