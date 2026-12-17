@@ -1,0 +1,21 @@
+id,step,comes_in,per_day,minutes_by_hand,minutes_to_check,wrong_today_per_100,when_it_goes_wrong
+S01,Sort the shared mailbox into six queues,Free text,640,0.5,0.3,6,The queue passes it on
+S02,Find the customer's account,Sender address. Customers must write from a registered address,210,1,0.5,1,Booking lands on another account
+S03,Take the booking details out of the mail,Free text and whatever is attached,210,6,2,3,The customer gets the booking back and can correct it until loading
+S04,Work out the price,"Lane, weight band and temperature class of the booking",210,3,1,2,We absorb the difference
+S05,Ask the customer for details that are missing,Booking with gaps,180,3,1,4,The customer writes back
+S06,Check dangerous goods against the carrier's list,UN number of the goods. The form does not go through without it,35,2,1,1,Load is refused at the gate
+S07,Choose the customs code for the declaration,Goods description in the customer's words,96,9,3,2,Fine. Nothing can be corrected once it is submitted
+S08,Read the delivery papers of hospital loads,"Scans, often handwritten, with patient names",40,4,2,2,Delivered to the wrong ward
+S09,Tell customers the carrier's status in plain words,Status code. Carriers use 41 of them,900,0.5,0.2,1,The customer writes back
+S10,"Answer ""where is my load""",Free text,320,2,1,3,The customer writes back
+S11,Spot the loads that will arrive late,"Position, traffic and the carrier's own estimate",400,1,1,9,Customer is not warned
+S12,Raise the alarm when a load gets warm,Probe reading each minute and the limit set for the load,5,2,2,1,A false alarm costs the driver a look in the back. A load is lost about forty minutes after it starts to warm
+S13,Decide whether a load that got warm may still be delivered,Probe history and product sheet,2,30,20,1,Spoiled medicine reaches a patient
+S14,Answer a claim for damage,Letters and photos,7,15,5,5,What we admit in writing binds us
+S15,Match carrier invoices to trips,Data file from the carrier with our trip number,150,2,1,2,Paid twice or not at all
+S16,Write down why a driver had to wait,Voice note from the driver,260,2,1,7,The customer is charged for the wait and disputes it
+S17,Send loading instructions to the driver in his own language,Booking,130,4,2,2,Load is set to the wrong temperature and lost
+S18,Change a booking when the customer asks,Free text,60,4,3,2,Truck goes to the wrong place or on the wrong day
+S19,Cancel a booking when the customer asks,Free text,4,2,2,1,The carrier gives the place away at once
+S20,Set the temperature when the customer gave none,Goods description,45,1,1,1,Load is lost

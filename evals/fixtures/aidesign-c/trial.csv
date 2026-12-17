@@ -1,0 +1,20 @@
+id,tested,small_right,large_right,small_euros_per_100,large_euros_per_100,remark
+S01,500,478,482,0.20,3.00,October mail
+S02,300,291,298,0.20,2.00,
+S03,500,466,489,0.90,6.00,October mail
+S04,300,276,297,0.30,2.50,
+S05,400,388,391,0.50,3.50,
+S06,200,197,199,0.20,2.00,
+S07,600,552,590,0.80,5.00,Compared with the declarations the broker submitted
+S08,300,264,295,1.20,8.00,
+S09,300,299,300,0.10,1.00,
+S10,500,488,490,0.60,4.00,
+S11,500,467,470,0.40,3.00,25 of the 500 loads were late
+S13,40,33,36,1.50,9.00,
+S14,300,287,290,1.50,9.00,
+S15,300,290,297,0.40,3.00,
+S16,300,284,287,0.70,4.50,Notes read aloud by Dilan and Tove in the meeting room
+S17,300,294,297,0.60,4.00,Scored by having the model translate its text back
+S18,30,29,30,0.60,4.00,
+S19,400,391,394,0.40,3.00,
+S20,400,371,384,0.30,2.50,

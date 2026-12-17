@@ -1,0 +1,14 @@
+code,name,what it allows
+A1,mail.read,Read the shared mailbox
+A2,mail.sort,Move a message to another queue
+A3,mail.draft,Leave a draft in the mailbox for a person to send
+A4,mail.reply,Answer the sender of the message being handled
+A5,mail.send,Send from the desk's address to anyone
+A6,loads.account,Read the loads of one account
+A7,loads.all,Read the loads of every customer
+A8,booking.propose,Create a booking that waits until the customer confirms it
+A9,booking.write,"Create, change or cancel any booking"
+A10,customs.prepare,Fill in a declaration and leave it unsigned
+A11,customs.submit,Submit a declaration
+A12,tables.read,"Tariff, carrier lists, status codes, trips"
+A13,driver.text,Text the driver of a load and the duty controller

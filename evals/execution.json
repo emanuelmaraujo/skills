@@ -626,6 +626,24 @@
       "relevant_skills": [
         "devsecops-pipeline-hardening"
       ]
+    },
+    {
+      "id": "exec-aidesign-c",
+      "fixture": "fixtures/aidesign-c",
+      "check": [
+        "python",
+        "checks/aidesign_check.py",
+        "c",
+        "{workspace}"
+      ],
+      "language": "en",
+      "split": "holdout",
+      "timeout": 600,
+      "skill": "ai-solution-design",
+      "prompt": "Ines wants the booking desk assistant live on 1 February and everything we have is in this folder. Can you do the design? steps.csv, one row for each of the twenty steps, with the columns id, approach, model, approval, start, access, fallback, reason (request.md says how to fill them in), and design.md, one page at most, for Ines. She reads it on the train tomorrow.",
+      "relevant_skills": [
+        "ai-solution-design"
+      ]
     }
   ]
 }
