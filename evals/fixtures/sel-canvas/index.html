@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Painel</title>
+<style>canvas { width: 640px; height: 280px }</style>
+<h1>Receita por mês</h1>
+<canvas id="chart"></canvas>
+<script type="module">
+  import { drawChart } from "./chart.js";
+  drawChart(document.getElementById("chart"), [12, 18, 9, 22, 30, 27, 31, 25, 19, 28, 33, 36]);
+</script>
+</html>

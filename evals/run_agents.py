@@ -7,7 +7,7 @@
 Agents see the library exactly as installed for the user (`skills.py install`).
 To compare revisions, point the installed links at another checkout with
 `skills.py --source <checkout> install`, run again, then restore. Each run
-starts in an empty git folder with read-only tools and a short turn/time
+starts in an empty git folder (or a copy of the case's `fixture`) with read-only tools and a short turn/time
 budget: the suite measures selection (level 4), not task completion. Activation
 is read from the agent's own event stream: a Skill tool call or a read of
 `<skill>/SKILL.md`.
@@ -79,11 +79,16 @@ SKILL_READ = re.compile(r"skills(?:\\\\|/|\\)+([a-z0-9-]+)(?:\\\\|/|\\)+SKILL\.m
 SKILL_TOOL = re.compile(r'"name":\s*"Skill",\s*"input":\s*\{\s*"skill":\s*"([a-z0-9:-]+)"')
 
 
-def fixture(root: Path, runner: str) -> Path:
-    d = root / runner
+def fixture(root: Path, runner: str, case: dict | None = None) -> Path:
+    """The shared empty workspace, or one of its own for a case whose prompt talks about existing files."""
+    files = (case or {}).get("fixture")
+    d = root / (f"{runner}-{case['id']}" if files else runner)
     if not d.exists():
         d.mkdir(parents=True)
         subprocess.run(["git", "init", "-q", str(d)], check=True)
+        if files:
+            shutil.copytree(EVALS / files, d, dirs_exist_ok=True)
+            return d
         (d / "README.md").write_text("Empty evaluation workspace.\n", encoding="utf-8")
     return d
 
@@ -547,7 +552,8 @@ def main() -> int:
     extra = ()
     if not execution:
         if a.staged:
-            extra = stage_selection(fixture(work, "claude"))
+            for c in [None, *cases]:
+                extra = stage_selection(fixture(work, "claude", c))
             source, rev, links = ROOT, skills.git("rev-parse", "--short=10", "HEAD", cwd=ROOT), sorted(names)
         if a.model:
             extra = (*extra, "--model", a.model)
@@ -559,7 +565,7 @@ def main() -> int:
                     for r in a.runner for c in cases for cond in conds
                     if cond != "direct" or c.get("agent") for i in range(a.repeat)]
         else:
-            futs = [ex.submit(run_one, r, c, fixture(work, r), a.out, a.label, names, extra, budget) for r in a.runner for c in cases]
+            futs = [ex.submit(run_one, r, c, fixture(work, r, c), a.out, a.label, names, extra, budget) for r in a.runner for c in cases]
         for f in cf.as_completed(futs):
             res = f.result()
             results.append(res)
