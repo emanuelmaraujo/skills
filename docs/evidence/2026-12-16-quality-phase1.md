@@ -1,6 +1,6 @@
 # Quality uplift, Phase 1: foundation
 
-Date: 2026-12-16. Plan and decisions: [state file](../proposals/2026-12-quality-uplift.md). Machine: Windows 11, Claude Code 2.1.317, model alias `sonnet` (fixed to control cost, so earlier activation numbers, taken on other settings, are not comparable).
+Date: 2026-12-16. Plan and decisions: [state file](../proposals/2026-12-quality-uplift.md). Machine: Windows 11, Claude Code 2.1.317, with the model fixed to control cost, so earlier activation numbers, taken on other settings, are not comparable.
 
 ## What changed
 
@@ -16,10 +16,12 @@ Date: 2026-12-16. Plan and decisions: [state file](../proposals/2026-12-quality-
 | --- | --- | --- |
 | Listing | 19,095 chars | 19,092 chars |
 | Skills with a lint alert | 27 | 2 (both in files reserved for another session's edits) |
-| Alerts cleared by the lint rule instead of the text | — | 3, plus the boundary half of `engineering-independent-review`, whose text was fixed too |
+| Of the 27: cleared by the lint rule / by new text / still open | — | 2 / 23 / 2 |
 | Description pairs at 0.30 or more | 3 | 3 (the same, for Phase 5) |
 | Offline tests | 134 | 150, 16 skipped |
 | Guide words (engineering / visual / analysis) | 1,536 for all | 1,449 / 1,583 / 1,347 |
+
+The rule accepts only exclusions: a cue such as "not for", "for X, use <neighbour>", or "not as ...". "use <skill>" alone still alerts, because it may name a companion. It cleared `premium-landing-builder` and `web-accessibility-audit`.
 
 ## Activation, Claude only
 

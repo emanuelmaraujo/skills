@@ -170,7 +170,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`product-art-direction`](skills/product-art-direction/SKILL.md) | Product art direction: visual language for approved brands, campaigns, operational interfaces and thermal print. Use when defining, adapting or auditing it; full brand systems go to brand-identity-system, tokens to design-system-architect. |
+| [`product-art-direction`](skills/product-art-direction/SKILL.md) | Product art direction: visual language for approved brands, campaigns, operational interfaces and thermal print. Use when defining, adapting or auditing; not for full brand systems (brand-identity-system) or tokens (design-system-architect). |
 | [`brand-identity-system`](skills/brand-identity-system/SKILL.md) | Brand and visual identity system beyond the logo: central idea, voice, typography, color, patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign or code tokens. |
 | [`logo-design`](skills/logo-design/SKILL.md) | Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas e emblemas, do conceito aos masters vetoriais. Use ao criar, criticar ou redesenhar um logo; não para a identidade visual completa. |
 | [`logo-animation`](skills/logo-animation/SKILL.md) | Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, morphing, lettering animado, vinhetas, loops e 3D. Use ao animar ou revisar; não para desenhar o logo. |

@@ -813,14 +813,16 @@ BOUNDARY_CUES = re.compile(r"\b(not for|not when|não|nao|instead|em vez|without
 def states_boundary(name: str, description: str, library: set[str]) -> bool:
     """True when the description says what it is not for.
 
-    Besides the cue words, two forms count, each from alerts that proved false on 2026-12-16:
-    - it hands a job to a neighbour by exact name ("tokens to design-system-architect",
-      "for funnel friction alone use web-conversion-ux"); "to" or "use" must precede it and the name must be another skill of the library;
-    - "not as <something>" ("not as generic visual polish"; also cleared "not as the implementer of a new feature").
-    Looser wording ("go to", "alone use") does not count by itself.
+    Besides the cue words ("not for ..."), two forms of exclusion count, each from an alert that
+    proved false on 2026-12-16:
+    - a clause "for <another job>, use <neighbour>" ("for funnel friction alone use web-conversion-ux"),
+      where the neighbour is another skill of the library;
+    - "not as <something>" ("not as generic visual polish").
+    "use <skill>" or "to <skill>" alone does not count: it may name a companion.
     """
-    named = set(re.findall(r"\b(?:to|use) ([a-z0-9]+(?:-[a-z0-9]+)+)", description, re.I)) & (library - {name})
-    return bool(BOUNDARY_CUES.search(description) or named or re.search(r"\bnot as [a-z]", description, re.I))
+    handoffs = re.findall(r"(?:^|[.;]\s+)(?:for|para) [^.;]*?\buse ([a-z0-9]+(?:-[a-z0-9]+)+)", description, re.I)
+    return bool(BOUNDARY_CUES.search(description) or set(handoffs) & (library - {name})
+                or re.search(r"\bnot as [a-z]", description, re.I))
 
 
 PT_WORDS = re.compile(r"\b(de|da|do|para|com|que|não|uma|os|as|ao|em|quando|use|por)\b", re.I)

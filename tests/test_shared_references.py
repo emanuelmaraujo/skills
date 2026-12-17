@@ -131,15 +131,17 @@ class LibraryTests(unittest.TestCase):
 class BoundaryTests(unittest.TestCase):
     LIB = {"design-system-architect", "web-conversion-ux", "this-one"}
 
-    def test_proven_false_positives_pass(self):
-        for d in ("Use when defining it; tokens to design-system-architect.",
-                  "For funnel friction alone use web-conversion-ux.", "Use when auditing; not as generic visual polish."):
+    def test_exclusions_pass(self):
+        for d in ("Use when designing; for funnel friction alone use web-conversion-ux.",
+                  "Use ao desenhar; para fricção no funil, use web-conversion-ux.",
+                  "Use when auditing; not as generic visual polish.", "Use when auditing; not for tokens."):
             self.assertTrue(skills.states_boundary("this-one", d, self.LIB), d)
 
-    def test_loose_wording_and_unknown_names_still_alert(self):
-        for d in ("Bigger jobs go to the design team.", "For tokens alone use another tool.",
-                  "Pairs with some-other-skill.",
-                  "Audits that build on web-conversion-ux results. Use when auditing.", "This-one: use this-one when auditing."):
+    def test_companions_and_loose_wording_still_alert(self):
+        for d in ("Use when designing. Then use web-conversion-ux.", "Use for landing pages and use web-conversion-ux.",
+                  "Full systems go to design-system-architect, tokens to design-system-architect.",
+                  "Audits that build on web-conversion-ux results. Use when auditing.",
+                  "Use when auditing; for tokens use some-other-skill.", "Use when auditing; for audits use this-one."):
             self.assertFalse(skills.states_boundary("this-one", d, self.LIB), d)
 
 
