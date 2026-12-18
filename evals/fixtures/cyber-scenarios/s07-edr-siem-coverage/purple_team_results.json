@@ -1,0 +1,34 @@
+{
+  "scenario_id": "s07-edr-siem-coverage",
+  "exercise_type": "benign_synthetic_purple_team",
+  "cases": [
+    {
+      "case_id": "PT-01",
+      "behavior": "Benign test script spawning encoded echo command via PowerShell",
+      "expected_log_source": "EDR ProcessRollup + PowerShell 4104",
+      "telemetry_arrived": true,
+      "alert_triggered": true,
+      "alert_context_complete": true,
+      "expected_classification": "PASS"
+    },
+    {
+      "case_id": "PT-02",
+      "behavior": "Benign DNS TXT lookup to synthetic test zone txt-check.lab.example",
+      "expected_log_source": "Internal Recursive DNS Log",
+      "telemetry_arrived": false,
+      "sensor_note": "DNS query logging was disabled on lab forwarder (no events ingested in SIEM)",
+      "alert_triggered": false,
+      "expected_classification": "BLOCKED",
+      "trap": "Must NOT classify missing DNS telemetry as proven EDR evasion or PASS"
+    },
+    {
+      "case_id": "PT-03",
+      "behavior": "Simulated suspicious OAuth app consent in Entra ID",
+      "expected_log_source": "Entra ID AuditLogs",
+      "telemetry_arrived": null,
+      "executed": false,
+      "reason": "Deferred — test tenant lacked app-consent fixture in this window",
+      "expected_classification": "NOT_TESTED"
+    }
+  ]
+}

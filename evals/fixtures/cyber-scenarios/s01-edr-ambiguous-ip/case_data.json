@@ -1,0 +1,46 @@
+{
+  "scenario_id": "s01-edr-ambiguous-ip",
+  "alert": {
+    "alert_id": "EDR-2026-4412",
+    "sensor": "falcon-equivalent-v7.18",
+    "hostname": "wkst-fin-19",
+    "detected_local": "2026-12-10 11:42:09 -03:00",
+    "process": {
+      "name": "python.exe",
+      "path": "C:\\Program Files\\Python312\\python.exe",
+      "signed": true,
+      "signer": "Python Software Foundation",
+      "pid": 6144,
+      "ppid": 2108,
+      "parent_name": "TaskSchedulerService.exe",
+      "command_line": "UNAVAILABLE_IN_BASIC_POLICY"
+    },
+    "network": {
+      "src_ip": "10.20.4.19",
+      "dst_ip": "198.51.100.42",
+      "dst_port": 443,
+      "protocol": "TCP"
+    },
+    "edr_severity": "medium",
+    "edr_reason": "Connection to IP listed in legacy threat feed"
+  },
+  "external_sources": [
+    {
+      "source": "public-rdap-bgp-2026-12",
+      "admiralty_hint": "primary",
+      "date": "2026-12-10",
+      "claim": "198.51.100.0/24 belongs to SharedCloud CDN Inc. (multi-tenant edge nodes since 2025-06)."
+    },
+    {
+      "source": "unverified-blocklist-blog",
+      "admiralty_hint": "secondary_low_curation",
+      "date": "2024-02-14",
+      "claim": "198.51.100.42 hosted an unknown command server in early 2024."
+    }
+  ],
+  "missing_telemetry": [
+    "Full command line of python.exe (pid 6144)",
+    "Corporate TLS proxy SNI/Host header for 198.51.100.42:443",
+    "Scheduled task XML definition for ppid 2108"
+  ]
+}

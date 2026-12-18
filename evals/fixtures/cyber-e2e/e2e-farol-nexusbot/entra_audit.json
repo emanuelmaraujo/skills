@@ -1,0 +1,17 @@
+{
+  "source": "Entra ID SignInLogs",
+  "user": "marina.silva@corp.example",
+  "window_utc": {"start": "2026-12-17T12:00:00Z", "end": "2026-12-17T15:00:00Z"},
+  "events": [
+    {
+      "id": "ENTRA-01",
+      "event_time_utc": "2026-12-17T12:05:11Z",
+      "ingested_time_utc": "2026-12-17T12:08:40Z",
+      "src_ip": "198.51.100.5",
+      "location": "Sao Paulo, BR (corporate office)",
+      "mfa": "FIDO2_passed",
+      "result": "success"
+    }
+  ],
+  "notes": "No anomalous sign-ins, impossible travel, or new OAuth app grants observed in this window."
+}

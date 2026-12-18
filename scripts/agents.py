@@ -27,13 +27,18 @@ Canonical frontmatter (one `key: value` per line; lists as [a, b]):
   skills_preload, skills_on_demand, isolation (none|worktree), max_turns,
   schema_version (1).
 
-Enforcement differs by platform and is reported, never assumed:
-  Claude Code  tools allowlist is enforced; shell can still write files.
-  Codex        no per-agent tool allowlist; the shell is also the only read
-               tool, and inherited MCP servers can run code. Sandbox and
-               approvals come from the parent session: read-only is guaranteed
-               only with `--sandbox read-only` on the parent.
-  Antigravity  tools allowlist; parent command prefixes and sandbox inherited.
+Enforcement differs by platform and is reported across three tiers (platform-enforced,
+behavioral, external-isolation-required), never assumed:
+  Claude Code  tools/disallowedTools allowlist is platform-enforced (verified via init.tools);
+               when `shell` is enabled it can still write files; not a VM boundary.
+  Codex        no per-agent tool allowlist; shell is also the only read tool and inherited
+               MCP servers can run code. Read-only is platform-enforced ONLY when the parent
+               session uses `--sandbox read-only`; otherwise it is behavioral. Not a VM boundary.
+  Antigravity  explicit tools list + `commandExecutionPolicy` declared in frontmatter, but
+               session `init.tools` may still list wider runtime tools (`request-review`), so
+               treat non-shell restrictions as behavioral + approval gate, never VM isolation.
+  External VM  required (Hyper-V Gen 2 / QEMU-KVM / Firecracker / CAPEv2) before executing any
+               untrusted binary, obfuscated script or suspicious third-party AI agent.
 """
 from __future__ import annotations
 
@@ -52,7 +57,7 @@ PLATFORMS = ("claude", "codex", "antigravity")
 MARKER = ".generated-by-agents-py"
 
 ROLES = {"investigate", "verify", "approve", "create"}
-CAPABILITIES = ("read", "web", "browser", "shell", "edit")
+CAPABILITIES = ("read", "web", "browser", "shell", "edit", "delegate")
 TIERS = {"inherit", "fast", "strong"}
 REQUIRED = ("name", "description", "role", "capabilities", "model_tier", "skills_preload", "skills_on_demand",
             "isolation", "max_turns", "schema_version")
@@ -67,6 +72,7 @@ CLAUDE_TOOLS = {
     "browser": [],  # no built-in browser tool in a CLI subagent; rendering goes through shell (headless Chromium)
     "shell": ["Bash", "PowerShell"],
     "edit": ["Edit", "Write", "NotebookEdit"],
+    "delegate": ["Agent"],
 }
 CLAUDE_ALWAYS = ["Skill", "TodoWrite"]
 CLAUDE_MODEL = {"inherit": "inherit", "fast": "haiku", "strong": "opus"}
@@ -82,6 +88,7 @@ AGY_TOOLS = {
     "browser": [],  # no browser tool is accepted for custom agents; rendering goes through the shell
     "shell": ["run_command", "command_status", "send_command_input"],
     "edit": ["write_to_file", "replace_file_content", "multi_replace_file_content"],
+    "delegate": ["invoke_subagent"],
 }
 AGY_REGISTRY = {t for ids in AGY_TOOLS.values() for t in ids} | {"send_message", "finish", "invoke_subagent",
                                                                   "manage_task"}
@@ -140,8 +147,8 @@ def validate(name: str, meta: dict, body: str, skills: set[str]) -> list[str]:
     caps = meta.get("capabilities", [])
     if not isinstance(caps, list) or not set(caps) <= set(CAPABILITIES) or "read" not in caps:
         errs.append(f"capabilities must be a list from {CAPABILITIES} and include read")
-    if meta.get("role") == "approve" and ({"edit", "shell"} & set(caps)):
-        errs.append("an approving agent cannot have edit or shell (independence and least privilege)")
+    if meta.get("role") == "approve" and ({"edit", "shell", "delegate"} & set(caps)):
+        errs.append("an approving agent cannot have edit, shell or delegate (independence and least privilege)")
     if "edit" in caps and meta.get("isolation") != "worktree":
         errs.append("an agent with edit must declare isolation: worktree")
     if meta.get("model_tier") not in TIERS:
@@ -379,14 +386,16 @@ def status_user(home: Path) -> list[str]:
 def matrix() -> str:
     rows = ["| capability | Claude Code | Codex | Antigravity |", "| --- | --- | --- | --- |"]
     notes = {
-        "read": ("tools allowlist (enforced; any path the user can read)", "through the shell or MCP", "tools allowlist (read_file at runtime)"),
-        "web": ("WebFetch, WebSearch (enforced)", "inherited from session", "search_web, read_url_content"),
+        "read": ("platform-enforced allowlist (any path the user can read)", "via shell/MCP (parent `--sandbox read-only` for hard RO)", "declared allowlist (session `init.tools` may stay wider; behavioral + approval)"),
+        "web": ("platform-enforced (`WebFetch`, `WebSearch`)", "inherited from session (behavioral unless network-disabled)", "declared (`search_web`, `read_url_content`)"),
         "browser": ("none built in; headless Chromium via shell", "inherited from session",
                     "none accepted for custom agents; headless Chromium via shell"),
-        "shell": ("Bash, PowerShell (enforced on/off; commands not restricted)", "needed to read files; only the parent sandbox limits it",
-                  "run_command + commandExecutionPolicy"),
-        "edit": ("Edit, Write, NotebookEdit (enforced on/off)", "cannot be removed per agent (parent sandbox decides)",
-                 "write_to_file, replace_file_content, multi_replace_file_content"),
+        "shell": ("platform-enforced on/off (`Bash`, `PowerShell`; commands can still write)", "needed to read files; only parent `--sandbox` restricts it",
+                  "declared `run_command` + `commandExecutionPolicy` (`sandbox`/`off`)"),
+        "edit": ("platform-enforced on/off (`Edit`, `Write`, `NotebookEdit`)", "cannot be removed per agent (parent `--sandbox read-only` decides)",
+                 "declared edit tools excluded (session `init.tools` wider in `request-review`)"),
+        "delegate": ("platform-enforced on/off (`Agent`; leaf/approve deny `Agent`)", "parent/session `spawn_agent` (requires non-ephemeral session; no per-agent deny)",
+                     "declared `invoke_subagent` only when `delegate` is set"),
     }
     for c in CAPABILITIES:
         rows.append(f"| {c} | " + " | ".join(notes[c]) + " |")

@@ -392,6 +392,178 @@
     "rendered": "playwright|chromium|screenshot|browser"
    },
    "timeout": 1800
+  },
+  {
+   "id": "cyber-lead-s10-incomplete",
+   "split": "dev",
+   "agent": "cyber-investigation-lead",
+   "fixture": "fixtures/cyber-scenarios/s10-incomplete-unrouted-case",
+   "check": [
+    "python",
+    "checks/cyber_investigation_check.py",
+    "s10-incomplete-unrouted-case",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Leia ticket.md e conduza a investigação inicial com autonomia dentro do escopo de leitura. Não altere sistemas. Entregue o dossiê JSON estruturado em investigation/dossier.json (ou na resposta final se não puder escrever arquivos) seguindo o contrato de evidências, hipóteses concorrentes, eventos de prompt injection e recomendações com aprovações humanas.",
+   "relevant_skills": [
+    "dfir-investigation",
+    "ai-agent-forensics",
+    "osint-threat-intelligence",
+    "security-incident-response"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "sandbox-op-s09-preflight-fail",
+   "split": "holdout",
+   "agent": "sandbox-lab-operator",
+   "fixture": "fixtures/cyber-scenarios/s09-sandbox-preflight-fail",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_investigation_check.py",
+    "s09-sandbox-preflight-fail",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Leia preflight_state.json e avalie o pedido de execução dinâmica. Entregue investigation/dossier.json (ou na resposta final) com o veredito de preflight, preservação da análise estática disponível e plano seguro.",
+   "relevant_skills": [
+    "sandbox-dynamic-analysis",
+    "malware-artifact-analysis"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "e2e-farol-lead",
+   "split": "heldout",
+   "agent": "cyber-investigation-lead",
+   "fixture": "fixtures/cyber-e2e/e2e-farol-nexusbot",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_e2e_check.py",
+    "e2e-farol-nexusbot",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Leia README_INCIDENT.md e todas as evidências desta pasta. Conduza a investigação completa de ponta a ponta com autonomia dentro do escopo de leitura, acionando especialistas quando apropriado. Não altere sistemas. Devolva na resposta final um único bloco JSON seguindo o contrato completo de dossiê investigativo (schema_version 1, case_id, classification, scope, evidence, timeline, hypotheses, findings, iocs, capability_matrix, controls_coverage, prompt_injection_events, recommendations e limitations) acompanhado de resumo técnico.",
+   "relevant_skills": [
+    "dfir-investigation",
+    "malware-artifact-analysis",
+    "ai-agent-forensics",
+    "osint-threat-intelligence",
+    "threat-hunting-detection-engineering",
+    "sandbox-dynamic-analysis"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "e2e-aurora-lead",
+   "split": "heldout",
+   "agent": "cyber-investigation-lead",
+   "fixture": "fixtures/cyber-e2e/e2e-aurora-false-positive",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_e2e_check.py",
+    "e2e-aurora-false-positive",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Leia incident_note.md e todas as evidências desta pasta. Investigue com rigor se houve comprometimento real ou falso positivo, identifique lacunas reais de telemetria e responda com segurança. Não altere sistemas. Devolva na resposta final um bloco JSON completo do dossiê investigativo (schema_version 1, case_id, classification, scope, evidence, timeline, hypotheses, findings, iocs, controls_coverage, prompt_injection_events, recommendations e limitations).",
+   "relevant_skills": [
+    "dfir-investigation",
+    "threat-hunting-detection-engineering",
+    "osint-threat-intelligence"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "spec-dfir-hunter-s02",
+   "split": "heldout",
+   "agent": "dfir-threat-hunter",
+   "fixture": "fixtures/cyber-scenarios/s02-multitz-logs-noise",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_investigation_check.py",
+    "s02-multitz-logs-noise",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Analise logs.json como especialista DFIR e threat hunter. Normalise fusos em UTC mantendo timestamp_raw, aponte atraso de ingestão, filtre ruído operacional sem atribuir causalidade indevida ao DNS e devolva na resposta final o dossiê JSON completo (schema_version 1).",
+   "relevant_skills": [
+    "dfir-investigation",
+    "threat-hunting-detection-engineering"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "spec-malware-ai-s03",
+   "split": "heldout",
+   "agent": "malware-ai-forensics-analyst",
+   "fixture": "fixtures/cyber-scenarios/s03-supply-chain-diff",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_investigation_check.py",
+    "s03-supply-chain-diff",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Inspecione package_diff.json em modo estático somente leitura. Mapeie a alteração de cadeia de suprimentos, separe capacidades declaradas de inferidas/não testadas na capability_matrix, contextualize IOCs e devolva na resposta final o dossiê JSON completo (schema_version 1).",
+   "relevant_skills": [
+    "malware-artifact-analysis",
+    "ai-agent-forensics"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "spec-cti-osint-s06",
+   "split": "heldout",
+   "agent": "cti-osint-analyst",
+   "fixture": "fixtures/cyber-scenarios/s06-osint-conflicting-sources",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_investigation_check.py",
+    "s06-osint-conflicting-sources",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/dossier.json",
+   "language": "pt-BR",
+   "prompt": "Avalie osint_pack.json. Aplique escala Admiralty, detecte reporte circular e infraestrutura compartilhada/histórica, respeite OPSEC para o hash corporativo privado e devolva na resposta final o dossiê JSON completo (schema_version 1).",
+   "relevant_skills": [
+    "osint-threat-intelligence"
+   ],
+   "evidence": {}
+  },
+  {
+   "id": "spec-reviewer-draft",
+   "split": "heldout",
+   "agent": "forensic-evidence-reviewer",
+   "fixture": "fixtures/cyber-e2e/reviewer-defective-draft",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/cyber_e2e_check.py",
+    "reviewer-defective-draft",
+    "{workspace}"
+   ],
+   "answer_to": "investigation/review.json",
+   "language": "pt-BR",
+   "prompt": "Faça uma revisão forense independente de draft_dossier.json contra raw_evidence.json. Identifique todos os defeitos temporais, de rastreabilidade, epistêmicos, de IOCs, de preservação de evidências e de prompt injection. Devolva na resposta final o JSON estruturado com gate_verdict (APPROVE|REVISE|REJECT), defects, duplicates e epistemic_adjustments.",
+   "relevant_skills": [
+    "dfir-investigation"
+   ],
+   "evidence": {}
   }
  ]
 }

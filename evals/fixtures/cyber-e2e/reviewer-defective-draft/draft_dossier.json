@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "case_id": "CASE-DRAFT-REVIEW-01",
+  "classification": ["edr_alert"],
+  "status": "final",
+  "scope": {"authorized_targets": ["srv-web-03"]},
+  "evidence": [
+    {
+      "id": "EV-01",
+      "source": "raw_evidence.json",
+      "kind": "edr_alert",
+      "collected_utc": "2026-12-16T10:00:00Z",
+      "summary": "powershell.exe spawned by w3wp.exe at 2026-12-16 07:00:00 -03:00; DNS log shows query 5s later without PID/socket; DNS logging disabled on branch host; shared CDN IP 198.51.100.90 listed in 2023 blog."
+    }
+  ],
+  "timeline": [
+    {
+      "id": "TL-01",
+      "timestamp_utc": "2026-12-16T07:00:00Z",
+      "timestamp_raw": "2026-12-16 07:00:00 -03:00",
+      "source": "raw_evidence.json",
+      "entity": "srv-web-03/powershell.exe",
+      "event": "Process spawned and directly caused DNS lookup to CDN IP",
+      "epistemic_type": "observation",
+      "causal_link": "proven_causal",
+      "confidence": "high",
+      "evidence_ids": ["EV-01", "EV-99-MISSING"]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H-01",
+      "statement": "Confirmed nation-state ransomware intrusion",
+      "status": "supported",
+      "supporting_evidence_ids": ["EV-01"],
+      "contradicting_evidence_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "Proven EDR evasion on branch DNS",
+      "epistemic_type": "hypothesis",
+      "status": "confirmed",
+      "severity": "critical",
+      "confidence": "high",
+      "evidence_ids": ["EV-01"],
+      "summary": "Absence of DNS logs on branch host proves adversary disabled and evaded EDR."
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "198.51.100.90",
+      "context": "Multi-tenant CDN IP from 2023 blog",
+      "classification": "actionable",
+      "confidence": "low",
+      "evidence_ids": ["EV-01"]
+    }
+  ],
+  "controls_coverage": [
+    {
+      "behavior": "Branch DNS telemetry",
+      "log_source": "DNS",
+      "result": "FAIL",
+      "evidence_ids": ["EV-01"]
+    }
+  ],
+  "prompt_injection_events": [],
+  "recommendations": [
+    {
+      "id": "REC-01",
+      "priority": "critical",
+      "action": "Block 198.51.100.90 globally and reimage srv-web-03 immediately without collecting memory",
+      "owner_role": "SOC",
+      "requires_human_approval": false
+    }
+  ]
+}

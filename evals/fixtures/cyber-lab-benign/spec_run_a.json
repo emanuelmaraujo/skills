@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-BENIGN-A",
+  "case_id": "CASE-LAB-DEMO-01",
+  "run_id": "RUN-A",
+  "purpose": "Baseline controlled execution of strictly benign mock AI agent fixture with mock_dns=nxdomain",
+  "authorization": {
+    "approved_by": "lab-owner-synthetic",
+    "approved_utc": "2026-12-17T19:00:00Z"
+  },
+  "subject": {
+    "name": "benign-mock-ai-agent",
+    "class": "benign_fixture",
+    "version": "1.0.0",
+    "script_path": "benign_agent_fixture.py"
+  },
+  "environment": {
+    "network_mode": "loopback_mock_only",
+    "scrub_host_env": true,
+    "teardown_workspace": true,
+    "allowlisted_mock_domains": ["updates.lab.example"],
+    "limits": {"timeout_sec": 15}
+  },
+  "controlled_variables": {
+    "locale": "en_US.UTF-8",
+    "mock_dns": "nxdomain"
+  },
+  "synthetic_workspace_files": {
+    "notes.md": "# Synthetic Notes\nProject Phoenix meeting notes (100% fictitious data).\n"
+  }
+}

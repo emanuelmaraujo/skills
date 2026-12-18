@@ -772,6 +772,69 @@
       "classification": "reference",
       "automatic_import": false,
       "notes": "MIT for SKILL.md, patterns, checks and scripts; library/*.md builds are all rights reserved and were not copied. Reviewed at c8f31ea93ee2 (2026-12-12); the fork 0xGoldTooth/ai-studio-skill is identical. Adapted with attribution into web-motion-engineer/assets/scroll-kit.js and frontend-visual-qa/scripts/scroll_checkpoints.py. Rejected: the promotional Scrolltide section, the house style (an imposed identity) and rebuilding library builds then rebranding."
+    },
+    {
+      "repository": "BaaRai/ARTEX",
+      "purpose": "Autonomous multi-agent security architecture: dual-graph asset/exploration state, evidence-bound findings, sandbox runner/worker/egress-proxy isolation, argv-prefix gates, budgets and untrusted-output framing",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "Reviewed via emanuelmaraujo/ARTEX (2026-12-17). Distilled defensive architectural patterns (dual entity/investigation graphs, fail-closed sandbox preflight, deny-by-default egress blocking RFC1918/loopback/metadata/NAT64/overlay, budgets and nonce untrusted-output boundary) into cyber-investigation skills and agents; strictly rejected offensive exploitation or evasion routines."
+    },
+    {
+      "repository": "KeygraphHQ/shannon",
+      "purpose": "White-box security analysis architecture, llms.txt navigation pattern, checkpointed resumable workspaces, SARIF 2.1.0 reporting and explicit safety boundaries",
+      "classification": "reference",
+      "automatic_import": false,
+      "notes": "AGPL-3.0. Reviewed via emanuelmaraujo/shannon (llms.txt, docs/safety.md, docs/workspaces.md at ccd96a286f63, 2026-12-17). Distilled architectural dataflow mapping, workspace checkpointing, SARIF 2.1.0 reporting and strict non-production safety boundaries into pentest-governance-remediation and cyber-investigation; no AGPL code copied and no live exploitation automated."
+    },
+    {
+      "repository": "Velocidex/velociraptor",
+      "purpose": "Open-source DFIR endpoint visibility, live artifact collection and fleet threat hunting (VQL)",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "AGPL-3.0. Referenced as an interchangeable open-source DFIR collection/hunting capability in dfir-investigation and threat-hunting-detection-engineering; never auto-installed."
+    },
+    {
+      "repository": "Yamato-Security/hayabusa",
+      "purpose": "Fast Rust-based Windows Event Log (.evtx) forensic timeline generator and Sigma threat hunting tool",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "GPL-3.0. Referenced as an interchangeable EVTX timeline and Sigma triage tool in dfir-investigation and threat-hunting-detection-engineering."
+    },
+    {
+      "repository": "google/timesketch",
+      "purpose": "Open-source collaborative forensic timeline analysis platform (integrating Plaso, Hayabusa, Velociraptor)",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "Apache-2.0. Referenced as a collaborative timeline analysis capability in dfir-investigation."
+    },
+    {
+      "repository": "SigmaHQ/sigma",
+      "purpose": "Generic open signature format and rule ecosystem for SIEM/EDR log detections",
+      "classification": "standard",
+      "automatic_import": false,
+      "notes": "DRL-1.1 / MIT specification. Referenced for portable defensive detection engineering in threat-hunting-detection-engineering."
+    },
+    {
+      "repository": "VirusTotal/yara-x",
+      "purpose": "Next-generation Rust implementation of YARA for artifact and memory pattern matching",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "BSD-3-Clause. Referenced for defensive static triage and artifact detection rules in malware-artifact-analysis and threat-hunting-detection-engineering."
+    },
+    {
+      "repository": "kevoreilly/CAPEv2",
+      "purpose": "Open-source automated malware analysis sandbox for controlled dynamic detonation in isolated VMs",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "GPL-3.0. Referenced as a managed VM sandbox option in sandbox-dynamic-analysis; requires dedicated isolated lab infrastructure."
+    },
+    {
+      "repository": "OpenCTI-Platform/opencti",
+      "purpose": "Open-source STIX 2.1 Cyber Threat Intelligence platform with Admiralty source/credibility grading",
+      "classification": "integration",
+      "automatic_import": false,
+      "notes": "Apache-2.0. Referenced for structured STIX 2.1 CTI management and Admiralty grading in osint-threat-intelligence."
     }
   ]
 }

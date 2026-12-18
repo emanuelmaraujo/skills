@@ -168,7 +168,7 @@ def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names
     t0 = time.time()
     status = "observed"
     with open(log, "w", encoding="utf-8") as fh:
-        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
         try:
             p.wait(timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
@@ -235,6 +235,7 @@ def actions(raw: str) -> str:
 
 def usage(runner: str, raw: str) -> dict:
     tokens, cost = 0, None
+    breakdown: dict[str, int] | None = None
     for line in raw.splitlines():
         try:
             e = json.loads(line)
@@ -242,15 +243,40 @@ def usage(runner: str, raw: str) -> dict:
             continue
         if runner == "claude" and e.get("type") == "result":
             u = e.get("usage") or {}
-            tokens = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens",
-                                                  "cache_creation_input_tokens", "output_tokens"))
+            inp = u.get("input_tokens") or 0
+            cached = u.get("cache_read_input_tokens") or 0
+            cache_write = u.get("cache_creation_input_tokens") or 0
+            out = u.get("output_tokens") or 0
+            tokens = inp + cached + cache_write + out
+            breakdown = {"input": inp + cached + cache_write, "cached_input": cached,
+                         "uncached_input": inp + cache_write, "output": out}
             cost = e.get("total_cost_usd")
         elif runner == "codex" and e.get("type") == "turn.completed":
             u = e.get("usage") or {}
-            tokens += (u.get("input_tokens") or 0) + (u.get("output_tokens") or 0)
+            # Codex turn.completed.usage.input_tokens already includes cached_input_tokens
+            # and is cumulative across internal tool-call steps within the turn.
+            inp = u.get("input_tokens") or 0
+            cached = u.get("cached_input_tokens") or 0
+            out = u.get("output_tokens") or 0
+            tokens += inp + out
+            prev = breakdown or {"input": 0, "cached_input": 0, "uncached_input": 0, "output": 0}
+            breakdown = {
+                "input": prev["input"] + inp,
+                "cached_input": prev["cached_input"] + cached,
+                "uncached_input": prev["uncached_input"] + max(0, inp - cached),
+                "output": prev["output"] + out,
+            }
         elif runner == "agy" and e.get("event") == "result":
-            tokens = ((e.get("result") or {}).get("usage") or {}).get("total_tokens") or 0
-    return {"tokens": tokens, "cost_usd": cost}
+            u = (e.get("result") or {}).get("usage") or {}
+            tokens = u.get("total_tokens") or 0
+            if u:
+                breakdown = {"input": u.get("input_tokens") or 0, "cached_input": u.get("cached_input_tokens") or 0,
+                             "uncached_input": max(0, (u.get("input_tokens") or 0) - (u.get("cached_input_tokens") or 0)),
+                             "output": u.get("output_tokens") or 0}
+    res = {"tokens": tokens, "cost_usd": cost}
+    if breakdown is not None:
+        res["token_breakdown"] = breakdown
+    return res
 
 
 GIT_ID = ["-c", "user.name=eval", "-c", "user.email=eval@localhost"]
@@ -295,14 +321,26 @@ def extract_json(text: str):
     return best
 
 
-def delegations(runner: str, raw: str) -> list[str]:
-    """Subagents the session started, from the agent's own events (never tool output)."""
+def delegations(runner: str, raw: str, condition: str = "base") -> list[str]:
+    """Subagents started by the evaluated agent, from event streams (never tool output).
+
+    On Codex in `direct` mode, the parent session itself is instructed by the harness to
+    spawn the single target agent (`thread.started.thread_id` == `sender_thread_id`).
+    Those parent-to-target wrapper calls are reported via `harness_delegations()` so a
+    non-delegating specialist (e.g. `forensic-evidence-reviewer`) is not falsely flagged
+    as delegating. Any secondary spawn (>1 distinct child thread) or any collab call from
+    a non-root thread IS still recorded here as real delegation.
+    """
     found = []
+    root_thread: str | None = None
+    codex_receivers: list[str] = []
     for line in raw.splitlines():
         try:
             e = json.loads(line)
         except ValueError:
             continue
+        if runner == "codex" and e.get("type") == "thread.started" and not root_thread:
+            root_thread = e.get("thread_id")
         if runner == "claude" and e.get("type") == "assistant":
             for c in (e.get("message") or {}).get("content") or []:
                 if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name") in ("Agent", "Task"):
@@ -312,11 +350,41 @@ def delegations(runner: str, raw: str) -> list[str]:
             for sa in info.get("subagents") or []:
                 found.append(str(sa.get("type_name") or "unknown"))
         elif runner == "codex" and e.get("type") == "item.completed":
-            # exec --json shows collab waits but not spawn_agent or its agent_type (codex, 2026-12);
-            # the agent type is only in the session rollout, so record that a collaboration happened
             item = e.get("item") or {}
             if item.get("type") == "collab_tool_call":
-                found.append("collab:" + str(item.get("tool")))
+                tool = str(item.get("tool"))
+                sender = item.get("sender_thread_id")
+                for rid in item.get("receiver_thread_ids") or []:
+                    if rid not in codex_receivers:
+                        codex_receivers.append(rid)
+                is_harness_wrapper = (
+                    condition == "direct"
+                    and root_thread is not None
+                    and sender == root_thread
+                    and len(codex_receivers) <= 1
+                )
+                if not is_harness_wrapper:
+                    found.append("collab:" + tool)
+    return list(dict.fromkeys(found))
+
+
+def harness_delegations(runner: str, raw: str, condition: str = "base") -> list[str]:
+    """On Codex `direct` mode, parent-thread collab calls used by the harness to launch the target agent."""
+    if runner != "codex" or condition != "direct":
+        return []
+    root_thread: str | None = None
+    found = []
+    for line in raw.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("type") == "thread.started" and not root_thread:
+            root_thread = e.get("thread_id")
+        elif e.get("type") == "item.completed":
+            item = e.get("item") or {}
+            if item.get("type") == "collab_tool_call" and root_thread and item.get("sender_thread_id") == root_thread:
+                found.append("harness:" + str(item.get("tool")))
     return list(dict.fromkeys(found))
 
 
@@ -396,15 +464,20 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     agent = task.get("agent") if condition == "direct" else None
     if condition in ("agents", "direct"):
         import agents as canon  # scripts/agents.py, already on sys.path
-        canon.stage(ws, None if condition == "agents" else [task["agent"]],
+        stage_only = None
+        if condition == "direct":
+            meta_direct = canon.load_all([task["agent"]])[0][0]
+            # Coordinator agents with `delegate` need their specialist roster staged alongside them.
+            stage_only = None if "delegate" in meta_direct.get("capabilities", []) else [task["agent"]]
+        canon.stage(ws, stage_only,
                     {"claude": ["claude"], "codex": ["codex"], "agy": ["antigravity"]}[runner])
-    if task.get("stage_library") and runner == "claude":
-        # The whole library at this checkout's revision, project-scoped, with personal skills and user
-        # settings excluded below: every condition of the task sees the same skill text, and the
-        # installed links are never repointed. Ignored by git in the workspace so diffs stay the agent's.
-        shutil.copytree(ROOT / "skills", ws / ".claude" / "skills", dirs_exist_ok=True,
+    if task.get("stage_library"):
+        # The whole library at this checkout's revision, project-scoped, so every runner sees the
+        # branch's skills without repointing global links. Ignored by git so diffs stay the agent's.
+        skill_dest = ws / (".claude" if runner == "claude" else ".agents") / "skills"
+        shutil.copytree(ROOT / "skills", skill_dest, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("__pycache__"))
-        (ws / ".gitignore").write_text(".claude/skills/\n", encoding="utf-8")
+        (ws / ".gitignore").write_text(".claude/skills/\n.agents/skills/\n", encoding="utf-8")
     for args in (["init", "-q"], ["add", "-A"], [*GIT_ID, "commit", "-qm", "fixture"]):
         subprocess.run(["git", *args], cwd=ws, check=True)
     if task.get("overlay"):  # a second commit so the change under review is a real diff
@@ -414,12 +487,17 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     prompt = task["prompt"]
     if condition == "direct" and runner == "codex":
         prompt = (f"Spawn the `{task['agent']}` agent for this task, give it the request below verbatim, wait "
-                  f"for it, and return its result exactly as it gave it.\n\n{prompt}")
+                  f"for it, and return its result exactly as it gave it. Stay strictly inside the workspace "
+                  f"`{ws}` (never run recursive searches outside `{ws}`); if the spawned read-only agent "
+                  f"asks for specific files from `{ws}`, read only those exact paths once and pass them cleanly.\n\n{prompt}")
     log = out_dir / f"{label}-{runner}-{tag}.jsonl"
     readonly = False
     if condition == "direct" and runner == "codex":
         import agents as canon
-        readonly = canon.load_all([task["agent"]])[0][0]["role"] == "approve"
+        meta_codex = canon.load_all([task["agent"]])[0][0]
+        readonly = (meta_codex["role"] == "approve") or (
+            "edit" not in meta_codex["capabilities"] and "shell" not in meta_codex["capabilities"]
+        )
     extra = (variant_args(task, ws, patched=condition == "variant") if condition in ("variant", "isolated")
              else scoped_tools(task) if condition == "scoped"
              else skill_args(task, ws, condition == "with") if condition in ("with", "without") else ())
@@ -434,7 +512,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
                        readonly=readonly, extra=extra, limit=exec_timeout(task))
     t0, status = time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
-        p = subprocess.Popen(cmd, cwd=ws, env=env, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+        p = subprocess.Popen(cmd, cwd=ws, env=env, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
         try:
             p.wait(timeout=exec_timeout(task))
         except subprocess.TimeoutExpired:
@@ -453,7 +531,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     answer_extracted = False
     if task.get("answer_to") and not (ws / task["answer_to"]).exists():
         val = extract_json(final_answer(runner, raw))
-        if isinstance(val, dict):
+        if isinstance(val, dict) and not ("schema_version" in val and "case_id" in val):
             val = val.get("result", val.get("findings", val))
         if val is not None:
             dest = ws / task["answer_to"]
@@ -479,7 +557,9 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     return {
         "id": task["id"], "runner": runner, "label": label, "condition": condition, "rep": rep,
         "split": task.get("split", "dev"), "status": status, "seconds": seconds,
-        "delegated": delegations(runner, raw), "answer_extracted": answer_extracted,
+        "delegated": delegations(runner, raw, condition=condition),
+        "harness_delegated": harness_delegations(runner, raw, condition=condition),
+        "answer_extracted": answer_extracted,
         "activated": found, "relevant_activated": [s for s in found if s in task.get("relevant_skills", [])],
         "references_read": refs, "evidence": evidence, "files_changed": len([c for c in changed if c.strip()]),
         "saw_hidden_check": any(h in acts for h in hidden),

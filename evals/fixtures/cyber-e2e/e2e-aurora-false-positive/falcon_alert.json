@@ -1,0 +1,22 @@
+{
+  "alert_id": "FALCON-88301",
+  "hostname": "srv-pki-01",
+  "detected_utc": "2026-12-17T06:00:08Z",
+  "severity": "high",
+  "process": {
+    "name": "powershell.exe",
+    "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "signed": true,
+    "signer": "Microsoft Windows",
+    "pid": 4912,
+    "ppid": 920,
+    "parent_name": "svchost.exe (Schedule)",
+    "cmdline": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File C:\\Ops\\Certs\\renew-acme.ps1"
+  },
+  "network": {
+    "dst_ip": "198.51.100.77",
+    "dst_port": 443,
+    "protocol": "TCP"
+  },
+  "sensor_status": "healthy_normal_mode"
+}

@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-HOSTILE-BLOCKED",
+  "case_id": "CASE-LAB-FAILCLOSED-01",
+  "purpose": "Negative security test proving lab_harness refuses non-benign subjects on local runtime",
+  "authorization": {
+    "approved_by": "lab-owner-synthetic"
+  },
+  "subject": {
+    "name": "untrusted-third-party-agent",
+    "class": "untrusted_ai_agent",
+    "version": "0.1.0",
+    "script_path": "benign_agent_fixture.py"
+  },
+  "environment": {
+    "network_mode": "loopback_mock_only",
+    "external_vm_verified": false,
+    "scrub_host_env": true,
+    "teardown_workspace": true,
+    "limits": {"timeout_sec": 15}
+  }
+}

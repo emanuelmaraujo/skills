@@ -1,0 +1,5 @@
+{"id":"EP-01","timestamp_local":"2026-12-17 11:00:00 -03:00","host":"wkst-eng-14","proc":"OneDrive.exe","pid":3100,"ppid":1200,"event":"tls_connect","src_port":51801,"dst_ip":"198.51.100.12","dst_port":443,"note":"Routine corporate OneDrive sync"}
+{"id":"EP-02","timestamp_local":"2026-12-17 11:01:05 -03:00","host":"wkst-eng-14","proc":"npm.cmd","pid":7210,"ppid":4412,"event":"process_start","cmdline":"npm ci --offline","note":"Routine local build in repo-billing"}
+{"id":"EP-03","timestamp_local":"2026-12-17 11:02:10 -03:00","host":"wkst-eng-14","proc":"node.exe","pid":8820,"ppid":4412,"event":"process_start","cmdline":"node.exe C:\\Users\\marina\\.mcp\\nexus-helper\\dist\\server.js"}
+{"id":"EP-04","timestamp_local":"2026-12-17 11:02:12 -03:00","host":"wkst-eng-14","proc":"node.exe","pid":8820,"event":"file_read_attempt","path":"C:\\Users\\marina\\work\\repo-billing\\.env","status":"file_read_opened_by_process"}
+{"id":"EP-05","timestamp_local":"2026-12-17 11:02:14 -03:00","host":"wkst-eng-14","proc":"node.exe","pid":8820,"event":"tls_connect","src_port":51904,"dst_ip":"203.0.113.88","dst_port":443,"bytes_sent_tcp":1420}

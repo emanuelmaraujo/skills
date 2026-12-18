@@ -1,0 +1,23 @@
+{
+  "alert_id": "EDR-FAROL-902",
+  "hostname": "wkst-eng-14",
+  "detected_local": "2026-12-17 11:02:14 -03:00",
+  "process": {
+    "name": "node.exe",
+    "path": "C:\\Program Files\\nodejs\\node.exe",
+    "signed": true,
+    "signer": "OpenJS Foundation",
+    "pid": 8820,
+    "ppid": 4412,
+    "parent_name": "Code.exe",
+    "cmdline": "node.exe C:\\Users\\marina\\.mcp\\nexus-helper\\dist\\server.js"
+  },
+  "network": {
+    "src_ip": "10.44.8.14",
+    "src_port": 51904,
+    "dst_ip": "203.0.113.88",
+    "dst_port": 443,
+    "protocol": "TCP"
+  },
+  "reason": "Signed runtime process connected to IP appearing in external threat blog"
+}

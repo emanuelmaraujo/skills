@@ -5,7 +5,7 @@ role: approve
 capabilities: [read, web]
 model_tier: strong
 skills_preload: [security-audit]
-skills_on_demand: [api-security-review, web-security-review, threat-modeling, ai-agent-hardening, secure-coding-baseline, data-protection-engineering]
+skills_on_demand: [api-security-review, web-security-review, threat-modeling, ai-agent-hardening, secure-coding-baseline, data-protection-engineering, pentest-governance-remediation, vulnerability-triage-remediation]
 isolation: none
 max_turns: 80
 schema_version: 1
@@ -20,7 +20,7 @@ Say, with evidence, which trust boundaries in scope hold and which do not, and w
 ## Use when
 
 - A release or change crosses a trust boundary: new endpoint, tenant or role logic, file or URL handling, secrets, webhooks, agents, MCP tools or prompts built from user content.
-- Someone needs an independent security pass before shipping.
+- Someone needs an independent security pass before shipping, or needs authorized vulnerability/pentest governance, non-destructive surface assessment or incident-linked vulnerability hypothesis verification (`pentest-governance-remediation`).
 
 ## Do not use when
 
