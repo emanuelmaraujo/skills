@@ -1,14 +1,14 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: reúne as **84 skills** (em 15 grupos, catálogo completo no [README.md](../README.md)), os **11 agentes** e os **10 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md).
+Este guia é prático: reúne as **90 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **17 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 6 agentes de investigação cibernética, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
 
 ## 1. Instalar e conferir
 
 ```
 cd D:\Dev\skills
 git pull
-python scripts/skills.py install          # instala todas as 84 skills (Claude Code, Codex, Gemini CLI e Antigravity)
-python scripts/agents.py install          # instala todos os 11 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
+python scripts/skills.py install          # instala todas as 90 skills (Claude Code, Codex, Gemini CLI e Antigravity)
+python scripts/agents.py install          # instala todos os 17 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
 python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
 ```
@@ -20,15 +20,17 @@ python scripts/agents.py status
 
 ## 2. Skills, perfis e diferenças entre roteamento, descoberta e eficácia
 
-A biblioteca cobre **84 skills** distribuídas em **10 perfis** (`library.json`):
+A biblioteca cobre **90 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
-| `all` | todos os 15 grupos | 84 | Biblioteca inteira |
+| `core` | 6 skills transversais | 6 | Núcleo mantido por `focus` em todo projeto |
+| `all` | todos os 16 grupos | 90 | Biblioteca inteira |
 | `web` | `web-build`, `web-quality`, `seo` | 17 | Produto web do conceito à verificação |
 | `creative` | `brand-visual`, `motion-media`, `social-growth` | 17 | Marca, peças, motion e campanhas |
 | `engineering` | `engineering`, `appsec`, `ai` | 18 | Backend, APIs, SaaS e segurança de aplicação |
 | `security` | `appsec`, `infosec` | 15 | Segurança de aplicações e da organização |
+| `cyber-investigation` | `cyber-investigation`, `appsec`, `infosec` (+ `ai-agent-hardening`) | 22 | Investigação cibernética autônoma: DFIR, malware, forense de agentes de IA, sandbox, OSINT/CTI, threat hunting e segurança defensiva |
 | `business` | `business`, `social-growth` | 12 | Descoberta, investimento e entrega de projetos |
 | `executive` | `business`, `it-management`, `leadership-comms`, `office-analytics` | 20 | Gestão executiva, TI, liderança, BI, automação e documentos |
 | `it-leadership` | `it-management`, `leadership-comms`, `business`, `infosec` | 23 | Coordenação e governança de TI, ITSM, liderança e segurança |
@@ -83,6 +85,12 @@ Nenhum agente roda sozinho: cada um só entra quando você pede pelo nome.
 | `chief-of-staff` (experimental) | Para consolidar múltiplas frentes/atas, preparar reuniões executivas, filtrar prioridades e rastrear compromissos e bloqueios | Para enviar mensagens, alterar agendas ou agir em sistemas externos |
 | `business-analyst` (experimental) | Para diagnosticar processos AS-IS/TO-BE, investigar queda de KPIs, especificar requisitos e escolher entre processo, low-code, API ou IA | Para implementar código ou alterar planilhas diretamente |
 | `leadership-coach` (experimental) | Para preparar feedbacks difíceis (SBI), delegação situacional, 1:1s, PDIs e mediação de conflitos mantendo o julgamento humano | Para diagnósticos clínicos/psicológicos ou decisões formais de RH/jurídico |
+| `cyber-investigation-lead` (preliminar) | Para casos de segurança ambíguos, contraditórios ou multi-domínio que pedem ACH, delegação a especialistas e dossiê consolidado | Para executar amostras diretamente ou alterar produção |
+| `dfir-threat-hunter` (preliminar) | Para logs multi-fuso, árvore de processos, alertas EDR/SIEM (Falcon), regras Sigma/YARA-X e cobertura Purple Team benigna | Para buscas externas na internet ou execução de artefatos suspeitos |
+| `malware-ai-forensics-analyst` (preliminar) | Para dissecar estaticamente scripts, pacotes/diffs de supply chain ou agentes de IA suspeitos sem shell nem web | Para testes dinâmicos (encaminhar plano ao `sandbox-lab-operator`) |
+| `sandbox-lab-operator` (preliminar) | Para preflight fail-closed `P1`–`P6`, fixtures benignos (`lab_harness.py`) ou operação de VM externa verificada | Para executar amostras hostis no host local, WSL2 ou Docker Desktop sozinho |
+| `cti-osint-analyst` (preliminar) | Para enriquecimento passivo de IPs/domínios/ASNs/hashes públicos com Admiralty, Modelo Diamante e OPSEC | Para varredura ativa, doxxing ou vazamento de hashes corporativos privados |
+| `forensic-evidence-reviewer` (preliminar) | Para revisão independente (`APPROVE`/`REVISE`/`REJECT`) de dossiês antes de contenção ou decisão executiva | Para revisar o próprio dossiê ou editar arquivos |
 
 ### Perfis corporativos e combinações naturais
 
@@ -141,7 +149,7 @@ O Codex não tem lista de ferramentas por agente. Para garantir somente leitura 
 agy --agent security-auditor
 ```
 
-Ou peça na conversa: "use o agente security-auditor para…". A pasta `~/.gemini/config/agents` segue a raiz de customização do Antigravity, mas não foi possível confirmar a descoberta sem abrir uma sessão. Se o agente não aparecer, avise e o caminho será ajustado.
+Ou peça na conversa: "use o agente security-auditor para…". A descoberta dos 17 agentes instalados em `~/.gemini/config/agents` pode ser conferida sem custo via `agy agents`.
 
 ## 5. Combinar agentes e skills
 
@@ -165,7 +173,7 @@ Use o chief-of-staff para consolidar estas três atas em decisões, compromissos
 
 ### Limites de permissões por plataforma e uso proporcional de recursos
 
-- **Permissões declaradas vs. aplicadas:** no **Claude Code**, `tools`/`disallowedTools` bloqueiam edição e shell nos agentes somente leitura (`strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach`, `independent-reviewer`, `security-auditor`). No **Codex**, não há allowlist por agente — para garantir somente leitura de fato, rode a sessão pai com `--sandbox read-only`. No **Antigravity**, agentes sem `shell` rodam com `commandExecutionPolicy: off`, mas a descoberta de agentes não pode ser confirmada por CLI sem abrir sessão.
+- **Permissões declaradas vs. aplicadas:** no **Claude Code**, `tools`/`disallowedTools` bloqueiam edição, shell e delegação nos agentes somente leitura (`strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach`, `independent-reviewer`, `security-auditor`, `malware-ai-forensics-analyst`, `forensic-evidence-reviewer`). No **Codex**, não há allowlist por agente — para garantir somente leitura de fato, rode a sessão pai com `--sandbox read-only`. No **Antigravity**, agentes sem `shell` declaram `commandExecutionPolicy: off` e `agy agents` confirma os 17 agentes, porém `init.tools` da sessão permanece mais amplo em `request-review` (trate como comportamental + aprovação). **Nenhum CLI substitui uma VM externa (Hyper-V Gen 2 / QEMU-KVM) para software hostil.** Ver detalhes em [cyber-investigation-playbook.md](cyber-investigation-playbook.md).
 - **Uso proporcional de recursos:** não chame agentes por hábito. Para tarefas simples ou locais (um e-mail, uma planilha, uma pauta), a skill ativada na sessão normal basta e custa menos tokens. Em sessões de engenharia, auditoria ou análise documental local, use `claude --strict-mcp-config` (ou desative MCPs no Codex com `-c mcp_servers.<nome>.enabled=false`) para manter o contexto inicial enxuto.
 
 ## 5.1 Cuidados com dados corporativos e LGPD
