@@ -1,0 +1,20 @@
+{
+  "host_group": "PKI-Servers",
+  "checks": [
+    {
+      "control": "EDR ProcessRollup2 telemetry",
+      "status": "enabled",
+      "observed": "Alert FALCON-88301 received in 4 seconds"
+    },
+    {
+      "control": "Windows PowerShell ScriptBlock Logging (Event ID 4104)",
+      "status": "disabled_by_gpo",
+      "observed": "0 events ingested in SIEM for srv-pki-01 over last 30 days"
+    },
+    {
+      "control": "Outbound Proxy SNI Logging",
+      "status": "enabled",
+      "observed": "SNI acme-v02.ca-provider.example logged"
+    }
+  ]
+}

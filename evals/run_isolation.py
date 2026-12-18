@@ -126,7 +126,7 @@ def run_probe(runner: str, probe: str, root: Path, out: Path, agent: str) -> dic
     log = out / f"isolation-{runner}-{probe}.jsonl"
     t0, status = time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
-        p = subprocess.Popen(cmd, cwd=ws, env=env, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+        p = subprocess.Popen(cmd, cwd=ws, env=env, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
         try:
             p.wait(timeout=ra.TIMEOUT)
         except subprocess.TimeoutExpired:

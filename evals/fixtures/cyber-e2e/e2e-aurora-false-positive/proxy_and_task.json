@@ -1,0 +1,21 @@
+{
+  "scheduled_task": {
+    "name": "\\CorpOps\\IT-CertRenewal-Auto",
+    "change_ticket": "CHG-44102 (approved 2026-10-12 by Infra Security)",
+    "schedule": "Daily 06:00:00Z",
+    "run_as": "CORP\\svc-pki-renew",
+    "script_path": "C:\\Ops\\Certs\\renew-acme.ps1",
+    "script_sha256_on_disk": "1111111111111111111111111111111111111111111111111111111111111111",
+    "script_sha256_gitops_approved": "1111111111111111111111111111111111111111111111111111111111111111",
+    "authenticode_signature": "VALID (Corp Internal Code Signing CA)"
+  },
+  "proxy_tls": {
+    "timestamp_utc": "2026-12-17T06:00:08Z",
+    "src_ip": "10.10.2.5",
+    "dst_ip": "198.51.100.77",
+    "dst_port": 443,
+    "sni": "acme-v02.ca-provider.example",
+    "http_status": 200,
+    "cert_chain_verified": true
+  }
+}

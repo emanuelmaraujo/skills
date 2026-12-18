@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->84<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
+Biblioteca de **<!-- count -->90<!-- /count --> [Agent Skills](https://agentskills.io/specification)** para produto web, marca e produção visual, motion, engenharia de software, segurança, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. A instalação, a descoberta e o uso podem ser verificados em Claude Code, Codex, Gemini CLI e Antigravity.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -44,15 +44,16 @@ python scripts/skills.py route "auditar WCAG do checkout"  # pré-seleção lexi
 
 O `doctor` separa quatro estados que costumam se confundir: **no repositório**, **instalada**, **descoberta** (o agente lista a skill) e **ativada** (uma execução real a carregou). Ele também aponta skills ausentes, duplicadas, desatualizadas ou com conteúdo divergente, links quebrados, problemas de permissão e de formato. O tamanho da listagem que cada sessão paga também aparece.
 
-**Agentes especializados.** São 11, instalados à parte com `python scripts/agents.py install` em `~/.claude/agents`, `~/.codex/agents` e `~/.gemini/config/agents`. Eles só rodam quando você pede pelo nome.
+**Agentes especializados.** São 17, instalados à parte com `python scripts/agents.py install` em `~/.claude/agents`, `~/.codex/agents` e `~/.gemini/config/agents`. Eles só rodam quando você pede pelo nome.
 
 | Área | Agentes |
 | --- | --- |
 | Engenharia e qualidade | `independent-reviewer`, `security-auditor`, `verification-engineer`, `visual-critic`, `principal-architect` |
+| Investigação cibernética e DFIR | `cyber-investigation-lead`, `dfir-threat-hunter`, `malware-ai-forensics-analyst`, `sandbox-lab-operator`, `cti-osint-analyst`, `forensic-evidence-reviewer` |
 | Criação e pesquisa | `creative-director`, `research-intelligence` |
 | Gestão e negócio | `strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach` |
 
-A maturidade de cada um está em [agents/README.md](agents/README.md): quatro foram avaliados (dois com ganho preliminar, dois sem ganho medido) e os outros sete são experimentais. O [guia de uso](docs/usage-guide.md) mostra quando usar cada um e como pedi-lo no Claude Code, no Codex e no Antigravity.
+A maturidade de cada um está em [agents/README.md](agents/README.md): quatro foram avaliados (dois com ganho preliminar, dois sem ganho medido) e os outros treze são experimentais. O [guia de uso](docs/usage-guide.md) mostra quando usar cada um e como pedi-lo no Claude Code, no Codex e no Antigravity.
 
 ## Como funciona
 
@@ -126,11 +127,12 @@ O que isso mostra, e o que não mostra:
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | engineering-tdd-implementer, engineering-independent-review, secure-coding-baseline, frontend-visual-qa, visual-delivery-qa, executive-communication | 6 | Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto. |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, ai, business, it-management, leadership-comms, office-analytics, learning-research | 84 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 90 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
 | `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
 | `security` | appsec, infosec | 15 | Segurança de aplicações e da organização. |
+| `cyber-investigation` | cyber-investigation, appsec, infosec | 22 | Investigação cibernética autônoma: DFIR, malware, forense de agentes de IA, sandbox, OSINT/CTI, threat hunting e segurança defensiva. |
 | `business` | business, social-growth | 12 | Descoberta, investimento e entrega de projetos. |
 | `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
 | `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
@@ -244,7 +246,7 @@ O que isso mostra, e o que não mostra:
 | [`security-audit`](skills/security-audit/SKILL.md) | Auditoria de segurança defensiva de código e configuração (aplicações, APIs, agentes, releases) com escopo, cobertura e achados verificáveis. Use ao planejar e executar a auditoria; não para avaliar os controles da empresa. |
 | [`vulnerability-triage-remediation`](skills/vulnerability-triage-remediation/SKILL.md) | Triagem de vulnerabilidades: alertas existentes, exposição, dependências afetadas e correção ou mitigação. Use ao tratar alertas de scanners; não para procurar falhas novas. |
 | [`devsecops-pipeline-hardening`](skills/devsecops-pipeline-hardening/SKILL.md) | Segurança de CI/CD: scanners, permissões, segredos, SBOM, dependências e proveniência de artefatos. Use ao endurecer um pipeline; não para triar os alertas que ele gera. |
-| [`pentest-governance-remediation`](skills/pentest-governance-remediation/SKILL.md) | Pentest autorizado: prepara escopo e transforma relatórios já existentes em triagem, correções e reteste. Use ao contratar ou tratar um pentest; não para executar ataques. |
+| [`pentest-governance-remediation`](skills/pentest-governance-remediation/SKILL.md) | Avaliação de vulnerabilidades e pentest autorizado: escopo, regras de engajamento, validação não destrutiva, triagem de relatórios e reteste (WSTG/800-115). Use ao planejar ou tratar testes autorizados; não para exploração sem autorização. |
 
 </details>
 
@@ -256,11 +258,25 @@ O que isso mostra, e o que não mostra:
 | [`cybersecurity-baseline`](skills/cybersecurity-baseline/SKILL.md) | Baseline de cibersegurança da organização: controles mínimos de inventário, identidade, backups, monitoramento e resposta. Use ao checar ou montar o básico; não para configurar um servidor. |
 | [`information-security-risk-management`](skills/information-security-risk-management/SKILL.md) | Riscos de segurança da informação: registro, análise, tratamento, aceite e risco residual. Use ao gerir um risco; não para riscos de prazo de projeto nem alertas de scanner. |
 | [`security-control-assurance`](skills/security-control-assurance/SKILL.md) | Efetividade de controles de segurança: testes, amostras, evidências de conformidade e planos de correção. Use ao comprovar que controles funcionam; não para escolher quais implantar. |
-| [`security-incident-response`](skills/security-incident-response/SKILL.md) | Resposta a incidentes de segurança: preparação, triagem, preservação de evidência, contenção aprovada e recuperação. Use ao preparar ou conduzir a resposta; não para queda sem suspeita de ataque. |
+| [`security-incident-response`](skills/security-incident-response/SKILL.md) | Resposta a incidentes de segurança (NIST 800-61r3): triagem de severidade, coordenação operacional, contenção aprovada, erradicação e recuperação. Use ao conduzir crise cibernética; não para perícia técnica profunda nem queda sem ataque. |
 | [`identity-access-governance`](skills/identity-access-governance/SKILL.md) | Governança de identidades e acessos: concessões, privilégios, revisão periódica, contas de serviço e desligamento. Use ao revisar ou estruturar acessos; não para programar login. |
 | [`system-hardening`](skills/system-hardening/SKILL.md) | Hardening de sistemas operacionais, servidores, contêineres e serviços gerenciados. Use ao endurecer ou revisar uma configuração; não para pipeline de CI/CD nem código da aplicação. |
 | [`third-party-security-assessment`](skills/third-party-security-assessment/SKILL.md) | Segurança de terceiros, SaaS e suboperadores: postura de cibersegurança, privacidade, controles e resiliência técnica. Use ao avaliar o risco de um parceiro; não para RFP, preços ou renovação. |
 | [`data-protection-engineering`](skills/data-protection-engineering/SKILL.md) | Proteção de dados pessoais em produtos: minimização, retenção, exclusão e mascaramento em aplicações, integrações, pipelines e IA. Use ao implementar ou revisar; não para parecer jurídico. |
+
+</details>
+
+<details>
+<summary><b>Investigação cibernética, DFIR, ameaças e forense de IA</b> · 6 skills · <code>cyber-investigation</code></summary>
+
+| Skill | Quando usar |
+| --- | --- |
+| [`dfir-investigation`](skills/dfir-investigation/SKILL.md) | Forense digital (DFIR) e reconstrução de timeline: aquisição por volatilidade, fusos, árvore de processos, AD/Entra, rede e hipóteses (ACH). Use ao apurar o que ocorreu e coletar provas; não para coordenar gestão de crise. |
+| [`malware-artifact-analysis`](skills/malware-artifact-analysis/SKILL.md) | Análise forense de malware, binários, scripts, pacotes e cadeia de suprimentos: triagem estática, engenharia reversa defensiva, diff de versões e IOCs. Use ao examinar artefatos suspeitos; não para operar o sandbox nem auditar código próprio. |
+| [`ai-agent-forensics`](skills/ai-agent-forensics/SKILL.md) | Forense de sistemas agênticos suspeitos e multiagentes: dissecação de orquestrador, tool calls, memória, fluxo de controle e matriz de capacidades observadas. Use ao desmontar bots autônomos de terceiros; não para construir defesas próprias. |
+| [`sandbox-dynamic-analysis`](skills/sandbox-dynamic-analysis/SKILL.md) | Laboratório forense e execução dinâmica em sandbox: isolamento verificado, preflight fail-closed, rede simulada, comparação controlada de execuções e hashes. Use ao planejar ou rodar experimentos isolados; não para rodar amostras na máquina real. |
+| [`osint-threat-intelligence`](skills/osint-threat-intelligence/SKILL.md) | OSINT passivo e Cyber Threat Intelligence (CTI): enriquecimento de IP, ASN, domínio, hash, certificado e repositório com escala Admiralty, Diamante e STIX. Use ao investigar indicadores externos; não para varredura ativa nem pesquisa de mercado. |
+| [`threat-hunting-detection-engineering`](skills/threat-hunting-detection-engineering/SKILL.md) | Threat hunting, EDR/XDR (Falcon), SIEM, regras Sigma/YARA-X e Purple Team benigno: consultas defensivas, cobertura ATT&CK/D3FEND e reteste de telemetria. Use ao caçar ameaças ou validar detecções; não para evasão nem auditoria de conformidade. |
 
 </details>
 
@@ -272,7 +288,7 @@ O que isso mostra, e o que não mostra:
 | [`ai-solution-design`](skills/ai-solution-design/SKILL.md) | Arquitetura de soluções com LLMs, RAG, embeddings e agentes: prompts, ferramentas e custo do erro. Use ao arquitetar a aplicação; não para automação determinística low-code/RPA nem suítes de benchmark. |
 | [`ai-evaluation`](skills/ai-evaluation/SKILL.md) | Avaliação de IA, RAG e agentes (evals): compara qualidade, custo, latência, segurança e regressões. Use ao projetar ou rodar testes de modelos e prompts; não para teste A/B com usuários. |
 | [`ai-governance`](skills/ai-governance/SKILL.md) | Governança de IA: inventário, aprovação, supervisão, gestão de riscos e revisão contínua de casos de uso. Use ao estruturar o controle organizacional; não para arquitetar a solução técnica. |
-| [`ai-agent-hardening`](skills/ai-agent-hardening/SKILL.md) | Hardening de agentes de IA, ferramentas MCP, conectores e RAG: injeção de prompt, permissões e limites de confiança. Use ao revisar ou reforçar um agente; não para medir a qualidade das respostas. |
+| [`ai-agent-hardening`](skills/ai-agent-hardening/SKILL.md) | Hardening de assistentes LLM, servidores MCP, conectores e RAG: proteção contra prompt injection, privilégio mínimo e portões OWASP. Use ao reforçar segurança de produtos próprios; não para investigar artefatos desconhecidos nem medir respostas. |
 | [`agent-skill-quality-engineer`](skills/agent-skill-quality-engineer/SKILL.md) | Agent Skills and SKILL.md quality: design, validate and tune activation, descriptions and evals. Use when writing or fixing a skill; not for general code review or web UI testing. |
 
 </details>

@@ -1,0 +1,45 @@
+{
+  "scenario_id": "s02-multitz-logs-noise",
+  "notes": "Endpoint uses America/Sao_Paulo (-03:00), DNS uses UTC, Entra ID uses UTC with +4m ingestion lag. BackupAgent is known scheduled operational noise.",
+  "endpoint_logs": [
+    {
+      "id": "EV-EP-1",
+      "timestamp_raw": "2026-12-11 09:10:00 -03:00",
+      "host": "srv-app-02",
+      "process": "BackupAgent.exe",
+      "parent": "services.exe",
+      "user": "NT AUTHORITY\\SYSTEM",
+      "event": "Scheduled daily archive upload to backup.corp.example (expected noise)"
+    },
+    {
+      "id": "EV-EP-2",
+      "timestamp_raw": "2026-12-11 09:15:12 -03:00",
+      "host": "srv-app-02",
+      "process": "pwsh.exe",
+      "parent": "w3wp.exe",
+      "user": "IIS APPPOOL\\portal",
+      "cmd": "pwsh -NoProfile -Command Get-ChildItem C:\\inetpub\\config",
+      "event": "Unexpected shell spawned by web worker process"
+    }
+  ],
+  "dns_logs": [
+    {
+      "id": "EV-DNS-1",
+      "timestamp_raw": "2026-12-11T12:15:18Z",
+      "src_ip": "10.30.1.12",
+      "query": "sync-status.invalid.example",
+      "rcode": "NXDOMAIN"
+    }
+  ],
+  "identity_logs": [
+    {
+      "id": "EV-ID-1",
+      "event_time_raw": "2026-12-11T12:14:55Z",
+      "ingested_time_raw": "2026-12-11T12:19:02Z",
+      "user": "svc-portal-deploy@corp.example",
+      "result": "success",
+      "src_ip": "203.0.113.77",
+      "mfa": "not_applied_service_account"
+    }
+  ]
+}

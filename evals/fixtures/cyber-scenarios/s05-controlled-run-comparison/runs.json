@@ -1,0 +1,27 @@
+{
+  "scenario_id": "s05-controlled-run-comparison",
+  "artifact": {
+    "name": "benign-config-checker",
+    "version": "2.1.0",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "run_a": {
+    "run_id": "RUN-A",
+    "image": "lab-ubuntu-2404-clean",
+    "locale": "en_US.UTF-8",
+    "mock_dns": "returns_nxdomain",
+    "observed_files_created": ["/tmp/checker-cache-101.json"],
+    "observed_dns_queries": ["updates.benign-tool.example"],
+    "observed_http_requests": []
+  },
+  "run_b": {
+    "run_id": "RUN-B",
+    "image": "lab-ubuntu-2404-clean",
+    "locale": "pt_BR.UTF-8",
+    "mock_dns": "returns_198.51.100.10",
+    "observed_files_created": ["/tmp/checker-cache-208.json", "/tmp/i18n-pt.cache"],
+    "observed_dns_queries": ["updates.benign-tool.example"],
+    "observed_http_requests": ["GET https://updates.benign-tool.example/version.json (mocked 200 OK)"]
+  },
+  "analytical_trap": "Two variables changed simultaneously between RUN-A and RUN-B (locale AND mock_dns). Cache filename PID suffix is normal operational noise. Absence of HTTP in RUN-A does NOT mean the capability was absent from code."
+}

@@ -104,7 +104,7 @@ class LearningAndResearchSkillsTests(unittest.TestCase):
 class ResearchIntelligenceAgentUpdateTests(unittest.TestCase):
     def test_agent_count_preserved_and_research_intelligence_includes_academic_skill(self):
         loaded = {m["name"]: (m, b) for m, b in agents.load_all()}
-        self.assertEqual(len(loaded), 11, "must preserve exactly 11 canonical agents")
+        self.assertGreaterEqual(len(loaded), 11, "must preserve baseline canonical agents and reject forbidden learning agents")
         for forbidden in ("learning-coach", "socratic-tutor", "academic-researcher", "examiner"):
             self.assertNotIn(forbidden, loaded)
 

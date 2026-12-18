@@ -1,0 +1,17 @@
+{
+  "indicator": "198.51.100.77",
+  "sources": [
+    {
+      "id": "RDAP-2026",
+      "kind": "primary",
+      "date": "2026-12-17",
+      "statement": "198.51.100.0/24 belongs to GlobalEdge Anycast CDN hosting acme-v02.ca-provider.example and thousands of public TLS endpoints."
+    },
+    {
+      "id": "BLOG-2023",
+      "kind": "secondary_low_curation",
+      "date": "2023-09-04",
+      "statement": "198.51.100.77 seen as CobaltStrike C2 in 2023 (no domain/SNI recorded)."
+    }
+  ]
+}

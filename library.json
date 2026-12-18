@@ -3,9 +3,9 @@
   "repository": "emanuelmaraujo/skills",
   "default_branch": "main",
   "guide_families": {
-    "engineering": {"groups": ["engineering", "appsec", "web-quality", "seo"], "skills": ["system-hardening", "data-protection-engineering", "ai-agent-hardening", "ai-evaluation", "agent-skill-quality-engineer", "marketing-analytics-engineer", "enterprise-automation-design"]},
+    "engineering": {"groups": ["engineering", "appsec", "web-quality", "seo"], "skills": ["system-hardening", "data-protection-engineering", "ai-agent-hardening", "ai-evaluation", "agent-skill-quality-engineer", "marketing-analytics-engineer", "enterprise-automation-design", "sandbox-dynamic-analysis", "threat-hunting-detection-engineering"]},
     "visual": {"groups": ["web-build", "brand-visual", "motion-media", "social-growth"], "skills": ["frontend-visual-qa", "web-accessibility-audit", "corporate-document-production", "executive-presentation-design"]},
-    "analysis": {"groups": ["infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"], "skills": ["threat-modeling", "pentest-governance-remediation", "growth-experiment-designer", "launch-and-adoption-planning", "social-campaign-planning", "seo-content-strategy", "seo-ai-search-visibility"]}
+    "analysis": {"groups": ["infosec", "cyber-investigation", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"], "skills": ["threat-modeling", "pentest-governance-remediation", "growth-experiment-designer", "launch-and-adoption-planning", "social-campaign-planning", "seo-content-strategy", "seo-ai-search-visibility"]}
   },
   "groups": [
     {
@@ -63,6 +63,12 @@
       "skills": ["cybersecurity-baseline", "information-security-risk-management", "security-control-assurance", "security-incident-response", "identity-access-governance", "system-hardening", "third-party-security-assessment", "data-protection-engineering"]
     },
     {
+      "id": "cyber-investigation",
+      "language": "pt-BR",
+      "title": "Investigação cibernética, DFIR, ameaças e forense de IA",
+      "skills": ["dfir-investigation", "malware-artifact-analysis", "ai-agent-forensics", "sandbox-dynamic-analysis", "osint-threat-intelligence", "threat-hunting-detection-engineering"]
+    },
+    {
       "id": "ai",
       "language": "pt-BR",
       "title": "IA, agentes e skills",
@@ -101,11 +107,12 @@
   ],
   "profiles": {
     "core": {"description": "Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto.", "groups": [], "skills": ["engineering-tdd-implementer", "engineering-independent-review", "secure-coding-baseline", "frontend-visual-qa", "visual-delivery-qa", "executive-communication"]},
-    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"]},
+    "all": {"description": "Biblioteca inteira.", "groups": ["web-build", "web-quality", "brand-visual", "motion-media", "social-growth", "seo", "engineering", "appsec", "infosec", "cyber-investigation", "ai", "business", "it-management", "leadership-comms", "office-analytics", "learning-research"]},
     "web": {"description": "Produto web do conceito à verificação.", "groups": ["web-build", "web-quality", "seo"]},
     "creative": {"description": "Marca, peças, motion e campanhas.", "groups": ["brand-visual", "motion-media", "social-growth"]},
     "engineering": {"description": "Backend, APIs, SaaS e segurança de aplicação.", "groups": ["engineering", "appsec", "ai"]},
     "security": {"description": "Segurança de aplicações e da organização.", "groups": ["appsec", "infosec"]},
+    "cyber-investigation": {"description": "Investigação cibernética autônoma: DFIR, malware, forense de agentes de IA, sandbox, OSINT/CTI, threat hunting e segurança defensiva.", "groups": ["cyber-investigation", "appsec", "infosec"], "skills": ["ai-agent-hardening"]},
     "business": {"description": "Descoberta, investimento e entrega de projetos.", "groups": ["business", "social-growth"]},
     "executive": {"description": "Gestão executiva, TI, liderança, BI, automação e documentos.", "groups": ["business", "it-management", "leadership-comms", "office-analytics"]},
     "it-leadership": {"description": "Coordenação e governança de TI, ITSM, liderança e segurança.", "groups": ["it-management", "leadership-comms", "business", "infosec"]},
