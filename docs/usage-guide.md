@@ -1,6 +1,6 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: reúne as **90 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **17 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 6 agentes de investigação cibernética, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
+Este guia é prático: reúne as **90 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **19 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
 
 ## 1. Instalar e conferir
 
@@ -8,7 +8,7 @@ Este guia é prático: reúne as **90 skills** (em 16 grupos, catálogo completo
 cd D:\Dev\skills
 git pull
 python scripts/skills.py install          # instala todas as 90 skills (Claude Code, Codex, Gemini CLI e Antigravity)
-python scripts/agents.py install          # instala todos os 17 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
+python scripts/agents.py install          # instala todos os 19 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
 python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
 ```
@@ -91,6 +91,8 @@ Nenhum agente roda sozinho: cada um só entra quando você pede pelo nome.
 | `sandbox-lab-operator` (preliminar) | Para preflight fail-closed `P1`–`P6`, fixtures benignos (`lab_harness.py`) ou operação de VM externa verificada | Para executar amostras hostis no host local, WSL2 ou Docker Desktop sozinho |
 | `cti-osint-analyst` (preliminar) | Para enriquecimento passivo de IPs/domínios/ASNs/hashes públicos com Admiralty, Modelo Diamante e OPSEC | Para varredura ativa, doxxing ou vazamento de hashes corporativos privados |
 | `forensic-evidence-reviewer` (preliminar) | Para revisão independente (`APPROVE`/`REVISE`/`REJECT`) de dossiês antes de contenção ou decisão executiva | Para revisar o próprio dossiê ou editar arquivos |
+| `authorized-pentest-lead` (preliminar) | Para coordenar avaliações técnicas autorizadas multi-superfície (web, APIs, infra, identidade, nuvem, código) com RoE, fronteira WSTG, cadeias de ataque e SARIF 2.1.0 | Sem autorização escrita/RoE ou para exploração autônoma contra terceiros |
+| `threat-attribution-analyst` (preliminar) | Para OSINT forense e atribuição de ameaças com ACH, desconto de *false flag*/commodity, anti-doxxing e pacote de encaminhamento legal | Para desanonimização invasiva, doxxing ou acusações sem lastro |
 
 ### Perfis corporativos e combinações naturais
 
@@ -149,7 +151,7 @@ O Codex não tem lista de ferramentas por agente. Para garantir somente leitura 
 agy --agent security-auditor
 ```
 
-Ou peça na conversa: "use o agente security-auditor para…". A descoberta dos 17 agentes instalados em `~/.gemini/config/agents` pode ser conferida sem custo via `agy agents`.
+Ou peça na conversa: "use o agente security-auditor para…". A descoberta dos 19 agentes instalados em `~/.gemini/config/agents` pode ser conferida sem custo via `agy agents`.
 
 ## 5. Combinar agentes e skills
 

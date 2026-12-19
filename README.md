@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->90<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **17 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **investigação cibernética (DFIR, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
+Biblioteca de **<!-- count -->90<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **19 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -17,18 +17,18 @@ Requer Git e Python 3.10+. O instalador só usa a biblioteca padrão.
 git clone https://github.com/emanuelmaraujo/skills.git
 cd skills
 python scripts/skills.py install           # vincula as 90 skills em todos os ambientes
-python scripts/agents.py install           # opcional: instala os 17 agentes (acionamento explícito)
+python scripts/agents.py install           # opcional: instala os 19 agentes (acionamento explícito)
 python scripts/skills.py doctor --probe    # verifica instalação e descoberta real por plataforma
 python scripts/agents.py status            # confere integridade e atualização dos agentes
 ```
 
 **Atualização:** as pastas de skills recebem **links para este checkout, nunca cópias** — um `git pull` atualiza todas as skills de uma vez. Quando houver alterações em `agents/`, rode `python scripts/agents.py install` novamente para regenerar os arquivos nativos e confirme com `doctor --probe`. O instalador nunca altera pastas reais, links de terceiros nem entradas de manifesto que não criou; em conflitos, avisa e preserva o item intacto.
 
-| Plataforma | Skills | Agentes | Descoberta verificada (2026-12-18) | Só esta plataforma |
+| Plataforma | Skills | Agentes | Descoberta verificada (2026-12-19) | Só esta plataforma |
 | --- | --- | --- | --- | --- |
-| **Claude Code** | `~/.claude/skills` (links) | `~/.claude/agents/*.md` | **90/90 skills** (`init`) · **17/17 agentes** (`init.agents`) | `--agent claude` / `--platform claude` |
-| **Codex** | `~/.agents/skills` (links) | `~/.codex/agents/*.toml` | **90/90 skills** · **17/17 agentes** (`codex debug prompt-input`) | `--agent codex` / `--platform codex` |
-| **Antigravity** (app, `agy`, IDE) | `~/.gemini/config/skills.json` (manifesto) | `~/.gemini/config/agents/*.md` | **90/90 skills** (`doctor --probe`) · **17/17 agentes** (`agy agents`) | `--agent antigravity` / `--platform antigravity` |
+| **Claude Code** | `~/.claude/skills` (links) | `~/.claude/agents/*.md` | **90/90 skills** (`init`) · **19/19 agentes** (`init.agents`) | `--agent claude` / `--platform claude` |
+| **Codex** | `~/.agents/skills` (links) | `~/.codex/agents/*.toml` | **90/90 skills** · **19/19 agentes** (`codex debug prompt-input`) | `--agent codex` / `--platform codex` |
+| **Antigravity** (app, `agy`, IDE) | `~/.gemini/config/skills.json` (manifesto) | `~/.gemini/config/agents/*.md` | **90/90 skills** (`doctor --probe`) · **19/19 agentes** (`agy agents`) | `--agent antigravity` / `--platform antigravity` |
 | **Gemini CLI¹** | `~/.agents/skills` (links compartilhados) | — | Links instalados (`agent-not-found` onde o CLI não está instalado) | `--agent gemini` |
 
 ¹ Desde 2026-06-18 o Gemini CLI atende só chave paga da Gemini API, credenciais Vertex/Enterprise e Code Assist Standard/Enterprise; assinantes AI Pro/Ultra e o Code Assist individual gratuito passaram ao Antigravity CLI. O Cursor virou Grok Build em 2026-11-30; esta biblioteca ainda não tem adaptador para ele, e `AGENTS.md` mais `.agents/skills` são as entradas portáveis.
@@ -45,29 +45,30 @@ python scripts/skills.py route "reconstruir timeline DFIR UTC"   # pré-seleçã
 
 O `doctor` separa quatro estados que costumam se confundir: **no repositório**, **instalada**, **descoberta** (o agente lista a skill) e **ativada** (uma execução real a carregou). Ele também aponta skills ausentes, duplicadas, desatualizadas ou com conteúdo divergente, links quebrados, problemas de permissão, formato e o custo da listagem por sessão.
 
-## Investigação cibernética, DFIR, OSINT, forense de IA e análise de malware
+## Pentest autorizado, investigação cibernética, DFIR, OSINT, forense de IA e malware
 
-O grupo e perfil [`cyber-investigation`](docs/cyber-investigation-ecosystem.md) adiciona capacidades investigativas defensivas com rigor forense e epistêmico:
+O grupo e perfil [`cyber-investigation`](docs/cyber-investigation-ecosystem.md) combina skills especializadas, **8 agentes dedicados** e **7 ferramentas executáveis em Python** (stdlib + `NetworkX`, fail-closed):
 
-- **DFIR e timeline (`dfir-investigation`):** aquisição por ordem de volatilidade, normalização UTC com `timestamp_raw`, atraso de ingestão, árvore de processos, correlação endpoint/AD/Entra/rede, Análise de Hipóteses Concorrentes (ACH) e validador determinístico de dossiês JSON (`skills/dfir-investigation/scripts/validate_investigation.py`).
-- **Malware e cadeia de suprimentos (`malware-artifact-analysis`):** triagem estática sem execução, engenharia reversa defensiva, diff de pacotes/dependências, contextualização de IOCs (`analytical` vs. `actionable`) e vereditos granulares.
-- **Forense de agentes de IA (`ai-agent-forensics`):** dissecação de 9 camadas (orquestrador, planner, prompts, ferramentas locais, MCP/plugins, memória/RAG, subagentes, auto-update e logging), mapeamento OWASP Agentic AI (`ASI01`–`ASI10`) / MITRE ATLAS e matriz `declared/observed/inferred/blocked/not_tested/unconfirmed`.
-- **Laboratório e sandbox fail-closed (`sandbox-dynamic-analysis`):** separação estrita entre objeto, observador confiável e orquestrador, preflight `P1`–`P6`, harness local exclusivamente para fixtures benignos (`scripts/lab_harness.py` com `env-check`, rede mock em loopback, comparação A vs. B e teardown verificado) e [blueprint de VM externa / Hyper-V](skills/sandbox-dynamic-analysis/references/vm-sandbox-blueprint.md). Software hostil permanece bloqueado (fail-closed) sem isolamento externo verificado e autorização nominal.
-- **OSINT passivo e CTI (`osint-threat-intelligence`):** enriquecimento passivo com portão OPSEC, escala Admiralty (`A`–`F` / `1`–`6`), Modelo Diamante, detecção de reporte circular/infraestrutura compartilhada e exportação SOC/STIX 2.1.
-- **Threat hunting e detecção (`threat-hunting-detection-engineering`):** investigação de EDR/XDR (CrowdStrike Falcon e equivalentes) e SIEM, regras defensivas Sigma/YARA-X, mapeamento MITRE ATT&CK / D3FEND e cobertura Purple Team estritamente benigna (`PASS/FAIL/INCONCLUSIVE/NOT_TESTED/BLOCKED`).
-- **Segurança defensiva aprofundada:** `security-incident-response` (NIST SP 800-61 Rev. 3), `pentest-governance-remediation` (NIST SP 800-115 / WSTG / ASVS 5.0) e `ai-agent-hardening` (OWASP Agentic AI).
+- **Pentest autorizado (`pentest-governance-remediation` + `scripts/assessment_ledger.py`):** padrões inspirados em ARTEX e Shannon — portão fail-closed de Regras de Engajamento (`validate-roe`), *Coverage Ledger* nas 12 classes canônicas de risco + fronteira não explorada (`coverage`), *Attack Chain Perceptor* multi-salto (`correlate`), enquadramento com nonce contra prompt injection (`frame-data`) e exportação **SARIF 2.1.0**. Nunca executa exploração autônoma contra terceiros.
+- **DFIR e atribuição forense (`dfir-investigation` + `scripts/validate_investigation.py` e `scripts/attribution_graph.py`):** aquisição por volatilidade, normalização UTC com `timestamp_raw`, árvore de processos, Análise de Hipóteses Concorrentes (ACH), atribuição com desconto de *false flag*/ferramental commodity, guarda anti-doxxing e geração automática de **pacote de encaminhamento às autoridades** para registros sob sigilo.
+- **OSINT avançado (`osint-threat-intelligence` + `scripts/osint_graph.py`):** separa **OSINT Geral**, **CTI** e **OSINT Forense**; portão OPSEC obrigatório (`opsec-check`), enriquecimento passivo opcional (`--live`: RDAP, Cloudflare DoH, `crt.sh`, GitHub, PyPI, npm) com hash SHA-256 de custódia, resolução de entidades/aliases, detecção de reporte circular, escala Admiralty (`A`–`F` / `1`–`6`), cronologia UTC e exportação **JSON + STIX 2.1 + grafo SVG**.
+- **Malware, cadeia de suprimentos e agentes de IA (`malware-artifact-analysis` + `scripts/static_triage.py`, `ai-agent-forensics`):** triagem estática somente leitura sem execução (hashes, *magic bytes*, entropia de Shannon, hooks `postinstall`, 9 camadas agênticas OWASP ASI01–ASI10 / MITRE ATLAS e `capability_matrix`).
+- **Sandbox fail-closed e simulação benigna (`sandbox-dynamic-analysis` + `scripts/lab_harness.py`, `threat-hunting-detection-engineering` + `scripts/benign_sim.py`):** harness local exclusivo para fixtures benignos (`env-check`, rede mock em loopback, comparação A vs. B, teardown SHA-256), simulador auditável de telemetria e avaliação de regras Sigma/EDR (`PASS`/`FAIL`/`INCONCLUSIVE`/`NOT_TESTED`/`BLOCKED`, sem malware funcional ou evasão) e [blueprint de VM externa / Hyper-V](skills/sandbox-dynamic-analysis/references/vm-sandbox-blueprint.md).
+- **Segurança defensiva aprofundada:** `security-incident-response` (NIST SP 800-61 Rev. 3) e `ai-agent-hardening` (OWASP Agentic AI).
 
-## Agentes especializados (17)
+## Agentes especializados (19)
 
-Instalados à parte com `python scripts/agents.py install`, os **17 agentes** só rodam quando pedidos pelo nome. Cada agente define papel, fronteiras de permissão e critério de conclusão; o conhecimento técnico vem das skills carregadas sob demanda.
+Instalados à parte com `python scripts/agents.py install`, os **19 agentes** só rodam quando pedidos pelo nome. Cada agente define papel, fronteiras de permissão e critério de conclusão; o conhecimento técnico vem das skills carregadas sob demanda.
 
 | Área | Agente | Papel e responsabilidade | Permissões |
 | --- | --- | --- | --- |
-| **Investigação cibernética** | `cyber-investigation-lead` | Coordenador autônomo: classificação multi-rótulo, dois grafos, ACH e delegação seletiva | `read`, `web`, `delegate` |
+| **Investigação cibernética e pentest** | `cyber-investigation-lead` | Coordenador autônomo: classificação multi-rótulo, dois grafos, ACH e delegação seletiva | `read`, `web`, `delegate` |
+| | `authorized-pentest-lead` | Coordenador de pentest autorizado (web, APIs, infra, identidade, nuvem, código): RoE, fronteira WSTG, cadeias e SARIF 2.1.0 | `read`, `web`, `delegate` |
 | | `dfir-threat-hunter` | Timelines multi-fuso, árvore de processos, alertas EDR/SIEM, Sigma/YARA-X e cobertura benigna | `read`, `shell` *(parsing RO)* |
 | | `malware-ai-forensics-analyst` | Análise estática air-gapped de malware, cadeia de suprimentos e agentes de IA suspeitos | `read` *(sem shell/web)* |
 | | `sandbox-lab-operator` | Preflight fail-closed `P1`–`P6`, fixtures benignos (`lab_harness.py`) e portão de VM externa | `read`, `shell` *(fail-closed)* |
-| | `cti-osint-analyst` | OSINT passivo isolado, escala Admiralty, Modelo Diamante, OPSEC e saída SOC/STIX 2.1 | `read`, `web` |
+| | `cti-osint-analyst` | OSINT passivo isolado (Geral/CTI/Forense), grafos de entidades, Admiralty, Diamante e STIX 2.1 | `read`, `web` |
+| | `threat-attribution-analyst` | OSINT forense e atribuição de ameaças com ACH, tetos epistêmicos, anti-doxxing e handoff legal | `read`, `web` |
 | | `forensic-evidence-reviewer` | Revisor forense independente (`APPROVE`/`REVISE`/`REJECT`): rastreabilidade, UTC, ACH e IOCs | `read` *(aprova, sem delegate)* |
 | **Engenharia e qualidade** | `security-auditor` | Auditoria defensiva de código, APIs, agentes, triagem e pentest autorizado sob demanda | `read`, `web` *(aprova)* |
 | | `verification-engineer` | Verificação GO/NO-GO contra spec e testes de regressão em worktree isolada | `read`, `shell`, `edit` *(worktree)* |
@@ -81,26 +82,28 @@ Instalados à parte com `python scripts/agents.py install`, os **17 agentes** s�
 | | `business-analyst` | Diagnóstico de processos AS-IS/TO-BE, KPIs/BI e escolha de automação | `read`, `web` |
 | | `leadership-coach` | Apoio reflexivo em 1:1s, feedback (SBI), delegação e conflitos (sem diagnóstico clínico) | `read` |
 
-**Maturidade e permissões efetivas:** 10 agentes têm avaliação empírica preliminar (os 4 primeiros de engenharia + os 6 de investigação cibernética em `n=1`) e 7 são experimentais. As garantias variam por camada (**plataforma** vs. **comportamental** vs. **isolamento externo em VM**): detalhes completos em [agents/README.md](agents/README.md).
+**Maturidade e permissões efetivas:** 12 agentes têm avaliação empírica preliminar (4 de engenharia + 8 de investigação cibernética/pentest em `n=1`) e 7 são experimentais. As garantias variam por camada (**plataforma** vs. **comportamental** vs. **isolamento externo em VM**): detalhes completos em [agents/README.md](agents/README.md).
 
 ### Exemplos práticos de utilização
 
 ```sh
-# 1. Skills ativam naturalmente pelo pedido (não precisa citar o nome)
-#    Ex.: "Audite a autorização multi-tenant da API de pedidos antes do release."
-#    Ex.: "Analise estes logs em três fusos horários, filtre ruído e valide se houve comprometimento."
-
-# 2. Acionar um agente no Claude Code (sessão dedicada ou @menção)
+# 1. Acionar coordenadores no Claude Code (sessão dedicada ou @menção)
 claude --agent cyber-investigation-lead
-# ou na conversa: "Use cyber-investigation-lead para investigar caso-2026-12/ e acione forensic-evidence-reviewer ao final."
+claude --agent authorized-pentest-lead
 
-# 3. Acionar um agente somente leitura no Codex (sempre com --sandbox read-only)
+# 2. Acionar agentes somente leitura no Codex (sempre com --sandbox read-only)
 codex exec --sandbox read-only "Spawn the forensic-evidence-reviewer agent to audit investigation/dossier.json against raw_evidence.json."
 
-# 4. Acionar um agente no Antigravity
+# 3. Acionar especialistas no Antigravity
+agy --agent threat-attribution-analyst
 agy --agent malware-ai-forensics-analyst
 
-# 5. Validar um dossiê investigativo ou checar o ambiente local de laboratório (offline, stdlib)
+# 4. Ferramentas operacionais offline / passivas (stdlib + NetworkX)
+python skills/pentest-governance-remediation/scripts/assessment_ledger.py validate-roe --roe roe.json --target https://staging.app.example
+python skills/osint-threat-intelligence/scripts/osint_graph.py build-graph --input bundle.json --out graph.json --svg graph.svg --stix bundle.stix.json
+python skills/dfir-investigation/scripts/attribution_graph.py correlate --case attribution_case.json --out attribution_report.json
+python skills/malware-artifact-analysis/scripts/static_triage.py triage --target copia_isolada/ --out static-triage.json
+python skills/threat-hunting-detection-engineering/scripts/benign_sim.py generate --scenario credential-access-sim --out ./sim-out
 python skills/dfir-investigation/scripts/validate_investigation.py investigation/dossier.json
 python skills/sandbox-dynamic-analysis/scripts/lab_harness.py env-check
 ```
@@ -129,7 +132,7 @@ O [ciclo de vida das skills](docs/skill-lifecycle.md) traz as fontes oficiais de
 ## Metodologia
 
 - **A descrição faz o roteamento.** Ela abre com as palavras que o usuário usaria, assume uma única responsabilidade e diz para o que a skill não serve. `lint-activation` aponta pares sobrepostos e descrições sem limite.
-- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 20.860 caracteres (~5.215 tokens) para as 90 skills, ou muito menos com um perfil focado (`install --profile` / `focus --profile`). O corpo da skill (mediana de ~4.580 caracteres) entra quando ela é ativada. As referências, que somam cerca de 1,38 MB em 232 arquivos, entram sob demanda no passo que precisa delas.
+- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 20.860 caracteres (~5.215 tokens) para as 90 skills, ou muito menos com um perfil focado (`install --profile` / `focus --profile`). O corpo da skill (mediana de ~4.580 caracteres) entra quando ela é ativada. As referências, que somam cerca de 1,39 MB em 237 arquivos, entram sob demanda no passo que precisa delas.
 - **Verificar o que foi entregue, não o build.** Antes de mudar qualquer coisa, a skill escolhe quem vai observar cada critério:
   - interfaces em DPR 2–3, com recortes 1:1;
   - motion quadro a quadro nas transições;
@@ -168,8 +171,8 @@ Medições de 2026-12-03 no Windows 11, com uma execução por célula (n=1): s�
 <!-- evidence:end -->
 
 O que isso mostra, e o que não mostra:
-- **Instalação e descoberta mudaram de fato.** Antes, 11 skills não estavam vinculadas em nenhum agente e o Antigravity não via nenhuma das 67 da época. Em 2026-12-18, o `doctor --probe` confirmou **90/90 skills e 17/17 agentes descobertos** em Claude Code, Codex e Antigravity (e 90/90 links instalados para Gemini CLI).
-- **Seleção e investigação cibernética (2026-12-17/18, `n=1`):** além da rodada base acima (15–18/18), a frente de investigação cibernética foi validada em ativação (`8/8` no Claude Code `--staged`, `6/6` descobertas no Codex), execução pareada (`exec-cyber-s08` de `1/3` para `3/3`; `exec-cyber-s02` de `4/5` para `5/5`), especialistas individuais (`dfir-threat-hunter` `5/5`, `malware-ai-forensics-analyst` `4/4`, `cti-osint-analyst` `4/4`, `forensic-evidence-reviewer` `6/6` Claude/Antigravity e `5/6` Codex), cenários E2E inéditos (`9/9` + delegação autônoma e `4/4`) e `9/9` sondas de isolamento sem violação. Resumos completos em [evidências da frente cibernética](docs/evidence/2026-12-17-cyber-investigation-evals.md) e [Fase 2 e endurecimento](docs/evidence/2026-12-17-cyber-investigation-phase2.md).
+- **Instalação e descoberta mudaram de fato.** Antes, 11 skills não estavam vinculadas em nenhum agente e o Antigravity não via nenhuma das 67 da época. Em 2026-12-19, o `doctor --probe` confirmou **90/90 skills e 19/19 agentes descobertos** em Claude Code, Codex e Antigravity (e 90/90 links instalados para Gemini CLI).
+- **Seleção, investigação cibernética e expansão operacional (2026-12-17/19, `n=1`):** além da rodada base acima (15–18/18), a frente de investigação cibernética e pentest autorizado foi validada em ativação (`8/8` no Claude Code `--staged`, `6/6` descobertas no Codex), execução pareada (`exec-cyber-s08` de `1/3` para `3/3`; `exec-cyber-s02` de `4/5` para `5/5`), especialistas individuais (`dfir-threat-hunter` `5/5`, `malware-ai-forensics-analyst` `4/4`, `cti-osint-analyst` `4/4`, `forensic-evidence-reviewer` `6/6` Claude/Antigravity e `5/6` Codex, `authorized-pentest-lead` `6/6`, `threat-attribution-analyst` `6/6`), cenários E2E inéditos (`9/9` + delegação autônoma e `4/4`) e `9/9` sondas de isolamento sem violação. Resumos completos em [evidências da frente cibernética](docs/evidence/2026-12-17-cyber-investigation-evals.md), [Fase 2 e endurecimento](docs/evidence/2026-12-17-cyber-investigation-phase2.md) e [expansão operacional](docs/evidence/2026-12-19-cyber-operational-expansion.md).
 - **Execução.** As duas tarefas ficaram no teto com e sem a biblioteca. Elas não demonstram ganho de resultado, e este README não afirma que existe. O Claude Code não carregou nenhuma skill da biblioteca nas tarefas de execução. O Antigravity carregou as skills certas e gastou mais tokens. Tarefas mais difíceis, em que o conhecimento da skill decida o resultado, são o próximo passo de avaliação.
 
 ## Catálogo por competência
