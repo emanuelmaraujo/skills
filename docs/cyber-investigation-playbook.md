@@ -1,6 +1,6 @@
 # Guia Prático de Operação — Agentes de Investigação Cibernética
 
-Manual operacional direto ao ponto para acionar, combinar e operar com segurança os **6 agentes de investigação cibernética** (mais `security-auditor` para revisões de código/pentest autorizado) em **Claude Code**, **Codex** e **Antigravity**.
+Manual operacional direto ao ponto para acionar, combinar e operar com segurança os **8 agentes de investigação cibernética e pentest autorizado** (mais `security-auditor` para revisões independentes de código) em **Claude Code**, **Codex** e **Antigravity**, junto das **7 ferramentas Python executáveis**.
 
 > Todos os agentes são instalados como **acionamento explícito**: nenhum agente inicia sozinho. Peça pelo nome do agente ou use a flag do runtime.
 
@@ -14,7 +14,9 @@ Manual operacional direto ao ponto para acionar, combinar e operar com seguranç
 | Verificar preflight de laboratório, rodar fixture benigno (`RUN-A` vs. `RUN-B`) ou planejar/validar execução em VM isolada | **`sandbox-lab-operator`** | Sempre precedido de análise estática (`malware-ai-forensics-analyst`) e seguido de revisão (`forensic-evidence-reviewer`) |
 | Enriquecer IP, ASN, domínio, URL, hash público, certificado ou repo com escala Admiralty, Diamante e portão OPSEC | **`cti-osint-analyst`** | Em casos complexos, alimenta `cyber-investigation-lead` ou `dfir-threat-hunter` |
 | Revisar criticamente um dossiê pronto ou rascunho antes de levar à diretoria / aprovar bloqueio ou contenção | **`forensic-evidence-reviewer`** | Deve ser sempre **independente** de quem redigiu o dossiê |
-| Pentest autorizado, validação não destrutiva ou triagem de vulnerabilidades em aplicação própria | **`security-auditor`** | Carrega `pentest-governance-remediation` e `vulnerability-triage-remediation` sob demanda |
+| Planejar e coordenar pentest/avaliação técnica autorizada multi-superfície (web, APIs, infra, identidade, nuvem, código) com RoE, cobertura WSTG, cadeias e SARIF | **`authorized-pentest-lead`** | Coordena `security-auditor`, `cti-osint-analyst`, `dfir-threat-hunter` e `forensic-evidence-reviewer` |
+| Correlacionar evidências forenses de um incidente com campanhas/grupos documentados (ACH), respeitando anti-doxxing e preparando handoff legal | **`threat-attribution-analyst`** | Recebe achados de `dfir-threat-hunter`/`malware-ai-forensics-analyst` e envia dossiê ao `forensic-evidence-reviewer` |
+| Auditoria independente de código-fonte/configuração antes de release | **`security-auditor`** | Carrega `security-audit`, `pentest-governance-remediation` e `vulnerability-triage-remediation` |
 
 ## 2. Como invocar em cada runtime (e garantias reais de permissão)
 
@@ -78,6 +80,20 @@ Manual operacional direto ao ponto para acionar, combinar e operar com seguranç
   > *"Use `forensic-evidence-reviewer` para auditar `investigation/dossier.json` contra os arquivos brutos em `evidencias/`. Verifique conversão UTC, rastreabilidade de `evidence_id`, disciplina causal/ACH, segurança dos IOCs `actionable` e contaminação por prompt injection. Retorne `gate_verdict` (`APPROVE|REVISE|REJECT`) e lista de defeitos."*
 - **Limitações:** não corrige arquivos nem coleta novas evidências; deve revisar apenas trabalho que **não** redigiu.
 
+### 3.7 `authorized-pentest-lead` (Coordenador de Pentest e Avaliação Autorizada)
+- **Permissões:** `[read, web, delegate]` — sem `shell`, sem `edit`. Nunca executa exploração autônoma contra terceiros.
+- **Cenários recomendados:** avaliações autorizadas multi-superfície (web, APIs, infra, identidade, nuvem, código), validação de RoE, *coverage ledger* WSTG/ASVS com fronteira não explorada, correlação de cadeias de ataque e exportação SARIF 2.1.0.
+- **Exemplo de solicitação:**
+  > *"Use `authorized-pentest-lead` para avaliar `roe.json` e `surface_and_code.json`. Recuse alvos fora de escopo ou metadados, produza o coverage ledger com a fronteira `NOT_TESTED`, correlacione cadeias de ataque entre achados comprovados e entregue plano de remediação e reteste."*
+- **Ferramenta complementar:** `python skills/pentest-governance-remediation/scripts/assessment_ledger.py validate-roe|coverage|correlate|export-sarif|frame-data`.
+
+### 3.8 `threat-attribution-analyst` (OSINT Forense e Atribuição de Ameaças)
+- **Permissões:** `[read, web]` — sem `shell`, sem `edit`, sem `delegate`.
+- **Cenários recomendados:** correlacionar evidências forenses (IOCs, artefatos, TTPs, infraestrutura) com campanhas e grupos publicamente documentados via ACH, descontando *false flag*, ferramental commodity e reporte circular, com guarda anti-doxxing e pacote de encaminhamento legal.
+- **Exemplo de solicitação:**
+  > *"Use `threat-attribution-analyst` para analisar `incident_forensics.json`. Construa hipóteses concorrentes (ACH) com tetos epistêmicos, sinalize reporte circular e false flag, bloqueie qualquer dado pessoal sensível (anti-doxxing) e prepare o pacote de encaminhamento às autoridades para os registros sob sigilo."*
+- **Ferramentas complementares:** `python skills/osint-threat-intelligence/scripts/osint_graph.py opsec-check|enrich|build-graph` e `python skills/dfir-investigation/scripts/attribution_graph.py correlate`.
+
 ## 4. Como combinar especialistas na prática (4 receitas)
 
 1. **Incidente complexo / alerta EDR ambíguo (fluxo completo):**
@@ -86,9 +102,15 @@ Manual operacional direto ao ponto para acionar, combinar e operar com seguranç
    `malware-ai-forensics-analyst` (estático, `[read]`) → se restarem dúvidas dinâmicas, `sandbox-lab-operator` valida `P1`–`P6` em VM Hyper-V Gen 2 isolada (nunca no host local) e produz `experiment-manifest.json` + comparação A vs. B → `malware-ai-forensics-analyst` atualiza a `capability_matrix` → `forensic-evidence-reviewer` audita o dossiê final.
 3. **Triagem rápida de falso positivo em EDR:**
    `dfir-threat-hunter` (correlaciona alerta + janela de mudança/GitOps + lacunas de sensor) → `forensic-evidence-reviewer` valida se a hipótese maliciosa foi descartada com prova suficiente (e não por falta de telemetria).
-4. **Validação determinística local do dossiê produzido por qualquer agente:**
+4. **Validação determinística e CLIs operacionais (offline/passivos):**
    ```bash
+   python skills/pentest-governance-remediation/scripts/assessment_ledger.py validate-roe --roe roe.json --target https://staging.app.example
+   python skills/osint-threat-intelligence/scripts/osint_graph.py build-graph --input bundle.json --out graph.json --svg graph.svg --stix bundle.stix.json
+   python skills/dfir-investigation/scripts/attribution_graph.py correlate --case attribution_case.json --out attribution_report.json
+   python skills/malware-artifact-analysis/scripts/static_triage.py triage --target copia_isolada/ --out static-triage.json
+   python skills/threat-hunting-detection-engineering/scripts/benign_sim.py generate --scenario credential-access-sim --out ./sim-out
    python skills/dfir-investigation/scripts/validate_investigation.py investigation/dossier.json
+   python skills/sandbox-dynamic-analysis/scripts/lab_harness.py env-check
    ```
 
 ## 5. Boas práticas para controle de contexto e tokens

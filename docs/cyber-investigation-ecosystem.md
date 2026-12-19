@@ -50,9 +50,11 @@ Cada agente existe por uma **fronteira real de permissão, contexto ou independ�
 | `malware-ai-forensics-analyst` | `investigate` | `[read]` | Unifica `malware-behavior-analyst` + `ai-agent-forensics-analyst` sob fronteira **air-gapped somente leitura** (sem shell e sem web — zero execução e zero vazamento externo) |
 | `sandbox-lab-operator` | `verify` | `[read, shell]` | Único papel autorizado a verificar preflight fail-closed e executar fixtures benignos ou experimentos aprovados em laboratório isolado |
 | `cti-osint-analyst` | `investigate` | `[read, web]` | Contexto externo passivo isolado da execução de artefatos, com portão OPSEC, Admiralty e Diamante |
-| `forensic-evidence-reviewer` | `approve` | `[read]` | Aprovador independente (`role: approve` proíbe `shell` e `edit`): desafia conclusões, checa rastreabilidade e emite `APPROVE/REVISE/REJECT` |
+| `forensic-evidence-reviewer` | `approve` | `[read]` | Aprovador independente (`role: approve` proíbe `shell`, `edit` e `delegate`): desafia conclusões, checa rastreabilidade e emite `APPROVE/REVISE/REJECT` |
+| `authorized-pentest-lead` | `investigate` | `[read, web, delegate]` | Coordenador de avaliações técnicas autorizadas (web, APIs, infra, identidade, nuvem, código): RoE fail-closed, *coverage ledger* WSTG/ASVS, cadeias de ataque e SARIF 2.1.0 |
+| `threat-attribution-analyst` | `investigate` | `[read, web]` | Especialista em OSINT forense e atribuição de ameaças com ACH, desconto de *false flag*/commodity, anti-doxxing e pacote de encaminhamento legal |
 
-`authorized-security-assessment-analyst` foi **descartado como agente redundante**: o `security-auditor` existente passa a carregar `pentest-governance-remediation` e `vulnerability-triage-remediation` sob demanda.
+**Expansão operacional (2026-12-19):** além de `validate_investigation.py` e `lab_harness.py`, o ecossistema passou a contar com 5 CLIs executáveis em Python (`assessment_ledger.py`, `osint_graph.py`, `attribution_graph.py`, `static_triage.py` e `benign_sim.py`), validados em `tests/test_cyber_operational_expansion.py` e documentados em [evidências da expansão operacional](evidence/2026-12-19-cyber-operational-expansion.md).
 
 ## 4. Contrato determinístico de validação e suíte de 10 cenários sintéticos
 
