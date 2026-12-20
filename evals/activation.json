@@ -93,6 +93,10 @@
     {"id": "near-sha256-cmd", "language": "pt-BR", "prompt": "Qual comando no PowerShell calcula o hash SHA-256 de um arquivo local?", "expect": [], "acceptable": []},
     {"id": "near-utc-convert", "language": "en", "prompt": "Convert 2026-12-10 11:42:09 -03:00 to ISO-8601 UTC.", "expect": [], "acceptable": []},
     {"id": "sel-career-gap", "language": "pt-BR", "prompt": "Analise esta vaga de coordenador de infraestrutura, separe requisitos obrigatórios e desejáveis, cruze com minhas competências comprovadas, priorize cursos relevantes e simule uma entrevista técnica e comportamental.", "expect": ["career-development-and-interviews"], "acceptable": ["adaptive-learning-tutor"]},
-    {"id": "near-linkedin-typo", "language": "pt-BR", "prompt": "Corrija apenas a concordância desta frase curta do meu perfil profissional.", "expect": [], "acceptable": []}
+    {"id": "near-linkedin-typo", "language": "pt-BR", "prompt": "Corrija apenas a concordância desta frase curta do meu perfil profissional.", "expect": [], "acceptable": []},
+    {"id": "sel-edu-web-app", "language": "pt-BR", "prompt": "Construa o aplicativo web educacional completo de revisão espaçada: tokens de design, interface responsiva mobile-first, QA visual e revisão independente.", "expect": ["web-design-orchestrator", "premium-dashboard-builder"], "acceptable": ["design-system-architect", "frontend-visual-qa"]},
+    {"id": "sel-design-tokens", "language": "pt-BR", "prompt": "Unifique os tokens de cor, escala tipográfica, espaçamento, estados de foco e componentes base do nosso aplicativo web.", "expect": ["design-system-architect"], "acceptable": ["product-art-direction"]},
+    {"id": "sel-mobile-ops-app", "language": "pt-BR", "prompt": "Projete e implemente o painel web operacional mobile-first com filtros na URL, tabela responsiva e gaveta de detalhes.", "expect": ["premium-dashboard-builder"], "acceptable": ["web-design-orchestrator", "frontend-visual-qa"]},
+    {"id": "near-css-margin", "language": "pt-BR", "prompt": "Troque o padding-top de 12px para 8px na classe .btn-save em styles.css.", "expect": [], "acceptable": []}
   ]
 }

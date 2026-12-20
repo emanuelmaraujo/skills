@@ -1,40 +1,49 @@
 ---
 name: web-design-orchestrator
-description: "Multi-step web build orchestration: coordinates brand/art direction, research, design system, implementation, bespoke assets, motion/3D and independent QA. Use for a whole site or app; not for narrow one-component fixes."
+description: "Multi-step web app and site orchestration: routes art direction, research, design tokens, specialized builders, QA and independent review. Use for full sites, SaaS, educational or mobile-first apps; not for isolated CSS fixes."
 ---
 
 # web-design-orchestrator
 
-Coordinate specialized brand, art-direction, frontend, motion, 3D, and verification skills so the shipped interface has **both studio-grade aesthetic craft and production engineering rigor** — without burying small tasks in ceremony or letting technical checklists substitute for creative direction.
+Coordinate specialized art-direction, design-system, builder, motion, and verification skills so the shipped web product has **both studio-grade aesthetic craft and production engineering rigor** — proportionally calibrated to task risk so micro fixes stay fast while full products never skip critical decisions or independent verification.
 
-## Surface Modes, Intensity & Depth Calibration
+## Surface Modes, Product Types & Depth Tiers
 
-Classify the surface by what visitor success looks like before routing specialists:
+Classify the surface and depth tier **before writing tokens or UI code**:
 
-| Surface Mode | Examples | Where Excellence Lives |
-| --- | --- | --- |
-| **Persuade** | Landing pages, launches, pricing, campaigns | Distinctive visual point of view, narrative rhythm, bespoke assets/typography, clear primary action |
-| **Operate** | Dashboards, SaaS tools, admin panels, editors | Scanability, optical interface craft, operational speed, sophisticated data viz, keyboard & state clarity |
-| **Read** | Docs, articles, changelogs, knowledge bases | Typographic legibility, calm measure, effortless navigation and comprehension |
-| **Experience** | Portfolios, showcases, interactive storytelling | Artifact leads from viewport 1; expressive motion/creative coding/3D/editorial composition; chrome recedes |
+| Surface Mode | Product Types Covered | Default Builder | Companion Skills (When Applicable) |
+| --- | --- | --- | --- |
+| **Persuade** | Landing pages, product launches, pricing, marketing sites | `premium-landing-builder` | `product-art-direction`, `web-reference-researcher`, `web-conversion-ux` |
+| **Operate** | Analytical dashboards, operational apps, SaaS workspaces, productivity tools, mobile-first web apps | `premium-dashboard-builder` | `product-art-direction`, `web-motion-engineer` |
+| **Learn** | Educational apps, learning OS, interactive study/practice workspaces, flashcard/course apps | `premium-dashboard-builder` | `instructional-design`, `adaptive-learning-tutor`, `product-art-direction` |
+| **Read** | Documentation portals, knowledge bases, editorial reading experiences, changelogs | `premium-landing-builder` (editorial/docs) or `premium-dashboard-builder` (searchable workspace) | `design-system-architect` |
+| **Experience** | Portfolios, showcases, interactive storytelling, 3D product stages | `premium-landing-builder` | `web-motion-engineer`, `web-3d-experience-builder`, `product-art-direction` |
 
-Scale effort across three depth tiers (**Micro** for isolated component polish → **Product** for new pages/dashboards/redesigns → **Flagship** for launches, interactive showcases, or full brand-to-web builds) and calibrate **expressiveness**, **motion richness**, and **density** to fit the brand without forcing one aesthetic formula.
+Choose one proportional depth tier (`workflows/web-product.json`):
+- **Micro** (single CSS bug, isolated copy or 1-component fix): skip heavy orchestration and workflow state; apply the minimal fix and verify the changed spot.
+- **Standard** (targeted feature or new view inside an existing design system): classify → surface builder → `frontend-visual-qa`.
+- **Product** (complete web app, educational app, dashboard, SaaS workspace, or multi-route redesign): persist workflow state → `design-system-architect` → surface builder → `frontend-visual-qa` → independent review (`visual-critic`) → refine & re-verify.
+- **Flagship** (greenfield launch, brand-to-web flagship, or high-risk authenticated app): persist workflow state → `web-reference-researcher` / `product-art-direction` → `design-system-architect` → surface builder (+ optional bespoke assets/motion/3D) → `frontend-visual-qa` + specialist audits (`web-accessibility-audit`, `web-performance-engineer`, `web-security-review`) → independent review (`visual-critic` + `independent-reviewer` if auth/data/money) → refine & final validate.
 
 ## Workflow
 
-1. **Ground in the real project & scope.** Inspect repo rules, existing styling/design tokens, assets, business goal, audience, brand constraints, security/accessibility obligations, and whether this is a **refinement** (preserves existing identity and conventions) or an **authorized redesign / greenfield build** (replaces discarded look rather than polishing it).
-2. **Route proportionally.** Select *only* the specialists the task genuinely needs:
-   - New brand + web flagship → `brand-identity-system` / `logo-design` / `logo-animation` → `web-reference-researcher` / `product-art-direction` → `design-system-architect` → builder (`premium-landing-builder` or `premium-dashboard-builder`) → optional bespoke assets (`commercial-image-production` / `vector-asset-production` / `editorial-diagram-design`) and interactive craft (`web-motion-engineer` / `web-3d-experience-builder`) → `frontend-visual-qa` (+ `web-accessibility-audit`, `web-performance-engineer`, `web-security-review` as risk warrants).
-   - Targeted feature or incremental upgrade → load only the directly relevant builder/specialist; skip heavy discovery rituals.
-3. **One owner per decision, non-linear creative iteration.** `brand-identity-system` / `product-art-direction` own brand and visual philosophy; `design-system-architect` owns semantic tokens, optical interface craft, and reusable primitives; the builder owns page/app implementation; `web-motion-engineer` / `web-3d-experience-builder` own interaction choreography and 3D/creative-coding craft; `frontend-visual-qa` owns rendered visual critique and regression evidence; a11y/perf/security own their specialist domains. **Never treat creative work as a rigid one-way assembly line:** when rendered critique uncovers weak art direction, generic brand marks, mismatched assets, or disconnected motion, route feedback directly back to the responsible upstream specialist (`product-art-direction`, `brand-identity-system`, `logo-design`, `commercial-image-production`, or `web-motion-engineer`) rather than patching surface CSS.
-4. **Evidence-backed handoffs.** Require concrete artifacts (rendered desktop + mobile screenshots, live interaction/state evidence, worst-case data checks, verified constraints, limitations) rather than agent self-report. Reconcile aesthetic ambition and engineering constraints early — never defer accessibility, security, or real data realities to the end.
+1. **Ground in the real project & initialize persistent state.** Inspect repo rules, existing design tokens, assets, auth/data constraints, and whether this is a **refinement** or **greenfield/redesign**. For **Product** and **Flagship** tiers, **persist the plan on disk before authoring tokens or UI code** using `scripts/workflows.py init --workflow web-product --tier <product|flagship> --surface <mode> --goal "<goal>"` (creating `.skills-workflow/ACTIVE.md` and JSON state) so required skills, references, decisions, and review gates survive context compaction, session restarts, and provider handoffs.
+2. **Execute mandatory upstream skills in order — never skip straight to code.**
+   - If art direction is open (`Flagship` or greenfield `Product`), load `product-art-direction` (and `web-reference-researcher` when benchmarks clarify direction) and record the committed visual philosophy.
+   - Never create or overhaul CSS variables, typography scales, themes, or core UI primitives without first loading `design-system-architect` and reading its required references (`system-craft.md`, `interface-craft.md`).
+   - Load the surface's specialized builder (`premium-dashboard-builder` for **Operate**/**Learn**/mobile-first workspaces; `premium-landing-builder` for **Persuade**/**Read**/**Experience**) and read its required craft reference before writing components.
+3. **One owner per decision, non-linear creative iteration.** `product-art-direction` owns visual philosophy; `design-system-architect` owns semantic tokens and optical interface craft; the builder owns modular app/page implementation; `frontend-visual-qa` owns rendered visual critique; a11y/perf/security own their specialist domains. When rendered critique uncovers weak art direction, generic defaults, or broken token hierarchy, route feedback back to the upstream owner rather than patching surface CSS.
+4. **Verify rendered reality, run specialist audits & independent review.** Never declare a **Product** or **Flagship** workflow complete on self-report or a passing build alone:
+   - Run `frontend-visual-qa` on real desktop + mobile (`~390px`) captures at 1:1 crop (plus `web-accessibility-audit`, `web-performance-engineer`, or `web-security-review` as risk warrants).
+   - Route independent critique to `visual-critic` (and `independent-reviewer` for auth/data/money diffs) when workflow policy/runtime permits; if subagent delegation is unavailable, mark the review stage `BLOCKED` with reason rather than `PASS`.
+   - Record stage evidence paths and run `scripts/workflows.py verify` before delivering the final report. After any compaction or interruption, re-read `.skills-workflow/ACTIVE.md` first and resume from `## Next Action`.
 5. **Stop on real blockers.** Escalate missing approvals, unlicensed assets, or trust-boundary conflicts rather than guessing. Never grant subagents authority to merge, deploy, or run production writes.
 
 ## Deliverables
 
-Deliver the execution plan, surface mode & depth/routing rationale, consolidated creative and technical decisions, rendered verification evidence, and unresolved gaps. For formal project delivery rules and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
+Deliver the persisted workflow state & verification verdict (`.skills-workflow/ACTIVE.md` + `workflows.py verify` output for Product/Flagship), surface mode & tier rationale, consolidated creative and technical decisions, rendered desktop + mobile evidence, independent review findings/resolutions, and unresolved gaps. For formal project delivery rules and reporting structure, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** building or redesigning a complete responsive web product, marketing site, brand-to-web flagship, or multi-surface web app.
+- **Use for:** building or redesigning a complete responsive web product, educational app, SaaS workspace, marketing site, or multi-surface web app.
 - **Do not use for:** fixing a single CSS margin or one isolated component bug.
 - Load [worked scenario](references/worked-scenario.md) only when a concrete multi-skill handoff example is useful.

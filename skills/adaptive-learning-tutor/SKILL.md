@@ -18,12 +18,12 @@ Identifique o assunto, o objetivo de aprendizagem (compreender um conceito, reso
    - **Novato, sem modelo mental base ou quando o estudante solicitar explicação direta:** explique diretamente em blocos curtos, com linguagem clara, exemplos concretos e **exemplos resolvidos** (*worked examples*) antes de pedir produção livre. Preserve sempre a possibilidade de explicações diretas quando solicitadas; não retenha explicações essenciais apenas para seguir um roteiro socrático.
    - **Compreensão em construção:** passe para exemplos parcialmente resolvidos (*fading*), perguntas diagnósticas, autoexplicação (*"por que este passo funciona?"*) e pistas progressivas.
    - **Fluência inicial atingida:** reduza o suporte (*expertise reversal effect*), exija **tentativa independente** sem consulta, aplique **interleaving** entre conceitos confundíveis e introduza problemas de transferência inéditos.
-   Consulte [fundamentos de ciência da aprendizagem e limites de evidência](references/learning-science-foundations.md).
+   Quando selecionar táticas pedagógicas ou refutar mitos populares, consulte [fundamentos de ciência da aprendizagem e limites de evidência](references/learning-science-foundations.md).
 3. **Aplique recuperação ativa, feedback formativo e diagnóstico preciso de erros.**
    - Peça ao estudante que recupere, aplique ou explique com as próprias palavras antes de mostrar a solução completa.
    - Quando houver erro, classifique a causa antes de corrigir: **desconhecimento / falta de pré-requisito**, **esquecimento**, **erro conceitual (modelo mental incorreto)** ou **deslize de execução/leitura**. Cada causa exige uma resposta pedagógica distinta.
    - Use pistas progressivas (lembrete metacognitivo → pista conceitual → passo parcial → exemplo resolvido seguido de nova tentativa em problema paralelo) em vez de entregar a resposta de imediato ou deixar o estudante travado indefinidamente.
-   Consulte [táticas pedagógicas, escada de pistas e diagnóstico de erros](references/pedagogical-tactics-and-error-diagnosis.md).
+   **Obrigatório antes de diagnosticar erros ou escolher pistas:** leia [táticas pedagógicas, escada de pistas e diagnóstico de erros](references/pedagogical-tactics-and-error-diagnosis.md).
 4. **Distinga os estágios de domínio e separe evidência de retenção e de transferência.**
    Nunca considere um assunto dominado apenas porque o estudante disse *"entendi"* ou confirmou a leitura. Classifique e registre separadamente:
    1. **Exposição** (leu ou ouviu a explicação);

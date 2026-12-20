@@ -8,6 +8,7 @@ skills_preload: [engineering-independent-review]
 skills_on_demand: [secure-coding-baseline, api-security-review, backend-service-engineering]
 isolation: none
 max_turns: 60
+delegation_policy: workflow-authorized
 schema_version: 1
 ---
 

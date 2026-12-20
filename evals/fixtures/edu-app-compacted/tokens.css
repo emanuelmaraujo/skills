@@ -1,0 +1,17 @@
+:root {
+  --bg-ground: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ede9e0;
+  --ink-primary: #1a1d24;
+  --ink-muted: #525866;
+  --border-hairline: rgba(26, 29, 36, 0.12);
+  --accent-primary: #0f5c54;
+  --accent-ink: #ffffff;
+  --status-warn: #9a5b13;
+  --status-ok: #1b6b46;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

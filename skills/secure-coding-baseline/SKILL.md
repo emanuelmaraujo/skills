@@ -1,6 +1,6 @@
 ---
 name: secure-coding-baseline
-description: "Código seguro em mudanças: aplica ou verifica validação, autorização, fronteiras de saída, impressão e requisitos ASVS. Use ao escrever ou revisar código."
+description: "Código seguro em mudanças: validação, autorização, fronteiras de saída, impressão e ASVS. Use ao escrever ou revisar código; não para auditoria ampla de release ou governança."
 ---
 
 # secure-coding-baseline

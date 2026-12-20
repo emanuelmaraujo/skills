@@ -8,6 +8,7 @@ skills_preload: [frontend-visual-qa]
 skills_on_demand: [web-accessibility-audit, visual-delivery-qa, video-delivery-qa, web-performance-engineer, product-art-direction]
 isolation: none
 max_turns: 80
+delegation_policy: workflow-authorized
 schema_version: 1
 ---
 

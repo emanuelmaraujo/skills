@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Install, diagnose and route this Agent Skills library across agents.
 
-  python scripts/skills.py doctor [--agent NAME] [--probe] [--json]
+  python scripts/skills.py doctor [--agent NAME] [--project DIR] [--probe] [--json]
   python scripts/skills.py install [--agent NAME] [--profile P | --skill S] [--dry-run]
   python scripts/skills.py uninstall [--agent NAME] [--skill S] [--dry-run]
-  python scripts/skills.py focus --profile P [--project DIR] [--clear] [--dry-run]
+  python scripts/skills.py focus --profile P [--project DIR] [--suppress-plugin-overlaps] [--clear] [--dry-run]
+  python scripts/skills.py recommend-profile [--project DIR] [--json]
+  python scripts/skills.py discover "task prompt" [--project DIR] [--top N] [--json]
+  python scripts/skills.py compact-index [--json]
   python scripts/skills.py route "task description" [--top N] [--json]
   python scripts/skills.py route-check [--head N]
   python scripts/skills.py lint-activation [--json]
+  python scripts/skills.py lint-references [--json]
   python scripts/skills.py catalog [--check]
 
 One source of truth: every agent gets a link (junction on Windows, symlink
@@ -138,7 +142,7 @@ def read_frontmatter(skill_md: Path) -> tuple[dict, str, list[str]]:
     return fields, body, errors
 
 
-def library_skills() -> dict[str, dict]:
+def library_skills(include_hash: bool = True) -> dict[str, dict]:
     out = {}
     for md in sorted(SKILLS_DIR.glob("*/SKILL.md")):
         fields, body, errors = read_frontmatter(md)
@@ -149,7 +153,7 @@ def library_skills() -> dict[str, dict]:
             "body_lines": body.count("\n") + 1,
             "body_chars": len(body),
             "errors": errors,
-            "hash": tree_hash(md.parent),
+            "hash": tree_hash(md.parent) if include_hash else "",
         }
     return out
 
@@ -321,11 +325,24 @@ def find_codex() -> str | None:
     return str(cand) if cand and cand.exists() else None
 
 
+def codex_omit_descriptions_flag(exe: str) -> bool | None:
+    """Read-only check whether Codex `omit_skill_descriptions` feature flag is active."""
+    try:
+        r = subprocess.run([exe, "features", "list"], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        for line in r.stdout.splitlines():
+            parts = line.split()
+            if parts and parts[0] == "omit_skill_descriptions":
+                return parts[-1].lower() == "true"
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return None
+
+
 def probe_codex() -> dict:
     """Exact: renders the model-visible prompt (no model call)."""
     exe = find_codex()
     if not exe:
-        return {"status": "agent-not-found"}
+        return {"status": "agent-not-found", "description_visibility": "unverifiable"}
     with tempfile.TemporaryDirectory() as tmp:
         r = subprocess.run([exe, "debug", "prompt-input", "probe"], capture_output=True, text=True, encoding="utf-8", cwd=tmp, timeout=120)
     raw = r.stdout
@@ -333,18 +350,21 @@ def probe_codex() -> dict:
         items = json.loads(raw[raw.find("["):])
         text = next(c["text"] for it in items for c in it.get("content", []) if "<skills_instructions>" in c.get("text", ""))
     except (ValueError, StopIteration, KeyError, TypeError):
-        return {"status": "probe-failed", "detail": (r.stderr or raw)[:300]}
+        return {"status": "probe-failed", "description_visibility": "unverifiable", "detail": (r.stderr or raw)[:300]}
     visible: dict[str, list[str]] = {}
-    for n, d in re.findall(r"^- ([A-Za-z0-9:_.-]+): (.*?)(?: \(file: \S+\))?$", text, re.M):
-        visible.setdefault(n, []).append(d)
-    return {"status": "exact", "method": "codex debug prompt-input", "visible": visible, "listing_chars": len(text)}
+    for n, d in re.findall(r"^- ([A-Za-z0-9:_.-]+): (.*)$", text, re.M):
+        desc_clean = re.sub(r"\s*\(file: \S+\)$", "", d).strip()
+        visible.setdefault(n, []).append(desc_clean)
+    return {"status": "exact", "description_visibility": "exact", "method": "codex debug prompt-input",
+            "omit_skill_descriptions_flag": codex_omit_descriptions_flag(exe),
+            "visible": visible, "listing_chars": len(text)}
 
 
 def probe_claude() -> dict:
-    """Exact names from the session init event; the process is stopped right after it."""
+    """Exact names from the session init event; descriptions are NOT exposed by init (unverifiable)."""
     exe = shutil.which("claude")
     if not exe:
-        return {"status": "agent-not-found"}
+        return {"status": "agent-not-found", "description_visibility": "unverifiable"}
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE" and not k.startswith("CLAUDE_CODE_")}
     with tempfile.TemporaryDirectory() as tmp:
         p = subprocess.Popen([exe, "-p", "ok", "--output-format", "stream-json", "--verbose", "--max-turns", "1"],
@@ -363,15 +383,20 @@ def probe_claude() -> dict:
             p.kill()
             p.wait()
     if names is None:
-        return {"status": "probe-failed"}
-    return {"status": "exact", "method": "claude -p init event", "visible": {n: [""] for n in names}}
+        return {"status": "probe-failed", "description_visibility": "unverifiable"}
+    return {
+        "status": "names-only",
+        "description_visibility": "unverifiable",
+        "method": "claude -p init event (names only; description truncation/eviction not exposed)",
+        "visible": {n: [""] for n in names},
+    }
 
 
 def probe_antigravity() -> dict:
     """Model-reported: asks agy to list the skill names in its context (one short model call)."""
     exe = shutil.which("agy")
     if not exe:
-        return {"status": "agent-not-found"}
+        return {"status": "agent-not-found", "description_visibility": "unverifiable"}
     prompt = ("Without using any tool: list every skill name you see in your available skills list, "
               "comma-separated, nothing else.")
     with tempfile.TemporaryDirectory() as tmp:
@@ -380,18 +405,20 @@ def probe_antigravity() -> dict:
     try:
         text = json.loads(r.stdout).get("response", "")
     except ValueError:
-        return {"status": "probe-failed", "detail": r.stdout[:300]}
+        return {"status": "probe-failed", "description_visibility": "unverifiable", "detail": r.stdout[:300]}
     names = [n.strip(" `*-.") for n in re.split(r"[,\n]", text) if n.strip(" `*-.")]
-    return {"status": "model-reported", "method": "agy -p (model lists its skills)", "visible": {n: [""] for n in names}}
+    return {"status": "model-reported", "description_visibility": "unverifiable",
+            "method": "agy -p (model-reported names only)", "visible": {n: [""] for n in names}}
 
 
 def probe_gemini() -> dict:
     exe = shutil.which("gemini")
     if not exe:
-        return {"status": "agent-not-found"}
+        return {"status": "agent-not-found", "description_visibility": "unverifiable"}
     r = subprocess.run([exe, "skills", "list"], capture_output=True, text=True, timeout=120)
     names = re.findall(r"^\s*[-*]?\s*([a-z0-9][a-z0-9-]+)\b", r.stdout, re.M)
-    return {"status": "cli-listed", "method": "gemini skills list", "visible": {n: [""] for n in names}}
+    return {"status": "cli-listed", "description_visibility": "unverifiable",
+            "method": "gemini skills list (names only)", "visible": {n: [""] for n in names}}
 
 
 def manifest_entry_path(raw: str, home: Path) -> Path | None:
@@ -459,12 +486,89 @@ def write_manifest(spec: dict, home: Path, roots: set[str], names: list[str] | N
 # --------------------------------------------------------------------------- doctor
 
 
-def doctor(agents: list[str], home: Path, probe: bool) -> dict:
+# Known functional overlaps between popular external plugins and this library (read-only audit).
+KNOWN_EXTERNAL_OVERLAPS = {
+    "web-perf": "web-performance-engineer",
+    "a11y-debugging": "web-accessibility-audit",
+    "react-best-practices": "premium-dashboard-builder",
+    "ai-sdk": "ai-solution-design",
+    "build-agents": "ai-solution-design",
+    "verification": "frontend-visual-qa",
+    "client-side-security": "web-security-review",
+}
+
+# Approximate listing-char threshold where 1-2% context budgets begin dropping/truncating descriptions.
+LISTING_BUDGET_WARN_CHARS = 8000
+
+
+def scan_plugin_skills(agent: str, home: Path) -> list[str]:
+    """Read-only inventory of installed plugin skills for an agent (never mutates anything)."""
+    found: set[str] = set()
+    if agent == "antigravity":
+        pdir = home / ".gemini" / "config" / "plugins"
+        if pdir.is_dir():
+            for md in pdir.glob("*/skills/*/SKILL.md"):
+                found.add(md.parent.name)
+    elif agent == "claude":
+        pdir = home / ".claude" / "plugins" / "cache"
+        if pdir.is_dir():
+            for md in pdir.glob("*/*/*/skills/*/SKILL.md"):
+                found.add(md.parent.name)
+    return sorted(found)
+
+
+def project_focus_state(project: Path | None, lib: dict) -> dict:
+    """Read-only check of whether a project configures Claude Code skillOverrides / skills-focus."""
+    if project is None:
+        return {"checked": False}
+    proj = project.resolve()
+    settings_path = proj / ".claude" / "settings.local.json"
+    record_path = proj / ".claude" / "skills-focus.json"
+    out: dict = {
+        "checked": True,
+        "project": str(proj),
+        "focus_active": False,
+        "profiles": [],
+        "described_library_skills": len(lib),
+        "name_only_library_skills": 0,
+        "estimated_listing_chars": sum(len(n) + len(i["description"]) + 4 for n, i in lib.items()),
+    }
+    if settings_path.is_file():
+        try:
+            settings = json.loads(settings_path.read_text(encoding="utf-8"))
+        except ValueError:
+            out["error"] = "unreadable .claude/settings.local.json"
+            return out
+        overrides = settings.get("skillOverrides") if isinstance(settings, dict) else {}
+        if isinstance(overrides, dict):
+            name_only = [n for n in lib if overrides.get(n) == "name-only"]
+            off = [n for n in lib if overrides.get(n) == "off"]
+            described = [n for n in lib if n not in name_only and n not in off]
+            out["name_only_library_skills"] = len(name_only)
+            out["off_library_skills"] = len(off)
+            out["described_library_skills"] = len(described)
+            out["focus_active"] = len(name_only) > 0 or len(off) > 0
+            out["estimated_listing_chars"] = (
+                sum(len(n) + len(lib[n]["description"]) + 4 for n in described)
+                + sum(len(n) + 4 for n in name_only)
+            )
+    if record_path.is_file():
+        try:
+            rec = json.loads(record_path.read_text(encoding="utf-8"))
+            out["profiles"] = rec.get("profiles", [])
+        except ValueError:
+            pass
+    return out
+
+
+def doctor(agents: list[str], home: Path, probe: bool, project: Path | None = None) -> dict:
     lib = library_skills()
     roots = known_roots()
     names = sorted(lib)
     library = load_library()
     grouped = [s for g in library["groups"] for s in g["skills"]]
+    listing_chars = sum(len(n) + len(i["description"]) + 4 for n, i in lib.items())
+    over_antigravity_len = sorted(n for n, i in lib.items() if len(i["description"]) > 295)
     report: dict = {
         "source": source_state(),
         "library": {
@@ -474,12 +578,16 @@ def doctor(agents: list[str], home: Path, probe: bool) -> dict:
             "grouped_but_missing": sorted(set(grouped) - set(names)),
             "grouped_twice": sorted(n for n, c in Counter(grouped).items() if c > 1),
             "shared_reference_drift": shared_reference_drift(),
-            "listing_chars": sum(len(n) + len(i["description"]) + 4 for n, i in lib.items()),
+            "listing_chars": listing_chars,
+            "descriptions_over_295": over_antigravity_len,
+            "budget_over_8k_chars": listing_chars > LISTING_BUDGET_WARN_CHARS,
         },
+        "project_focus": project_focus_state(project, lib),
         "agents": {},
     }
     probes = {"claude": probe_claude, "codex": probe_codex, "gemini": probe_gemini, "antigravity": probe_antigravity}
     ok_kinds = ("managed", "copy-identical")
+    degraded_reasons: list[str] = []
     for agent in agents:
         spec = AGENTS[agent]
         dirs = {d: scan_dir(expand(d, home), lib, roots) for d in spec["reads"]}
@@ -504,6 +612,16 @@ def doctor(agents: list[str], home: Path, probe: bool) -> dict:
         else:
             ours = {r["name"] for r in dirs[spec["install_dir"]] if r["name"] in lib and r["kind"] in ok_kinds}
             target = expand(spec["install_dir"], home)
+        external_names = sorted({r["name"] for rows in dirs.values() for r in rows
+                                 if r["name"] not in lib and r["kind"] in ("external", "foreign-link")})
+        plugin_names = scan_plugin_skills(agent, home)
+        external_plus_plugins = sorted(set(external_names) | set(plugin_names))
+        plugin_dups = sorted(set(external_names) & set(plugin_names))
+        overlaps = [
+            {"external": ext, "library": KNOWN_EXTERNAL_OVERLAPS[ext]}
+            for ext in external_plus_plugins
+            if ext in KNOWN_EXTERNAL_OVERLAPS and KNOWN_EXTERNAL_OVERLAPS[ext] in lib
+        ]
         a.update({
             "target": str(target),
             "target_writable": os.access(next(p for p in [target, *target.parents] if p.exists()), os.W_OK),
@@ -513,9 +631,13 @@ def doctor(agents: list[str], home: Path, probe: bool) -> dict:
             "problems": [r for rows in dirs.values() for r in rows if r["name"] in lib and (
                 r["kind"] in ("broken-link", "copy-diverged", "unreadable", "managed-other-worktree", "foreign-link")
                 or (r["kind"] == "invisible-link" and r["name"] not in ours))],
-            "external": sorted({r["name"] for rows in dirs.values() for r in rows
-                                if r["name"] not in lib and r["kind"] in ("external", "foreign-link")}),
+            "external": external_names,
+            "plugin_skills": plugin_names,
+            "plugin_duplicates": plugin_dups,
+            "external_overlaps": overlaps,
             "duplicates": [{"name": n, "dirs": ds} for n, ds in sorted(sources.items()) if len(ds) > 1],
+            "budget_risk": "ok",
+            "budget_notes": [],
         })
         if probe:
             res = probes[agent]()
@@ -525,17 +647,70 @@ def doctor(agents: list[str], home: Path, probe: bool) -> dict:
                 res["not_discovered"] = sorted(n for n in names if n not in vis and n in ours)
                 res["listed_twice"] = sorted(n for n, v in vis.items() if len(v) > 1)
                 res["visible_total"] = len(vis)
-                if res["status"] == "exact" and agent == "codex":
-                    res["shortened"] = sorted(n for n in names if n in vis and vis[n][0].strip().rstrip(".") != lib[n]["description"].strip().rstrip("."))
+                res["external_or_plugin_visible"] = max(0, len(vis) - len(res["discovered"]))
+                if res.get("description_visibility") == "exact" and agent == "codex":
+                    dropped, shortened, full = [], [], []
+                    for n in res["discovered"]:
+                        shown = vis[n][0].strip()
+                        if not shown:
+                            dropped.append(n)
+                        elif shown.rstrip(".") != lib[n]["description"].strip().rstrip("."):
+                            shortened.append(n)
+                        else:
+                            full.append(n)
+                    res["descriptions_full"] = len(full)
+                    res["descriptions_shortened"] = shortened
+                    res["descriptions_dropped"] = dropped
+                    # Backward-compatible union key
+                    res["shortened"] = sorted(set(shortened) | set(dropped))
+                    if dropped:
+                        a["budget_risk"] = "critical"
+                        if res.get("omit_skill_descriptions_flag") is True:
+                            note = (f"{len(dropped)}/{len(res['discovered'])} library skills shown name-only "
+                                    f"(Codex feature `omit_skill_descriptions=true`; use adaptive hook or `--disable omit_skill_descriptions`)")
+                        else:
+                            note = f"{len(dropped)}/{len(res['discovered'])} library skills shown name-only (descriptions dropped)"
+                        a["budget_notes"].append(note)
+                        degraded_reasons.append(f"{agent}: {note}")
+                    elif shortened:
+                        a["budget_risk"] = "degraded"
+                        a["budget_notes"].append(f"{len(shortened)} library descriptions truncated")
+                        degraded_reasons.append(f"{agent}: {len(shortened)} library descriptions truncated")
+                elif agent == "claude":
+                    pf = report["project_focus"]
+                    eff_chars = pf["estimated_listing_chars"] if pf.get("checked") else listing_chars
+                    if res["visible_total"] > 100 or eff_chars > LISTING_BUDGET_WARN_CHARS:
+                        a["budget_risk"] = "critical" if res["visible_total"] >= 140 else "degraded"
+                        note = (f"visible_total={res['visible_total']} ({res['external_or_plugin_visible']} external/plugin) "
+                                f"and library listing≈{eff_chars:,}c > {LISTING_BUDGET_WARN_CHARS:,}c; description retention "
+                                f"unverifiable via init event — recommend `skills.py focus`")
+                        a["budget_notes"].append(note)
+                        degraded_reasons.append(f"claude: {note}")
+                elif agent == "antigravity":
+                    if over_antigravity_len or plugin_dups or res["visible_total"] > 120:
+                        a["budget_risk"] = "degraded"
+                        if plugin_dups:
+                            a["budget_notes"].append(f"{len(plugin_dups)} plugin skills duplicated in ~/.agents/skills")
+                        if res["visible_total"] > 120:
+                            a["budget_notes"].append(f"visible_total={res['visible_total']} shares 20k token budget with agents/MCP")
+                        degraded_reasons.append(f"antigravity: budget/duplication pressure ({len(plugin_dups)} plugin dups)")
             a["discovery"] = res
         else:
-            a["discovery"] = {"status": "not-probed", "hint": "run with --probe to ask the agent itself"}
+            a["discovery"] = {"status": "not-probed", "description_visibility": "not-probed",
+                              "hint": "run with --probe to ask the agent itself"}
+            if plugin_dups:
+                a["budget_risk"] = "degraded"
+                a["budget_notes"].append(f"{len(plugin_dups)} plugin skills duplicated in ~/.agents/skills")
+                degraded_reasons.append(f"{agent}: {len(plugin_dups)} duplicated plugin skills")
         report["agents"][agent] = a
-    report["healthy"] = not any(
+    hard_errors = any(
         a["missing"] or a["problems"] or a["duplicates"] or a["discovery"].get("not_discovered")
         for a in report["agents"].values()
-    ) and not (report["library"]["format_issues"] or report["library"]["ungrouped"]
-               or report["library"]["grouped_but_missing"] or report["library"]["shared_reference_drift"])
+    ) or bool(report["library"]["format_issues"] or report["library"]["ungrouped"]
+              or report["library"]["grouped_but_missing"] or report["library"]["shared_reference_drift"])
+    report["healthy"] = not hard_errors
+    report["degraded_reasons"] = degraded_reasons
+    report["health_status"] = "unhealthy" if hard_errors else ("degraded" if degraded_reasons else "healthy")
     return report
 
 
@@ -553,6 +728,13 @@ def print_doctor(rep: dict) -> None:
     if s["dirty_skill_files"]:
         print(f"        uncommitted changes under skills/: {len(s['dirty_skill_files'])}")
     print(f"Library {l['skills']} skills · listing ≈ {l['listing_chars']:,} chars (~{l['listing_chars'] // 4:,} tokens every turn)")
+    if l.get("budget_over_8k_chars"):
+        print(f"  ~ budget warning: full library exceeds ~{LISTING_BUDGET_WARN_CHARS:,} chars (1% of 200k window); use per-project `focus`")
+    pf = rep.get("project_focus") or {}
+    if pf.get("checked"):
+        status = f"active ({', '.join(pf['profiles']) or 'custom'})" if pf.get("focus_active") else "NOT CONFIGURED"
+        print(f"Project {pf['project']} · focus: {status} · described: {pf['described_library_skills']}/{l['skills']} "
+              f"(≈{pf['estimated_listing_chars']:,} chars)")
     for key, label in (("format_issues", "format"), ("ungrouped", "not in library.json"),
                        ("grouped_but_missing", "in library.json but absent"), ("grouped_twice", "in two groups"),
                        ("shared_reference_drift", "shared reference out of sync (run sync_skill_references.py)")):
@@ -562,10 +744,15 @@ def print_doctor(rep: dict) -> None:
     total = l["skills"]
     for agent, a in rep["agents"].items():
         d = a["discovery"]
-        disc = (f"{len(d['discovered'])}/{total} ({d['status']}: {d['method']})" if "discovered" in d
+        vis_tag = d.get("description_visibility", "not-probed")
+        disc = (f"{len(d['discovered'])}/{total} ({d['status']}; descriptions: {vis_tag})" if "discovered" in d
                 else d["status"])
         print(f"{a['label']:<20} installed {len(a['installed'])}/{total}   discovered {disc}")
         print(f"  {a['method']:<8} {a['target']}" + ("" if a["target_writable"] else "  (not writable)"))
+        if "visible_total" in d:
+            print(f"  visible total: {d['visible_total']} (external/plugin: {d.get('external_or_plugin_visible', 0)})"
+                  + (f" · full desc: {d['descriptions_full']}, dropped: {len(d.get('descriptions_dropped', []))}"
+                     if "descriptions_full" in d else ""))
         if a.get("manifest", {}).get("ours_stale"):
             print(f"  ! manifest entry points at another checkout: {a['manifest']['ours_stale']}")
         if a["missing"]:
@@ -575,20 +762,32 @@ def print_doctor(rep: dict) -> None:
             print(f"  ! {p['kind']}: {p['path']}" + (f" -> {p.get('target')}" if p.get("target") else ""))
         for dup in a["duplicates"]:
             print(f"  ! duplicate '{dup['name']}' in {', '.join(dup['dirs'])}")
-        for key in ("not_discovered", "listed_twice", "shortened"):
+        for key in ("not_discovered", "listed_twice"):
             if d.get(key):
                 print(f"  ! {key.replace('_', ' ')}: {', '.join(d[key])}")
+        if d.get("descriptions_dropped"):
+            print(f"  ! descriptions dropped to name-only: {len(d['descriptions_dropped'])}/{total}")
+        elif d.get("descriptions_shortened"):
+            print(f"  ~ descriptions truncated: {len(d['descriptions_shortened'])}/{total}")
+        for note in a.get("budget_notes") or []:
+            print(f"  ~ [{a['budget_risk']}] {note}")
+        if a.get("plugin_duplicates"):
+            print(f"  ~ plugin duplicates with ~/.agents/skills: {len(a['plugin_duplicates'])} ({', '.join(a['plugin_duplicates'][:5])})")
+        if a.get("external_overlaps"):
+            ov = ", ".join(f"{x['external']}~{x['library']}" for x in a["external_overlaps"][:6])
+            print(f"  ~ external/plugin functional overlaps: {ov}")
         if a["external"]:
             print(f"  external skills left untouched: {len(a['external'])}")
         print(f"  listing budget: {a['listing_budget']}")
-    print("\n" + ("healthy" if rep["healthy"] else "problems found"))
+    status = rep.get("health_status", "healthy" if rep["healthy"] else "unhealthy")
+    print("\n" + (status if status != "degraded" else f"degraded ({len(rep.get('degraded_reasons', []))} budget/visibility warnings; install links ok)"))
 
 
 # --------------------------------------------------------------------------- install
 
 
 def selected_skills(profile: str | None, skills: list[str] | None) -> list[str]:
-    lib = library_skills()
+    lib = library_skills(include_hash=False)
     if skills:
         unknown = sorted(set(skills) - set(lib))
         if unknown:
@@ -659,7 +858,8 @@ def uninstall(agents: list[str], names: list[str], home: Path, dry: bool) -> int
     return 0
 
 
-def focus(profiles: list[str], project: Path, clear: bool, dry: bool) -> int:
+def focus(profiles: list[str], project: Path, clear: bool, dry: bool,
+          suppress_plugin_overlaps: bool = False) -> int:
     """Keep full descriptions only for the chosen profiles plus `core` in one
     project; every other library skill stays listed and callable by name.
 
@@ -667,13 +867,15 @@ def focus(profiles: list[str], project: Path, clear: bool, dry: bool) -> int:
     project's .claude/settings.local.json and records exactly which entries it
     wrote in .claude/skills-focus.json. Only those entries are ever changed or
     removed: any value that was already there (including "on" or "name-only"),
-    other settings and other agents' files are left as they are. `--clear`
-    removes what it wrote and, if it created the settings file and nothing else
-    is left in it, the file too. Rerunning with the same profiles changes nothing."""
+    other settings and other agents' files are left as they are. With
+    `--suppress-plugin-overlaps`, external plugin skills that collide with an
+    active library skill (e.g. `web-perf` vs `web-performance-engineer`) are
+    set to "name-only" in project-local scope (never touching global plugins)
+    and cleanly undone by `--clear`."""
     project = project.resolve()
     if project == Path.home().resolve():
         sys.exit("focus applies to one project; run it inside a project folder, not your home directory")
-    lib = library_skills()
+    lib = library_skills(include_hash=False)
     keep = set()
     if not clear:
         keep = set(selected_skills("core", None))
@@ -686,11 +888,12 @@ def focus(profiles: list[str], project: Path, clear: bool, dry: bool) -> int:
         record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {}
     except (OSError, ValueError) as exc:
         sys.exit(f"{path.parent}: unreadable settings ({exc}); left untouched")
-    if not isinstance(settings, dict) or not isinstance(settings.get("skillOverrides", {}), dict):
+    if not isinstance(settings, dict) or not isinstance(settings.get("skillOverrides", {}), dict) or not isinstance(record, dict):
         sys.exit(f"{path}: not a settings object this tool understands; left untouched")
     created = record.get("created_settings", not path.exists())
     overrides = dict(settings.get("skillOverrides", {}))
     ours = {n for n in record.get("written", []) if overrides.get(n) == "name-only"}
+    ours_plugins = {n for n in record.get("written_plugin_overrides", []) if overrides.get(n) == "name-only"}
     for name in lib:
         if name in ours and (clear or name in keep):
             del overrides[name]
@@ -698,21 +901,31 @@ def focus(profiles: list[str], project: Path, clear: bool, dry: bool) -> int:
         elif not clear and name not in keep and name not in overrides:
             overrides[name] = "name-only"
             ours.add(name)
+    for ext, lib_skill in KNOWN_EXTERNAL_OVERLAPS.items():
+        if ext in ours_plugins and (clear or not suppress_plugin_overlaps or lib_skill not in keep):
+            del overrides[ext]
+            ours_plugins.discard(ext)
+        elif not clear and suppress_plugin_overlaps and lib_skill in keep and ext not in overrides:
+            overrides[ext] = "name-only"
+            ours_plugins.add(ext)
     if overrides:
         settings["skillOverrides"] = dict(sorted(overrides.items()))
     else:
         settings.pop("skillOverrides", None)
     quiet = sorted(n for n in lib if overrides.get(n) == "name-only")
     saved = sum(len(lib[n]["description"]) + 2 for n in quiet)
-    print(f"{path}: {len(lib) - len(quiet)} library skills with descriptions, {len(quiet)} name-only "
-          f"(≈{saved:,} chars less per session)")
+    plug_msg = f", {len(ours_plugins)} overlapping plugin skills quieted" if ours_plugins else ""
+    print(f"{path}: {len(lib) - len(quiet)} library skills with descriptions, {len(quiet)} name-only"
+          f"{plug_msg} (≈{saved:,} chars less per session)")
     if dry:
         return 0
     path.parent.mkdir(parents=True, exist_ok=True)
-    if ours:
+    if ours or ours_plugins:
         path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        record_path.write_text(json.dumps({"profiles": sorted(set(profiles)), "created_settings": created,
-                                           "written": sorted(ours)}, indent=2) + "\n", encoding="utf-8")
+        rec_payload: dict = {"profiles": sorted(set(profiles)), "created_settings": created, "written": sorted(ours)}
+        if ours_plugins:
+            rec_payload["written_plugin_overrides"] = sorted(ours_plugins)
+        record_path.write_text(json.dumps(rec_payload, indent=2) + "\n", encoding="utf-8")
         if git("rev-parse", "--is-inside-work-tree", cwd=project) == "true" and \
                 git("check-ignore", "-q", str(path), cwd=project) is None:
             print("  note: .claude/settings.local.json is not git-ignored here; add it and .claude/skills-focus.json "
@@ -766,10 +979,10 @@ def tokens(text: str) -> list[str]:
     return out
 
 
-def route(task: str, top: int = 5, head: int | None = None) -> list[dict]:
+def route(task: str, top: int = 5, head: int | None = None, lib: dict | None = None) -> list[dict]:
     """Rank skills for a task. `head` keeps only the first N characters of each
     description, which is what an agent over its listing budget may show."""
-    lib = library_skills()
+    lib = lib if lib is not None else library_skills(include_hash=False)
     docs = {n: tokens(n.replace("-", " ")) * 2 + tokens(i["description"][:head] if head else i["description"])
             for n, i in lib.items()}
     df = Counter(t for d in docs.values() for t in set(d))
@@ -792,12 +1005,13 @@ def route(task: str, top: int = 5, head: int | None = None) -> list[dict]:
 def route_check(head: int | None = None) -> dict:
     """Score the router on the selection suite in evals/activation.json: does a
     prompt that never names a skill rank an expected skill first or in the top 3?"""
+    lib = library_skills(include_hash=False)
     cases = json.loads((ROOT / "evals" / "activation.json").read_text(encoding="utf-8"))["cases"]
     rows = []
     for c in cases:
         if not c["expect"]:
             continue
-        ranked = [r["skill"] for r in route(c["prompt"], 3, head)]
+        ranked = [r["skill"] for r in route(c["prompt"], 3, head, lib=lib)]
         rank = next((i + 1 for i, s in enumerate(ranked) if s in c["expect"]), None)
         rows.append({"id": c["id"], "language": c["language"], "rank": rank, "top": ranked})
     return {"head": head, "cases": len(rows), "first": sum(r["rank"] == 1 for r in rows),
@@ -848,7 +1062,7 @@ def language_deviations() -> list[dict]:
 
 
 def lint_activation() -> dict:
-    lib = library_skills()
+    lib = library_skills(include_hash=False)
     vecs = {n: Counter(tokens(i["description"])) for n, i in lib.items()}
     df = Counter(t for v in vecs.values() for t in v)
     n = len(vecs)
@@ -885,6 +1099,293 @@ def lint_activation() -> dict:
         per_skill[name] = {"chars": len(d), "body_chars": info["body_chars"], "flags": flags}
     return {"pairs": pairs, "skills": per_skill, "language": language_deviations(),
             "listing_chars": sum(len(k) + len(i["description"]) + 4 for k, i in lib.items())}
+
+
+# --------------------------------------------------------------------------- reference lint & profile recommender
+
+MANDATORY_REF_RE = re.compile(r"\b(must read|required before|read before|mandatory|obrigat[oó]ri[ao]|leia antes|exigid[ao] antes|aplique .* antes)\b", re.I)
+CONDITIONAL_REF_RE = re.compile(r"\b(when |if |quando |se houver|para |for |on scroll|when syncing|when designing)\b", re.I)
+
+
+def lint_references() -> dict:
+    """Audit progressive disclosure across all skills/*/references/*.md.
+
+    Classifies every reference file as:
+      - shared-guide (quality-gates.md)
+      - worked-example (worked-scenario.md / worked-example.md)
+      - mandatory-gated (domain reference linked with an explicit read-before/mandatory cue)
+      - conditional-gated (domain reference linked with a clear condition cue)
+      - advisory-only (domain reference linked passively, e.g. 'Consult ...', without trigger)
+      - unlinked (file exists in references/ but SKILL.md never links to it)
+    """
+    lib = library_skills(include_hash=False)
+    library = load_library()
+    skill_group = {s: g["id"] for g in library["groups"] for s in g["skills"]}
+    rows = []
+    counts: Counter = Counter()
+    by_group: dict[str, Counter] = {}
+    for name in sorted(lib):
+        sdir = SKILLS_DIR / name
+        rdir = sdir / "references"
+        if not rdir.is_dir():
+            continue
+        body = (sdir / "SKILL.md").read_text(encoding="utf-8")
+        grp = skill_group.get(name, "unknown")
+        by_group.setdefault(grp, Counter())
+        for rf in sorted(rdir.glob("*.md")):
+            rel = f"references/{rf.name}"
+            if rf.name == "quality-gates.md":
+                cls = "shared-guide"
+            elif rf.name in ("worked-scenario.md", "worked-example.md"):
+                cls = "worked-example"
+            elif rel not in body:
+                cls = "unlinked"
+            else:
+                # Inspect the sentence/line containing the link
+                matches = [line for line in body.splitlines() if rel in line]
+                ctx = " ".join(matches)
+                if MANDATORY_REF_RE.search(ctx):
+                    cls = "mandatory-gated"
+                elif CONDITIONAL_REF_RE.search(ctx):
+                    cls = "conditional-gated"
+                else:
+                    cls = "advisory-only"
+            counts[cls] += 1
+            by_group[grp][cls] += 1
+            rows.append({
+                "skill": name, "group": grp, "file": rf.name,
+                "bytes": rf.stat().st_size, "classification": cls,
+            })
+    return {
+        "total_references": len(rows),
+        "counts": dict(counts),
+        "unlinked": [f"{r['skill']}/{r['file']}" for r in rows if r["classification"] == "unlinked"],
+        "advisory_only": [f"{r['skill']}/{r['file']}" for r in rows if r["classification"] == "advisory-only"],
+        "by_group": {g: dict(c) for g, c in sorted(by_group.items())},
+        "references": rows,
+    }
+
+
+def recommend_profile(project: Path) -> dict:
+    """Inspect a project folder read-only and recommend focus profiles without modifying config."""
+    proj = project.resolve()
+    if not proj.is_dir():
+        raise SystemExit(f"Project directory not found: {proj}")
+    signals: list[str] = []
+    scores: Counter = Counter()
+
+    def has_any(*globs: str) -> bool:
+        return any(any(proj.glob(g)) for g in globs)
+
+    pkg_path = proj / "package.json"
+    pkg_text = pkg_path.read_text(encoding="utf-8", errors="replace").lower() if pkg_path.is_file() else ""
+    if pkg_text:
+        signals.append("package.json")
+        if any(k in pkg_text for k in ("next", "react", "vite", "astro", "svelte", "vue", "tailwindcss", "playwright")):
+            scores["web"] += 3
+            signals.append("frontend-framework")
+        if any(k in pkg_text for k in ("express", "fastify", "nestjs", "prisma", "drizzle", "supabase", "postgres", "hono")):
+            scores["engineering"] += 2
+            signals.append("backend-js")
+    if has_any("next.config.*", "vite.config.*", "tailwind.config.*", "index.html", "src/app/**/page.*"):
+        scores["web"] += 2
+        signals.append("web-config-or-html")
+    if has_any("pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml", "pom.xml", "Dockerfile", "migrations/*"):
+        scores["engineering"] += 2
+        signals.append("backend-runtime-or-migrations")
+    if has_any("*.tf", ".github/workflows/*", "security/*", "SECURITY.md"):
+        scores["security"] += 1
+        signals.append("security-or-ci")
+    if has_any("skills/*/SKILL.md"):
+        scores["engineering"] += 2
+        signals.append("agent-skills-library")
+    # Domain clues from README / AGENTS.md / docs (read-only)
+    readme_text = ""
+    for fname in ("README.md", "AGENTS.md", "CLAUDE.md"):
+        fp = proj / fname
+        if fp.is_file():
+            readme_text += "\n" + fp.read_text(encoding="utf-8", errors="replace")[:4000].lower()
+    if any(k in readme_text for k in ("learning", "edital", "concurso", "flashcard", "study", "tutor", "spaced repetition", "aprendizagem")):
+        scores["education"] += 3
+        signals.append("learning-domain-keywords")
+    if any(k in readme_text for k in ("dfir", "malware", "osint", "yara", "sigma", "pentest", "threat hunting")):
+        scores["cyber-investigation"] += 3
+        signals.append("cyber-investigation-keywords")
+    if any(k in readme_text for k in ("brand", "logo", "carousel", "instagram", "motion", "campaign")):
+        scores["creative"] += 2
+        signals.append("creative-domain-keywords")
+    if any(k in readme_text for k in ("kpi", "power bi", "dax", "okrs", "spreadsheet", "diretoria")):
+        scores["executive"] += 2
+        signals.append("executive-bi-keywords")
+
+    recommended = [p for p, sc in scores.most_common(2) if sc >= 2]
+    if not recommended:
+        recommended = ["engineering"]
+    lib = library_skills(include_hash=False)
+    keep = set(selected_skills("core", None))
+    for prof in recommended:
+        keep |= set(selected_skills(prof, None))
+    est_chars = (
+        sum(len(n) + len(lib[n]["description"]) + 4 for n in keep)
+        + sum(len(n) + 4 for n in lib if n not in keep)
+    )
+    prof_flags = " ".join(f"--profile {p}" for p in recommended)
+    cmd = f"python scripts/skills.py focus {prof_flags} --project \"{proj}\""
+    return {
+        "project": str(proj),
+        "signals": sorted(set(signals)),
+        "recommended_profiles": recommended,
+        "core_always_included": True,
+        "described_skills_count": len(keep),
+        "name_only_skills_count": len(lib) - len(keep),
+        "estimated_listing_chars": est_chars,
+        "full_library_chars": sum(len(n) + len(i["description"]) + 4 for n, i in lib.items()),
+        "suggested_command": cmd,
+        "applied": False,
+    }
+
+
+MICRO_TASK_RE = re.compile(
+    r"(?:^\s*(?:renomeie|rename|converta|convert|redimensione|resize|corrija apenas|fix typo|"
+    r"erro de digit|what time is|quanto [eé]|o que significa|troque o padding|change padding|margin)\b|"
+    r"\b(?:padding-top|padding-bottom|margin-top|typo|concord[aâ]ncia|webp|csv string)\b)",
+    re.I,
+)
+
+# High-signal intent rules complementing lexical BM25 for adaptive discovery.
+DISCOVERY_INTENTS = [
+    (re.compile(r"\b(app\w*\s+web\s+educacion\w*|app\w*\s+educacion\w*|learning os|revis[aã]o espa[cç]ada|flashcard\w*|estudo\w*|study workspace)", re.I),
+     {"workflow": "web-product", "tier": "product", "surface": "learn",
+      "boost": ["web-design-orchestrator", "design-system-architect", "premium-dashboard-builder", "frontend-visual-qa"]}),
+    (re.compile(r"\b(pdv|pos|comanda|caixa|cupom t[eé]rmico|mobile-first|app operacional|balc[aã]o)\b", re.I),
+     {"workflow": "web-product", "tier": "product", "surface": "operate",
+      "boost": ["web-design-orchestrator", "premium-dashboard-builder", "design-system-architect", "frontend-visual-qa"]}),
+    (re.compile(r"\b(portf[oó]lio|showcase|scroll[- ]driven|storytelling|webgl|3d)\b", re.I),
+     {"workflow": "web-product", "tier": "flagship", "surface": "experience",
+      "boost": ["web-design-orchestrator", "product-art-direction", "premium-landing-builder", "web-motion-engineer", "frontend-visual-qa"]}),
+    (re.compile(r"\b(landing page|p[aá]gina de vendas|launch site|pricing page|site comercial)\b", re.I),
+     {"workflow": "web-product", "tier": "product", "surface": "persuade",
+      "boost": ["web-design-orchestrator", "product-art-direction", "premium-landing-builder", "frontend-visual-qa"]}),
+    (re.compile(r"\b(design system|tokens de design|vari[aá]veis css|escala tipogr[aá]fica|componentes base)\b", re.I),
+     {"workflow": "web-product", "tier": "standard", "surface": "operate",
+      "boost": ["design-system-architect"]}),
+    (re.compile(r"\b(reembolso|webhook|idempot[eê]ncia|migra[cç][aã]o|rls|transa[cç][aã]o|concorr[eê]ncia|checkout)\b", re.I),
+     {"workflow": "backend-change", "tier": "high-risk", "surface": None,
+      "boost": ["backend-service-engineering", "engineering-tdd-implementer", "secure-coding-baseline"]}),
+    (re.compile(r"\b(dfir|forense|timeline utc|malware|prompt injection|pentest|auditoria de seguran[cç]a)\b", re.I),
+     {"workflow": "security-audit", "tier": "deep", "surface": None,
+      "boost": ["security-audit", "dfir-investigation", "malware-artifact-analysis"]}),
+    (re.compile(r"\b(edital|concurso|simulado|certifica[cç][aã]o|vaga de|entrevista t[eé]cnica)\b", re.I),
+     {"workflow": "learning-program", "tier": "multi-goal", "surface": None,
+      "boost": ["exam-preparation", "adaptive-learning-tutor", "career-development-and-interviews"]}),
+]
+
+
+def discover(prompt: str, project: Path | None = None, top: int = 5) -> dict:
+    """Adaptive on-demand skill & workflow discovery without loading every description.
+
+    Returns a compact shortlist with descriptions, matching workflow/tier, and any
+    known external plugin conflicts. Trivial micro tasks (that match NO high-risk or
+    multi-skill domain intent) return tier='micro' and an empty skill list to prevent
+    over-activation."""
+    lib = library_skills(include_hash=False)
+    matched_intents = [(rx, meta) for rx, meta in DISCOVERY_INTENTS if rx.search(prompt)]
+    is_micro = bool(MICRO_TASK_RE.search(prompt)) and len(prompt) < 180 and not matched_intents
+    if is_micro:
+        return {
+            "prompt": prompt,
+            "tier": "micro",
+            "workflow": None,
+            "surface_mode": None,
+            "project_profiles": [],
+            "candidates": [],
+            "plugin_conflicts": [],
+            "reason": "micro-task detected; skip heavy orchestration and skill ceremony",
+        }
+
+    # Optional gentle project context boost (read-only; never blocks out-of-profile skills)
+    proj_profiles: list[str] = []
+    proj_skills: set[str] = set()
+    if project is not None and project.is_dir():
+        rec_file = project.resolve() / ".claude" / "skills-focus.json"
+        if rec_file.is_file():
+            try:
+                proj_profiles = json.loads(rec_file.read_text(encoding="utf-8")).get("profiles", [])
+            except ValueError:
+                proj_profiles = []
+        if not proj_profiles:
+            proj_profiles = recommend_profile(project)["recommended_profiles"]
+        for prof in proj_profiles:
+            if prof in load_library()["profiles"]:
+                proj_skills |= set(selected_skills(prof, None))
+
+    ranked = route(prompt, top=max(12, top * 2), lib=lib)
+    score_map = {r["skill"]: float(r["score"]) for r in ranked}
+    matched_map = {r["skill"]: r["matched"] for r in ranked}
+
+    workflow_match: dict | None = None
+    for rx, meta in DISCOVERY_INTENTS:
+        if rx.search(prompt):
+            if workflow_match is None:
+                workflow_match = {"workflow": meta["workflow"], "tier": meta["tier"], "surface": meta["surface"]}
+            for idx, sk in enumerate(meta["boost"]):
+                if sk in lib:
+                    score_map[sk] = score_map.get(sk, 0.0) + (9.0 - idx * 0.6)
+
+    for sk in list(score_map):
+        if sk in proj_skills:
+            score_map[sk] += 1.2
+
+    ordered = sorted(score_map.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
+    candidates = [
+        {
+            "skill": sk,
+            "score": round(sc, 2),
+            "in_project_profile": sk in proj_skills,
+            "matched": matched_map.get(sk, []),
+            "description": lib[sk]["description"],
+            "skill_path": f"skills/{sk}/SKILL.md",
+        }
+        for sk, sc in ordered if sc >= 2.0
+    ]
+    cand_names = {c["skill"] for c in candidates}
+    conflicts = [
+        {"external_plugin_skill": ext, "canonical_library_skill": canonical,
+         "guidance": f"Prefer canonical `{canonical}` over external plugin `{ext}` unless explicitly targeting that vendor tool."}
+        for ext, canonical in KNOWN_EXTERNAL_OVERLAPS.items()
+        if canonical in cand_names
+    ]
+    return {
+        "prompt": prompt,
+        "tier": workflow_match["tier"] if workflow_match else ("standard" if candidates else "micro"),
+        "workflow": workflow_match["workflow"] if workflow_match else None,
+        "surface_mode": workflow_match["surface"] if workflow_match else None,
+        "project_profiles": proj_profiles,
+        "candidates": candidates,
+        "plugin_conflicts": conflicts,
+    }
+
+
+def compact_index() -> dict:
+    """Two-tier grouped index of all library skills (~87% smaller than full descriptions)."""
+    lib = library_skills(include_hash=False)
+    library = load_library()
+    lines = [f"# Compact Skills Index ({len(lib)} skills · {len(library['groups'])} groups · load full SKILL.md on demand)", ""]
+    groups_out = []
+    for g in library["groups"]:
+        names = [s for s in g["skills"] if s in lib]
+        lines.append(f"- **{g['id']}** ({g['title']}): {', '.join(names)}")
+        groups_out.append({"id": g["id"], "title": g["title"], "skills": names})
+    text = "\n".join(lines) + "\n"
+    full_chars = sum(len(n) + len(i["description"]) + 4 for n, i in lib.items())
+    return {
+        "skills": len(lib),
+        "groups": groups_out,
+        "compact_chars": len(text),
+        "full_listing_chars": full_chars,
+        "savings_pct": round((1 - len(text) / max(1, full_chars)) * 100, 1),
+        "text": text,
+    }
 
 
 # --------------------------------------------------------------------------- catalog
@@ -946,6 +1447,7 @@ def main(argv: list[str] | None = None) -> int:
 
     d = sub.add_parser("doctor", help="inventory, health and discovery per agent")
     agent_arg(d)
+    d.add_argument("--project", type=Path, help="optional project folder to inspect for active Claude Code focus")
     d.add_argument("--probe", action="store_true", help="ask each installed agent what it actually sees")
     d.add_argument("--json", action="store_true")
     for cmd in ("install", "uninstall"):
@@ -957,8 +1459,20 @@ def main(argv: list[str] | None = None) -> int:
     f = sub.add_parser("focus", help="Claude Code: describe only one project's profiles; the rest stay callable by name")
     f.add_argument("--profile", action="append", default=[], help="repeatable; `core` is always kept")
     f.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current)")
+    f.add_argument("--suppress-plugin-overlaps", action="store_true",
+                   help="also set colliding external plugin skills to name-only in project-local settings")
     f.add_argument("--clear", action="store_true", help="remove the name-only entries this command writes")
     f.add_argument("--dry-run", action="store_true")
+    rp = sub.add_parser("recommend-profile", help="inspect a project read-only and recommend focus profiles")
+    rp.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current)")
+    rp.add_argument("--json", action="store_true")
+    ds = sub.add_parser("discover", help="adaptive on-demand skill & workflow discovery for a prompt")
+    ds.add_argument("prompt")
+    ds.add_argument("--project", type=Path, help="optional project folder for context-aware ranking")
+    ds.add_argument("--top", type=int, default=5)
+    ds.add_argument("--json", action="store_true")
+    ci = sub.add_parser("compact-index", help="emit ultra-compact 2-tier grouped catalog of all skills")
+    ci.add_argument("--json", action="store_true")
     r = sub.add_parser("route", help="rank skills for a task without any model")
     r.add_argument("task")
     r.add_argument("--top", type=int, default=5)
@@ -969,6 +1483,8 @@ def main(argv: list[str] | None = None) -> int:
     rc.add_argument("--json", action="store_true")
     la = sub.add_parser("lint-activation", help="description overlap, cues and listing cost")
     la.add_argument("--json", action="store_true")
+    lr = sub.add_parser("lint-references", help="audit progressive disclosure and reference gating across all skills")
+    lr.add_argument("--json", action="store_true")
     c = sub.add_parser("catalog", help="regenerate the README catalog and counts")
     c.add_argument("--check", action="store_true")
     a = p.parse_args(argv)
@@ -981,11 +1497,35 @@ def main(argv: list[str] | None = None) -> int:
             sys.exit(f"no skills/ folder in {ROOT}")
     agents = getattr(a, "agent", None) or list(AGENTS)
     if a.cmd == "doctor":
-        rep = doctor(agents, a.home, a.probe)
+        rep = doctor(agents, a.home, a.probe, project=a.project)
         print(json.dumps(rep, ensure_ascii=False, indent=2) if a.json else "", end="")
         if not a.json:
             print_doctor(rep)
         return 0 if rep["healthy"] else 1
+    if a.cmd == "recommend-profile":
+        rep = recommend_profile(a.project)
+        if a.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            print(f"Project: {rep['project']}")
+            print(f"Signals: {', '.join(rep['signals']) or 'none'}")
+            print(f"Recommended profiles: {', '.join(rep['recommended_profiles'])} (+ core)")
+            print(f"Listing: {rep['full_library_chars']:,} -> ~{rep['estimated_listing_chars']:,} chars "
+                  f"({rep['described_skills_count']} described, {rep['name_only_skills_count']} name-only)")
+            print(f"Dry suggestion (not applied): {rep['suggested_command']}")
+        return 0
+    if a.cmd == "lint-references":
+        rep = lint_references()
+        if a.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            print(f"References audited: {rep['total_references']} · counts: {rep['counts']}")
+            if rep["unlinked"]:
+                print(f"  ! unlinked ({len(rep['unlinked'])}): {', '.join(rep['unlinked'])}")
+            if rep["advisory_only"]:
+                print(f"  ~ advisory-only ({len(rep['advisory_only'])}): {', '.join(rep['advisory_only'][:15])}"
+                      + (f" ... +{len(rep['advisory_only']) - 15} more" if len(rep["advisory_only"]) > 15 else ""))
+        return 0
     if a.cmd in ("install", "uninstall"):
         names = selected_skills(a.profile, a.skill)
         fn = install if a.cmd == "install" else uninstall
@@ -1001,7 +1541,30 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "focus":
         if not a.profile and not a.clear:
             sys.exit("focus needs --profile (repeatable) or --clear")
-        return focus(a.profile, a.project, a.clear, a.dry_run)
+        return focus(a.profile, a.project, a.clear, a.dry_run, a.suppress_plugin_overlaps)
+    if a.cmd == "discover":
+        rep = discover(a.prompt, a.project, a.top)
+        if a.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            wf_tag = f" · workflow={rep['workflow']} ({rep['tier']}" + (f"/{rep['surface_mode']}" if rep["surface_mode"] else "") + ")" if rep["workflow"] else f" · tier={rep['tier']}"
+            print(f"Adaptive discovery{wf_tag}")
+            if not rep["candidates"]:
+                print(f"  no skills needed ({rep.get('reason', 'no strong match')})")
+            for c in rep["candidates"]:
+                star = "*" if c["in_project_profile"] else " "
+                print(f" {star} {c['score']:>5}  {c['skill']:<34} {c['description']}")
+            for cf in rep["plugin_conflicts"]:
+                print(f"  ~ conflict: {cf['guidance']}")
+        return 0
+    if a.cmd == "compact-index":
+        rep = compact_index()
+        if a.json:
+            print(json.dumps({k: v for k, v in rep.items() if k != "text"}, ensure_ascii=False, indent=2))
+        else:
+            print(rep["text"], end="")
+            print(f"\n({rep['compact_chars']:,} chars vs {rep['full_listing_chars']:,} full — {rep['savings_pct']}% smaller)")
+        return 0
     if a.cmd == "route-check":
         reps = [route_check(h) for h in [None] + (a.head or [])]
         if a.json:

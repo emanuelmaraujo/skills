@@ -7,7 +7,8 @@
                                                       copy native files into a workspace's
                                                       project-scoped folders (evals, isolated tests)
   python scripts/agents.py matrix                     what each capability becomes per platform
-  python scripts/agents.py install [--agent NAME] [--platform P] [--dry-run]
+  python scripts/agents.py policy                     delegation policy and anti-loop limits per agent
+  python scripts/agents.py install [--agent NAME] [--platform P] [--policy workflow|explicit] [--dry-run]
                                                       write the native files into your user folders
                                                       (~/.claude/agents, ~/.codex/agents,
                                                       ~/.gemini/config/agents) so every project sees them
@@ -59,8 +60,10 @@ MARKER = ".generated-by-agents-py"
 ROLES = {"investigate", "verify", "approve", "create"}
 CAPABILITIES = ("read", "web", "browser", "shell", "edit", "delegate")
 TIERS = {"inherit", "fast", "strong"}
+DELEGATION_POLICIES = {"explicit-only", "workflow-authorized"}
 REQUIRED = ("name", "description", "role", "capabilities", "model_tier", "skills_preload", "skills_on_demand",
             "isolation", "max_turns", "schema_version")
+OPTIONAL = ("delegation_policy",)
 BODY_SECTIONS = ("## Mission", "## Use when", "## Do not use when", "## Inputs", "## Method", "## Done when",
                  "## Escalate when", "## Limits")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -134,9 +137,18 @@ def validate(name: str, meta: dict, body: str, skills: set[str]) -> list[str]:
     for k in REQUIRED:
         if k not in meta:
             errs.append(f"missing `{k}`")
-    unknown = set(meta) - set(REQUIRED)
+    unknown = set(meta) - set(REQUIRED) - set(OPTIONAL)
     if unknown:
         errs.append(f"unknown keys {sorted(unknown)} (generators would drop them silently)")
+    policy = meta.get("delegation_policy", "explicit-only")
+    if policy not in DELEGATION_POLICIES:
+        errs.append(f"delegation_policy must be one of {sorted(DELEGATION_POLICIES)}")
+    elif policy == "workflow-authorized":
+        caps_set = set(meta.get("capabilities", [])) if isinstance(meta.get("capabilities"), list) else set()
+        if meta.get("role") not in ("approve", "verify"):
+            errs.append("workflow-authorized delegation is restricted to role approve or verify")
+        if {"edit", "delegate"} & caps_set:
+            errs.append("workflow-authorized agent cannot have edit or delegate (prevents unauthorized writes and delegation loops)")
     if meta.get("name") != name or not NAME_RE.match(str(meta.get("name", ""))):
         errs.append("`name` must equal the folder name and be kebab-case")
     d = str(meta.get("description", ""))
@@ -305,6 +317,10 @@ def stage(workspace: Path, only: list[str] | None, platforms) -> list[Path]:
 USER_DIRS = {"claude": "~/.claude/agents", "codex": "~/.codex/agents", "antigravity": "~/.gemini/config/agents"}
 OWNER = "generated-by: skills library scripts/agents.py"
 EXPLICIT = " Run only when the user asks for this agent by name."
+WORKFLOW_AUTH = (
+    " Run when the user asks by name, or when an active high-risk/product/flagship workflow "
+    "authorizes independent review (read-only; never edits, never delegates, max 1 pass per revision)."
+)
 
 
 def owner_line(platform: str) -> str:
@@ -312,9 +328,16 @@ def owner_line(platform: str) -> str:
     return f"# {text}" if platform == "codex" else f"<!-- {text} -->"
 
 
-def render_user(meta: dict, body: str, platform: str) -> str:
-    """The native file for user scope: explicit-only description plus an ownership line."""
-    meta = {**meta, "description": meta["description"].rstrip() + EXPLICIT}
+def effective_policy(meta: dict, policy_mode: str = "workflow") -> str:
+    if policy_mode == "explicit":
+        return "explicit-only"
+    return meta.get("delegation_policy", "explicit-only")
+
+
+def render_user(meta: dict, body: str, platform: str, policy_mode: str = "workflow") -> str:
+    """The native file for user scope: controlled delegation suffix plus an ownership line."""
+    suffix = WORKFLOW_AUTH if effective_policy(meta, policy_mode) == "workflow-authorized" else EXPLICIT
+    meta = {**meta, "description": meta["description"].rstrip() + suffix}
     text = RENDER[platform][0](meta, body)
     mark = owner_line(platform)
     if platform == "codex":
@@ -342,14 +365,15 @@ def user_targets(home: Path, only, platforms):
             yield meta, body, p, dest
 
 
-def install_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False) -> list[str]:
+def install_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False,
+                 policy_mode: str = "workflow") -> list[str]:
     report = []
     for meta, body, p, dest in user_targets(home, only, platforms):
         state = ownership(dest)
         if state in ("foreign", "other-checkout"):
             report.append(f"skip {dest} ({state}: left untouched)")
             continue
-        text = render_user(meta, body, p)
+        text = render_user(meta, body, p, policy_mode=policy_mode)
         if state == "ours" and dest.read_text(encoding="utf-8") == text:
             report.append(f"ok   {dest}")
             continue
@@ -360,7 +384,8 @@ def install_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False) 
     return report
 
 
-def uninstall_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False) -> list[str]:
+def uninstall_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False,
+                   policy_mode: str = "workflow") -> list[str]:
     report = []
     for _, _, p, dest in user_targets(home, only, platforms):
         state = ownership(dest)
@@ -373,14 +398,27 @@ def uninstall_user(home: Path, only=None, platforms=PLATFORMS, dry: bool = False
     return report
 
 
-def status_user(home: Path) -> list[str]:
+def status_user(home: Path, policy_mode: str = "workflow") -> list[str]:
     report = []
     for meta, body, p, dest in user_targets(home, None, PLATFORMS):
         state = ownership(dest)
-        if state == "ours" and dest.read_text(encoding="utf-8") != render_user(meta, body, p):
+        if state == "ours" and dest.read_text(encoding="utf-8") != render_user(meta, body, p, policy_mode=policy_mode):
             state = "stale (run install)"
         report.append(f"{p:12} {meta['name']:24} {state}")
     return report
+
+
+def policy_table() -> str:
+    rows = ["| agent | role | delegation_policy | edit | delegate | anti-loop & independence |",
+            "| --- | --- | --- | --- | --- | --- |"]
+    for meta, _ in load_all():
+        pol = meta.get("delegation_policy", "explicit-only")
+        caps = set(meta["capabilities"])
+        note = ("workflow-routable for independent review; read-only, no re-delegation, max 1 pass/rev"
+                if pol == "workflow-authorized" else "runs only when user asks by name")
+        rows.append(f"| `{meta['name']}` | {meta['role']} | `{pol}` | {'yes' if 'edit' in caps else 'no'} "
+                    f"| {'yes' if 'delegate' in caps else 'no'} | {note} |")
+    return "\n".join(rows)
 
 
 def matrix() -> str:
@@ -413,12 +451,16 @@ def main(argv=None) -> int:
     s.add_argument("--agent", action="append")
     s.add_argument("--platform", action="append", choices=PLATFORMS)
     sub.add_parser("matrix")
+    sub.add_parser("policy")
     for name in ("install", "uninstall"):
         u = sub.add_parser(name)
         u.add_argument("--agent", action="append")
         u.add_argument("--platform", action="append", choices=PLATFORMS)
+        u.add_argument("--policy", choices=("workflow", "explicit"), default="workflow",
+                       help="workflow (default) honors canonical delegation_policy; explicit forces name-only on all")
         u.add_argument("--dry-run", action="store_true")
-    sub.add_parser("status")
+    st = sub.add_parser("status")
+    st.add_argument("--policy", choices=("workflow", "explicit"), default="workflow")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "check":
@@ -437,11 +479,13 @@ def main(argv=None) -> int:
             print("\n".join(str(f) for f in files))
         elif a.cmd == "matrix":
             print(matrix())
+        elif a.cmd == "policy":
+            print(policy_table())
         elif a.cmd in ("install", "uninstall"):
             fn = install_user if a.cmd == "install" else uninstall_user
-            print("\n".join(fn(Path.home(), a.agent, a.platform or PLATFORMS, a.dry_run)) or "nothing to do")
+            print("\n".join(fn(Path.home(), a.agent, a.platform or PLATFORMS, a.dry_run, a.policy)) or "nothing to do")
         elif a.cmd == "status":
-            print("\n".join(status_user(Path.home())))
+            print("\n".join(status_user(Path.home(), a.policy)))
     except AgentError as exc:
         print(exc, file=sys.stderr)
         return 1

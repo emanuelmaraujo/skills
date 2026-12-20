@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "research-and-decision",
+  "title": "Evidence Research, BI Analysis & Executive Decision Workflow",
+  "domains": ["business", "office-analytics", "leadership-comms", "learning-research"],
+  "tiers": {
+    "standard": {
+      "description": "Scoped market/academic/BI analysis or executive memo.",
+      "required_stages": ["frame-question", "evidence-and-analysis", "synthesize-deliverable"],
+      "review_required": false
+    },
+    "high-stakes": {
+      "description": "Board-level investment, vendor selection, or systematic literature synthesis requiring red-team / independent check.",
+      "required_stages": ["frame-question", "evidence-and-analysis", "red-team-and-review", "synthesize-deliverable"],
+      "review_required": true,
+      "reviewer_agent": "strategic-advisor"
+    }
+  },
+  "stages": [
+    {
+      "id": "frame-question",
+      "title": "Define decision question, criteria, and evidence standard",
+      "requirement": "mandatory",
+      "depends_on": [],
+      "owner_skills": ["academic-evidence-research", "market-competitive-research", "business-intelligence-analysis", "negotiation-decision-support"],
+      "required_references": [],
+      "entry_criteria": "Decision context and stakeholder audience known.",
+      "exit_criteria": "Scope, inclusion/exclusion criteria, and data sources declared.",
+      "evidence_required": false
+    },
+    {
+      "id": "evidence-and-analysis",
+      "title": "Execute reproducible search, reconciliation, or financial/BI analysis",
+      "requirement": "mandatory",
+      "depends_on": ["frame-question"],
+      "owner_skills": ["academic-evidence-research", "market-competitive-research", "business-intelligence-analysis", "business-case-investment"],
+      "required_references": [],
+      "conditional_references": [
+        "academic-evidence-research/appraisal-statistics-and-integrity.md",
+        "business-intelligence-analysis/bi-metrics-statistics-and-modeling.md",
+        "business-case-investment/financial-modeling-and-defense.md"
+      ],
+      "entry_criteria": "Question and criteria defined.",
+      "exit_criteria": "Dated primary sources, verified formulas/DOIs, and explicit fact vs inference separation.",
+      "evidence_required": true
+    },
+    {
+      "id": "red-team-and-review",
+      "title": "Stress-test assumptions, biases, and sensitivity",
+      "requirement": "conditional",
+      "condition": "Mandatory for high-stakes tier.",
+      "depends_on": ["evidence-and-analysis"],
+      "owner_skills": ["negotiation-decision-support"],
+      "reviewer_agent": "strategic-advisor",
+      "required_references": [],
+      "entry_criteria": "Draft analysis complete.",
+      "exit_criteria": "Premortem/red-team challenges and residual uncertainties documented.",
+      "evidence_required": true
+    },
+    {
+      "id": "synthesize-deliverable",
+      "title": "Produce decision-ready report, deck, or executive brief",
+      "requirement": "mandatory",
+      "depends_on": ["evidence-and-analysis"],
+      "depends_on_by_tier": {
+        "high-stakes": ["red-team-and-review"]
+      },
+      "owner_skills": ["executive-communication", "corporate-document-production", "executive-presentation-design"],
+      "required_references": [],
+      "entry_criteria": "Verified findings ready.",
+      "exit_criteria": "BLUF summary, verified numbers/sources, and clear decision/next actions delivered.",
+      "evidence_required": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "learning-program",
+  "title": "Learning, Exam Prep, Instructional Design & Career Assessment Workflow",
+  "domains": ["learning-research"],
+  "tiers": {
+    "standard": {
+      "description": "Single-subject adaptive tutoring, exam prep plan, or career gap analysis.",
+      "required_stages": ["diagnose-and-scope", "deliver-learning-artifact", "verification-and-retrieval"],
+      "review_required": false
+    },
+    "multi-goal": {
+      "description": "Multi-target study architecture, certification/exam mock lock, or institutional course design requiring independent clean-room assessment.",
+      "required_stages": ["diagnose-and-scope", "deliver-learning-artifact", "independent-assessment", "verification-and-retrieval"],
+      "review_required": true,
+      "reviewer_agent": "learning-assessor"
+    }
+  },
+  "stages": [
+    {
+      "id": "diagnose-and-scope",
+      "title": "Diagnose baseline mastery, syllabus/job requirements, and evidence gaps",
+      "requirement": "mandatory",
+      "depends_on": [],
+      "owner_skills": ["adaptive-learning-tutor", "exam-preparation", "instructional-design", "career-development-and-interviews"],
+      "required_references": ["adaptive-learning-tutor/pedagogical-tactics-and-error-diagnosis.md"],
+      "entry_criteria": "Learner goal, syllabus/edital, or job description available.",
+      "exit_criteria": "Diagnostic baseline and verifiable competency status recorded without inflating small samples.",
+      "evidence_required": false
+    },
+    {
+      "id": "deliver-learning-artifact",
+      "title": "Build adaptive plan, worked examples, course blueprint, or gap matrix",
+      "requirement": "mandatory",
+      "depends_on": ["diagnose-and-scope"],
+      "owner_skills": ["adaptive-learning-tutor", "exam-preparation", "instructional-design", "career-development-and-interviews"],
+      "required_references": [],
+      "conditional_references": [
+        "adaptive-learning-tutor/learning-science-foundations.md",
+        "exam-preparation/certification-and-multi-goal-reuse.md",
+        "career-development-and-interviews/job-gap-and-portfolio-evidence.md"
+      ],
+      "entry_criteria": "Baseline gaps established.",
+      "exit_criteria": "Traceable plan/material produced with active retrieval and transfer tasks.",
+      "evidence_required": true
+    },
+    {
+      "id": "independent-assessment",
+      "title": "Clean-room blind assessment without tutoring hints or answer leakage",
+      "requirement": "conditional",
+      "condition": "Mandatory for multi-goal tier and high-stakes exam/certification readiness claims.",
+      "depends_on": ["deliver-learning-artifact"],
+      "owner_skills": ["exam-preparation"],
+      "reviewer_agent": "learning-assessor",
+      "required_references": [],
+      "entry_criteria": "Clean-room draft assessment ready without answer keys or coaching hints.",
+      "exit_criteria": "Independent assessor verified validity, zero key leakage, and readiness verdict.",
+      "evidence_required": true
+    },
+    {
+      "id": "verification-and-retrieval",
+      "title": "Record spaced-practice schedule, error notebook, and next checkpoint",
+      "requirement": "mandatory",
+      "depends_on": ["deliver-learning-artifact"],
+      "depends_on_by_tier": {
+        "multi-goal": ["independent-assessment"]
+      },
+      "owner_skills": ["adaptive-learning-tutor", "exam-preparation"],
+      "required_references": [],
+      "entry_criteria": "Learning or assessment outputs available.",
+      "exit_criteria": "Concrete error notebook / next active retrieval checkpoint documented.",
+      "evidence_required": false
+    }
+  ]
+}

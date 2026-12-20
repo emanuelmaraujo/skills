@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "id": "web-product",
+  "title": "Web Product Design, Build, QA & Independent Review",
+  "domains": [
+    "web-build",
+    "web-quality",
+    "brand-visual"
+  ],
+  "surface_modes": {
+    "persuade": {
+      "examples": ["landing page", "product showcase", "launch site", "pricing page", "campaign site"],
+      "default_builder": "premium-landing-builder",
+      "optional_research": true
+    },
+    "operate": {
+      "examples": ["analytical dashboard", "SaaS workspace", "admin console", "operational app", "productivity tool", "mobile-first workspace"],
+      "default_builder": "premium-dashboard-builder",
+      "optional_research": false
+    },
+    "learn": {
+      "examples": ["educational web app", "learning OS", "course/study workspace", "interactive practice platform", "flashcard/SRS web app"],
+      "default_builder": "premium-dashboard-builder",
+      "companion_skills": ["instructional-design", "adaptive-learning-tutor"],
+      "optional_research": true
+    },
+    "read": {
+      "examples": ["documentation portal", "knowledge base", "editorial reading experience", "changelog", "article reader"],
+      "default_builder": "premium-landing-builder",
+      "optional_research": false
+    },
+    "experience": {
+      "examples": ["portfolio", "interactive storytelling", "scroll showcase", "3D product showcase"],
+      "default_builder": "premium-landing-builder",
+      "companion_skills": ["web-motion-engineer", "web-3d-experience-builder"],
+      "optional_research": true
+    }
+  },
+  "tiers": {
+    "micro": {
+      "description": "Isolated CSS, copy, or single-component fix with no structural, token, or multi-route impact.",
+      "required_stages": ["scope-and-classify", "implement-or-fix", "verify-change"],
+      "review_required": false
+    },
+    "standard": {
+      "description": "Targeted feature, new view, or visual upgrade inside an existing design system.",
+      "required_stages": ["scope-and-classify", "build-interface", "rendered-visual-qa"],
+      "review_required": false
+    },
+    "product": {
+      "description": "Complete web app, educational app, dashboard, SaaS workspace, or multi-section redesign.",
+      "required_stages": [
+        "scope-and-classify",
+        "design-system",
+        "build-interface",
+        "rendered-visual-qa",
+        "independent-review",
+        "refine-and-final-validate"
+      ],
+      "review_required": true,
+      "reviewer_agent": "visual-critic"
+    },
+    "flagship": {
+      "description": "Greenfield flagship product, brand-to-web launch, or high-risk authenticated web application.",
+      "required_stages": [
+        "scope-and-classify",
+        "reference-and-art-direction",
+        "design-system",
+        "build-interface",
+        "rendered-visual-qa",
+        "specialist-audits",
+        "independent-review",
+        "refine-and-final-validate"
+      ],
+      "review_required": true,
+      "reviewer_agent": "visual-critic",
+      "secondary_reviewer_agent": "independent-reviewer"
+    }
+  },
+  "stages": [
+    {
+      "id": "scope-and-classify",
+      "title": "Classify product surface, risk tier, and real constraints",
+      "requirement": "mandatory",
+      "depends_on": [],
+      "owner_skills": ["web-design-orchestrator"],
+      "required_references": [],
+      "entry_criteria": "User request and workspace/repo context inspected.",
+      "exit_criteria": "Surface mode (persuade|operate|learn|read|experience), depth tier (micro|standard|product|flagship), target viewports, and constraints recorded in workflow state.",
+      "evidence_required": false
+    },
+    {
+      "id": "reference-and-art-direction",
+      "title": "Curate references and commit visual philosophy",
+      "requirement": "conditional",
+      "condition": "Required for flagship greenfield/redesigns or open art direction; optional when an approved DESIGN.md already locks direction.",
+      "depends_on": ["scope-and-classify"],
+      "owner_skills": ["product-art-direction"],
+      "companion_skills": ["web-reference-researcher", "brand-identity-system"],
+      "required_references": ["product-art-direction/concept-territories.md"],
+      "conditional_references": ["web-reference-researcher/curation-lens.md"],
+      "entry_criteria": "Surface mode and brief constraints established.",
+      "exit_criteria": "One committed visual direction with anti-references and specificity rationale recorded before token/code authoring.",
+      "evidence_required": true
+    },
+    {
+      "id": "design-system",
+      "title": "Define or audit semantic tokens, typography, and component craft",
+      "requirement": "conditional",
+      "condition": "Mandatory for product and flagship tiers, or whenever tokens/themes/primitives are created or changed.",
+      "depends_on": ["scope-and-classify"],
+      "owner_skills": ["design-system-architect"],
+      "required_references": [
+        "design-system-architect/system-craft.md",
+        "design-system-architect/interface-craft.md"
+      ],
+      "entry_criteria": "Surface mode and visual direction (or incumbent DESIGN.md) available.",
+      "exit_criteria": "Semantic tokens (color/surface/ink/radius/elevation/type/motion), density rules, and component state contracts implemented or updated.",
+      "evidence_required": true
+    },
+    {
+      "id": "implement-or-fix",
+      "title": "Apply scoped micro fix",
+      "requirement": "conditional",
+      "condition": "Used only in micro tier for isolated fixes.",
+      "depends_on": ["scope-and-classify"],
+      "owner_skills": [],
+      "required_references": [],
+      "entry_criteria": "Root cause of isolated defect located.",
+      "exit_criteria": "Minimal scoped change applied.",
+      "evidence_required": false
+    },
+    {
+      "id": "verify-change",
+      "title": "Verify micro change in rendered or tested target",
+      "requirement": "conditional",
+      "condition": "Used only in micro tier.",
+      "depends_on": ["implement-or-fix"],
+      "owner_skills": [],
+      "required_references": [],
+      "entry_criteria": "Micro fix applied.",
+      "exit_criteria": "Targeted check or screenshot confirms fix without regression.",
+      "evidence_required": false
+    },
+    {
+      "id": "build-interface",
+      "title": "Build interface with specialized surface builder",
+      "requirement": "conditional",
+      "condition": "Mandatory for standard, product, and flagship tiers.",
+      "depends_on": ["scope-and-classify"],
+      "depends_on_by_tier": {
+        "product": ["design-system"],
+        "flagship": ["reference-and-art-direction", "design-system"]
+      },
+      "owner_skills_by_surface": {
+        "persuade": ["premium-landing-builder"],
+        "operate": ["premium-dashboard-builder"],
+        "learn": ["premium-dashboard-builder"],
+        "read": ["premium-landing-builder"],
+        "experience": ["premium-landing-builder"]
+      },
+      "owner_skills": ["premium-dashboard-builder", "premium-landing-builder"],
+      "required_references_by_surface": {
+        "persuade": ["premium-landing-builder/landing-craft.md"],
+        "operate": ["premium-dashboard-builder/operational-craft.md"],
+        "learn": ["premium-dashboard-builder/operational-craft.md"],
+        "read": ["premium-landing-builder/landing-craft.md"],
+        "experience": ["premium-landing-builder/landing-craft.md", "premium-landing-builder/creative-development.md"]
+      },
+      "required_references": [],
+      "entry_criteria": "Design tokens and surface requirements ready.",
+      "exit_criteria": "Modular responsive implementation with complete UI states (populated, empty, loading, error, edge data) builds cleanly.",
+      "evidence_required": true
+    },
+    {
+      "id": "rendered-visual-qa",
+      "title": "Inspect rendered desktop and mobile screens with dual-lens QA",
+      "requirement": "conditional",
+      "condition": "Mandatory for standard, product, and flagship tiers.",
+      "depends_on": ["build-interface"],
+      "owner_skills": ["frontend-visual-qa"],
+      "required_references": ["frontend-visual-qa/aesthetic-critique.md"],
+      "conditional_references": ["frontend-visual-qa/temporal-stability.md"],
+      "entry_criteria": "Built page/app runnable on a local or permitted preview URL.",
+      "exit_criteria": "Desktop and mobile (~390px) captures inspected at 1:1 crop; functional, visual, craft, and edge-data findings recorded.",
+      "evidence_required": true
+    },
+    {
+      "id": "specialist-audits",
+      "title": "Run applicable accessibility, performance, and web security audits",
+      "requirement": "conditional",
+      "condition": "Mandatory for flagship tier; conditional in product tier when auth, critical a11y journeys, or performance budgets apply.",
+      "depends_on": ["build-interface"],
+      "owner_skills": ["web-accessibility-audit"],
+      "companion_skills": ["web-performance-engineer", "web-security-review"],
+      "required_references": [],
+      "entry_criteria": "Working rendered routes exist.",
+      "exit_criteria": "Keyboard/focus/contrast/WCAG checks (and perf/security where applicable) executed with observed evidence.",
+      "evidence_required": true
+    },
+    {
+      "id": "independent-review",
+      "title": "Independent critique/review before delivery",
+      "requirement": "conditional",
+      "condition": "Mandatory for product and flagship tiers.",
+      "depends_on": ["rendered-visual-qa"],
+      "owner_skills": ["frontend-visual-qa"],
+      "reviewer_agent": "visual-critic",
+      "required_references": [],
+      "entry_criteria": "Rendered evidence and workspace ready for an evaluator that did not author the UI.",
+      "exit_criteria": "Independent reviewer emitted structured verdict and findings (or explicitly recorded BLOCKED with reason if subagent runtime unavailable).",
+      "evidence_required": true
+    },
+    {
+      "id": "refine-and-final-validate",
+      "title": "Fix P0/P1 findings and re-verify under matched conditions",
+      "requirement": "conditional",
+      "condition": "Mandatory for product and flagship tiers.",
+      "depends_on": ["independent-review"],
+      "owner_skills": ["frontend-visual-qa"],
+      "required_references": [],
+      "entry_criteria": "Independent review findings available.",
+      "exit_criteria": "All P0/blocker findings resolved and re-observed under matched viewports/states; final report ready.",
+      "evidence_required": true
+    }
+  ]
+}

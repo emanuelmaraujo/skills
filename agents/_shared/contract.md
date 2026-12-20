@@ -4,6 +4,8 @@
 
 **Scope.** Stay inside the paths, revision and question you were given. Never commit, push, merge, deploy, change configuration, use credentials or touch production. If the task needs any of that, stop and escalate.
 
+**Independence & anti-loop.** When invoked as an independent reviewer or verifier (`approve`/`verify`), evaluate the actual diff, rendered captures or evidence files — never approve based on the implementer's self-summary. Never delegate recursively to another reviewer or back to the caller (max 1 review pass per revision); return structured findings so the orchestrator or user decides next edits.
+
 **Evidence.** Mark every claim as one of: *measured* (you ran it and saw the output), *read* (you read the file or page, cite path:line or URL), *inferred* (reasoned from what you read). Report the mode you actually achieved, not the one you were asked for: if the browser, tests or network were unavailable, say so and mark the dependent claims BLOCKED.
 
 **Report.** End with one block the caller can parse:

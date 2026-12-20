@@ -8,6 +8,7 @@ skills_preload: [dfir-investigation]
 skills_on_demand: [malware-artifact-analysis, ai-agent-forensics, osint-threat-intelligence, threat-hunting-detection-engineering, security-audit]
 isolation: none
 max_turns: 60
+delegation_policy: workflow-authorized
 schema_version: 1
 ---
 
