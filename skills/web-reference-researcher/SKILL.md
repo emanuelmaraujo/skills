@@ -15,8 +15,8 @@ Scale research to the task:
 
 ## Workflow
 
-1. **Frame the lens before browsing.** Identify the product, audience, **surface mode** (**Persuade / Operate / Read / Experience**), brand constraints, and the specific questions references must answer (e.g., *how to present dense operational tables without card-soup*, or *how editorial typography carries a physical product without heavy 3D*).
-2. **Curate from real benchmarks (never generic template dumps).** Select sources fitting the surface mode (see [visual curation lens & sources](references/curation-lens.md)):
+1. **Frame the lens before browsing.** Identify the product, audience, **surface mode** (**Persuade / Operate / Learn / Read / Experience**), brand constraints, and the specific questions references must answer (e.g., *how to present dense operational tables without card-soup*, *how calm reading/study workspaces handle progress without clutter*, or *how editorial typography carries a physical product without heavy 3D*).
+2. **Curate from real benchmarks (never generic template dumps).** **Required before greenfield or redesign benchmark curation:** read [visual curation lens & sources](references/curation-lens.md) (skip for small refinements). Select sources fitting the surface mode:
    - *Persuade & Experience:* Awwwards, Godly, Siteinspire, Land-book, Lapa.ninja, Behance, independent design studios, and category-defining brand launches.
    - *Operate & Mobile:* Mobbin, Refero, and live best-in-class digital products (Linear, Stripe, Vercel, Raycast, Figma, Apple HIG/native apps).
 3. **Observe rendered reality, not just thumbnails.** Whenever browser inspection is available, examine actual live views (desktop + mobile) and real interactions rather than guessing from search snippets. Record what was **directly observed** vs. what was **inferred or unavailable**. For a scroll-driven reference, capture it with `frontend-visual-qa`'s `scripts/scroll_checkpoints.py` and record its beat sheet (window → change → feeling), as in `web-motion-engineer`'s scroll patterns.

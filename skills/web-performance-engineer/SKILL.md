@@ -32,6 +32,6 @@ Use the shared report. Baseline, bottleneck analysis, diff, before/after metrics
 Do not claim performance gains without comparable runs or optimize to synthetic scores at the expense of real UX.
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: reduce slow LCP on a product detail page.
-- **Do not use for:** Not this task: fix robots.txt and canonical headers.
+- **Use for:** diagnosing and optimizing LCP, INP, CLS, JS hydration, bundle size, or scroll frame pacing — standalone or as the `specialist-audits` stage of `web-design-orchestrator` when performance budgets, heavy charts, or motion-rich pages apply.
+- **Do not use for:** fixing robots.txt, sitemaps, or canonical headers (`seo-technical-auditor`) or visual layout/craft QA without speed regressions (`frontend-visual-qa`).
 - Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.

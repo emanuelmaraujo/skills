@@ -33,6 +33,6 @@ Use the shared report. Accessibility findings by journey and severity, WCAG refe
 Never claim WCAG compliance solely from static analyzers or perfect Lighthouse accessibility scores.
 
 ## Activation boundary and worked pattern
-- **Use for:** Task: diagnose keyboard trap in a checkout modal.
-- **Do not use for:** Not this task: change card shadows and brand colors.
+- **Use for:** auditing or fixing WCAG compliance, keyboard navigation, focus traps, screen-reader semantics, touch targets, or contrast — standalone or as the `specialist-audits` stage of `web-design-orchestrator` on Flagship/high-risk web apps (auth, checkout, educational/exam flows).
+- **Do not use for:** changing card shadows, brand colors, or generic visual polish (`frontend-visual-qa` / `design-system-architect`).
 - Load [worked scenario](references/worked-scenario.md) only when a concrete example is useful.

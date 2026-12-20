@@ -8,6 +8,7 @@ skills_preload: [security-audit]
 skills_on_demand: [api-security-review, web-security-review, threat-modeling, ai-agent-hardening, secure-coding-baseline, data-protection-engineering, pentest-governance-remediation, vulnerability-triage-remediation]
 isolation: none
 max_turns: 80
+delegation_policy: workflow-authorized
 schema_version: 1
 ---
 

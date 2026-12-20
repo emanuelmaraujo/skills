@@ -547,7 +547,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     evidence = {k: bool(re.search(rx, acts, re.I)) for k, rx in task.get("evidence", {}).items()}
     changed = subprocess.run(["git", "status", "--porcelain"], cwd=ws, capture_output=True, text=True).stdout.split("\n")
     hidden = [Path(a).stem for a in task["check"][1:] if a.endswith((".py", ".json"))]
-    check_cmd = [a.replace("{workspace}", str(ws)).replace("{chromium}", CHROMIUM) for a in task["check"]]
+    check_cmd = [a.replace("{workspace}", str(ws)).replace("{chromium}", CHROMIUM).replace("{log}", str(log)) for a in task["check"]]
     check_cmd[0] = sys.executable if check_cmd[0] == "python" else check_cmd[0]
     try:
         cp = subprocess.run(check_cmd, cwd=EVALS, capture_output=True, text=True, timeout=300)

@@ -42,6 +42,13 @@ class CanonicalAgentTests(unittest.TestCase):
         bad = dict(meta, skills_preload=["no-such-skill"])
         self.assertTrue(any("unknown skill" in e for e in agents.validate(meta["name"], bad, body, skills)))
         self.assertTrue(any("Limits" in e for e in agents.validate(meta["name"], meta, body.replace("## Limits", ""), skills)))
+        # Controlled delegation safety invariants: never allow edit or delegate on workflow-authorized agents
+        bad = dict(meta, role="verify", capabilities=["read", "edit"], isolation="worktree", delegation_policy="workflow-authorized")
+        self.assertTrue(any("edit or delegate" in e for e in agents.validate(meta["name"], bad, body, skills)))
+        bad = dict(meta, role="verify", capabilities=["read", "delegate"], delegation_policy="workflow-authorized")
+        self.assertTrue(any("edit or delegate" in e for e in agents.validate(meta["name"], bad, body, skills)))
+        bad = dict(meta, role="investigate", capabilities=["read"], delegation_policy="workflow-authorized")
+        self.assertTrue(any("role approve or verify" in e for e in agents.validate(meta["name"], bad, body, skills)))
 
 
 class AdapterTests(unittest.TestCase):

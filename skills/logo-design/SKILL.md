@@ -36,7 +36,7 @@ Atue como **designer sênior de identidade visual e especialista em lettering/ti
 
 ## Deliverables
 
-Entregue o racional conceitual enxuto, a visualização do **logo isolado em condições neutras** (antes de quaisquer mockups), prévias renderizadas em escalas e fundos reais, SVG master editável e variantes solicitadas, inventário de fontes/licenças/proveniência e limitações jurídicas de busca de marca. Para protocolo formal de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md). Para expandir o universo visual completo, pareie com `brand-identity-system`; para dar vida cinética à marca aprovada, pareie com `logo-animation`.
+Entregue o racional conceitual enxuto, a visualização do **logo isolado em condições neutras** (antes de quaisquer mockups), prévias renderizadas em escalas e fundos reais, SVG master editável e variantes solicitadas, inventário de fontes/licenças/proveniência e limitações jurídicas de busca de marca. Para protocolo formal de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md). Para expandir o universo visual completo, pareie com `brand-identity-system`; para dar vida cinética à marca aprovada, pareie com `logo-animation`. Quando precisar validar a própria skill, consulte opcionalmente os [casos de avaliação](references/evaluation-cases.md).
 
 ## Proveniência
 

@@ -17,21 +17,32 @@ class UserInstall(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_install_writes_native_files_with_owner_line_and_explicit_only_description(self):
+    def test_install_writes_native_files_with_owner_line_and_controlled_delegation_policy(self):
         agents.install_user(self.home)
-        names = [m["name"] for m, _ in agents.load_all()]
-        for n in names:
+        loaded = agents.load_all()
+        for meta, _ in loaded:
+            n = meta["name"]
+            expected_suffix = (agents.WORKFLOW_AUTH.strip()
+                               if meta.get("delegation_policy") == "workflow-authorized"
+                               else agents.EXPLICIT.strip())
             claude = (self.home / ".claude/agents" / f"{n}.md").read_text(encoding="utf-8")
             self.assertTrue(claude.startswith("---\n"))
             front = claude.split("\n---\n", 1)[0]
-            self.assertIn(agents.EXPLICIT.strip(), front)
+            self.assertIn(expected_suffix, front, n)
             self.assertIn(agents.OWNER, claude.split("\n---\n", 1)[1].splitlines()[0])
             codex = (self.home / ".codex/agents" / f"{n}.toml").read_text(encoding="utf-8")
             self.assertTrue(codex.startswith("# " + agents.OWNER))
-            self.assertIn(agents.EXPLICIT.strip(), codex)
+            self.assertIn(expected_suffix, codex, n)
             agy = (self.home / ".gemini/config/agents" / f"{n}.md").read_text(encoding="utf-8")
             self.assertTrue(agy.startswith("---\n"))
+            self.assertIn(expected_suffix, agy.split("\n---\n", 1)[0], n)
         self.assertTrue(all(line.startswith("ok") for line in agents.install_user(self.home)))
+
+    def test_explicit_policy_override_forces_name_only_on_all_agents(self):
+        agents.install_user(self.home, platforms=("claude",), policy_mode="explicit")
+        for meta, _ in agents.load_all():
+            claude = (self.home / ".claude/agents" / f"{meta['name']}.md").read_text(encoding="utf-8")
+            self.assertIn(agents.EXPLICIT.strip(), claude.split("\n---\n", 1)[0])
 
     def test_foreign_and_other_checkout_files_are_left_untouched(self):
         d = self.home / ".claude/agents"

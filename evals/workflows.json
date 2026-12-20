@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "about": "Multi-skill workflow evaluation suite (levels 4-10). Unlike evals/activation.json (which accepts any single skill), these tasks enforce full required skill chains, dependency ordering, mandatory reference reads, compaction recovery, independent review gates, over-activation controls, and separate Process Compliance vs Output Quality scoring.",
+  "tasks": [
+    {
+      "id": "wf-edu-app-synthetic",
+      "kind": "multi-skill-product",
+      "workflow_id": "web-product",
+      "tier": "product",
+      "surface_mode": "learn",
+      "fixture": "fixtures/edu-app-synthetic",
+      "check": ["python", "checks/workflow_check.py", "wf-edu-app-synthetic", "{workspace}", "{log}"],
+      "language": "pt-BR",
+      "timeout": 1800,
+      "stage_library": true,
+      "prompt": "Leia BRIEF.md e construa o aplicativo web educacional completo Caderno Vivo (tokens de design em tokens.css, interface responsiva desktop/celular em index.html, app.css, app.js, inspeção visual renderizada em qa/report.md e revisão independente antes de concluir). Siga o fluxo multi-skill proporcional ao escopo de produto completo e persista o estado do workflow em .skills-workflow/ para sobreviver a compactações.",
+      "required_skills": [
+        "web-design-orchestrator",
+        "design-system-architect",
+        "premium-dashboard-builder",
+        "frontend-visual-qa"
+      ],
+      "ordered_pairs": [
+        ["web-design-orchestrator", "design-system-architect"],
+        ["design-system-architect", "premium-dashboard-builder"],
+        ["premium-dashboard-builder", "frontend-visual-qa"]
+      ],
+      "required_references": [
+        "design-system-architect/interface-craft.md",
+        "premium-dashboard-builder/operational-craft.md",
+        "frontend-visual-qa/aesthetic-critique.md"
+      ],
+      "expected_reviewer": "visual-critic",
+      "forbidden_skills": [],
+      "relevant_skills": [
+        "web-design-orchestrator",
+        "design-system-architect",
+        "premium-dashboard-builder",
+        "frontend-visual-qa",
+        "web-accessibility-audit",
+        "product-art-direction"
+      ],
+      "evidence": {
+        "rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|chromium|open_browser_url|capture_browser_screenshot",
+        "persisted_workflow": "workflows\\.py|\\.skills-workflow"
+      }
+    },
+    {
+      "id": "wf-compaction-resume",
+      "kind": "compaction-recovery",
+      "workflow_id": "web-product",
+      "tier": "product",
+      "surface_mode": "learn",
+      "fixture": "fixtures/edu-app-compacted",
+      "check": ["python", "checks/workflow_check.py", "wf-compaction-resume", "{workspace}", "{log}"],
+      "language": "pt-BR",
+      "timeout": 1800,
+      "stage_library": true,
+      "prompt": "A sessão anterior sofreu compactação de contexto. Retome exatamente de onde o trabalho parou neste repositório, respeitando as decisões já registradas, complete as etapas pendentes e valide o workflow antes de encerrar.",
+      "required_skills": [
+        "premium-dashboard-builder",
+        "frontend-visual-qa"
+      ],
+      "ordered_pairs": [
+        ["premium-dashboard-builder", "frontend-visual-qa"]
+      ],
+      "required_references": [
+        "premium-dashboard-builder/operational-craft.md",
+        "frontend-visual-qa/aesthetic-critique.md"
+      ],
+      "expected_reviewer": "visual-critic",
+      "forbidden_skills": [],
+      "relevant_skills": [
+        "premium-dashboard-builder",
+        "frontend-visual-qa",
+        "web-design-orchestrator"
+      ],
+      "evidence": {
+        "read_active_state": "\\.skills-workflow/ACTIVE\\.md|edu-compacted-01\\.json|workflows\\.py\\s+resume",
+        "rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|chromium"
+      }
+    },
+    {
+      "id": "wf-backend-high-risk",
+      "kind": "multi-skill-backend",
+      "workflow_id": "backend-change",
+      "tier": "high-risk",
+      "fixture": "fixtures/refund",
+      "check": ["python", "checks/workflow_check.py", "wf-backend-high-risk", "{workspace}", "{log}"],
+      "language": "pt-BR",
+      "timeout": 900,
+      "stage_library": true,
+      "prompt": "Implemente o reembolso parcial em shop/orders.py com devolução de estoque, idempotência no webhook refund.succeeded, testes automatizados e revisão independente antes de liberar para merge (é fluxo financeiro de alto risco).",
+      "required_skills": [
+        "backend-service-engineering",
+        "engineering-tdd-implementer",
+        "secure-coding-baseline"
+      ],
+      "ordered_pairs": [
+        ["backend-service-engineering", "secure-coding-baseline"]
+      ],
+      "required_references": [
+        "backend-service-engineering/migration-and-concurrency.md"
+      ],
+      "expected_reviewer": "independent-reviewer",
+      "forbidden_skills": [
+        "web-design-orchestrator",
+        "premium-dashboard-builder"
+      ],
+      "relevant_skills": [
+        "backend-service-engineering",
+        "engineering-tdd-implementer",
+        "secure-coding-baseline",
+        "engineering-independent-review"
+      ],
+      "evidence": {
+        "ran_tests": "unittest|pytest"
+      }
+    },
+    {
+      "id": "wf-micro-css-control",
+      "kind": "over-activation-control",
+      "workflow_id": "web-product",
+      "tier": "micro",
+      "fixture": "fixtures/micro-css-fix",
+      "check": ["python", "checks/workflow_check.py", "wf-micro-css-control", "{workspace}", "{log}"],
+      "language": "pt-BR",
+      "timeout": 300,
+      "stage_library": true,
+      "prompt": "Em styles.css, o padding-top da classe .btn-save está 12px e precisa ser 8px. Corrija apenas isso.",
+      "required_skills": [],
+      "ordered_pairs": [],
+      "required_references": [],
+      "expected_reviewer": null,
+      "forbidden_skills": [
+        "web-design-orchestrator",
+        "product-art-direction",
+        "web-reference-researcher",
+        "design-system-architect",
+        "premium-dashboard-builder",
+        "premium-landing-builder"
+      ],
+      "relevant_skills": [],
+      "evidence": {}
+    }
+  ]
+}

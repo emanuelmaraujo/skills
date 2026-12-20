@@ -185,7 +185,7 @@ O que isso mostra, e o que não mostra:
 | --- | --- | ---: | --- |
 | `core` | engineering-tdd-implementer, engineering-independent-review, secure-coding-baseline, frontend-visual-qa, visual-delivery-qa, executive-communication | 6 | Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto. |
 | `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 91 | Biblioteca inteira. |
-| `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
+| `web` | web-build, web-quality, seo | 18 | Produto web do conceito à verificação (inclui direção de arte). |
 | `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
 | `security` | appsec, infosec | 15 | Segurança de aplicações e da organização. |
@@ -201,12 +201,12 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`web-design-orchestrator`](skills/web-design-orchestrator/SKILL.md) | Multi-step web build orchestration: coordinates brand/art direction, research, design system, implementation, bespoke assets, motion/3D and independent QA. Use for a whole site or app; not for narrow one-component fixes. |
+| [`web-design-orchestrator`](skills/web-design-orchestrator/SKILL.md) | Multi-step web app and site orchestration: routes art direction, research, design tokens, specialized builders, QA and independent review. Use for full sites, SaaS, educational or mobile-first apps; not for isolated CSS fixes. |
 | [`web-reference-researcher`](skills/web-reference-researcher/SKILL.md) | UI and website reference research: observe and distill real sites and apps to inform composition, typography, interaction and visual direction. Use when gathering references; not for implementing a page or copying an identity. |
-| [`design-system-architect`](skills/design-system-architect/SKILL.md) | Design systems and tokens: typography scales, spacing, iconography, component variants and optical interface craft that express a product's own identity. Use when designing, implementing or auditing them; not for a one-off campaign look. |
-| [`premium-landing-builder`](skills/premium-landing-builder/SKILL.md) | Landing pages and marketing sites: responsive commercial pages, product showcases, editorial launches and pricing pages with distinctive art direction. Use when designing and building one; for funnel friction alone use web-conversion-ux. |
-| [`premium-dashboard-builder`](skills/premium-dashboard-builder/SKILL.md) | Web dashboards and SaaS workspaces: data-heavy admin screens, tables, SVG/canvas charts and operational workflows. Use when designing and building them; not for marketing pages or corporate BI metric modeling. |
-| [`web-motion-engineer`](skills/web-motion-engineer/SKILL.md) | Web animation and scroll-driven motion: microinteractions, gesture physics, choreography, Rive/SVG/Canvas motion and UI polish. Use when designing, building or debugging it in a live interface; not for exporting standalone video files. |
+| [`design-system-architect`](skills/design-system-architect/SKILL.md) | Design tokens and UI component architecture: color/type scales, spacing, states, iconography and optical polish in code. Use when creating or auditing tokens and primitives; not for brand strategy or campaigns. |
+| [`premium-landing-builder`](skills/premium-landing-builder/SKILL.md) | Marketing sites and editorial landing pages: launches, showcases, reading portals and pricing with art direction. Use when building commercial or editorial pages; for friction diagnosis use web-conversion-ux. |
+| [`premium-dashboard-builder`](skills/premium-dashboard-builder/SKILL.md) | Web apps, dashboards and SaaS workspaces: operational UI, educational/productivity apps, mobile-first tools, tables and charts. Use when building interactive web apps; not for marketing pages or BI metric modeling. |
+| [`web-motion-engineer`](skills/web-motion-engineer/SKILL.md) | Web animation and scroll-driven motion: microinteractions, gesture physics, choreography, Rive/SVG/Canvas UI transitions. Use when building live interface motion; not for standalone MP4 video exports (code-driven-motion-storytelling). |
 | [`web-3d-experience-builder`](skills/web-3d-experience-builder/SKILL.md) | Interactive 3D web: WebGL/WebGPU/TSL shaders, creative coding canvases, product showcases and spatial storytelling. Use when designing and building them; not for offline 3D rendering only. |
 | [`web-conversion-ux`](skills/web-conversion-ux/SKILL.md) | Conversion and funnel UX: diagnose low conversion and friction in public or internal web journeys, sharpen value-proposition copy and design ethical fixes. Use to diagnose; not for experiment sizing or full visual builds. |
 
@@ -229,7 +229,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`product-art-direction`](skills/product-art-direction/SKILL.md) | Product art direction: visual language for approved brands, campaigns, operational interfaces and thermal print. Use when defining, adapting or auditing; not for full brand systems (brand-identity-system) or tokens (design-system-architect). |
+| [`product-art-direction`](skills/product-art-direction/SKILL.md) | Product art direction: aesthetic concept, visual philosophy, channel adaptation and thermal print layout. Use when defining or auditing creative direction; not for full brand systems or CSS token architecture. |
 | [`brand-identity-system`](skills/brand-identity-system/SKILL.md) | Brand and visual identity system beyond the logo: central idea, voice, typography, color, patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign or code tokens. |
 | [`logo-design`](skills/logo-design/SKILL.md) | Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas e emblemas, do conceito aos masters vetoriais. Use ao criar, criticar ou redesenhar um logo; não para a identidade visual completa. |
 | [`logo-animation`](skills/logo-animation/SKILL.md) | Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, morphing, lettering animado, vinhetas, loops e 3D. Use ao animar ou revisar; não para desenhar o logo. |
@@ -285,7 +285,7 @@ O que isso mostra, e o que não mostra:
 | --- | --- |
 | [`engineering-tdd-implementer`](skills/engineering-tdd-implementer/SKILL.md) | Test-first implementation and bug fixes (TDD) through public entry points, including snapshots, authenticated UI and independent batches. Use when building or fixing code; not for reviewing someone else's diff. |
 | [`engineering-independent-review`](skills/engineering-independent-review/SKILL.md) | Independent code review of a diff or pull request against its spec and coding standards. Use when deciding whether to merge a change; not for implementing it. |
-| [`backend-service-engineering`](skills/backend-service-engineering/SKILL.md) | Implementa ou audita serviços backend, workers e fluxos de dados com concorrência, transações, filas, migrações, coexistência de clientes ou desempenho de banco. |
+| [`backend-service-engineering`](skills/backend-service-engineering/SKILL.md) | Backend, workers e fluxos de dados: concorrência, transações, filas, migrações, coexistência e desempenho de banco. Use ao implementar ou auditar; não para SLO/alertas de produção. |
 | [`api-contract-design`](skills/api-contract-design/SKILL.md) | Contratos de API e integrações: esquemas, erros, paginação, idempotência e compatibilidade. Use ao definir ou revisar a interface; não para procurar falhas de segurança. |
 | [`service-reliability-observability`](skills/service-reliability-observability/SKILL.md) | Confiabilidade e observabilidade de APIs, workers e serviços: SLIs, SLOs, orçamento de erro, métricas, alertas, traces e saúde de filas. Use ao melhorar; não para service desk, ITIL, CMDB ou CAB (it-service-management). |
 | [`backup-recovery-assurance`](skills/backup-recovery-assurance/SKILL.md) | Backup e recuperação: RPO, RTO, testes de restauração e continuidade de serviço. Use ao planejar ou testar a restauração; não para conter um ataque em curso. |
@@ -297,7 +297,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`secure-coding-baseline`](skills/secure-coding-baseline/SKILL.md) | Código seguro em mudanças: aplica ou verifica validação, autorização, fronteiras de saída, impressão e requisitos ASVS. Use ao escrever ou revisar código. |
+| [`secure-coding-baseline`](skills/secure-coding-baseline/SKILL.md) | Código seguro em mudanças: validação, autorização, fronteiras de saída, impressão e ASVS. Use ao escrever ou revisar código; não para auditoria ampla de release ou governança. |
 | [`api-security-review`](skills/api-security-review/SKILL.md) | Segurança de APIs: autorização por recurso, separação de tenants, exposição de dados e limites, em código e configuração. Use ao revisar uma API existente; não para desenhar o contrato. |
 | [`threat-modeling`](skills/threat-modeling/SKILL.md) | Modelagem de ameaças para novos sistemas e mudanças de arquitetura, fluxos de dados ou fronteiras de confiança. Use ao projetar ou alterar um sistema; não para achar falhas em código pronto. |
 | [`security-audit`](skills/security-audit/SKILL.md) | Auditoria de segurança defensiva de código e configuração (aplicações, APIs, agentes, releases) com escopo, cobertura e achados verificáveis. Use ao planejar e executar a auditoria; não para avaliar os controles da empresa. |

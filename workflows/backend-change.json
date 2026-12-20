@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "backend-change",
+  "title": "Backend, API, Data & Concurrency Change Workflow",
+  "domains": ["engineering", "appsec"],
+  "tiers": {
+    "micro": {
+      "description": "Isolated refactor or typo with no contract, auth, concurrency, or migration impact.",
+      "required_stages": ["scope-and-risk", "implement-with-tests"],
+      "review_required": false
+    },
+    "standard": {
+      "description": "Feature or bug fix touching business logic, API endpoints, or persistence.",
+      "required_stages": ["scope-and-risk", "implement-with-tests", "security-baseline-check"],
+      "review_required": false
+    },
+    "high-risk": {
+      "description": "Change touching money, tenant isolation, auth, schema migrations, idempotency, or webhooks.",
+      "required_stages": [
+        "scope-and-risk",
+        "contract-and-invariants",
+        "implement-with-tests",
+        "security-baseline-check",
+        "independent-code-review"
+      ],
+      "review_required": true,
+      "reviewer_agent": "independent-reviewer"
+    }
+  },
+  "stages": [
+    {
+      "id": "scope-and-risk",
+      "title": "Inspect repo rules, contracts, and risk tier",
+      "requirement": "mandatory",
+      "depends_on": [],
+      "owner_skills": ["engineering-tdd-implementer"],
+      "required_references": [],
+      "entry_criteria": "Task requirements and target repo inspected.",
+      "exit_criteria": "Risk tier (micro|standard|high-risk), invariants, and test observers declared.",
+      "evidence_required": false
+    },
+    {
+      "id": "contract-and-invariants",
+      "title": "Verify API contract, migrations, and concurrency invariants",
+      "requirement": "conditional",
+      "condition": "Mandatory for high-risk tier.",
+      "depends_on": ["scope-and-risk"],
+      "owner_skills": ["backend-service-engineering"],
+      "companion_skills": ["api-contract-design"],
+      "required_references": ["backend-service-engineering/migration-and-concurrency.md"],
+      "entry_criteria": "Affected entry points and schemas identified.",
+      "exit_criteria": "Idempotency, transaction boundaries, and migration coexistence strategy documented.",
+      "evidence_required": false
+    },
+    {
+      "id": "implement-with-tests",
+      "title": "Write failing tests first and implement via public entry points",
+      "requirement": "mandatory",
+      "depends_on": ["scope-and-risk"],
+      "depends_on_by_tier": {
+        "high-risk": ["contract-and-invariants"]
+      },
+      "owner_skills": ["engineering-tdd-implementer"],
+      "required_references": ["engineering-tdd-implementer/evidence-patterns.md"],
+      "entry_criteria": "Acceptance criteria mapped to automated observers.",
+      "exit_criteria": "Tests (including duplicate/retry/edge cases) pass through public entry points.",
+      "evidence_required": true
+    },
+    {
+      "id": "security-baseline-check",
+      "title": "Verify auth, tenant boundaries, and input/output safety",
+      "requirement": "conditional",
+      "condition": "Mandatory for standard and high-risk tiers.",
+      "depends_on": ["implement-with-tests"],
+      "owner_skills": ["secure-coding-baseline"],
+      "companion_skills": ["api-security-review"],
+      "required_references": [],
+      "entry_criteria": "Implementation and tests in place.",
+      "exit_criteria": "Allowed, denied, and error paths checked against authorization and validation rules.",
+      "evidence_required": false
+    },
+    {
+      "id": "independent-code-review",
+      "title": "Independent diff review against spec before merge",
+      "requirement": "conditional",
+      "condition": "Mandatory for high-risk tier.",
+      "depends_on": ["security-baseline-check"],
+      "owner_skills": ["engineering-independent-review"],
+      "reviewer_agent": "independent-reviewer",
+      "required_references": [],
+      "entry_criteria": "Diff and test results ready.",
+      "exit_criteria": "Independent reviewer emitted verdict and findings; blockers resolved.",
+      "evidence_required": true
+    }
+  ]
+}

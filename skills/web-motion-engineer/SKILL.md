@@ -1,6 +1,6 @@
 ---
 name: web-motion-engineer
-description: "Web animation and scroll-driven motion: microinteractions, gesture physics, choreography, Rive/SVG/Canvas motion and UI polish. Use when designing, building or debugging it in a live interface; not for exporting standalone video files."
+description: "Web animation and scroll-driven motion: microinteractions, gesture physics, choreography, Rive/SVG/Canvas UI transitions. Use when building live interface motion; not for standalone MP4 video exports (code-driven-motion-storytelling)."
 ---
 
 # web-motion-engineer
@@ -23,7 +23,7 @@ Before writing a keyframe, evaluate what the user needs to notice, understand, o
    - Use purposeful easing curves when fixed timing fits (typically crisp `ease-out` for entrances/exits, symmetric `ease-in-out` for on-screen repositioning, `linear` for continuous progress or hold-to-confirm timers), calibrating duration and bounce to distance, mass, and brand character rather than applying fixed universal numbers.
    - Apply compounding optical details thoughtfully: scale popovers from near-full size rather than `0` when groundedness helps, anchor `transform-origin` to the trigger, provide immediate pointer-down tactile feedback, and remove exiting items from layout flow immediately (`popLayout` / FLIP) so siblings close gaps smoothly.
 3. **Select the right engine for intent, compatibility, license, and maintenance.** Never force one library:
-   - **CSS transitions / WAAPI / View Transitions API / Scroll-driven CSS:** crisp state feedback, press states, shared-element route/view transitions, `clip-path` reveals, and variable-font axis animation.
+   - **CSS transitions / WAAPI / View Transitions API / Scroll-driven CSS:** crisp state feedback, press states, shared-element route/view transitions (when animating route/view transitions, back/forward history, or scroll restoration, **read before** implementing: [navigation continuity & view transitions](references/navigation-continuity.md)), `clip-path` reveals, and variable-font axis animation.
    - **Motion (`motion/react`):** React `layout`/`layoutId` shared elements, `AnimatePresence mode="popLayout"`, velocity-seeded springs, 1:1 `useMotionValue` drag gestures, `useScroll`.
    - **GSAP (`gsap`, `ScrollTrigger`, `Flip`, `SplitText`, `MorphSVG`):** complex multi-stage timelines, pinned scroll storytelling, typographic splits, and intricate SVG morphing (verify Standard License commercial terms).
    - **Rive (`rive-wasm` / State Machines / Data Binding):** stateful, interactive vector/2D/3D graphics that react continuously to real app state, inputs, or live data rather than playing a linear video (MIT web runtime; note that exporting `.riv` requires a Rive account and free exports include a splash screen).

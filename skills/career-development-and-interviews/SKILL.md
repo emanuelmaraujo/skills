@@ -23,7 +23,7 @@ Identifique a vaga ou família de cargos alvo (descrição real, nível de senio
      3. **Lacuna real:** competência obrigatória ainda fraca ou ausente — entra no plano priorizado;
      4. **Não diagnosticado (`ND`):** sem evidência ainda — requer checagem rápida antes de investir muitas horas.
    - Reaproveite evidências legítimas de estudos, certificações, entregas de trabalho (anonimizadas quanto a dados confidenciais) e projetos autorais, **jamais fabricando experiências, métricas ou qualificações**.
-   Consulte [análise de vagas, lacunas e portfólio verificável](references/job-gap-and-portfolio-evidence.md).
+   **Obrigatório antes de classificar lacunas ou emitir veredito de prontidão:** leia [análise de vagas, lacunas e portfólio verificável](references/job-gap-and-portfolio-evidence.md).
 3. **Curadoria de cursos e capacitações orientada a retorno real.**
    - Organize cursos disponíveis, em andamento, pausados e concluídos vinculando cada um às competências-alvo.
    - Priorize por **lacuna obrigatória × valor profissional × reaproveitamento entre objetivos**; sinalize cursos redundantes com conteúdo já dominado ou com outra trilha ativa.
@@ -32,7 +32,7 @@ Identifique a vaga ou família de cargos alvo (descrição real, nível de senio
    - **Entrevista técnica:** proponha cenários realistas de arquitetura, diagnóstico, trade-offs ou resolução prática sob limite de tempo, com perguntas de aprofundamento (*follow-ups*) e sem responder pelo candidato.
    - **Entrevista comportamental:** treine narrativas **STAR** (Situação, Tarefa, Ação, Resultado) ancoradas em casos reais do candidato e cenários situacionais (**SJT**), avaliados por **rubricas comportamentais observáveis (BARS)** — nunca por testes superficiais de personalidade.
    - **Avaliação independente:** quando o candidato quiser veredito rigoroso de prontidão sem viés de coaching, recomende avaliação cega separada (`learning-assessor`).
-   Consulte [simulação de entrevistas e curadoria de cursos](references/interview-simulation-and-course-curation.md).
+   Quando conduzir simulações de entrevista ou curar cursos, leia [simulação de entrevistas e curadoria de cursos](references/interview-simulation-and-course-curation.md).
 5. **Feche com plano enxuto de ação e evidências.** Entregue o mapa de prontidão honesta (com pisos amostrais), os próximos 2–3 exercícios ou projetos demonstráveis de maior alavancagem e o que precisa ser checado sem IA.
 
 ## Limites inegociáveis

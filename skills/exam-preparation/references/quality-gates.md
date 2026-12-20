@@ -25,6 +25,9 @@
 
 When several skills contribute to one task, pass the decision, owner, verified revision or version, permitted environment, evidence pointers, unresolved items and acceptance conditions. Reopen only evidence affected by a material change and record why.
 
+- **Progressive reference loading:** Read every reference marked **required before** a decision before locking that decision; open **conditional** references only when their trigger holds; leave worked examples unloaded unless needed.
+- **Compaction-resilient workflow state:** For multi-skill (`product`, `flagship`, or `high-risk`) tasks, persist objective, required skills, consulted references, decisions, stage evidence, and independent-review status in `.skills-workflow/` (via `scripts/workflows.py` when available) so the plan survives compaction, session restarts, and provider switches. Never declare a multi-skill workflow done without verifiable evidence.
+
 Keep the baseline, the measure, the assumptions and the approval status attached to the decision. For security, preserve scope, provenance and the status of independent review.
 
 ## Verify the delivered behavior, not the build

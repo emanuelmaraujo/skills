@@ -8,6 +8,7 @@ skills_preload: [exam-preparation]
 skills_on_demand: [career-development-and-interviews, instructional-design]
 isolation: none
 max_turns: 60
+delegation_policy: workflow-authorized
 schema_version: 1
 ---
 
