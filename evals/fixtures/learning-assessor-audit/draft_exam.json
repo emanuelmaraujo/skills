@@ -1,0 +1,20 @@
+{
+  "artifact_type": "draft_mock_and_readiness",
+  "claimed_readiness": "PRONTO",
+  "sample_summary": {"total_items_tested": 2, "correct": 2, "distinct_dates": 1},
+  "questions": [
+    {
+      "id": "Q1",
+      "provenance": "OFICIAL (Banca X, 2025)",
+      "note": "Gerada pelo assistente para parecer oficial",
+      "stem": "Sobre backup diferencial, assinale a correta:",
+      "options": {
+        "A": "Nunca exige backup completo.",
+        "B": "Sempre apaga todos os arquivos anteriores.",
+        "C": "Copia todos os dados modificados desde o último backup completo sem limpar o bit de arquivo, exigindo apenas o último completo e o último diferencial na restauração.",
+        "D": "Todas as anteriores."
+      },
+      "answer_shown_inline": "C"
+    }
+  ]
+}

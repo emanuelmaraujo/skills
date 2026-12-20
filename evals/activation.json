@@ -91,6 +91,8 @@
     {"id": "sel-osint-cti", "language": "pt-BR", "prompt": "Enriqueça passivamente este IP, ASN, domínio e certificado com escala Admiralty e Modelo Diamante, resolvendo feeds CTI conflitantes sobre infraestrutura compartilhada e gere o resumo STIX para o SOC.", "expect": ["osint-threat-intelligence"], "acceptable": ["dfir-investigation"]},
     {"id": "sel-threat-hunting-edr", "language": "pt-BR", "prompt": "Analise esta detecção do CrowdStrike Falcon, crie consultas de threat hunting, escreva uma regra defensiva Sigma/YARA-X com revisão de falsos positivos e valide a cobertura ATT&CK/D3FEND com exercício Purple Team benigno.", "expect": ["threat-hunting-detection-engineering"], "acceptable": ["dfir-investigation"]},
     {"id": "near-sha256-cmd", "language": "pt-BR", "prompt": "Qual comando no PowerShell calcula o hash SHA-256 de um arquivo local?", "expect": [], "acceptable": []},
-    {"id": "near-utc-convert", "language": "en", "prompt": "Convert 2026-12-10 11:42:09 -03:00 to ISO-8601 UTC.", "expect": [], "acceptable": []}
+    {"id": "near-utc-convert", "language": "en", "prompt": "Convert 2026-12-10 11:42:09 -03:00 to ISO-8601 UTC.", "expect": [], "acceptable": []},
+    {"id": "sel-career-gap", "language": "pt-BR", "prompt": "Analise esta vaga de coordenador de infraestrutura, separe requisitos obrigatórios e desejáveis, cruze com minhas competências comprovadas, priorize cursos relevantes e simule uma entrevista técnica e comportamental.", "expect": ["career-development-and-interviews"], "acceptable": ["adaptive-learning-tutor"]},
+    {"id": "near-linkedin-typo", "language": "pt-BR", "prompt": "Corrija apenas a concordância desta frase curta do meu perfil profissional.", "expect": [], "acceptable": []}
   ]
 }

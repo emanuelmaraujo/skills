@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->90<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **19 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
+Biblioteca de **<!-- count -->91<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **21 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, carreira, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -16,8 +16,8 @@ Requer Git e Python 3.10+. O instalador só usa a biblioteca padrão.
 ```sh
 git clone https://github.com/emanuelmaraujo/skills.git
 cd skills
-python scripts/skills.py install           # vincula as 90 skills em todos os ambientes
-python scripts/agents.py install           # opcional: instala os 19 agentes (acionamento explícito)
+python scripts/skills.py install           # vincula as 91 skills em todos os ambientes
+python scripts/agents.py install           # opcional: instala os 21 agentes (acionamento explícito)
 python scripts/skills.py doctor --probe    # verifica instalação e descoberta real por plataforma
 python scripts/agents.py status            # confere integridade e atualização dos agentes
 ```
@@ -56,9 +56,9 @@ O grupo e perfil [`cyber-investigation`](docs/cyber-investigation-ecosystem.md) 
 - **Sandbox fail-closed e simulação benigna (`sandbox-dynamic-analysis` + `scripts/lab_harness.py`, `threat-hunting-detection-engineering` + `scripts/benign_sim.py`):** harness local exclusivo para fixtures benignos (`env-check`, rede mock em loopback, comparação A vs. B, teardown SHA-256), simulador auditável de telemetria e avaliação de regras Sigma/EDR (`PASS`/`FAIL`/`INCONCLUSIVE`/`NOT_TESTED`/`BLOCKED`, sem malware funcional ou evasão) e [blueprint de VM externa / Hyper-V](skills/sandbox-dynamic-analysis/references/vm-sandbox-blueprint.md).
 - **Segurança defensiva aprofundada:** `security-incident-response` (NIST SP 800-61 Rev. 3) e `ai-agent-hardening` (OWASP Agentic AI).
 
-## Agentes especializados (19)
+## Agentes especializados (21)
 
-Instalados à parte com `python scripts/agents.py install`, os **19 agentes** só rodam quando pedidos pelo nome. Cada agente define papel, fronteiras de permissão e critério de conclusão; o conhecimento técnico vem das skills carregadas sob demanda.
+Instalados à parte com `python scripts/agents.py install`, os **21 agentes** só rodam quando pedidos pelo nome. Cada agente define papel, fronteiras de permissão e critério de conclusão; o conhecimento técnico vem das skills carregadas sob demanda.
 
 | Área | Agente | Papel e responsabilidade | Permissões |
 | --- | --- | --- | --- |
@@ -80,9 +80,11 @@ Instalados à parte com `python scripts/agents.py install`, os **19 agentes** s�
 | **Gestão e negócio** | `strategic-advisor` | Red team executivo de roadmaps, investimentos, FinOps e decisões sob incerteza | `read`, `web` |
 | | `chief-of-staff` | Consolidação de frentes, atas, prioridades, compromissos e bloqueios | `read` |
 | | `business-analyst` | Diagnóstico de processos AS-IS/TO-BE, KPIs/BI e escolha de automação | `read`, `web` |
-| | `leadership-coach` | Apoio reflexivo em 1:1s, feedback (SBI), delegação e conflitos (sem diagnóstico clínico) | `read` |
+| | `leadership-coach` | Apoio reflexivo em 1:1s, feedback (SBI), delegação, SJT/BARS e conflitos (sem diagnóstico clínico) | `read` |
+| **Aprendizagem e avaliação** | `learning-assessor` | Avaliação independente cega (gabarito travado), correção por rubrica e auditoria psicométrica/factual | `read` *(aprova, sem delegate)* |
+| | `learning-architect` | Arquitetura multialvo (concursos, certificações, vagas, cursos), grafo de reuso e auditoria de ROI | `read`, `web` |
 
-**Maturidade e permissões efetivas:** 12 agentes têm avaliação empírica preliminar (4 de engenharia + 8 de investigação cibernética/pentest em `n=1`) e 7 são experimentais. As garantias variam por camada (**plataforma** vs. **comportamental** vs. **isolamento externo em VM**): detalhes completos em [agents/README.md](agents/README.md).
+**Maturidade e permissões efetivas:** 12 agentes têm avaliação empírica preliminar (4 de engenharia + 8 de investigação cibernética/pentest em `n=1`) e 9 são experimentais. As garantias variam por camada (**plataforma** vs. **comportamental** vs. **isolamento externo em VM**): detalhes completos em [agents/README.md](agents/README.md).
 
 ### Exemplos práticos de utilização
 
@@ -132,7 +134,7 @@ O [ciclo de vida das skills](docs/skill-lifecycle.md) traz as fontes oficiais de
 ## Metodologia
 
 - **A descrição faz o roteamento.** Ela abre com as palavras que o usuário usaria, assume uma única responsabilidade e diz para o que a skill não serve. `lint-activation` aponta pares sobrepostos e descrições sem limite.
-- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 20.860 caracteres (~5.215 tokens) para as 90 skills, ou muito menos com um perfil focado (`install --profile` / `focus --profile`). O corpo da skill (mediana de ~4.580 caracteres) entra quando ela é ativada. As referências, que somam cerca de 1,39 MB em 237 arquivos, entram sob demanda no passo que precisa delas.
+- **Carregamento progressivo.** Toda sessão paga só a listagem: cerca de 21.140 caracteres (~5.285 tokens) para as 91 skills, ou muito menos com um perfil focado (`install --profile` / `focus --profile`). O corpo da skill (mediana de ~4.580 caracteres) entra quando ela é ativada. As referências entram sob demanda no passo que precisa delas.
 - **Verificar o que foi entregue, não o build.** Antes de mudar qualquer coisa, a skill escolhe quem vai observar cada critério:
   - interfaces em DPR 2–3, com recortes 1:1;
   - motion quadro a quadro nas transições;
@@ -182,7 +184,7 @@ O que isso mostra, e o que não mostra:
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | engineering-tdd-implementer, engineering-independent-review, secure-coding-baseline, frontend-visual-qa, visual-delivery-qa, executive-communication | 6 | Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto. |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 90 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 91 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
 | `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
@@ -192,7 +194,7 @@ O que isso mostra, e o que não mostra:
 | `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
 | `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
 | `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
-| `education` | learning-research, office-analytics | 9 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. |
+| `education` | learning-research, office-analytics | 10 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. |
 
 <details>
 <summary><b>Web: direção, construção e motion</b> · 8 skills · <code>web-build</code></summary>
@@ -401,13 +403,14 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Aprendizagem, provas e pesquisa científica</b> · 4 skills · <code>learning-research</code></summary>
+<summary><b>Aprendizagem, provas, carreira e pesquisa científica</b> · 5 skills · <code>learning-research</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
 | [`adaptive-learning-tutor`](skills/adaptive-learning-tutor/SKILL.md) | Tutoria individual adaptativa: explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, lacunas conceituais e autonomia. Use ao ensinar uma pessoa; não para cursos institucionais nem metas de banca. |
 | [`exam-preparation`](skills/exam-preparation/SKILL.md) | Preparação para concursos, certificações e exames: edital, retificações, syllabus, cronograma, questões, simulados cronometrados e caderno de erros. Use ao preparar um candidato; não para mentoria conceitual aberta nem literatura científica. |
 | [`instructional-design`](skills/instructional-design/SKILL.md) | Design instrucional de cursos, trilhas, aulas e treinamentos corporativos: Backward Design, ADDIE, Bloom, avaliação, andragogia e acessibilidade. Use ao estruturar; não para tutoria individual nem produção de DOCX/PPTX. |
+| [`career-development-and-interviews`](skills/career-development-and-interviews/SKILL.md) | Carreira, vagas e entrevistas: requisitos de vaga, lacunas de competência, portfólio verificável, curadoria de cursos e simulação de entrevistas. Use ao preparar candidatura ou evolução profissional; não para editais/provas nem liderar equipe. |
 | [`academic-evidence-research`](skills/academic-evidence-research/SKILL.md) | Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas. |
 
 </details>
@@ -419,7 +422,7 @@ O que isso mostra, e o que não mostra:
 - **Uso e operação:** [Guia de uso geral](docs/usage-guide.md) · [Agentes especializados e limites por plataforma](agents/README.md) · [Perfis MCP](docs/mcp-profiles.md)
 - **Investigação cibernética e DFIR:** [Guia prático dos agentes investigativos](docs/cyber-investigation-playbook.md) · [Arquitetura do ecossistema cibernético](docs/cyber-investigation-ecosystem.md) · [Blueprint de laboratório em VM / Hyper-V](skills/sandbox-dynamic-analysis/references/vm-sandbox-blueprint.md)
 - **Qualidade, ciclo de vida e evidências:** [Ciclo de vida das skills](docs/skill-lifecycle.md) · [Portões de qualidade](docs/quality-gates.md) · [Índice de evidências (`docs/evidence/`)](docs/evidence/README.md) · [Governança de upstreams](docs/upstream-governance.md)
-- **Domínios corporativo e educacional:** [Evolução de inteligência corporativa](docs/corporate-intelligence-evolution.md) · [Ciência da aprendizagem e pesquisa científica](docs/learning-science-and-research-evolution.md) · [Fluxo de estudos e provas](docs/study-and-exam-workflow.md)
+- **Domínios corporativo e educacional:** [Evolução de inteligência corporativa](docs/corporate-intelligence-evolution.md) · [Ciência da aprendizagem e pesquisa científica](docs/learning-science-and-research-evolution.md) · [Evolução Learning OS v2](docs/learning-os-evolution-v2.md) · [Fluxo de estudos e provas](docs/study-and-exam-workflow.md)
 
 ## Exemplos e laboratórios
 
