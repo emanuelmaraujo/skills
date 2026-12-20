@@ -7,12 +7,15 @@ Implements the official stdin/stdout JSON hook contracts for:
   - Google Antigravity (.agents/hooks.json): SessionStart, PreInvocation, Stop
 
 Design invariants:
-  - Standard library only; <100ms typical execution; strictly fail-open on bad input/errors.
+  - Standard library only; <100ms typical execution; fail-open on malformed stdin/runtime errors
+    while logging structured diagnostics to `.skills-workflow/hook-errors.jsonl` (or temp dir).
+  - Fails closed on `stop` when an active `.skills-workflow/` task is incomplete, missing disk
+    evidence, or has a corrupted state file (preventing false completion approval).
   - Zero over-activation: micro tasks emit empty output (no noise).
   - Anti-loop & no-duplicate guards: Antigravity SessionStart injects ACTIVE.md once,
     PreInvocation fires ONLY at invocationNum == 0 (discovery only, no duplicate ACTIVE.md),
     Stop checks continuationActive == false / stop_hook_active == false.
-  - Never modifies repository or global config files.
+  - Never modifies project source code or global config files.
 """
 from __future__ import annotations
 
@@ -37,21 +40,69 @@ def read_stdin_json() -> dict:
     return parsed if isinstance(parsed, dict) else {}
 
 
-def format_discovery_note(prompt: str, cwd: Path) -> str:
-    rep = skills.discover(prompt, project=cwd, top=4)
-    if rep["tier"] == "micro" or not rep["candidates"]:
+MAX_DISCOVERY_CHARS = 1100
+
+
+def format_discovery_note(prompt: str, cwd: Path, max_chars: int = MAX_DISCOVERY_CHARS) -> str:
+    rep = skills.discover(prompt, project=cwd, top=None)
+    if rep["tier"] == "micro":
+        return ""
+    if not rep["candidates"] and not rep.get("recommended_references"):
         return ""
     wf_py = (ROOT / "scripts" / "workflows.py").as_posix()
-    lines = ["[Adaptive Skills Discovery — load only what the task needs]"]
-    if rep["workflow"]:
+
+    # Mandatory lines are ALWAYS preserved and NEVER silently dropped by character budgets.
+    mandatory_top = ["[Adaptive Skills Discovery — smallest sufficient set]"]
+    if rep.get("active_stage"):
+        mandatory_top.append(f"Active stage: `{rep['active_stage']}` (already-loaded skills omitted to save context).")
+    elif rep["workflow"]:
         surf = f"/{rep['surface_mode']}" if rep.get("surface_mode") else ""
-        lines.append(f"Suggested workflow: `{rep['workflow']}` (tier `{rep['tier']}{surf}`). "
-                     f"Persist state with `python \"{wf_py}\" init` for product/flagship/high-risk tasks.")
+        extra = f" + domains: {', '.join(rep['secondary_domains'])}" if rep.get("secondary_domains") else ""
+        mandatory_top.append(
+            f"Workflow: `{rep['workflow']}` (tier `{rep['tier']}{surf}`{extra}). "
+            + (f"Persist state with `python \"{wf_py}\" init`." if rep["tier"] in ("product", "flagship", "high-risk", "deep", "multi-goal") else "")
+        )
+    if rep.get("composed_stages") and len(rep["composed_stages"]) > 1:
+        mandatory_top.append(f"Composed focus: {' -> '.join(rep['composed_stages'][:4])}")
+
+    mandatory_bottom: list[str] = []
+    if rep.get("recommended_references"):
+        mandatory_bottom.append(f"- Essential refs (mandatory before deciding): {', '.join(f'`{r}`' for r in rep['recommended_references'])}")
+    if rep.get("project_constraints"):
+        mandatory_bottom.append(f"- Project guardrails ({rep.get('project_context_source', 'context')}): {'; '.join(rep['project_constraints'][:3])}")
+
+    # Fill remaining budget with candidates (gracefully shortening descriptions before omitting any)
+    reserved_len = sum(len(x) + 1 for x in mandatory_top + mandatory_bottom)
+    budget_left = max(0, max_chars - reserved_len)
+    cand_lines: list[str] = []
+    omitted_cands = 0
     for c in rep["candidates"]:
-        lines.append(f"- `{c['skill']}`: {c['description']}")
-    for cf in rep["plugin_conflicts"]:
-        lines.append(f"- Conflict note: {cf['guidance']}")
-    return "\n".join(lines)
+        desc = c["description"]
+        if len(desc) > 140:
+            desc = desc[:137].rstrip() + "..."
+        line = f"- `{c['skill']}`: {desc}"
+        if len(line) + 1 > budget_left and len(c["skill"]) + 10 <= budget_left:
+            # Keep skill name + shortened description rather than dropping it
+            avail = budget_left - len(c["skill"]) - 10
+            short = (c["description"][: max(0, avail - 3)].rstrip() + "...") if avail >= 18 else ""
+            line = f"- `{c['skill']}`" + (f": {short}" if short else "")
+        if len(line) + 1 <= budget_left or not cand_lines:
+            cand_lines.append(line)
+            budget_left = max(0, budget_left - (len(line) + 1))
+        else:
+            omitted_cands += 1
+
+    conflict_lines: list[str] = []
+    for cf in rep["plugin_conflicts"][:2]:
+        cl = f"- Conflict note: {cf['guidance']}"
+        if len(cl) + 1 <= budget_left:
+            conflict_lines.append(cl)
+            budget_left -= len(cl) + 1
+
+    out_lines = [*mandatory_top, *cand_lines, *mandatory_bottom, *conflict_lines]
+    if omitted_cands > 0:
+        out_lines.append(f"- (+{omitted_cands} candidate(s) omitted for budget; run `skills.py discover` for full list)")
+    return "\n".join(out_lines)
 
 
 def read_active_workflow(cwd: Path) -> str:

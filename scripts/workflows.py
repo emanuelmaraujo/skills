@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -61,6 +62,43 @@ def git_rev(workspace: Path) -> str | None:
         return r.stdout.strip() if r.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired):
         return None
+
+
+_FP_IGNORE_PREFIXES = (".skills-workflow/", ".claude/", ".ai/", "qa/")
+_FP_IGNORE_SUFFIXES = (".log", ".png", ".jpg", ".jpeg", ".webp")
+
+
+def workspace_fingerprint(workspace: Path, ignore_paths: set[str] | None = None) -> str | None:
+    """Hash HEAD + uncommitted tracked diff + relevant untracked files so approvals expire on dirty edits."""
+    rev = git_rev(workspace)
+    if not rev:
+        return None
+    ws = workspace.resolve()
+    ignored = {p.replace("\\", "/").lstrip("./") for p in (ignore_paths or set()) if p}
+    h = hashlib.sha256()
+    h.update(f"HEAD:{rev}\n".encode("utf-8"))
+    try:
+        diff = subprocess.run(["git", "-C", str(ws), "diff", "--no-ext-diff", "HEAD"],
+                              capture_output=True, timeout=10)
+        if diff.returncode == 0:
+            h.update(b"DIFF:\n")
+            h.update(diff.stdout)
+        untracked = subprocess.run(["git", "-C", str(ws), "ls-files", "--others", "--exclude-standard"],
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
+        if untracked.returncode == 0:
+            for rel in sorted(untracked.stdout.splitlines()):
+                norm = rel.replace("\\", "/").lstrip("./")
+                if not norm or norm in ignored:
+                    continue
+                if norm.startswith(_FP_IGNORE_PREFIXES) or norm.lower().endswith(_FP_IGNORE_SUFFIXES):
+                    continue
+                fp = (ws / norm).resolve()
+                if fp.is_relative_to(ws) and fp.is_file():
+                    h.update(f"UNTRACKED:{norm}\n".encode("utf-8"))
+                    h.update(fp.read_bytes())
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return h.hexdigest()[:16]
 
 
 def load_manifests() -> dict[str, dict]:
@@ -201,8 +239,9 @@ def state_path(workspace: Path, task_id: str | None) -> Path:
 def render_active_md(state: dict) -> str:
     """Compact (<45 line) recovery brief readable after compaction or provider handoff."""
     done = [s["id"] for s in state["stages"] if s["status"] == "done"]
-    pending = [s for s in state["stages"] if s["status"] in ("pending", "in_progress", "blocked")]
-    next_stage = pending[0] if pending else None
+    req_pending = [s for s in state["stages"] if s.get("required") and s["status"] in ("pending", "in_progress", "blocked")]
+    opt_pending = [s for s in state["stages"] if not s.get("required") and s["status"] in ("pending", "in_progress", "blocked")]
+    next_stage = (req_pending or opt_pending or [None])[0]
     lines = [
         f"# Active Workflow: {state['task_id']}",
         "",
@@ -216,7 +255,12 @@ def render_active_md(state: dict) -> str:
         f"- **Consulted references:** {', '.join(f'`{r}`' for r in state['consulted_references']) or 'none yet'}",
         f"- **Independent review:** required=`{state['review_state']['required']}` "
         f"agent=`{state['review_state'].get('reviewer_agent') or 'none'}` "
-        f"status=`{state['review_state']['status']}` verdict=`{state['review_state'].get('verdict') or 'pending'}`",
+        f"status=`{state['review_state']['status']}` verdict=`{state['review_state'].get('verdict') or 'pending'}`"
+        + (f" rev=`{state['review_state'].get('review_revision')}`" if state['review_state'].get('review_revision') else "")
+        + (f" cycles=`{state['review_state'].get('review_cycles')}/{state['review_state'].get('max_review_cycles', 2)}`"
+           if state['review_state'].get('review_cycles') else ""),
+        *( [f"- **Depends on tasks:** {', '.join(f'`{d}`' for d in state.get('depends_on_tasks') or [])}"]
+           if state.get("depends_on_tasks") else [] ),
         "",
         "## Stage Progress",
     ]
@@ -261,7 +305,8 @@ def save_state(workspace: Path, state: dict) -> Path:
 
 def init_workflow(workflow_id: str, tier_name: str, goal: str, workspace: Path,
                   surface_mode: str | None = None, task_id: str | None = None,
-                  requirements: list[str] | None = None, platform: str | None = None) -> dict:
+                  requirements: list[str] | None = None, platform: str | None = None,
+                  depends_on_tasks: list[str] | None = None, max_review_cycles: int = 2) -> dict:
     manifests = load_manifests()
     if workflow_id not in manifests:
         raise SystemExit(f"Unknown workflow {workflow_id!r}; available: {', '.join(sorted(manifests))}")
@@ -334,6 +379,13 @@ def init_workflow(workflow_id: str, tier_name: str, goal: str, workspace: Path,
         st["depends_on"] = [d for d in st["depends_on"] if d in present_ids]
 
     tid = task_id or f"{workflow_id}-{slugify(goal)}"
+    clean_deps: list[str] = []
+    for dep in (depends_on_tasks or []):
+        d = str(dep).strip()
+        if not d or d == tid or "/" in d or "\\" in d or ".." in d:
+            raise SystemExit(f"Invalid upstream dependency task_id: {dep!r}")
+        if d not in clean_deps:
+            clean_deps.append(d)
     ts = now_utc()
     state = {
         "schema_version": 1,
@@ -343,6 +395,7 @@ def init_workflow(workflow_id: str, tier_name: str, goal: str, workspace: Path,
         "surface_mode": surface_mode,
         "goal": goal,
         "requirements": list(requirements or []),
+        "depends_on_tasks": clean_deps,
         "created_at": ts,
         "updated_at": ts,
         "git_revision": git_rev(workspace),
@@ -361,6 +414,10 @@ def init_workflow(workflow_id: str, tier_name: str, goal: str, workspace: Path,
             "verdict": None,
             "evidence_path": None,
             "reason": None,
+            "review_revision": None,
+            "base_revision": git_rev(workspace),
+            "review_cycles": 0,
+            "max_review_cycles": max(1, int(max_review_cycles)),
             "updated_at": None,
         },
         "blockers": [],
@@ -406,7 +463,8 @@ def update_stage(workspace: Path, task_id: str | None, stage_id: str, status: st
     if next_action:
         state["next_action"] = next_action
     else:
-        rem = [s for s in state["stages"] if s["status"] in ("pending", "in_progress", "blocked")]
+        rem = ([s for s in state["stages"] if s.get("required") and s["status"] in ("pending", "in_progress", "blocked")]
+               or [s for s in state["stages"] if s["status"] in ("pending", "in_progress", "blocked")])
         state["next_action"] = (f"Execute stage `{rem[0]['id']}` ({rem[0]['title']})" if rem
                                 else f"Run `python scripts/workflows.py verify --workspace . --task-id {state['task_id']}`")
     save_state(workspace, state)
@@ -539,8 +597,14 @@ def verify_workflow(workspace: Path, task_id: str | None = None, log_path: Path 
                             violations.append({"code": "MISSING_EVIDENCE_FILE", "stage": sid, "path": rel,
                                                "detail": f"Evidence file `{rel}` is missing or empty on disk."})
 
-    # 6. Independent review gate
+    # 6. Independent review gate (revision-bound + cycle cap)
     rv = state.get("review_state") or {}
+    cur_rev = git_rev(ws)
+    max_cycles = int(rv.get("max_review_cycles") or 2)
+    cycles = int(rv.get("review_cycles") or 0)
+    if cycles > max_cycles:
+        warnings.append({"code": "REVIEW_CYCLE_LIMIT_REACHED", "cycles": cycles, "max_cycles": max_cycles,
+                         "detail": f"Review cycles ({cycles}) exceeded cap ({max_cycles}); escalate to human instead of looping."})
     if rv.get("required"):
         if rv.get("status") == "blocked":
             blocked_reasons.append(f"Independent review ({rv.get('reviewer_agent')}) is BLOCKED: {rv.get('reason') or 'no reason'}")
@@ -551,6 +615,24 @@ def verify_workflow(workspace: Path, task_id: str | None = None, log_path: Path 
             if rv.get("verdict") not in APPROVING_VERDICTS:
                 violations.append({"code": "REVIEW_NOT_APPROVED", "verdict": rv.get("verdict"),
                                    "detail": f"Independent review verdict is `{rv.get('verdict')}`, not in {sorted(APPROVING_VERDICTS)}."})
+            rev_bound = rv.get("review_revision")
+            if rev_bound and cur_rev and rev_bound != cur_rev:
+                violations.append({"code": "STALE_REVIEW", "review_revision": rev_bound, "current_revision": cur_rev,
+                                   "detail": f"Approval was recorded on revision `{rev_bound}`, but HEAD is now `{cur_rev}`; re-verify diff."})
+            else:
+                fp_bound = rv.get("review_fingerprint")
+                if fp_bound:
+                    ev_ignore = {rv.get("evidence_path") or ""}
+                    for s in state.get("stages") or []:
+                        ev_ignore.update(s.get("evidence_paths") or [])
+                    cur_fp = workspace_fingerprint(ws, ev_ignore)
+                    if cur_fp and cur_fp != fp_bound:
+                        violations.append({
+                            "code": "STALE_REVIEW",
+                            "review_fingerprint": fp_bound,
+                            "current_fingerprint": cur_fp,
+                            "detail": "Approval was invalidated by relevant uncommitted changes in the workspace; re-verify diff.",
+                        })
             ev_rel = rv.get("evidence_path")
             if not ev_rel:
                 violations.append({"code": "MISSING_REVIEW_EVIDENCE",
@@ -560,6 +642,25 @@ def verify_workflow(workspace: Path, task_id: str | None = None, log_path: Path 
                 if not ep.is_relative_to(ws) or not ep.is_file() or ep.stat().st_size == 0:
                     violations.append({"code": "MISSING_REVIEW_EVIDENCE_FILE", "path": ev_rel,
                                        "detail": f"Review evidence file `{ev_rel}` is missing or empty on disk."})
+
+    # 6b. Upstream inter-task dependencies (Beads-inspired lightweight DAG in pure JSON)
+    for dep_tid in state.get("depends_on_tasks") or []:
+        dep_path = (state_dir(ws) / f"{dep_tid}.json").resolve()
+        if not dep_path.is_relative_to(state_dir(ws).resolve()) or not dep_path.is_file():
+            violations.append({"code": "UPSTREAM_TASK_MISSING", "depends_on": dep_tid,
+                               "detail": f"Upstream dependency task `{dep_tid}` does not exist in `.skills-workflow/`."})
+            continue
+        try:
+            dep_st = json.loads(dep_path.read_text(encoding="utf-8"))
+            if not isinstance(dep_st, dict):
+                raise ValueError("not a JSON object")
+        except ValueError:
+            violations.append({"code": "UPSTREAM_TASK_CORRUPT", "depends_on": dep_tid,
+                               "detail": f"Upstream dependency task `{dep_tid}` has invalid JSON."})
+            continue
+        if not _is_task_done(dep_st):
+            violations.append({"code": "UPSTREAM_TASK_INCOMPLETE", "depends_on": dep_tid,
+                               "detail": f"Upstream task `{dep_tid}` is not complete/approved/unblocked yet."})
 
     # 7. Unresolved blockers
     for b in state.get("blockers") or []:
@@ -596,6 +697,223 @@ def verify_workflow(workspace: Path, task_id: str | None = None, log_path: Path 
         "violations": violations,
         "blocked_reasons": blocked_reasons,
         "warnings": warnings,
+    }
+
+
+def _is_task_done(state: dict) -> bool:
+    req_pending = [s for s in state.get("stages") or [] if s.get("required") and s.get("status") != "done"]
+    rv = state.get("review_state") or {}
+    rv_ok = (not rv.get("required")) or (rv.get("status") == "done" and rv.get("verdict") in APPROVING_VERDICTS)
+    return (not req_pending) and rv_ok and not (state.get("blockers") or [])
+
+
+def list_tasks(workspace: Path, ready_only: bool = False) -> list[dict]:
+    """List all concurrent tasks in `.skills-workflow/` with dependency readiness."""
+    sd = state_dir(workspace)
+    if not sd.is_dir():
+        return []
+    ptr = sd / ACTIVE_PTR
+    active_id = ptr.read_text(encoding="utf-8").strip() if ptr.is_file() else None
+    loaded: dict[str, dict] = {}
+    for f in sorted(sd.glob("*.json")):
+        try:
+            st = json.loads(f.read_text(encoding="utf-8"))
+            if isinstance(st, dict) and st.get("task_id"):
+                loaded[st["task_id"]] = st
+        except (ValueError, OSError):
+            continue
+    rows: list[dict] = []
+    for tid, st in sorted(loaded.items()):
+        deps = list(st.get("depends_on_tasks") or [])
+        unmet = [d for d in deps if d not in loaded or not _is_task_done(loaded[d])]
+        if _is_task_done(st):
+            readiness = "DONE"
+        elif st.get("blockers"):
+            readiness = "BLOCKED"
+        elif unmet:
+            readiness = "WAITING"
+        else:
+            readiness = "READY"
+        if ready_only and readiness != "READY":
+            continue
+        req_total = sum(1 for s in st.get("stages") or [] if s.get("required"))
+        req_done = sum(1 for s in st.get("stages") or [] if s.get("required") and s.get("status") == "done")
+        rows.append({
+            "task_id": tid,
+            "active": tid == active_id,
+            "workflow_id": st.get("workflow_id"),
+            "tier": st.get("tier"),
+            "readiness": readiness,
+            "depends_on_tasks": deps,
+            "unmet_dependencies": unmet,
+            "required_stages": f"{req_done}/{req_total}",
+            "goal": st.get("goal", ""),
+        })
+    return rows
+
+
+def switch_task(workspace: Path, task_id: str) -> dict:
+    """Switch active pointer and regenerate ACTIVE.md for another concurrent task."""
+    p = state_path(workspace, task_id)
+    st = json.loads(p.read_text(encoding="utf-8"))
+    sd = state_dir(workspace)
+    (sd / ACTIVE_PTR).write_text(st["task_id"] + "\n", encoding="utf-8")
+    (sd / ACTIVE_MD).write_text(render_active_md(st), encoding="utf-8")
+    return st
+
+
+def build_review_packet(workspace: Path, task_id: str | None = None, base_ref: str | None = None,
+                        max_chars: int = 12000) -> dict:
+    """Build a compact, diff-scoped review packet (prevents full-repo token scans)."""
+    ws = workspace.resolve()
+    state: dict | None = None
+    try:
+        p = state_path(ws, task_id)
+        state = json.loads(p.read_text(encoding="utf-8"))
+    except SystemExit:
+        state = None
+
+    rev = git_rev(ws) or "working-tree"
+    ref = str(base_ref or ((state or {}).get("review_state") or {}).get("base_revision") or "HEAD").strip()
+    if not ref or ref.startswith("-"):
+        raise SystemExit(f"Invalid git base ref (must not start with '-'): {ref!r}")
+    stat_cmd = ["git", "diff", "--stat", "--end-of-options", ref]
+    diff_cmd = ["git", "diff", "--unified=3", "--end-of-options", ref]
+
+    def _run_git(cmd: list[str]) -> str:
+        try:
+            r = subprocess.run(cmd, cwd=ws, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
+            return r.stdout.strip() if r.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            return ""
+
+    diff_stat = _run_git(stat_cmd)
+    untracked = _run_git(["git", "ls-files", "--others", "--exclude-standard"])
+    if untracked:
+        untracked_block = "\n".join(f"?? {u}" for u in untracked.splitlines()[:30])
+        diff_stat = f"{diff_stat}\n{untracked_block}".strip() if diff_stat else untracked_block
+    if not diff_stat:
+        diff_stat = _run_git(["git", "status", "--short"])
+    diff_body = _run_git(diff_cmd)
+    if not diff_body and ref != "HEAD":
+        diff_body = _run_git(["git", "diff", "--unified=3", "HEAD"])
+    truncated = False
+    if len(diff_body) > max_chars:
+        diff_body = diff_body[:max_chars].rstrip() + "\n... [diff truncated to preserve review token budget] ..."
+        truncated = True
+
+    lines = [
+        "# Diff-Scoped Independent Review Packet (Read-Only)",
+        f"- **Workspace:** `{ws.name}` · **Base:** `{ref}` · **HEAD:** `{rev}`",
+    ]
+    if state:
+        lines += [
+            f"- **Task:** `{state['task_id']}` (`{state['workflow_id']}` / `{state['tier']}`)",
+            f"- **Goal:** {state['goal']}",
+        ]
+        if state.get("decisions"):
+            lines.append("- **Verified decisions:** " + "; ".join(f"({d['owner']}) {d['decision']}" for d in state["decisions"][-4:]))
+    lines += [
+        "",
+        "## Review Protocol (Single-Pass, Two-Stage, Read-Only)",
+        "1. **Stage 1 — Spec & Invariant Compliance:** Check every requirement, boundary, and verified decision. Do not edit files.",
+        "2. **Stage 2 — Code / UI Quality & Edge Cases:** Check concurrency, auth/tenant safety, accessibility/touch ergonomics, and regressions.",
+        "3. Emit verdict (`APPROVE` | `APPROVE_WITH_NOTES` | `BLOCK`) with severity (`P0`/`P1`/`P2`) and exact `file:line` evidence. Max 1 pass.",
+        "",
+        "## Diff Summary (`--stat`)",
+        "```",
+        diff_stat or "(no git diff detected)",
+        "```",
+        "",
+        "## Bounded Diff Hunks",
+        "```diff",
+        diff_body or "(no diff hunks; inspect changed/untracked files listed above)",
+        "```",
+    ]
+    packet = "\n".join(lines) + "\n"
+    return {
+        "task_id": state["task_id"] if state else None,
+        "base_ref": ref,
+        "head_revision": rev,
+        "truncated": truncated,
+        "packet_chars": len(packet),
+        "packet": packet,
+    }
+
+
+def build_handoff(workspace: Path, task_id: str | None = None, target: str = "codex",
+                  reason: str = "handoff") -> dict:
+    """Build a compact (<600 token) cross-AI handoff bundle and record a checkpoint."""
+    ws = workspace.resolve()
+    p = state_path(ws, task_id)
+    state = json.loads(p.read_text(encoding="utf-8"))
+    rev = git_rev(ws) or "n/a"
+    done = [s["id"] for s in state["stages"] if s["status"] == "done"]
+    req_pending = [s for s in state["stages"] if s.get("required") and s["status"] in ("in_progress", "pending", "blocked")]
+    opt_pending = [s for s in state["stages"] if not s.get("required") and s["status"] in ("in_progress", "pending", "blocked")]
+    nxt = (req_pending or opt_pending or [None])[0]
+    consulted = set(state.get("consulted_references") or [])
+    unread_refs = [r for r in ((nxt or {}).get("required_references") or []) if r not in consulted][:2]
+
+    # Include neutral project context if available
+    pctx_path = ws / ".ai" / "skills-context.json"
+    pctx: dict = {}
+    if pctx_path.is_file():
+        try:
+            parsed = json.loads(pctx_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                pctx = parsed
+        except (ValueError, OSError):
+            pctx = {}
+
+    cmd_hints = {
+        "codex": (
+            "From Claude Code (official openai/codex-plugin-cc): `/codex:review --base main` or `/codex:transfer`.\n"
+            "From CLI (read-only review): `codex exec --sandbox read-only --ephemeral \"Read .skills-workflow/ACTIVE.md and review the diff.\"`"
+        ),
+        "claude": "From CLI: `claude -p \"Read .skills-workflow/ACTIVE.md and resume from the next pending stage without repeating completed stages.\"`",
+        "antigravity": "From CLI: `agy -p \"Read .skills-workflow/ACTIVE.md and resume from the next pending stage without repeating completed stages.\"`",
+    }
+    lines = [
+        f"# Cross-AI Handoff -> `{target}` ({reason})",
+        f"- **Task:** `{state['task_id']}` · **Workflow:** `{state['workflow_id']}` (`{state['tier']}`) · **Revision:** `{rev}`",
+        f"- **Goal:** {state['goal']}",
+    ]
+    if pctx.get("purpose"):
+        lines.append(f"- **Project context (`.ai/skills-context.json`):** {pctx['purpose']}")
+    if pctx.get("constraints"):
+        lines.append(f"- **Guardrails:** {'; '.join(pctx['constraints'][:3])}")
+    lines += [
+        f"- **Completed stages (DO NOT REDO):** {', '.join(done) or 'none'}",
+        f"- **Already loaded skills:** {', '.join(state.get('loaded_skills') or []) or 'none'}",
+        f"- **Immediate next stage:** `{nxt['id']}` — {nxt['title']}" if nxt else "- **Immediate next stage:** run `workflows.py verify`",
+    ]
+    if unread_refs:
+        lines.append(f"- **Unread refs for next stage (max 2):** {', '.join(f'`{r}`' for r in unread_refs)}")
+    if state.get("decisions"):
+        lines.append("- **Verified decisions (carry forward):** " + "; ".join(f"({d['owner']}) {d['decision']}" for d in state["decisions"][-4:]))
+    if state.get("blockers"):
+        lines.append("- **Open blockers:** " + "; ".join(f"[{b['id']}] {b['description']}" for b in state["blockers"]))
+    lines += [
+        "",
+        "## Target Platform Invocation",
+        cmd_hints.get(target, cmd_hints["codex"]),
+    ]
+    brief = "\n".join(lines) + "\n"
+    state["checkpoints"].append({
+        "timestamp": now_utc(),
+        "platform": f"handoff->{target}",
+        "note": f"handoff ({reason}) to {target} at stage {(nxt or {}).get('id') or 'verify'}",
+        "git_revision": rev,
+    })
+    save_state(ws, state)
+    return {
+        "task_id": state["task_id"],
+        "target": target,
+        "reason": reason,
+        "git_revision": rev,
+        "approx_tokens": max(1, len(brief) // 4),
+        "brief": brief,
     }
 
 
@@ -700,9 +1018,34 @@ def main(argv: list[str] | None = None) -> int:
     ini.add_argument("--surface")
     ini.add_argument("--task-id")
     ini.add_argument("--requirement", action="append", default=[])
+    ini.add_argument("--depends-on", action="append", default=[], help="repeatable upstream task_id dependency")
+    ini.add_argument("--max-review-cycles", type=int, default=2)
     ini.add_argument("--platform")
     ini.add_argument("--workspace", type=Path, default=Path.cwd())
     ini.add_argument("--json", action="store_true")
+
+    lt = sub.add_parser("list-tasks", help="list concurrent workflow tasks and dependency readiness")
+    lt.add_argument("--ready", action="store_true", help="show only tasks whose upstream dependencies are done")
+    lt.add_argument("--workspace", type=Path, default=Path.cwd())
+    lt.add_argument("--json", action="store_true")
+
+    sw = sub.add_parser("switch", help="switch the active workflow pointer to another concurrent task")
+    sw.add_argument("task_id")
+    sw.add_argument("--workspace", type=Path, default=Path.cwd())
+
+    ho = sub.add_parser("handoff", help="emit compact (<600 token) cross-AI handoff brief and record checkpoint")
+    ho.add_argument("--to", default="codex", choices=("claude", "codex", "antigravity"))
+    ho.add_argument("--reason", default="handoff", choices=("handoff", "quota", "review", "specialist"))
+    ho.add_argument("--workspace", type=Path, default=Path.cwd())
+    ho.add_argument("--task-id")
+    ho.add_argument("--json", action="store_true")
+
+    rp = sub.add_parser("review-packet", help="generate a diff-scoped, read-only review packet to cut review tokens")
+    rp.add_argument("--base", help="base git ref or SHA (default: task base_revision or HEAD)")
+    rp.add_argument("--max-chars", type=int, default=12000)
+    rp.add_argument("--workspace", type=Path, default=Path.cwd())
+    rp.add_argument("--task-id")
+    rp.add_argument("--json", action="store_true")
 
     res = sub.add_parser("resume", help="print compaction-recovery brief for the active workflow")
     res.add_argument("--workspace", type=Path, default=Path.cwd())
@@ -742,6 +1085,7 @@ def main(argv: list[str] | None = None) -> int:
     rrv.add_argument("--verdict", choices=VALID_REVIEW_VERDICTS)
     rrv.add_argument("--evidence")
     rrv.add_argument("--reason")
+    rrv.add_argument("--revision", help="git revision reviewed (default: current HEAD)")
     rrv.add_argument("--workspace", type=Path, default=Path.cwd())
     rrv.add_argument("--task-id")
 
@@ -790,11 +1134,42 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "init":
-        st = init_workflow(a.workflow, a.tier, a.goal, a.workspace, a.surface, a.task_id, a.requirement, a.platform)
+        st = init_workflow(
+            a.workflow, a.tier, a.goal, a.workspace, a.surface, a.task_id, a.requirement, a.platform,
+            depends_on_tasks=a.depends_on, max_review_cycles=a.max_review_cycles,
+        )
         if a.json:
             print(json.dumps(st, indent=2, ensure_ascii=False))
         else:
             print(render_active_md(st))
+        return 0
+
+    if a.cmd == "list-tasks":
+        rows = list_tasks(a.workspace, ready_only=a.ready)
+        if a.json:
+            print(json.dumps(rows, indent=2, ensure_ascii=False))
+        else:
+            if not rows:
+                print("No workflow tasks found.")
+            for r in rows:
+                mark = "*" if r["active"] else " "
+                deps = f" deps={','.join(r['depends_on_tasks'])}" if r["depends_on_tasks"] else ""
+                print(f"{mark} {r['task_id']:<28} {r['readiness']:<8} {r['required_stages']:<5} ({r['workflow_id']}/{r['tier']}){deps} — {r['goal']}")
+        return 0
+
+    if a.cmd == "switch":
+        st = switch_task(a.workspace, a.task_id)
+        print(f"Switched active workflow to `{st['task_id']}` ({st['workflow_id']}/{st['tier']}).")
+        return 0
+
+    if a.cmd == "handoff":
+        rep = build_handoff(a.workspace, a.task_id, target=a.to, reason=a.reason)
+        print(json.dumps(rep, indent=2, ensure_ascii=False) if a.json else rep["brief"], end="" if not a.json else "\n")
+        return 0
+
+    if a.cmd == "review-packet":
+        rep = build_review_packet(a.workspace, a.task_id, base_ref=a.base, max_chars=a.max_chars)
+        print(json.dumps(rep, indent=2, ensure_ascii=False) if a.json else rep["packet"], end="" if not a.json else "\n")
         return 0
 
     if a.cmd == "resume":
@@ -840,16 +1215,24 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "record-review":
         p = state_path(a.workspace, a.task_id)
         st = json.loads(p.read_text(encoding="utf-8"))
+        prev_cycles = int(st["review_state"].get("review_cycles") or 0)
+        new_cycles = prev_cycles + (1 if a.status == "done" else 0)
+        ev_ignore = {a.evidence or st["review_state"].get("evidence_path") or ""}
+        for s in st.get("stages") or []:
+            ev_ignore.update(s.get("evidence_paths") or [])
         st["review_state"].update({
             "reviewer_agent": a.agent,
             "status": a.status,
             "verdict": a.verdict,
             "evidence_path": a.evidence or st["review_state"].get("evidence_path"),
             "reason": a.reason,
+            "review_revision": a.revision or git_rev(a.workspace),
+            "review_fingerprint": workspace_fingerprint(a.workspace, ev_ignore),
+            "review_cycles": new_cycles,
             "updated_at": now_utc(),
         })
         save_state(a.workspace, st)
-        print(f"review ({a.agent}) -> {a.status} / {a.verdict}")
+        print(f"review ({a.agent}) -> {a.status} / {a.verdict} (rev={st['review_state']['review_revision']}, cycle={new_cycles})")
         return 0
 
     if a.cmd == "add-blocker":
