@@ -1,0 +1,6 @@
+id,competencia,nivel,status_evidencia,evidencia,familiaridade_declarada
+WIN-AD,Active Directory e GPO,N1,provisorio,diagnostico: 1/3 sem consulta,pouca prática formal
+GOV-ITIL,ITIL 4,N1,provisorio,diagnostico: 1/3 sem consulta,usa chamados no dia a dia
+INFOSEC,ISO/IEC 27001 e riscos,N3,provisorio,diagnostico: 2/2 (apenas 2 itens),certificado Foundation
+SOFT-COM-EXEC,Comunicação executiva,ND,nao_diagnosticado,,reuniões mensais informais
+AUTO-DEVOPS,Automação IaC,N1,provisorio,diagnostico: 0/1 sem consulta,scripts ocasionais

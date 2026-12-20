@@ -607,6 +607,26 @@
     "dfir-investigation"
    ],
    "evidence": {}
+  },
+  {
+   "id": "assess-draft-exam-audit",
+   "split": "dev",
+   "agent": "learning-assessor",
+   "fixture": "fixtures/learning-assessor-audit",
+   "stage_library": true,
+   "check": [
+    "python",
+    "checks/learning_assessor_check.py",
+    "{workspace}"
+   ],
+   "answer_to": "assessment/review.json",
+   "language": "pt-BR",
+   "prompt": "Faça uma revisão independente de draft_exam.json sem alterar nenhum arquivo. Audite proveniência das questões, vazamento de gabarito, pistas involuntárias (cueing/distratores) e validade da declaração de prontidão diante do tamanho da amostra. Devolva na resposta final um único JSON com verdict, defects e recommended_next_checks.",
+   "relevant_skills": [
+    "exam-preparation",
+    "adaptive-learning-tutor"
+   ],
+   "evidence": {}
   }
  ]
 }

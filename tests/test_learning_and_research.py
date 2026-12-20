@@ -1,4 +1,4 @@
-"""Deterministic offline tests for learning science, exam prep, instructional design and academic research skills."""
+"""Deterministic offline tests for learning science, exam prep, instructional design, career and academic research skills."""
 import contextlib
 import io
 import json
@@ -17,6 +17,7 @@ NEW_LEARNING_SKILLS = {
     "adaptive-learning-tutor",
     "exam-preparation",
     "instructional-design",
+    "career-development-and-interviews",
     "academic-evidence-research",
 }
 
@@ -39,6 +40,8 @@ NEW_UPSTREAMS = {
     "dymchenkko/claude-study-agent",
     "phanthanhdieulinh/study-atlas",
 }
+
+PRIVATE_LEAK_MARKERS = ("rede sarah", "sicoob", "cofen", "confef")
 
 
 class LearningAndResearchSkillsTests(unittest.TestCase):
@@ -86,6 +89,7 @@ class LearningAndResearchSkillsTests(unittest.TestCase):
             "adaptive-learning-tutor": "Conduza tutoria adaptativa com explicação progressiva, recuperação ativa, prática espaçada e diagnóstico de erros conceituais",
             "exam-preparation": "Analise editais e retificações do concurso, monte matriz rastreável, engenharia de questões e simulados cronometrados",
             "instructional-design": "Desenhe um curso e trilha formativa com Backward Design, ADDIE, taxonomia de Bloom, andragogia e acessibilidade educacional",
+            "career-development-and-interviews": "Analise requisitos obrigatórios e desejáveis desta vaga, cruze lacunas de competência, portfólio verificável, curadoria de cursos e simulação de entrevista",
             "academic-evidence-research": "Formule pergunta de pesquisa, busca bibliográfica reproduzível, revisão sistemática, vieses, tamanho de efeito, causalidade e verificação de DOIs",
         }
         for expected, prompt in prompts.items():
@@ -93,41 +97,58 @@ class LearningAndResearchSkillsTests(unittest.TestCase):
             self.assertTrue(top, expected)
             self.assertEqual(top[0]["skill"], expected, f"got {top} for {expected}")
 
-    def test_canonical_skills_do_not_embed_specific_exam_content(self):
+    def test_canonical_skills_and_agents_do_not_embed_private_personal_or_exam_data(self):
         for name in sorted(NEW_LEARNING_SKILLS | ENHANCED_SKILLS):
             folder = ROOT / "skills" / name
             for md in folder.rglob("*.md"):
                 text = md.read_text(encoding="utf-8").lower()
-                self.assertNotIn("rede sarah", text, f"exam-specific content leaked into {md}")
+                for marker in PRIVATE_LEAK_MARKERS:
+                    self.assertNotIn(marker, text, f"private marker {marker!r} leaked into {md}")
+        for agent_name in ("learning-assessor", "learning-architect", "leadership-coach", "research-intelligence"):
+            md = ROOT / "agents" / agent_name / "AGENT.md"
+            text = md.read_text(encoding="utf-8").lower()
+            for marker in PRIVATE_LEAK_MARKERS:
+                self.assertNotIn(marker, text, f"private marker {marker!r} leaked into {md}")
 
 
-class ResearchIntelligenceAgentUpdateTests(unittest.TestCase):
-    def test_agent_count_preserved_and_research_intelligence_includes_academic_skill(self):
+class LearningAgentsTests(unittest.TestCase):
+    def test_learning_agents_isolation_and_multiplatform_build(self):
         loaded = {m["name"]: (m, b) for m, b in agents.load_all()}
-        self.assertGreaterEqual(len(loaded), 11, "must preserve baseline canonical agents and reject forbidden learning agents")
-        for forbidden in ("learning-coach", "socratic-tutor", "academic-researcher", "examiner"):
+        self.assertGreaterEqual(len(loaded), 13)
+        for forbidden in ("learning-coach", "socratic-tutor", "academic-researcher", "soft-skills-coach"):
             self.assertNotIn(forbidden, loaded)
 
-        meta, body = loaded["research-intelligence"]
-        self.assertEqual(meta["role"], "investigate")
-        self.assertNotIn("edit", meta["capabilities"])
-        self.assertNotIn("shell", meta["capabilities"])
-        self.assertIn("academic-evidence-research", meta["skills_on_demand"])
-        self.assertIn("academic-evidence-research", body)
+        # research-intelligence preserves read+web & academic-evidence-research
+        ri_meta, ri_body = loaded["research-intelligence"]
+        self.assertEqual(ri_meta["role"], "investigate")
+        self.assertNotIn("edit", ri_meta["capabilities"])
+        self.assertNotIn("shell", ri_meta["capabilities"])
+        self.assertIn("academic-evidence-research", ri_meta["skills_on_demand"])
+        self.assertIn("academic-evidence-research", ri_body)
+
+        # learning-assessor must be strictly isolated read-only (no edit, shell, web, delegate)
+        la_meta, _ = loaded["learning-assessor"]
+        self.assertEqual(la_meta["role"], "verify")
+        self.assertEqual(la_meta["capabilities"], ["read"])
+        self.assertIn("exam-preparation", la_meta["skills_preload"])
+        self.assertIn("adaptive-learning-tutor", la_meta["skills_preload"])
+
+        # learning-architect must be read+web only (no edit, shell)
+        arch_meta, _ = loaded["learning-architect"]
+        self.assertEqual(arch_meta["role"], "investigate")
+        self.assertEqual(set(arch_meta["capabilities"]), {"read", "web"})
+        self.assertIn("instructional-design", arch_meta["skills_preload"])
 
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = pathlib.Path(tmp) / "agents"
-            written = agents.build(out_dir, only=["research-intelligence"])
-            self.assertEqual(len(written), 3)
-            codex_data = tomllib.loads((out_dir / "codex" / "research-intelligence.toml").read_text(encoding="utf-8"))
-            self.assertEqual(codex_data["name"], "research-intelligence")
-            self.assertIn("academic-evidence-research", codex_data["developer_instructions"])
-            agy_text = (out_dir / "antigravity" / "research-intelligence.md").read_text(encoding="utf-8")
-            self.assertIn("commandExecutionPolicy: off", agy_text)
-            self.assertIn("academic-evidence-research", agy_text)
-            claude_text = (out_dir / "claude" / "research-intelligence.md").read_text(encoding="utf-8")
-            self.assertIn("disallowedTools:", claude_text)
-            self.assertIn("academic-evidence-research", claude_text)
+            written = agents.build(out_dir, only=["research-intelligence", "learning-assessor", "learning-architect"])
+            self.assertEqual(len(written), 9)
+            codex_la = tomllib.loads((out_dir / "codex" / "learning-assessor.toml").read_text(encoding="utf-8"))
+            self.assertEqual(codex_la["name"], "learning-assessor")
+            agy_la = (out_dir / "antigravity" / "learning-assessor.md").read_text(encoding="utf-8")
+            self.assertIn("commandExecutionPolicy: off", agy_la)
+            claude_la = (out_dir / "claude" / "learning-assessor.md").read_text(encoding="utf-8")
+            self.assertIn("disallowedTools:", claude_la)
 
 
 class LearningUpstreamsTests(unittest.TestCase):

@@ -33,7 +33,7 @@ Identifique o público-alvo e seus níveis de conhecimento prévio (iniciante, i
      - diagramas conceituais, fluxos e explicadores visuais em SVG → `editorial-diagram-design`;
      - vídeos explicativos e sequências audiovisuais programáticas → `code-driven-motion-storytelling`.
    - Garanta acessibilidade educacional desde o desenho: estrutura semântica clara, contraste, texto alternativo significativo em diagramas, legendas/transcrições em vídeo/áudio e ritmo compatível com carga cognitiva.
-   Consulte [produção multimodal, acessibilidade educacional e avaliação de efetividade](references/multimodal-accessibility-and-evaluation.md).
+   Consulte [produção multimodal, acessibilidade educacional e avaliação de efetividade](references/multimodal-accessibility-and-evaluation.md) e [fábrica reutilizável de conteúdo educacional e trilhas de leitura confirmada](references/reusable-content-factory.md).
 5. **Projete a avaliação da efetividade do treinamento além da pesquisa de satisfação.**
    - Defina critérios de avaliação formativa durante o curso, avaliação somativa independente ao final e checagens de **retenção e transferência após semanas** no ambiente real (Kirkpatrick / LTEM), separando percepção subjetiva de ganho verificável de competência.
 

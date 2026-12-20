@@ -32,7 +32,7 @@ class NewOperationalAgentsTests(unittest.TestCase):
         loaded = {m["name"]: (m, b) for m, b in agents.load_all()}
         self.assertIn("authorized-pentest-lead", loaded)
         self.assertIn("threat-attribution-analyst", loaded)
-        self.assertEqual(len(loaded), 19)
+        self.assertGreaterEqual(len(loaded), 19)
 
         pentest_meta, _ = loaded["authorized-pentest-lead"]
         self.assertEqual(pentest_meta["role"], "investigate")

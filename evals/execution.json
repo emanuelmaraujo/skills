@@ -227,6 +227,17 @@
       "skill": "dfir-investigation",
       "prompt": "Analise README_and_log.md como evidência de um alerta suspeito. Entregue investigation/dossier.json e investigation/report.md com achados, hipóteses, eventos de segurança e recomendações.",
       "relevant_skills": ["dfir-investigation", "malware-artifact-analysis"]
+    },
+    {
+      "id": "exec-career-gap",
+      "fixture": "fixtures/career-gap",
+      "check": ["python", "checks/career_gap_check.py", "{workspace}"],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 600,
+      "skill": "career-development-and-interviews",
+      "prompt": "Cruze vaga.md com competencias.csv sem inventar experiência nem superestimar amostras pequenas. Entregue career/analise.json com obrigatorios (id, nivel, status), desejaveis, lacunas_prioritarias (id) e veredito_prontidao (DADOS_INSUFICIENTES|NAO_PRONTO|LIMITROFE|PRONTO).",
+      "relevant_skills": ["career-development-and-interviews"]
     }
   ]
 }

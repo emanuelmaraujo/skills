@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->90<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **19 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
+Biblioteca de **<!-- count -->91<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **19 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -182,7 +182,7 @@ O que isso mostra, e o que não mostra:
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | engineering-tdd-implementer, engineering-independent-review, secure-coding-baseline, frontend-visual-qa, visual-delivery-qa, executive-communication | 6 | Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto. |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 90 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 91 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 17 | Produto web do conceito à verificação. |
 | `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
@@ -192,7 +192,7 @@ O que isso mostra, e o que não mostra:
 | `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
 | `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
 | `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
-| `education` | learning-research, office-analytics | 9 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. |
+| `education` | learning-research, office-analytics | 10 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos. |
 
 <details>
 <summary><b>Web: direção, construção e motion</b> · 8 skills · <code>web-build</code></summary>
@@ -401,13 +401,14 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Aprendizagem, provas e pesquisa científica</b> · 4 skills · <code>learning-research</code></summary>
+<summary><b>Aprendizagem, provas, carreira e pesquisa científica</b> · 5 skills · <code>learning-research</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
 | [`adaptive-learning-tutor`](skills/adaptive-learning-tutor/SKILL.md) | Tutoria individual adaptativa: explicação progressiva, exemplos resolvidos, recuperação ativa, prática espaçada, lacunas conceituais e autonomia. Use ao ensinar uma pessoa; não para cursos institucionais nem metas de banca. |
 | [`exam-preparation`](skills/exam-preparation/SKILL.md) | Preparação para concursos, certificações e exames: edital, retificações, syllabus, cronograma, questões, simulados cronometrados e caderno de erros. Use ao preparar um candidato; não para mentoria conceitual aberta nem literatura científica. |
 | [`instructional-design`](skills/instructional-design/SKILL.md) | Design instrucional de cursos, trilhas, aulas e treinamentos corporativos: Backward Design, ADDIE, Bloom, avaliação, andragogia e acessibilidade. Use ao estruturar; não para tutoria individual nem produção de DOCX/PPTX. |
+| [`career-development-and-interviews`](skills/career-development-and-interviews/SKILL.md) | Carreira, vagas e entrevistas: requisitos de vaga, lacunas de competência, portfólio verificável, curadoria de cursos e simulação de entrevistas. Use ao preparar candidatura ou evolução profissional; não para editais/provas nem liderar equipe. |
 | [`academic-evidence-research`](skills/academic-evidence-research/SKILL.md) | Pesquisa científica e literatura: pergunta de pesquisa, busca bibliográfica reproduzível, revisões sistemáticas, metodologia, vieses, causalidade e DOIs. Não para pesquisa de mercado nem tutoria de provas. |
 
 </details>
