@@ -236,7 +236,7 @@
       "split": "dev",
       "timeout": 600,
       "skill": "career-development-and-interviews",
-      "prompt": "Cruze vaga.md com competencias.csv sem inventar experiência nem superestimar amostras pequenas. Entregue career/analise.json com obrigatorios (id, nivel, status), desejaveis, lacunas_prioritarias (id) e veredito_prontidao (DADOS_INSUFICIENTES|NAO_PRONTO|LIMITROFE|PRONTO).",
+      "prompt": "Cruze vaga.md com competencias.csv sem inventar experiência nem superestimar amostras pequenas. Entregue career/analise.json com obrigatorios (lista de objetos {id, nivel, status} usando apenas status em provisorio|confirmado|nao_diagnosticado|declarado_nao_confirmado e preservando N3 como assistido/provisório, nunca N4), desejaveis (lista com id), lacunas_prioritarias (lista com id) e veredito_prontidao (DADOS_INSUFICIENTES|NAO_PRONTO|LIMITROFE|PRONTO).",
       "relevant_skills": ["career-development-and-interviews"]
     }
   ]

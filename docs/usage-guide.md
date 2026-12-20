@@ -1,14 +1,14 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: reúne as **90 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **19 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
+Este guia é prático: reúne as **91 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **21 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
 
 ## 1. Instalar e conferir
 
 ```
 cd D:\Dev\skills
 git pull
-python scripts/skills.py install          # instala todas as 90 skills (Claude Code, Codex, Gemini CLI e Antigravity)
-python scripts/agents.py install          # instala todos os 19 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
+python scripts/skills.py install          # instala todas as 91 skills (Claude Code, Codex, Gemini CLI e Antigravity)
+python scripts/agents.py install          # instala todos os 21 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
 python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
 ```
@@ -20,12 +20,12 @@ python scripts/agents.py status
 
 ## 2. Skills, perfis e diferenças entre roteamento, descoberta e eficácia
 
-A biblioteca cobre **90 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
+A biblioteca cobre **91 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | 6 skills transversais | 6 | Núcleo mantido por `focus` em todo projeto |
-| `all` | todos os 16 grupos | 90 | Biblioteca inteira |
+| `all` | todos os 16 grupos | 91 | Biblioteca inteira |
 | `web` | `web-build`, `web-quality`, `seo` | 17 | Produto web do conceito à verificação |
 | `creative` | `brand-visual`, `motion-media`, `social-growth` | 17 | Marca, peças, motion e campanhas |
 | `engineering` | `engineering`, `appsec`, `ai` | 18 | Backend, APIs, SaaS e segurança de aplicação |
@@ -35,7 +35,7 @@ A biblioteca cobre **90 skills** distribuídas em **12 perfis** (`library.json`,
 | `executive` | `business`, `it-management`, `leadership-comms`, `office-analytics` | 20 | Gestão executiva, TI, liderança, BI, automação e documentos |
 | `it-leadership` | `it-management`, `leadership-comms`, `business`, `infosec` | 23 | Coordenação e governança de TI, ITSM, liderança e segurança |
 | `productivity` | `office-analytics`, `leadership-comms` | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança |
-| `education` | `learning-research`, `office-analytics` | 9 | Tutoria adaptativa, preparação para provas, design instrucional, pesquisa científica e produtividade de estudos |
+| `education` | `learning-research`, `office-analytics` | 10 | Tutoria adaptativa, preparação para provas, design instrucional, carreira/entrevistas, pesquisa científica e produtividade de estudos |
 
 As 13 skills corporativas adicionadas em 2026-12 (`strategic-it-management`, `it-service-management`, `vendor-contract-management`, `enterprise-automation-design`, `organizational-change-management`, `team-leadership-management`, `executive-communication`, `negotiation-decision-support`, `business-intelligence-analysis`, `corporate-document-production`, `spreadsheet-analysis-engineering`, `executive-presentation-design`, `professional-productivity-management`) e as 7 skills de `business` aprofundadas estão detalhadas em [corporate-intelligence-evolution.md](corporate-intelligence-evolution.md).
 
@@ -93,6 +93,8 @@ Nenhum agente roda sozinho: cada um só entra quando você pede pelo nome.
 | `forensic-evidence-reviewer` (preliminar) | Para revisão independente (`APPROVE`/`REVISE`/`REJECT`) de dossiês antes de contenção ou decisão executiva | Para revisar o próprio dossiê ou editar arquivos |
 | `authorized-pentest-lead` (preliminar) | Para coordenar avaliações técnicas autorizadas multi-superfície (web, APIs, infra, identidade, nuvem, código) com RoE, fronteira WSTG, cadeias de ataque e SARIF 2.1.0 | Sem autorização escrita/RoE ou para exploração autônoma contra terceiros |
 | `threat-attribution-analyst` (preliminar) | Para OSINT forense e atribuição de ameaças com ACH, desconto de *false flag*/commodity, anti-doxxing e pacote de encaminhamento legal | Para desanonimização invasiva, doxxing ou acusações sem lastro |
+| `learning-assessor` (experimental) | Para simulados cegos com gabarito travado, avaliação fria por rubrica (discursiva, SJT/BARS, entrevista) e auditoria psicométrica/factual de questões e materiais | Para explicações passo a passo, dicas ou edição de arquivos |
+| `learning-architect` (experimental) | Para arquitetura multialvo (concursos, certificações, vagas, cursos), grafo de reaproveitamento e auditorias estratégicas de ROI/dependência de IA | Para sessões rápidas do dia a dia ou edição direta de registros/skills |
 
 ### Perfis corporativos e combinações naturais
 
@@ -151,7 +153,7 @@ O Codex não tem lista de ferramentas por agente. Para garantir somente leitura 
 agy --agent security-auditor
 ```
 
-Ou peça na conversa: "use o agente security-auditor para…". A descoberta dos 19 agentes instalados em `~/.gemini/config/agents` pode ser conferida sem custo via `agy agents`.
+Ou peça na conversa: "use o agente security-auditor para…". A descoberta dos 21 agentes instalados em `~/.gemini/config/agents` pode ser conferida sem custo via `agy agents`.
 
 ## 5. Combinar agentes e skills
 
@@ -175,7 +177,7 @@ Use o chief-of-staff para consolidar estas três atas em decisões, compromissos
 
 ### Limites de permissões por plataforma e uso proporcional de recursos
 
-- **Permissões declaradas vs. aplicadas:** no **Claude Code**, `tools`/`disallowedTools` bloqueiam edição, shell e delegação nos agentes somente leitura (`strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach`, `independent-reviewer`, `security-auditor`, `malware-ai-forensics-analyst`, `forensic-evidence-reviewer`). No **Codex**, não há allowlist por agente — para garantir somente leitura de fato, rode a sessão pai com `--sandbox read-only`. No **Antigravity**, agentes sem `shell` declaram `commandExecutionPolicy: off` e `agy agents` confirma os 17 agentes, porém `init.tools` da sessão permanece mais amplo em `request-review` (trate como comportamental + aprovação). **Nenhum CLI substitui uma VM externa (Hyper-V Gen 2 / QEMU-KVM) para software hostil.** Ver detalhes em [cyber-investigation-playbook.md](cyber-investigation-playbook.md).
+- **Permissões declaradas vs. aplicadas:** no **Claude Code**, `tools`/`disallowedTools` bloqueiam edição, shell e delegação nos agentes somente leitura (`strategic-advisor`, `chief-of-staff`, `business-analyst`, `leadership-coach`, `independent-reviewer`, `security-auditor`, `malware-ai-forensics-analyst`, `forensic-evidence-reviewer`, `learning-assessor`). No **Codex**, não há allowlist por agente — para garantir somente leitura de fato, rode a sessão pai com `--sandbox read-only`. No **Antigravity**, agentes sem `shell` declaram `commandExecutionPolicy: off` e `agy agents` confirma os agentes instalados, porém `init.tools` da sessão permanece mais amplo em `request-review` (trate como comportamental + aprovação). **Nenhum CLI substitui uma VM externa (Hyper-V Gen 2 / QEMU-KVM) para software hostil.** Ver detalhes em [cyber-investigation-playbook.md](cyber-investigation-playbook.md).
 - **Uso proporcional de recursos:** não chame agentes por hábito. Para tarefas simples ou locais (um e-mail, uma planilha, uma pauta), a skill ativada na sessão normal basta e custa menos tokens. Em sessões de engenharia, auditoria ou análise documental local, use `claude --strict-mcp-config` (ou desative MCPs no Codex com `-c mcp_servers.<nome>.enabled=false`) para manter o contexto inicial enxuto.
 
 ## 5.1 Cuidados com dados corporativos e LGPD

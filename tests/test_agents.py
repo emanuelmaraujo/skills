@@ -28,7 +28,7 @@ class CanonicalAgentTests(unittest.TestCase):
     def test_all_agents_validate(self):
         rc, out = run("check")
         self.assertEqual(rc, 0, out)
-        self.assertGreaterEqual(len(agents.load_all()), 1)
+        self.assertEqual(len(agents.load_all()), 21)
 
     def test_rules_reject_unsafe_combinations(self):
         skills = agents.library_skills()

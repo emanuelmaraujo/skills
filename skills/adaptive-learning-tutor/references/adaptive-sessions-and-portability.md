@@ -27,7 +27,7 @@ Uma sessão curta **não** é um resumo encolhido de uma aula longa — cada fai
 Desenvolver liderança, comunicação executiva, negociação, delegação ou tomada de decisão exige prática comportamental verificável — nunca testes superficiais de personalidade:
 1. **Cenários situacionais (SJT):** apresente dilemas autênticos do papel do estudante em duas camadas (*o que faria na prática* vs. *o que seria ideal sob os trade-offs*).
 2. **Roleplay realista (3–5 turnos):** simule contrapartes com objeções naturais, sem suavizar artificialmente a conversa.
-3. **Avaliação por rubrica comportamental (BARS):** pontue comportamentos observáveis (N1–N4), nunca traços subjetivos.
+3. **Avaliação por rubrica comportamental (`BARS 1–4`, distinta da escala cognitiva N0–N4):** pontue comportamentos observáveis (1 = reativo/vago, 2 = estruturado em teoria, 3 = aplicação guiada clara, 4 = execução autônoma com evidência real), nunca traços subjetivos.
 4. **Transferência no trabalho:** proponha 1 microexperimento aplicável na semana (sempre anonimizado) e verifique o resultado na sessão seguinte.
 
 ## 4. Protocolo portátil entre plataformas de IA (vendor-agnostic)

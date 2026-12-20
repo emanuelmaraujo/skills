@@ -18,7 +18,7 @@ Use esta referência ao preparar um candidato para certificações técnicas ou 
 1. **Competência única, múltiplos destinos:** mapeie todos os objetivos ativos e futuros (concursos, certificações, cursos, vagas e atuação profissional) para o **mesmo vocabulário de competências**.
 2. **Distinguir sobreposição direta de delta contextual:**
    - *Sobreposição direta:* fundamentos conceituais que se transferem integralmente (ex.: papéis FSMO e Kerberos no Active Directory valem para concursos de infraestrutura, certificação Microsoft, entrevistas e operação diária).
-   - *Delta contextual:* o que muda de um objetivo para outro (ex.: banca Quadrix C/E com penalidade exige precisão de enunciado e gestão de risco de branco; certificação Microsoft AZ-800 exige execução em PowerShell/ADAC e cenários híbridos Entra ID; certificação ISO 27001 LI/LA exige evidência de auditoria e SoA).
+   - *Delta contextual:* o que muda de um objetivo para outro (ex.: uma banca de Certo/Errado com fator de correção exige precisão de enunciado e gestão de risco de branco; uma certificação técnica de infraestrutura híbrida exige execução em laboratório/CLI; uma certificação de auditoria de SGSI exige evidência documental e Declaração de Aplicabilidade).
 3. **Evitar reestudo do zero:** ao abrir um novo concurso ou certificação, herde imediatamente o nível, as evidências recentes e os erros abertos das competências compartilhadas — investindo tempo novo apenas nas lacunas reais e nos deltas específicos do novo alvo.
 
 ## 3. Automação do trabalho administrativo e pisos de prontidão
