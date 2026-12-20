@@ -19,6 +19,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,14 +61,37 @@ def read_active_workflow(cwd: Path) -> str:
     return ""
 
 
-def check_workflow_gate(cwd: Path) -> tuple[bool, str]:
+def log_hook_error(platform: str, event: str, exc: BaseException, cwd: Path | None = None) -> Path | None:
+    """Append a structured diagnostic line for hook failures without breaking fail-open."""
+    rec = {
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "platform": platform,
+        "event": event,
+        "error_type": type(exc).__name__,
+        "error": str(exc)[:300],
+    }
+    target: Path | None = None
+    try:
+        if cwd and (cwd / wf.STATE_DIRNAME).is_dir():
+            target = cwd / wf.STATE_DIRNAME / "hook-errors.jsonl"
+        else:
+            target = Path(tempfile.gettempdir()) / "skills-adaptive-hook-errors.jsonl"
+        with target.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError:
+        return None
+    return target
+
+
+def check_workflow_gate(cwd: Path, platform: str = "unknown") -> tuple[bool, str]:
     ptr = cwd / wf.STATE_DIRNAME / wf.ACTIVE_PTR
     if not ptr.is_file():
         return True, ""
     try:
         rep = wf.verify_workflow(cwd)
-    except SystemExit as exc:
-        return True, f"workflow verify skipped: {exc}"
+    except (SystemExit, ValueError, json.JSONDecodeError, OSError) as exc:
+        log_hook_error(platform, "stop", exc, cwd)
+        return False, f"Active workflow state could not be verified ({type(exc).__name__}: {exc}); run `workflows.py verify` before closing."
     if rep["verdict"] in ("PASS", "BLOCKED"):
         return True, ""
     top_v = "; ".join(f"{v['code']}: {v.get('detail', '')}" for v in rep["violations"][:4])
@@ -93,7 +118,7 @@ def handle_antigravity(event: str, payload: dict, cwd: Path) -> int:
         if payload.get("continuationActive"):
             print(json.dumps({"decision": "allow"}))
             return 0
-        ok, reason = check_workflow_gate(cwd)
+        ok, reason = check_workflow_gate(cwd, "antigravity")
         if ok:
             print(json.dumps({"decision": "allow"}))
         else:
@@ -118,7 +143,7 @@ def handle_codex(event: str, payload: dict, cwd: Path) -> int:
     if event == "stop":
         if payload.get("stop_hook_active"):
             return 0
-        ok, reason = check_workflow_gate(cwd)
+        ok, reason = check_workflow_gate(cwd, "codex")
         if not ok:
             print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False))
             print(reason, file=sys.stderr)
@@ -142,7 +167,7 @@ def handle_claude(event: str, payload: dict, cwd: Path) -> int:
     if event == "stop":
         if payload.get("stop_hook_active"):
             return 0
-        ok, reason = check_workflow_gate(cwd)
+        ok, reason = check_workflow_gate(cwd, "claude")
         if not ok:
             print(reason, file=sys.stderr)
             return 2
@@ -167,10 +192,11 @@ def main(argv: list[str] | None = None) -> int:
         if a.platform == "codex":
             return handle_codex(a.event, payload, cwd)
         return handle_claude(a.event, payload, cwd)
-    except Exception:
-        # Strictly fail open on any malformed stdin/path/runtime error so user loops never deadlock
+    except Exception as exc:
+        # Strictly fail open on malformed stdin/runtime errors, while recording a diagnosable entry
+        log_hook_error(a.platform, a.event, exc, a.cwd)
         if a.platform == "antigravity":
-            print("{}")
+            print(json.dumps({"decision": "allow"}) if a.event == "stop" else "{}")
         return 0
 
 

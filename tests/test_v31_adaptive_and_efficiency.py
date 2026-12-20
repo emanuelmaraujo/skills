@@ -117,6 +117,14 @@ class AdaptiveHookProtocolTests(unittest.TestCase):
             # Claude Stop with stop_hook_active=True -> allow (anti-loop)
             rcl2 = self._run_hook("claude", "stop", {"stop_hook_active": True}, ws)
             self.assertEqual(rcl2.returncode, 0)
+            # Corrupt active workflow state must NOT silently pass Stop AND must log a diagnostic line
+            (ws / ".skills-workflow" / "g1.json").write_text("{corrupt", encoding="utf-8")
+            rc_bad = self._run_hook("claude", "stop", {"stop_hook_active": False}, ws)
+            self.assertEqual(rc_bad.returncode, 2)
+            self.assertIn("could not be verified", rc_bad.stderr)
+            err_log = ws / ".skills-workflow" / "hook-errors.jsonl"
+            self.assertTrue(err_log.is_file())
+            self.assertIn("JSONDecodeError", err_log.read_text(encoding="utf-8"))
 
     def test_hook_fails_open_on_non_dict_json_or_bad_cwd_and_templates_parse_cleanly(self):
         with tempfile.TemporaryDirectory() as tmp:
