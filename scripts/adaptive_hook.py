@@ -7,12 +7,15 @@ Implements the official stdin/stdout JSON hook contracts for:
   - Google Antigravity (.agents/hooks.json): SessionStart, PreInvocation, Stop
 
 Design invariants:
-  - Standard library only; <100ms typical execution; strictly fail-open on bad input/errors.
+  - Standard library only; <100ms typical execution; fail-open on malformed stdin/runtime errors
+    while logging structured diagnostics to `.skills-workflow/hook-errors.jsonl` (or temp dir).
+  - Fails closed on `stop` when an active `.skills-workflow/` task is incomplete, missing disk
+    evidence, or has a corrupted state file (preventing false completion approval).
   - Zero over-activation: micro tasks emit empty output (no noise).
   - Anti-loop & no-duplicate guards: Antigravity SessionStart injects ACTIVE.md once,
     PreInvocation fires ONLY at invocationNum == 0 (discovery only, no duplicate ACTIVE.md),
     Stop checks continuationActive == false / stop_hook_active == false.
-  - Never modifies repository or global config files.
+  - Never modifies project source code or global config files.
 """
 from __future__ import annotations
 
@@ -37,21 +40,49 @@ def read_stdin_json() -> dict:
     return parsed if isinstance(parsed, dict) else {}
 
 
+MAX_DISCOVERY_CHARS = 1100
+
+
 def format_discovery_note(prompt: str, cwd: Path) -> str:
-    rep = skills.discover(prompt, project=cwd, top=4)
-    if rep["tier"] == "micro" or not rep["candidates"]:
+    rep = skills.discover(prompt, project=cwd, top=None)
+    if rep["tier"] == "micro":
+        return ""
+    if not rep["candidates"] and not rep.get("recommended_references"):
         return ""
     wf_py = (ROOT / "scripts" / "workflows.py").as_posix()
-    lines = ["[Adaptive Skills Discovery — load only what the task needs]"]
-    if rep["workflow"]:
+    lines = ["[Adaptive Skills Discovery — smallest sufficient set]"]
+    if rep.get("active_stage"):
+        lines.append(f"Active stage: `{rep['active_stage']}` (already-loaded skills omitted to save context).")
+    elif rep["workflow"]:
         surf = f"/{rep['surface_mode']}" if rep.get("surface_mode") else ""
-        lines.append(f"Suggested workflow: `{rep['workflow']}` (tier `{rep['tier']}{surf}`). "
-                     f"Persist state with `python \"{wf_py}\" init` for product/flagship/high-risk tasks.")
+        extra = f" + domains: {', '.join(rep['secondary_domains'])}" if rep.get("secondary_domains") else ""
+        lines.append(
+            f"Workflow: `{rep['workflow']}` (tier `{rep['tier']}{surf}`{extra}). "
+            + (f"Persist state with `python \"{wf_py}\" init`." if rep["tier"] in ("product", "flagship", "high-risk", "deep", "multi-goal") else "")
+        )
+    if rep.get("composed_stages") and len(rep["composed_stages"]) > 1:
+        lines.append(f"Composed focus: {' -> '.join(rep['composed_stages'][:4])}")
     for c in rep["candidates"]:
-        lines.append(f"- `{c['skill']}`: {c['description']}")
-    for cf in rep["plugin_conflicts"]:
+        desc = c["description"]
+        if len(desc) > 150:
+            desc = desc[:147].rstrip() + "..."
+        lines.append(f"- `{c['skill']}`: {desc}")
+    if rep.get("recommended_references"):
+        lines.append(f"- Essential refs (read only before deciding): {', '.join(f'`{r}`' for r in rep['recommended_references'])}")
+    if rep.get("project_constraints"):
+        lines.append(f"- Project guardrails ({rep.get('project_context_source', 'context')}): {'; '.join(rep['project_constraints'][:2])}")
+    for cf in rep["plugin_conflicts"][:2]:
         lines.append(f"- Conflict note: {cf['guidance']}")
-    return "\n".join(lines)
+    # Truncate cleanly on line boundaries so backticks/markdown never break mid-line
+    out_lines: list[str] = []
+    total = 0
+    for ln in lines:
+        add = len(ln) + (1 if out_lines else 0)
+        if total + add > MAX_DISCOVERY_CHARS and out_lines:
+            break
+        out_lines.append(ln)
+        total += add
+    return "\n".join(out_lines)
 
 
 def read_active_workflow(cwd: Path) -> str:

@@ -1245,98 +1245,344 @@ def recommend_profile(project: Path) -> dict:
     }
 
 
+PROJECT_CONTEXT_REL = Path(".ai") / "skills-context.json"
+
+# Localized trivial changes — never trigger orchestration unless a high-impact risk signal is present.
 MICRO_TASK_RE = re.compile(
     r"(?:^\s*(?:renomeie|rename|converta|convert|redimensione|resize|corrija apenas|fix typo|"
     r"erro de digit|what time is|quanto [eé]|o que significa|troque o padding|change padding|margin)\b|"
-    r"\b(?:padding-top|padding-bottom|margin-top|typo|concord[aâ]ncia|webp|csv string)\b)",
+    r"\b(?:padding-top|padding-bottom|margin-top|margin-bottom|typo|concord[aâ]ncia|webp|csv string|"
+    r"apenas (?:o |a )?(?:padding|margin|cor|texto|label|copy|typo|docstring|coment[aá]rio)|"
+    r"only change (?:the )?(?:padding|margin|color|copy|typo|label|docstring|comment))\b)",
     re.I,
 )
 
-# High-signal intent rules complementing lexical BM25 for adaptive discovery.
+# Impact/risk signals decoupled from prompt length: a 5-word prompt touching money, auth, or migrations is high-risk.
+HIGH_IMPACT_RE = re.compile(
+    r"\b(pagamento\w*|payment\w*|reembolso\w*|refund\w*|cobran[cç]a\w*|billing|checkout|fatura\w*|"
+    r"auth\w*|autentica\w*|autoriza\w*|jwt|oauth|passkey|rls|multi-?tenant|isolamento de tenant|"
+    r"migra[cç][aã]o|migre|migration|schema|concorr[eê]ncia|concurrency|idempot[eê]ncia|webhook\w*|"
+    r"transa[cç][aã]o|transaction|criptograf\w*|segredo\w*|secret\w*|lgpd|pii|pentest|dfir|malware|"
+    r"prompt injection|design system|arquitetura|architecture|greenfield|do zero|redesign completo)\b",
+    re.I,
+)
+
+# Multi-domain intent rules with priority & optional stage hints for multidisciplinary composition.
 DISCOVERY_INTENTS = [
-    (re.compile(r"\b(app\w*\s+web\s+educacion\w*|app\w*\s+educacion\w*|learning os|revis[aã]o espa[cç]ada|flashcard\w*|estudo\w*|study workspace)", re.I),
-     {"workflow": "web-product", "tier": "product", "surface": "learn",
+    (re.compile(r"\b(dfir|forense|timeline utc|malware|prompt injection|pentest|auditoria de seguran[cç]a|owasp)\b", re.I),
+     {"domain": "security", "workflow": "security-audit", "tier": "deep", "surface": None, "priority": 95,
+      "stage_hint": "security-audit-and-evidence",
+      "boost": ["security-audit", "dfir-investigation", "malware-artifact-analysis"]}),
+    (re.compile(r"\b(reembolso\w*|refund\w*|webhook\w*|idempot[eê]ncia|migra[cç][aã]o|migre|rls|transa[cç][aã]o|concorr[eê]ncia|checkout|tabela de pagamento\w*|gateway de pagamento\w*|api backend|fila\w*|worker\w*)\b", re.I),
+     {"domain": "backend", "workflow": "backend-change", "tier": "high-risk", "surface": None, "priority": 90,
+      "stage_hint": "contract-and-invariants",
+      "boost": ["backend-service-engineering", "engineering-tdd-implementer", "secure-coding-baseline"]}),
+    (re.compile(r"\b(app\w*\s+web\s+educacion\w*|app\w*\s+educacion\w*|plataforma\w*\s+educacion\w*|learning os|revis[aã]o espa[cç]ada|flashcard\w*|estudo\w*|study workspace)\b", re.I),
+     {"domain": "web-learn", "workflow": "web-product", "tier": "product", "surface": "learn", "priority": 85,
+      "stage_hint": "design-system+build-learn-ui",
       "boost": ["web-design-orchestrator", "design-system-architect", "premium-dashboard-builder", "frontend-visual-qa"]}),
-    (re.compile(r"\b(pdv|pos|comanda|caixa|cupom t[eé]rmico|mobile-first|app operacional|balc[aã]o)\b", re.I),
-     {"workflow": "web-product", "tier": "product", "surface": "operate",
+    (re.compile(r"\b(pdv|pos|comanda\w*|caixa|cupom t[eé]rmico|mobile-first|app operacional|balc[aã]o|saas|dashboard\w*|painel administrativo)\b", re.I),
+     {"domain": "web-operate", "workflow": "web-product", "tier": "product", "surface": "operate", "priority": 84,
+      "stage_hint": "design-system+build-operate-ui",
       "boost": ["web-design-orchestrator", "premium-dashboard-builder", "design-system-architect", "frontend-visual-qa"]}),
     (re.compile(r"\b(portf[oó]lio|showcase|scroll[- ]driven|storytelling|webgl|3d)\b", re.I),
-     {"workflow": "web-product", "tier": "flagship", "surface": "experience",
+     {"domain": "web-experience", "workflow": "web-product", "tier": "flagship", "surface": "experience", "priority": 86,
+      "stage_hint": "art-direction+build-experience-ui",
       "boost": ["web-design-orchestrator", "product-art-direction", "premium-landing-builder", "web-motion-engineer", "frontend-visual-qa"]}),
     (re.compile(r"\b(landing page|p[aá]gina de vendas|launch site|pricing page|site comercial)\b", re.I),
-     {"workflow": "web-product", "tier": "product", "surface": "persuade",
+     {"domain": "web-persuade", "workflow": "web-product", "tier": "product", "surface": "persuade", "priority": 83,
+      "stage_hint": "art-direction+build-landing-ui",
       "boost": ["web-design-orchestrator", "product-art-direction", "premium-landing-builder", "frontend-visual-qa"]}),
     (re.compile(r"\b(design system|tokens de design|vari[aá]veis css|escala tipogr[aá]fica|componentes base)\b", re.I),
-     {"workflow": "web-product", "tier": "standard", "surface": "operate",
+     {"domain": "design-system", "workflow": "web-product", "tier": "standard", "surface": "operate", "priority": 70,
+      "stage_hint": "design-system",
       "boost": ["design-system-architect"]}),
-    (re.compile(r"\b(reembolso|webhook|idempot[eê]ncia|migra[cç][aã]o|rls|transa[cç][aã]o|concorr[eê]ncia|checkout)\b", re.I),
-     {"workflow": "backend-change", "tier": "high-risk", "surface": None,
-      "boost": ["backend-service-engineering", "engineering-tdd-implementer", "secure-coding-baseline"]}),
-    (re.compile(r"\b(dfir|forense|timeline utc|malware|prompt injection|pentest|auditoria de seguran[cç]a)\b", re.I),
-     {"workflow": "security-audit", "tier": "deep", "surface": None,
-      "boost": ["security-audit", "dfir-investigation", "malware-artifact-analysis"]}),
-    (re.compile(r"\b(edital|concurso|simulado|certifica[cç][aã]o|vaga de|entrevista t[eé]cnica)\b", re.I),
-     {"workflow": "learning-program", "tier": "multi-goal", "surface": None,
-      "boost": ["exam-preparation", "adaptive-learning-tutor", "career-development-and-interviews"]}),
+    (re.compile(r"\b(bi|kpi\w*|okr\w*|m[eé]trica\w*|an[aá]lise de dados|dax|power bi|funil|coorte|planilha\w*|concilia[cç][aã]o)\b", re.I),
+     {"domain": "data-bi", "workflow": "research-and-decision", "tier": "standard", "surface": None, "priority": 65,
+      "stage_hint": "kpi-and-data-model",
+      "boost": ["business-intelligence-analysis", "spreadsheet-analysis-engineering"]}),
+    (re.compile(r"\b(edital|concurso|simulado|certifica[cç][aã]o|curso corporativo|trilha de aprendizagem)\b", re.I),
+     {"domain": "learning", "workflow": "learning-program", "tier": "multi-goal", "surface": None, "priority": 75,
+      "stage_hint": "learning-design-and-assessment",
+      "boost": ["instructional-design", "exam-preparation", "adaptive-learning-tutor"]}),
+    (re.compile(r"\b(vaga de|entrevista t[eé]cnica|carreira|portf[oó]lio profissional|curr[ií]culo|desenvolvimento profissional)\b", re.I),
+     {"domain": "career", "workflow": "learning-program", "tier": "standard", "surface": None, "priority": 62,
+      "stage_hint": "career-positioning",
+      "boost": ["career-development-and-interviews"]}),
+    (re.compile(r"\b(pesquisa de mercado|concorr[eê]ncia|revis[aã]o sistem[aá]tica|literatura cient[ií]fica|doi|business case|roi|vpl|negocia[cç][aã]o)\b", re.I),
+     {"domain": "research", "workflow": "research-and-decision", "tier": "standard", "surface": None, "priority": 66,
+      "stage_hint": "evidence-synthesis",
+      "boost": ["market-competitive-research", "academic-evidence-research", "business-case-investment"]}),
+    (re.compile(r"\b(documenta[cç][aã]o t[eé]cnica|manual corporativo|relat[oó]rio executivo|parecer|proposta comercial|apresenta[cç][aã]o executiva|slides|deck)\b", re.I),
+     {"domain": "docs", "workflow": None, "tier": "standard", "surface": None, "priority": 55,
+      "stage_hint": "documentation-and-comms",
+      "boost": ["corporate-document-production", "executive-presentation-design", "executive-communication"]}),
 ]
 
 
-def discover(prompt: str, project: Path | None = None, top: int = 5) -> dict:
-    """Adaptive on-demand skill & workflow discovery without loading every description.
+def load_project_context(project: Path | None) -> dict:
+    """Load platform-neutral project context shared by Claude Code, Codex, and Antigravity.
 
-    Returns a compact shortlist with descriptions, matching workflow/tier, and any
-    known external plugin conflicts. Trivial micro tasks (that match NO high-risk or
-    multi-skill domain intent) return tier='micro' and an empty skill list to prevent
-    over-activation."""
+    Precedence:
+      1. `<project>/.ai/skills-context.json` (canonical platform-neutral context)
+      2. `<project>/.claude/skills-focus.json` (backward-compatible Claude focus adapter)
+      3. Read-only `recommend_profile(project)` heuristic fallback
+    """
+    empty = {
+        "source": "none",
+        "project": str(project.resolve()) if project and project.is_dir() else None,
+        "purpose": "",
+        "profiles": [],
+        "preferred_workflows": [],
+        "constraints": [],
+        "architectural_decisions": [],
+        "suppressed_plugin_overlaps": False,
+    }
+    if project is None or not project.is_dir():
+        return empty
+    proj = project.resolve()
+    def _str_list(val: object) -> list[str]:
+        return [str(x) for x in val if isinstance(x, str)] if isinstance(val, list) else []
+
+    neutral = proj / PROJECT_CONTEXT_REL
+    if neutral.is_file():
+        try:
+            data = json.loads(neutral.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {
+                    "source": PROJECT_CONTEXT_REL.as_posix(),
+                    "project": str(proj),
+                    "purpose": str(data.get("purpose") or ""),
+                    "profiles": _str_list(data.get("profiles")),
+                    "preferred_workflows": _str_list(data.get("preferred_workflows")),
+                    "constraints": _str_list(data.get("constraints")),
+                    "architectural_decisions": _str_list(data.get("architectural_decisions")),
+                    "suppressed_plugin_overlaps": bool(data.get("suppressed_plugin_overlaps", False)),
+                }
+        except (ValueError, OSError):
+            pass
+    claude_focus = proj / ".claude" / "skills-focus.json"
+    if claude_focus.is_file():
+        try:
+            data = json.loads(claude_focus.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {
+                    **empty,
+                    "source": ".claude/skills-focus.json",
+                    "profiles": _str_list(data.get("profiles")),
+                    "suppressed_plugin_overlaps": bool(data.get("written_plugin_overrides")),
+                }
+        except (ValueError, OSError):
+            pass
+    rec = recommend_profile(proj)
+    return {
+        **empty,
+        "source": "heuristic",
+        "profiles": rec["recommended_profiles"],
+    }
+
+
+def write_project_context(project: Path, profiles: list[str] | None = None, purpose: str | None = None,
+                          workflows: list[str] | None = None, constraints: list[str] | None = None,
+                          decisions: list[str] | None = None, suppress_overlaps: bool | None = None) -> Path:
+    """Create or update canonical `.ai/skills-context.json` without touching app code."""
+    proj = project.resolve()
+    existing = load_project_context(proj)
+    lib_profiles = load_library()["profiles"]
+    final_profiles = list(profiles) if profiles else existing["profiles"]
+    for prof in final_profiles:
+        if prof not in lib_profiles:
+            raise SystemExit(f"unknown profile: {prof} (available: {', '.join(lib_profiles)})")
+    payload = {
+        "schema_version": 1,
+        "project": proj.name,
+        "purpose": purpose if purpose is not None else existing["purpose"],
+        "profiles": sorted(set(final_profiles)),
+        "preferred_workflows": list(workflows) if workflows else existing["preferred_workflows"],
+        "constraints": list(constraints) if constraints is not None else existing["constraints"],
+        "architectural_decisions": list(decisions) if decisions is not None else existing["architectural_decisions"],
+        "suppressed_plugin_overlaps": (
+            suppress_overlaps if suppress_overlaps is not None else existing["suppressed_plugin_overlaps"]
+        ),
+    }
+    target = proj / PROJECT_CONTEXT_REL
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return target
+
+
+def _active_workflow_context(project: Path | None) -> dict | None:
+    """Read active `.skills-workflow/<task>.json` (read-only) for stage-aware, dedup-aware routing."""
+    if project is None or not project.is_dir():
+        return None
+    sd = project.resolve() / ".skills-workflow"
+    ptr = sd / "active-task.txt"
+    if not ptr.is_file():
+        return None
+    try:
+        tid = ptr.read_text(encoding="utf-8").strip()
+        p = (sd / f"{tid}.json").resolve()
+        if not p.is_relative_to(sd.resolve()) or not p.is_file():
+            return None
+        state = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(state, dict):
+            return None
+    except (ValueError, OSError):
+        return None
+    stages = state.get("stages") or []
+    req_pending = [s for s in stages if s.get("required") and s.get("status") in ("in_progress", "pending", "blocked")]
+    opt_pending = [s for s in stages if not s.get("required") and s.get("status") in ("in_progress", "pending", "blocked")]
+    next_stage = (req_pending or opt_pending or [None])[0]
+    loaded = set(state.get("loaded_skills") or [])
+    consulted = set(state.get("consulted_references") or [])
+    stage_skills = list((next_stage or {}).get("owner_skills") or [])
+    stage_refs = [r for r in ((next_stage or {}).get("required_references") or []) if r not in consulted]
+    return {
+        "task_id": state.get("task_id"),
+        "workflow_id": state.get("workflow_id"),
+        "tier": state.get("tier"),
+        "surface_mode": state.get("surface_mode"),
+        "loaded_skills": loaded,
+        "consulted_references": consulted,
+        "next_stage": (next_stage or {}).get("id"),
+        "next_stage_skills": stage_skills,
+        "next_stage_unread_refs": stage_refs[:2],
+    }
+
+
+def discover(prompt: str, project: Path | None = None, top: int | None = None) -> dict:
+    """Dynamic, impact-aware, multidisciplinary & stage-aware skill discovery.
+
+    - Impact-based complexity: decoupled from prompt length (short high-impact prompts escalate;
+      verbose localized CSS/typo fixes stay `micro` with 0 skills).
+    - Multidisciplinary composition: collects all matched domains into `primary_workflow` +
+      `secondary_domains` + minimal `composed_stages` without launching redundant workflows.
+    - Stage-aware & deduplicated: when `.skills-workflow/` has an active task, skips already-loaded
+      skills and surfaces the immediate pending stage's owner skill(s) + unread essential refs.
+    - Dynamic shortlist sizing (`top=None`): prefers the smallest sufficient combination (0 for
+      micro, 1-2 for single-domain standard, 2-3 for product/high-risk, up to 5 for multidisciplinary).
+    """
     lib = library_skills(include_hash=False)
     matched_intents = [(rx, meta) for rx, meta in DISCOVERY_INTENTS if rx.search(prompt)]
-    is_micro = bool(MICRO_TASK_RE.search(prompt)) and len(prompt) < 180 and not matched_intents
-    if is_micro:
+    high_impact = bool(HIGH_IMPACT_RE.search(prompt))
+    is_localized_micro = bool(MICRO_TASK_RE.search(prompt)) and not matched_intents and not high_impact
+    if is_localized_micro:
         return {
             "prompt": prompt,
             "tier": "micro",
             "workflow": None,
             "surface_mode": None,
+            "secondary_domains": [],
+            "composed_stages": [],
             "project_profiles": [],
+            "project_context_source": "none",
+            "active_stage": None,
+            "skipped_already_loaded": [],
+            "recommended_references": [],
             "candidates": [],
             "plugin_conflicts": [],
-            "reason": "micro-task detected; skip heavy orchestration and skill ceremony",
+            "reason": "localized micro-task without high-impact risk signals; skip ceremony",
         }
 
-    # Optional gentle project context boost (read-only; never blocks out-of-profile skills)
-    proj_profiles: list[str] = []
+    # Platform-neutral project context (read-only; never blocks out-of-profile skills)
+    pctx = load_project_context(project)
+    proj_profiles = pctx["profiles"]
     proj_skills: set[str] = set()
-    if project is not None and project.is_dir():
-        rec_file = project.resolve() / ".claude" / "skills-focus.json"
-        if rec_file.is_file():
-            try:
-                proj_profiles = json.loads(rec_file.read_text(encoding="utf-8")).get("profiles", [])
-            except ValueError:
-                proj_profiles = []
-        if not proj_profiles:
-            proj_profiles = recommend_profile(project)["recommended_profiles"]
-        for prof in proj_profiles:
-            if prof in load_library()["profiles"]:
-                proj_skills |= set(selected_skills(prof, None))
+    lib_profiles = load_library()["profiles"]
+    for prof in proj_profiles:
+        if prof in lib_profiles:
+            proj_skills |= set(selected_skills(prof, None))
 
-    ranked = route(prompt, top=max(12, top * 2), lib=lib)
+    wf_ctx = _active_workflow_context(project)
+    already_loaded = wf_ctx["loaded_skills"] if wf_ctx else set()
+
+    max_pool = max(14, (top or 5) * 3)
+    ranked = route(prompt, top=max_pool, lib=lib)
     score_map = {r["skill"]: float(r["score"]) for r in ranked}
     matched_map = {r["skill"]: r["matched"] for r in ranked}
 
-    workflow_match: dict | None = None
-    for rx, meta in DISCOVERY_INTENTS:
-        if rx.search(prompt):
-            if workflow_match is None:
-                workflow_match = {"workflow": meta["workflow"], "tier": meta["tier"], "surface": meta["surface"]}
-            for idx, sk in enumerate(meta["boost"]):
-                if sk in lib:
-                    score_map[sk] = score_map.get(sk, 0.0) + (9.0 - idx * 0.6)
+    # Multidisciplinary intent collection (sorted by priority, not first-regex-wins)
+    sorted_intents = sorted([meta for _, meta in matched_intents], key=lambda m: -m["priority"])
+    primary_intent = sorted_intents[0] if sorted_intents else None
+    secondary_domains: list[str] = []
+    composed_stages: list[str] = []
+    seen_domains: set[str] = set()
+
+    for idx_i, meta in enumerate(sorted_intents):
+        dom = meta["domain"]
+        if dom not in seen_domains:
+            seen_domains.add(dom)
+            if idx_i > 0:
+                secondary_domains.append(dom)
+        if meta.get("stage_hint") and meta["stage_hint"] not in composed_stages:
+            composed_stages.append(meta["stage_hint"])
+        # Primary intent gets full boost; secondary domains contribute only their top 1-2 anchor skills
+        boost_list = meta["boost"] if idx_i == 0 else meta["boost"][:2]
+        base_boost = 9.0 if idx_i == 0 else 6.2
+        for idx_s, sk in enumerate(boost_list):
+            if sk in lib:
+                score_map[sk] = max(score_map.get(sk, 0.0), 0.0) + (base_boost - idx_s * 0.7)
+
+    # Active workflow stage awareness: prioritize immediate pending stage owner skills
+    if wf_ctx and wf_ctx["next_stage_skills"]:
+        for sk in wf_ctx["next_stage_skills"]:
+            if sk in lib and sk not in already_loaded:
+                score_map[sk] = score_map.get(sk, 0.0) + 10.5
 
     for sk in list(score_map):
         if sk in proj_skills:
             score_map[sk] += 1.2
 
-    ordered = sorted(score_map.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
+    # Remove skills already loaded in the active workflow to stop redundant re-injection
+    skipped_loaded = sorted(sk for sk in score_map if sk in already_loaded)
+    eligible = [(sk, sc) for sk, sc in score_map.items() if sk not in already_loaded and sc >= 2.0]
+    eligible.sort(key=lambda kv: (-kv[1], kv[0]))
+
+    # Determine complexity tier decoupled from prompt length
+    if primary_intent:
+        tier = primary_intent["tier"]
+        workflow_id = primary_intent["workflow"]
+        surface_mode = primary_intent["surface"]
+    elif high_impact:
+        tier = "high-risk"
+        workflow_id = "backend-change"
+        surface_mode = None
+    elif wf_ctx and wf_ctx.get("tier"):
+        tier = wf_ctx["tier"]
+        workflow_id = wf_ctx.get("workflow_id")
+        surface_mode = wf_ctx.get("surface_mode")
+    else:
+        tier = "standard" if eligible else "micro"
+        workflow_id = None
+        surface_mode = None
+
+    # Dynamic shortlist sizing (smallest sufficient combination; respects explicit `top` cap)
+    is_multidisciplinary = len(secondary_domains) >= 1
+    if top is not None:
+        dynamic_cap = max(0, top)
+    elif wf_ctx and wf_ctx["next_stage"]:
+        # Mid-workflow: only surface skills needed for the current pending stage (1-2)
+        dynamic_cap = 2 if not is_multidisciplinary else 3
+    elif is_multidisciplinary:
+        dynamic_cap = min(5, 2 + len(secondary_domains))
+    elif tier in ("product", "flagship", "high-risk", "deep", "multi-goal"):
+        dynamic_cap = 3
+    elif tier == "standard":
+        dynamic_cap = 2
+    else:
+        dynamic_cap = 0
+
+    selected_pairs: list[tuple[str, float]] = []
+    if eligible and dynamic_cap > 0:
+        top_score = eligible[0][1]
+        # Score-elbow cutoff: drop weak tail matches unless needed to cover a matched domain
+        min_ratio = 0.52 if is_multidisciplinary else 0.62
+        for sk, sc in eligible:
+            if len(selected_pairs) >= dynamic_cap:
+                break
+            if len(selected_pairs) == 0 or sc >= top_score * min_ratio:
+                selected_pairs.append((sk, sc))
+
     candidates = [
         {
             "skill": sk,
@@ -1346,7 +1592,7 @@ def discover(prompt: str, project: Path | None = None, top: int = 5) -> dict:
             "description": lib[sk]["description"],
             "skill_path": f"skills/{sk}/SKILL.md",
         }
-        for sk, sc in ordered if sc >= 2.0
+        for sk, sc in selected_pairs
     ]
     cand_names = {c["skill"] for c in candidates}
     conflicts = [
@@ -1355,12 +1601,36 @@ def discover(prompt: str, project: Path | None = None, top: int = 5) -> dict:
         for ext, canonical in KNOWN_EXTERNAL_OVERLAPS.items()
         if canonical in cand_names
     ]
+
+    # Stage-gated essential references (max 2, never dumping 5 upfront)
+    rec_refs: list[str] = list(wf_ctx["next_stage_unread_refs"]) if wf_ctx else []
+    if not rec_refs and tier in ("product", "flagship", "high-risk", "deep"):
+        ref_hints = {
+            "design-system-architect": "design-system-architect/interface-craft.md",
+            "premium-dashboard-builder": "premium-dashboard-builder/operational-craft.md",
+            "premium-landing-builder": "premium-landing-builder/landing-craft.md",
+            "backend-service-engineering": "backend-service-engineering/migration-and-concurrency.md",
+            "security-audit": "security-audit/evidence-contract.md",
+        }
+        for c in candidates:
+            ref = ref_hints.get(c["skill"])
+            if ref and ref not in rec_refs and len(rec_refs) < 2:
+                rec_refs.append(ref)
+
     return {
         "prompt": prompt,
-        "tier": workflow_match["tier"] if workflow_match else ("standard" if candidates else "micro"),
-        "workflow": workflow_match["workflow"] if workflow_match else None,
-        "surface_mode": workflow_match["surface"] if workflow_match else None,
+        "tier": tier,
+        "workflow": workflow_id,
+        "surface_mode": surface_mode,
+        "high_impact": high_impact,
+        "secondary_domains": secondary_domains,
+        "composed_stages": composed_stages,
         "project_profiles": proj_profiles,
+        "project_context_source": pctx["source"],
+        "project_constraints": pctx["constraints"][:4],
+        "active_stage": wf_ctx["next_stage"] if wf_ctx else None,
+        "skipped_already_loaded": skipped_loaded,
+        "recommended_references": rec_refs[:2],
         "candidates": candidates,
         "plugin_conflicts": conflicts,
     }
@@ -1466,11 +1736,22 @@ def main(argv: list[str] | None = None) -> int:
     rp = sub.add_parser("recommend-profile", help="inspect a project read-only and recommend focus profiles")
     rp.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current)")
     rp.add_argument("--json", action="store_true")
-    ds = sub.add_parser("discover", help="adaptive on-demand skill & workflow discovery for a prompt")
+    ds = sub.add_parser("discover", help="dynamic, impact-aware & stage-aware skill discovery for a prompt")
     ds.add_argument("prompt")
-    ds.add_argument("--project", type=Path, help="optional project folder for context-aware ranking")
-    ds.add_argument("--top", type=int, default=5)
+    ds.add_argument("--project", type=Path, help="optional project folder for neutral context & active workflow awareness")
+    ds.add_argument("--top", type=int, default=None, help="optional max cap (default: dynamic 0-5)")
     ds.add_argument("--json", action="store_true")
+    cx = sub.add_parser("context", help="inspect or initialize platform-neutral project context (.ai/skills-context.json)")
+    cx.add_argument("--project", type=Path, default=Path.cwd(), help="project folder (default: current)")
+    cx.add_argument("--init", action="store_true", help="write/update .ai/skills-context.json")
+    cx.add_argument("--purpose", help="short description of the project's purpose")
+    cx.add_argument("--profile", action="append", default=[], help="repeatable profile name")
+    cx.add_argument("--workflow", action="append", default=[], help="repeatable preferred workflow id")
+    cx.add_argument("--constraint", action="append", default=None, help="repeatable project guardrail")
+    cx.add_argument("--decision", action="append", default=None, help="repeatable architectural decision")
+    cx.add_argument("--suppress-plugin-overlaps", action="store_true")
+    cx.add_argument("--sync-claude", action="store_true", help="also sync .claude/settings.local.json via focus")
+    cx.add_argument("--json", action="store_true")
     ci = sub.add_parser("compact-index", help="emit ultra-compact 2-tier grouped catalog of all skills")
     ci.add_argument("--json", action="store_true")
     r = sub.add_parser("route", help="rank skills for a task without any model")
@@ -1542,18 +1823,55 @@ def main(argv: list[str] | None = None) -> int:
         if not a.profile and not a.clear:
             sys.exit("focus needs --profile (repeatable) or --clear")
         return focus(a.profile, a.project, a.clear, a.dry_run, a.suppress_plugin_overlaps)
+    if a.cmd == "context":
+        if a.init:
+            p = write_project_context(
+                a.project,
+                profiles=a.profile or None,
+                purpose=a.purpose,
+                workflows=a.workflow or None,
+                constraints=a.constraint,
+                decisions=a.decision,
+                suppress_overlaps=a.suppress_plugin_overlaps if a.suppress_plugin_overlaps else None,
+            )
+            ctx = load_project_context(a.project)
+            if a.sync_claude and ctx["profiles"]:
+                focus(ctx["profiles"], a.project, clear=False, dry=False,
+                      suppress_plugin_overlaps=ctx["suppressed_plugin_overlaps"])
+            if a.json:
+                print(json.dumps(ctx, ensure_ascii=False, indent=2))
+            else:
+                print(f"Wrote {p} · profiles={ctx['profiles']} · workflows={ctx['preferred_workflows']}")
+            return 0
+        ctx = load_project_context(a.project)
+        if a.json:
+            print(json.dumps(ctx, ensure_ascii=False, indent=2))
+        else:
+            print(f"Project: {ctx['project']} · source: {ctx['source']}")
+            if ctx["purpose"]:
+                print(f"Purpose: {ctx['purpose']}")
+            print(f"Profiles: {', '.join(ctx['profiles']) or 'none'}")
+            if ctx["preferred_workflows"]:
+                print(f"Workflows: {', '.join(ctx['preferred_workflows'])}")
+            if ctx["constraints"]:
+                print(f"Constraints: {'; '.join(ctx['constraints'])}")
+        return 0
     if a.cmd == "discover":
         rep = discover(a.prompt, a.project, a.top)
         if a.json:
             print(json.dumps(rep, ensure_ascii=False, indent=2))
         else:
             wf_tag = f" · workflow={rep['workflow']} ({rep['tier']}" + (f"/{rep['surface_mode']}" if rep["surface_mode"] else "") + ")" if rep["workflow"] else f" · tier={rep['tier']}"
-            print(f"Adaptive discovery{wf_tag}")
+            extra = f" + domains={','.join(rep['secondary_domains'])}" if rep.get("secondary_domains") else ""
+            stage = f" · stage={rep['active_stage']}" if rep.get("active_stage") else ""
+            print(f"Adaptive discovery{wf_tag}{extra}{stage}")
             if not rep["candidates"]:
-                print(f"  no skills needed ({rep.get('reason', 'no strong match')})")
+                print(f"  no skills needed ({rep.get('reason', 'all stage skills already loaded or no strong match')})")
             for c in rep["candidates"]:
                 star = "*" if c["in_project_profile"] else " "
                 print(f" {star} {c['score']:>5}  {c['skill']:<34} {c['description']}")
+            if rep.get("recommended_references"):
+                print(f"  refs (essential): {', '.join(rep['recommended_references'])}")
             for cf in rep["plugin_conflicts"]:
                 print(f"  ~ conflict: {cf['guidance']}")
         return 0
