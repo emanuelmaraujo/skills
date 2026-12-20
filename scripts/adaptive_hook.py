@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Cross-platform adaptive discovery, compaction recovery & completion gate hook.
+
+Implements the official stdin/stdout JSON hook contracts for:
+  - Claude Code (.claude/settings.local.json): SessionStart, UserPromptSubmit, Stop
+  - OpenAI Codex (.codex/hooks.json): SessionStart, UserPromptSubmit, Stop
+  - Google Antigravity (.agents/hooks.json): SessionStart, PreInvocation, Stop
+
+Design invariants:
+  - Standard library only; <100ms typical execution; strictly fail-open on bad input/errors.
+  - Zero over-activation: micro tasks emit empty output (no noise).
+  - Anti-loop & no-duplicate guards: Antigravity SessionStart injects ACTIVE.md once,
+    PreInvocation fires ONLY at invocationNum == 0 (discovery only, no duplicate ACTIVE.md),
+    Stop checks continuationActive == false / stop_hook_active == false.
+  - Never modifies repository or global config files.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import skills  # noqa: E402
+import workflows as wf  # noqa: E402
+
+
+def read_stdin_json() -> dict:
+    raw = sys.stdin.read()
+    if not raw.strip():
+        return {}
+    parsed = json.loads(raw)
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def format_discovery_note(prompt: str, cwd: Path) -> str:
+    rep = skills.discover(prompt, project=cwd, top=4)
+    if rep["tier"] == "micro" or not rep["candidates"]:
+        return ""
+    wf_py = (ROOT / "scripts" / "workflows.py").as_posix()
+    lines = ["[Adaptive Skills Discovery — load only what the task needs]"]
+    if rep["workflow"]:
+        surf = f"/{rep['surface_mode']}" if rep.get("surface_mode") else ""
+        lines.append(f"Suggested workflow: `{rep['workflow']}` (tier `{rep['tier']}{surf}`). "
+                     f"Persist state with `python \"{wf_py}\" init` for product/flagship/high-risk tasks.")
+    for c in rep["candidates"]:
+        lines.append(f"- `{c['skill']}`: {c['description']}")
+    for cf in rep["plugin_conflicts"]:
+        lines.append(f"- Conflict note: {cf['guidance']}")
+    return "\n".join(lines)
+
+
+def read_active_workflow(cwd: Path) -> str:
+    active = cwd / wf.STATE_DIRNAME / wf.ACTIVE_MD
+    if active.is_file():
+        return active.read_text(encoding="utf-8", errors="replace").strip()
+    return ""
+
+
+def check_workflow_gate(cwd: Path) -> tuple[bool, str]:
+    ptr = cwd / wf.STATE_DIRNAME / wf.ACTIVE_PTR
+    if not ptr.is_file():
+        return True, ""
+    try:
+        rep = wf.verify_workflow(cwd)
+    except SystemExit as exc:
+        return True, f"workflow verify skipped: {exc}"
+    if rep["verdict"] in ("PASS", "BLOCKED"):
+        return True, ""
+    top_v = "; ".join(f"{v['code']}: {v.get('detail', '')}" for v in rep["violations"][:4])
+    return False, f"Active workflow `{rep['task_id']}` failed completion gate ({len(rep['violations'])} violations): {top_v}"
+
+
+def handle_antigravity(event: str, payload: dict, cwd: Path) -> int:
+    if event == "session-start":
+        msg = read_active_workflow(cwd)
+        out = {"injectSteps": [{"systemMessage": {"systemMessage": msg}}]} if msg else {}
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    if event == "pre-invocation":
+        if int(payload.get("invocationNum", 0)) != 0:
+            print("{}")
+            return 0
+        prompt = str(payload.get("lastUserInput") or "")
+        # ACTIVE.md is already injected by SessionStart; PreInvocation injects adaptive discovery only.
+        note = format_discovery_note(prompt, cwd) if prompt else ""
+        out = {"injectSteps": [{"systemMessage": {"systemMessage": note}}]} if note else {}
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    if event == "stop":
+        if payload.get("continuationActive"):
+            print(json.dumps({"decision": "allow"}))
+            return 0
+        ok, reason = check_workflow_gate(cwd)
+        if ok:
+            print(json.dumps({"decision": "allow"}))
+        else:
+            print(json.dumps({"decision": "continue", "reason": reason}, ensure_ascii=False))
+        return 0
+    print("{}")
+    return 0
+
+
+def handle_codex(event: str, payload: dict, cwd: Path) -> int:
+    if event == "session-start":
+        msg = read_active_workflow(cwd)
+        if msg:
+            print(msg)
+        return 0
+    if event == "user-prompt":
+        prompt = str(payload.get("prompt") or payload.get("user_prompt") or payload.get("lastUserInput") or "")
+        note = format_discovery_note(prompt, cwd) if prompt else ""
+        if note:
+            print(note)
+        return 0
+    if event == "stop":
+        if payload.get("stop_hook_active"):
+            return 0
+        ok, reason = check_workflow_gate(cwd)
+        if not ok:
+            print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False))
+            print(reason, file=sys.stderr)
+            return 2
+        return 0
+    return 0
+
+
+def handle_claude(event: str, payload: dict, cwd: Path) -> int:
+    if event == "session-start":
+        msg = read_active_workflow(cwd)
+        if msg:
+            print(msg)
+        return 0
+    if event == "user-prompt":
+        prompt = str(payload.get("prompt") or payload.get("user_prompt") or "")
+        note = format_discovery_note(prompt, cwd) if prompt else ""
+        if note:
+            print(note)
+        return 0
+    if event == "stop":
+        if payload.get("stop_hook_active"):
+            return 0
+        ok, reason = check_workflow_gate(cwd)
+        if not ok:
+            print(reason, file=sys.stderr)
+            return 2
+        return 0
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--platform", required=True, choices=("claude", "codex", "antigravity"))
+    ap.add_argument("--event", required=True, choices=("session-start", "user-prompt", "pre-invocation", "stop"))
+    ap.add_argument("--cwd", type=Path, help="override workspace cwd (default: payload.cwd or process cwd)")
+    a = ap.parse_args(argv)
+    try:
+        payload = read_stdin_json()
+        raw_cwd = payload.get("cwd")
+        cwd = (a.cwd or (Path(raw_cwd) if isinstance(raw_cwd, str) and raw_cwd.strip() else Path.cwd())).resolve()
+        if a.platform == "antigravity":
+            return handle_antigravity(a.event, payload, cwd)
+        if a.platform == "codex":
+            return handle_codex(a.event, payload, cwd)
+        return handle_claude(a.event, payload, cwd)
+    except Exception:
+        # Strictly fail open on any malformed stdin/path/runtime error so user loops never deadlock
+        if a.platform == "antigravity":
+            print("{}")
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

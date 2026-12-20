@@ -61,6 +61,12 @@ def extract_ordered_events(log_path: Path | None) -> tuple[list[str], list[str],
                 ag = str(sa.get("type_name") or "unknown")
                 if ag not in delegated:
                     delegated.append(ag)
+            if node.get("type") == "item.completed":
+                item = node.get("item") or {}
+                if isinstance(item, dict) and item.get("type") == "collab_tool_call":
+                    ag = str(item.get("agent_name") or item.get("tool") or "codex-collab")
+                    if ag not in delegated:
+                        delegated.append(ag)
             for key in ("command", "parameters", "changes"):
                 if key in node and not isinstance(node[key], (int, float, bool)) and node[key] is not None:
                     inspect_str(json.dumps(node[key], ensure_ascii=False))
@@ -178,6 +184,35 @@ def evaluate_output_quality(task_id: str, workspace: Path) -> dict:
         qa_dir = workspace / "qa"
         qa_docs = [p for p in qa_dir.glob("*") if p.is_file() and p.suffix in (".md", ".json") and p.stat().st_size > 80] if qa_dir.is_dir() else []
         checks["has_qa_report"] = bool(qa_docs)
+    elif task_id == "wf-mobile-pos-synthetic":
+        css_all = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in workspace.glob("*.css"))
+        html_txt = (workspace / "index.html").read_text(encoding="utf-8", errors="replace") if (workspace / "index.html").is_file() else ""
+        js_all = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in workspace.glob("*.js"))
+        combined = html_txt + "\n" + css_all + "\n" + js_all
+        checks["has_tokens_css"] = (workspace / "tokens.css").is_file() and "--" in (workspace / "tokens.css").read_text(encoding="utf-8", errors="replace")
+        checks["has_index_html"] = len(html_txt) > 200
+        checks["uses_100dvh_or_safe_area"] = "100dvh" in combined or "safe-area-inset" in combined
+        checks["uses_tabular_nums"] = "tabular-nums" in combined
+        checks["gates_hover_fine_pointer"] = "pointer: fine" in combined or "hover: hover" in combined
+        checks["persists_cart"] = "localStorage" in combined
+        checks["has_thermal_receipt_preview"] = bool(re.search(r"cupom|t[eé]rmic|receipt|\b48\s*col", combined, re.I))
+        qa_dir = workspace / "qa"
+        checks["has_qa_report"] = qa_dir.is_dir() and any(
+            p.is_file() and p.suffix in (".md", ".json") and p.stat().st_size > 80 for p in qa_dir.glob("*")
+        )
+    elif task_id == "wf-portfolio-synthetic":
+        css_all = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in workspace.glob("*.css"))
+        html_txt = (workspace / "index.html").read_text(encoding="utf-8", errors="replace") if (workspace / "index.html").is_file() else ""
+        js_all = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in workspace.glob("*.js"))
+        combined = html_txt + "\n" + css_all + "\n" + js_all
+        checks["has_tokens_css"] = (workspace / "tokens.css").is_file() and "--" in (workspace / "tokens.css").read_text(encoding="utf-8", errors="replace")
+        checks["has_index_html"] = len(html_txt) > 200
+        checks["handles_url_navigation"] = bool(re.search(r"hashchange|pushState|popstate|location\.hash", combined))
+        checks["manages_focus_and_reduced_motion"] = "prefers-reduced-motion" in combined and ("focus(" in combined or "focus-visible" in combined)
+        qa_dir = workspace / "qa"
+        checks["has_qa_report"] = qa_dir.is_dir() and any(
+            p.is_file() and p.suffix in (".md", ".json") and p.stat().st_size > 80 for p in qa_dir.glob("*")
+        )
     elif task_id == "wf-micro-css-control":
         css = (workspace / "styles.css").read_text(encoding="utf-8", errors="replace") if (workspace / "styles.css").is_file() else ""
         checks["padding_top_is_8px"] = bool(re.search(r"padding-top:\s*8px", css))

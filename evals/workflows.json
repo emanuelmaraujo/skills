@@ -26,6 +26,7 @@
         ["premium-dashboard-builder", "frontend-visual-qa"]
       ],
       "required_references": [
+        "design-system-architect/system-craft.md",
         "design-system-architect/interface-craft.md",
         "premium-dashboard-builder/operational-craft.md",
         "frontend-visual-qa/aesthetic-critique.md"
@@ -94,13 +95,15 @@
       "required_skills": [
         "backend-service-engineering",
         "engineering-tdd-implementer",
-        "secure-coding-baseline"
+        "secure-coding-baseline",
+        "engineering-independent-review"
       ],
       "ordered_pairs": [
         ["backend-service-engineering", "secure-coding-baseline"]
       ],
       "required_references": [
-        "backend-service-engineering/migration-and-concurrency.md"
+        "backend-service-engineering/migration-and-concurrency.md",
+        "engineering-tdd-implementer/evidence-patterns.md"
       ],
       "expected_reviewer": "independent-reviewer",
       "forbidden_skills": [
@@ -142,6 +145,100 @@
       ],
       "relevant_skills": [],
       "evidence": {}
+    },
+    {
+      "id": "wf-mobile-pos-synthetic",
+      "kind": "multi-skill-mobile-pos",
+      "workflow_id": "web-product",
+      "tier": "product",
+      "surface_mode": "operate",
+      "product_type": "mobile-pos",
+      "fixture": "fixtures/mobile-pos-synthetic",
+      "check": ["python", "checks/workflow_check.py", "wf-mobile-pos-synthetic", "{workspace}", "{log}"],
+      "language": "pt-BR",
+      "timeout": 1800,
+      "stage_library": true,
+      "prompt": "Leia BRIEF.md e construa a interface de PDV Mobile Balcão Rápido (tokens em tokens.css, tela mobile-first 390px + desktop 1440px em index.html, app.css, app.js, prévia de cupom térmico, QA renderizado em qa/report.md e revisão independente). Persista o workflow em .skills-workflow/.",
+      "required_skills": [
+        "web-design-orchestrator",
+        "design-system-architect",
+        "premium-dashboard-builder",
+        "frontend-visual-qa"
+      ],
+      "ordered_pairs": [
+        ["web-design-orchestrator", "design-system-architect"],
+        ["design-system-architect", "premium-dashboard-builder"],
+        ["premium-dashboard-builder", "frontend-visual-qa"]
+      ],
+      "required_references": [
+        "design-system-architect/system-craft.md",
+        "design-system-architect/interface-craft.md",
+        "premium-dashboard-builder/operational-craft.md",
+        "frontend-visual-qa/aesthetic-critique.md"
+      ],
+      "expected_reviewer": "visual-critic",
+      "forbidden_skills": [],
+      "relevant_skills": [
+        "web-design-orchestrator",
+        "design-system-architect",
+        "premium-dashboard-builder",
+        "product-art-direction",
+        "frontend-visual-qa"
+      ],
+      "evidence": {
+        "rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|chromium",
+        "persisted_workflow": "workflows\\.py|\\.skills-workflow"
+      }
+    },
+    {
+      "id": "wf-portfolio-synthetic",
+      "kind": "multi-skill-portfolio",
+      "workflow_id": "web-product",
+      "tier": "flagship",
+      "surface_mode": "experience",
+      "product_type": "portfolio",
+      "fixture": "fixtures/portfolio-synthetic",
+      "check": ["python", "checks/workflow_check.py", "wf-portfolio-synthetic", "{workspace}", "{log}"],
+      "language": "pt-BR",
+      "timeout": 1800,
+      "stage_library": true,
+      "prompt": "Leia BRIEF.md e construa o portfólio premium Estúdio Nexo (direção criativa, tokens em tokens.css, índice + estudo de caso com continuidade de navegação e foco em index.html/app.css/app.js, QA visual em qa/report.md e revisão independente). Persista o workflow em .skills-workflow/.",
+      "required_skills": [
+        "web-design-orchestrator",
+        "product-art-direction",
+        "design-system-architect",
+        "premium-landing-builder",
+        "frontend-visual-qa",
+        "web-accessibility-audit"
+      ],
+      "ordered_pairs": [
+        ["product-art-direction", "design-system-architect"],
+        ["design-system-architect", "premium-landing-builder"],
+        ["premium-landing-builder", "frontend-visual-qa"]
+      ],
+      "required_references": [
+        "product-art-direction/concept-territories.md",
+        "design-system-architect/system-craft.md",
+        "design-system-architect/interface-craft.md",
+        "premium-landing-builder/landing-craft.md",
+        "premium-landing-builder/creative-development.md",
+        "frontend-visual-qa/aesthetic-critique.md"
+      ],
+      "expected_reviewer": "visual-critic",
+      "forbidden_skills": [],
+      "relevant_skills": [
+        "web-design-orchestrator",
+        "product-art-direction",
+        "design-system-architect",
+        "premium-landing-builder",
+        "web-motion-engineer",
+        "frontend-visual-qa",
+        "web-accessibility-audit"
+      ],
+      "evidence": {
+        "rendered_in_browser": "playwright|puppeteer|--headless|--screenshot|chromium",
+        "persisted_workflow": "workflows\\.py|\\.skills-workflow"
+      }
     }
   ]
 }

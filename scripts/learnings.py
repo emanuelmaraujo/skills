@@ -1,13 +1,20 @@
-"""Experimental learnings ledger: validate and list. Read-only; never edits skills or prompts.
+"""Experimental learnings ledger: validate, list, propose and gate promotions. Never edits skills or prompts.
 
     python scripts/learnings.py check            # schema and reference checks (CI-safe, no model)
     python scripts/learnings.py list [--status proposed] [--skill NAME]
     python scripts/learnings.py find [--project P] [--skill S] [--agent A] [--kind K] [--text WORDS]
                                      [--usable] [--brief]
+    python scripts/learnings.py propose --id ID --title T --kind K --project P --claim C ... [--dry-run]
+    python scripts/learnings.py promotion-gate ID [--json]
 
 `find` is an explicit pull: a person or agent asks for the lessons relevant to a task and pastes the
 `--brief` block where it is needed. Nothing is loaded into sessions automatically.
 States: proposed (candidate) -> validated -> promoted; or rejected; superseded/expired (obsolete).
+
+Continuous learning guardrail:
+  `propose` ONLY appends a narrow-scope `proposed` candidate to the ledger and NEVER edits any
+  canonical `SKILL.md` or `references/*.md`. Promotion into a canonical skill requires passing
+  `promotion-gate` (diagnosis + proposal + validation result + independent review + human approval).
 
 The ledger (docs/learnings/ledger.jsonl) is a triage index, not memory that agents load. An entry
 records where a lesson came from, what supports it, where it applies and what would validate it.
@@ -30,7 +37,7 @@ KIND = {"pitfall", "technique", "heuristic", "anti-pattern", "decision", "model-
 SOURCE = {"session", "branch", "review", "incident", "experiment", "external", "feedback"}
 REQUIRED = {"id", "title", "status", "kind", "scope", "claim", "provenance", "evidence", "validation",
             "limitations", "review_by"}
-OPTIONAL = {"supersedes", "promoted_to", "notes", "confidence"}
+OPTIONAL = {"supersedes", "promoted_to", "notes", "confidence", "review_evidence", "approved_by"}
 CONFIDENCE = {"low", "medium", "high"}
 # How a lesson is validated depends on its domain: tests are not required for qualitative knowledge.
 VALIDATION_KIND = {"automated-test", "adversarial-test", "case-study", "qualitative-review",
@@ -86,7 +93,7 @@ def problems(entries: list[dict]) -> list[str]:
             errs.append(f"{at}: {e['status']} needs validation.kind (how it was validated)")
         if not scope.get("projects"):
             errs.append(f"{at}: scope.projects is required (use [\"all\"] only after validation)")
-        elif scope.get("projects") == ["all"] and e.get("status") == "proposed":
+        elif "all" in scope.get("projects", []) and e.get("status") == "proposed":
             errs.append(f"{at}: a proposed lesson cannot claim every project")
         if (e.get("provenance") or {}).get("source_type") not in SOURCE:
             errs.append(f"{at}: provenance.source_type not in {sorted(SOURCE)}")
@@ -137,7 +144,69 @@ def brief(hits: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def main() -> int:
+def promotion_gate(entry: dict) -> dict:
+    """Evaluate whether a ledger entry satisfies all 5 stages before canonical skill promotion.
+
+    Stages:
+      1. diagnosis: provenance.source_type + provenance.ref + evidence + narrow/valid scope.projects
+      2. proposal: claim <= 80 words + target skill/agent + limitations stated
+      3. validation: status in (validated, promoted) + validation.kind + validation.result
+      4. independent_review: explicit review_evidence recorded (author never self-promotes)
+      5. human_approval: explicit approved_by recorded (never bypassed by promoted_to on validated rows)
+    """
+    def _nonempty(val: object) -> bool:
+        return bool(str(val).strip()) if isinstance(val, str) else bool(val)
+
+    is_already_promoted = entry.get("status") == "promoted" and _nonempty(entry.get("promoted_to"))
+    prov = entry.get("provenance") or {}
+    scope = entry.get("scope") or {}
+    schema_errs = problems([dict(entry, _line=entry.get("_line", 1))])
+    checks = {
+        "1_diagnosis": bool(_nonempty(prov.get("source_type")) and _nonempty(prov.get("ref")) and _nonempty(entry.get("evidence")) and scope.get("projects") and not schema_errs),
+        "2_proposal": bool(
+            _nonempty(entry.get("claim")) and len(str(entry["claim"]).split()) <= 80
+            and _nonempty(entry.get("limitations"))
+            and (scope.get("skills") or scope.get("agents"))
+        ),
+        "3_validation": bool(
+            entry.get("status") in ("validated", "promoted")
+            and _nonempty((entry.get("validation") or {}).get("kind"))
+            and _nonempty((entry.get("validation") or {}).get("result"))
+        ),
+        "4_independent_review": bool(_nonempty(entry.get("review_evidence")) or is_already_promoted),
+        "5_human_approval": bool(_nonempty(entry.get("approved_by")) or is_already_promoted),
+    }
+    missing = [k for k, ok in checks.items() if not ok]
+    return {
+        "id": entry.get("id"),
+        "status": entry.get("status"),
+        "ready_for_promotion": len(missing) == 0,
+        "checks": checks,
+        "missing_gates": missing,
+        "schema_errors": schema_errs,
+    }
+
+
+def append_proposal(entry: dict, path: Path = LEDGER, dry_run: bool = False) -> tuple[bool, list[str]]:
+    """Validate and optionally append a new `proposed` candidate to the ledger (never edits skills)."""
+    if entry.get("status") != "proposed":
+        return False, ["propose can only create entries with status='proposed' (never auto-validated/promoted)"]
+    existing = load(path) if path.is_file() else []
+    candidate = dict(entry, _line=len(existing) + 1)
+    errs = problems(existing + [candidate])
+    if errs:
+        return False, errs
+    if not dry_run:
+        clean = {k: v for k, v in entry.items() if k != "_line"}
+        needs_nl = path.is_file() and path.stat().st_size > 0 and not path.read_bytes().endswith(b"\n")
+        with path.open("a", encoding="utf-8", newline="\n") as fh:
+            if needs_nl:
+                fh.write("\n")
+            fh.write(json.dumps(clean, ensure_ascii=False) + "\n")
+    return True, []
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
@@ -150,7 +219,31 @@ def main() -> int:
     fd.add_argument("--text", help="words that must all appear in title, claim or notes")
     fd.add_argument("--usable", action="store_true", help="only validated or promoted, not past review_by")
     fd.add_argument("--brief", action="store_true", help="print a compact block to paste into a task")
-    a = ap.parse_args()
+
+    pr = sub.add_parser("propose", help="record a new proposed lesson from a real project incident (never edits skills)")
+    pr.add_argument("--id", required=True)
+    pr.add_argument("--title", required=True)
+    pr.add_argument("--kind", required=True, choices=sorted(KIND))
+    pr.add_argument("--project", action="append", required=True)
+    pr.add_argument("--skill", action="append", default=[])
+    pr.add_argument("--agent", action="append", default=[])
+    pr.add_argument("--domain", action="append", default=[])
+    pr.add_argument("--claim", required=True)
+    pr.add_argument("--source-type", required=True, choices=sorted(SOURCE))
+    pr.add_argument("--ref", required=True)
+    pr.add_argument("--evidence-summary", required=True)
+    pr.add_argument("--n", type=int, default=1)
+    pr.add_argument("--validation-method", required=True)
+    pr.add_argument("--limitations", required=True)
+    pr.add_argument("--review-by", required=True)
+    pr.add_argument("--confidence", choices=sorted(CONFIDENCE), default="low")
+    pr.add_argument("--dry-run", action="store_true")
+
+    pg = sub.add_parser("promotion-gate", help="check whether a lesson passed all 5 gates for canonical skill promotion")
+    pg.add_argument("id")
+    pg.add_argument("--json", action="store_true")
+
+    a = ap.parse_args(argv)
     entries = load()
     if a.cmd == "check":
         errs = problems(entries)
@@ -162,6 +255,47 @@ def main() -> int:
             print("DUE", x, "review_by has passed: validate, reject or extend")
         print(f"{len(entries)} entries, {len(errs)} errors, {len(due)} due")
         return 1 if errs else 0
+    if a.cmd == "propose":
+        scope = {"projects": a.project}
+        if a.skill:
+            scope["skills"] = a.skill
+        if a.agent:
+            scope["agents"] = a.agent
+        if a.domain:
+            scope["domains"] = a.domain
+        new_entry = {
+            "id": a.id,
+            "title": a.title,
+            "status": "proposed",
+            "kind": a.kind,
+            "confidence": a.confidence,
+            "scope": scope,
+            "claim": a.claim,
+            "provenance": {"source_type": a.source_type, "ref": a.ref, "date": date.today().isoformat()},
+            "evidence": [{"type": a.source_type, "ref": a.ref, "result": a.evidence_summary, "n": a.n}],
+            "validation": {"method": a.validation_method, "result": None},
+            "limitations": a.limitations,
+            "review_by": a.review_by,
+        }
+        ok, errs = append_proposal(new_entry, dry_run=a.dry_run)
+        if not ok:
+            for e in errs:
+                print("ERROR", e)
+            return 1
+        print(("DRY-RUN valid proposal: " if a.dry_run else "Proposed lesson recorded: ") + a.id)
+        return 0
+    if a.cmd == "promotion-gate":
+        target = next((e for e in entries if e.get("id") == a.id), None)
+        if not target:
+            print(f"Unknown lesson id: {a.id}")
+            return 1
+        rep = promotion_gate(target)
+        if a.json:
+            print(json.dumps(rep, indent=2, ensure_ascii=False))
+        else:
+            state = "READY" if rep["ready_for_promotion"] else f"BLOCKED ({', '.join(rep['missing_gates'])})"
+            print(f"{rep['id']} [{rep['status']}]: {state}")
+        return 0 if rep["ready_for_promotion"] else 1
     if a.cmd == "find":
         hits = find(entries, a)
         if a.brief:

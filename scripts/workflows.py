@@ -190,7 +190,9 @@ def state_path(workspace: Path, task_id: str | None) -> Path:
         if not ptr.is_file():
             raise SystemExit(f"No active workflow task in {sd}; pass --task-id or run `workflows.py init` first.")
         task_id = ptr.read_text(encoding="utf-8").strip()
-    p = sd / f"{task_id}.json"
+    p = (sd / f"{task_id}.json").resolve()
+    if not p.is_relative_to(sd.resolve()):
+        raise SystemExit(f"Invalid task_id escaping workflow directory: {task_id!r}")
     if not p.is_file():
         raise SystemExit(f"Workflow state file not found: {p}")
     return p
@@ -248,7 +250,9 @@ def save_state(workspace: Path, state: dict) -> Path:
     sd.mkdir(parents=True, exist_ok=True)
     state["updated_at"] = now_utc()
     state["git_revision"] = git_rev(workspace)
-    p = sd / f"{state['task_id']}.json"
+    p = (sd / f"{state['task_id']}.json").resolve()
+    if not p.is_relative_to(sd.resolve()):
+        raise ValueError(f"Invalid task_id outside workflow state dir: {state['task_id']!r}")
     p.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (sd / ACTIVE_PTR).write_text(state["task_id"] + "\n", encoding="utf-8")
     (sd / ACTIVE_MD).write_text(render_active_md(state), encoding="utf-8")
@@ -596,54 +600,85 @@ def verify_workflow(workspace: Path, task_id: str | None = None, log_path: Path 
 
 
 def hook_template(platform: str) -> str:
+    hook_py = (ROOT / "scripts" / "adaptive_hook.py").as_posix()
     if platform == "claude":
         return json.dumps({
-            "_comment": "Opt-in project-scoped snippet for .claude/settings.local.json. Platform-enforced hooks re-inject workflow state after compaction and warn/block premature stops. Never applied automatically.",
             "hooks": {
                 "SessionStart": [
                     {
                         "matcher": "compact|resume",
                         "hooks": [
-                            {
-                                "type": "command",
-                                "command": "python -c \"import pathlib; p=pathlib.Path('.skills-workflow/ACTIVE.md'); print(p.read_text(encoding='utf-8')) if p.is_file() else None\""
-                            }
+                            {"type": "command", "command": f"python \"{hook_py}\" --platform claude --event session-start"}
+                        ]
+                    }
+                ],
+                "UserPromptSubmit": [
+                    {
+                        "matcher": "",
+                        "hooks": [
+                            {"type": "command", "command": f"python \"{hook_py}\" --platform claude --event user-prompt"}
                         ]
                     }
                 ],
                 "Stop": [
                     {
                         "hooks": [
-                            {
-                                "type": "command",
-                                "command": "python -c \"import pathlib, subprocess, sys; p=pathlib.Path('.skills-workflow/active-task.txt'); sys.exit(0) if not p.is_file() else sys.exit(subprocess.call([sys.executable, 'D:/Dev/skills/scripts/workflows.py', 'verify', '--workspace', '.']))\""
-                            }
+                            {"type": "command", "command": f"python \"{hook_py}\" --platform claude --event stop"}
                         ]
                     }
                 ]
             }
         }, indent=2)
     if platform == "antigravity":
-        return (
-            "# Antigravity Workflow Recovery Guidance (Behavioral + CLI Gate)\n"
-            "# Antigravity does not expose a PostCompact shell hook; recovery uses workspace AGENTS.md + CLI verification.\n\n"
-            "1. On session start or after any compaction/handoff, read `.skills-workflow/ACTIVE.md` if it exists.\n"
-            "2. Mirror `.skills-workflow/ACTIVE.md` stages into `update_steps`.\n"
-            "3. Before delivering the final report, run `python <skills-repo>/scripts/workflows.py verify --workspace .` and include the JSON verdict.\n"
-        )
+        return json.dumps({
+            "skills-ecosystem-v31": {
+                "SessionStart": [
+                    {"type": "command", "command": f"python \"{hook_py}\" --platform antigravity --event session-start", "timeout": 10}
+                ],
+                "PreInvocation": [
+                    {"type": "command", "command": f"python \"{hook_py}\" --platform antigravity --event pre-invocation", "timeout": 10}
+                ],
+                "Stop": [
+                    {"type": "command", "command": f"python \"{hook_py}\" --platform antigravity --event stop", "timeout": 15}
+                ]
+            }
+        }, indent=2)
     if platform == "codex":
-        return (
-            "# Codex Workflow Recovery Guidance (Behavioral + CLI Gate)\n"
-            "# Codex CLI does not currently expose PostCompact hooks; add to project AGENTS.md:\n\n"
-            "- If `.skills-workflow/ACTIVE.md` exists, read it first and continue from `## Next Action`.\n"
-            "- Before claiming completion, run `python <skills-repo>/scripts/workflows.py verify --workspace .` and report its verdict.\n"
-        )
+        return json.dumps({
+            "hooks": {
+                "SessionStart": [
+                    {
+                        "matcher": "",
+                        "hooks": [
+                            {"type": "command", "command": f"python \"{hook_py}\" --platform codex --event session-start"}
+                        ]
+                    }
+                ],
+                "UserPromptSubmit": [
+                    {
+                        "matcher": "",
+                        "hooks": [
+                            {"type": "command", "command": f"python \"{hook_py}\" --platform codex --event user-prompt"}
+                        ]
+                    }
+                ],
+                "Stop": [
+                    {
+                        "matcher": "",
+                        "hooks": [
+                            {"type": "command", "command": f"python \"{hook_py}\" --platform codex --event stop"}
+                        ]
+                    }
+                ]
+            }
+        }, indent=2)
     if platform == "gemini":
         return (
-            "# Gemini CLI Workflow Recovery Guidance (Behavioral + CLI Gate)\n"
+            "# Gemini CLI Workflow Recovery Guidance (Behavioral + CLI Gate; CLI not installed locally)\n"
             "# Add to project GEMINI.md / AGENTS.md:\n\n"
             "- Check `.skills-workflow/ACTIVE.md` on startup or resume to recover active workflow stages, required skills, and references.\n"
-            "- Run `python <skills-repo>/scripts/workflows.py verify --workspace .` before concluding.\n"
+            f"- For non-trivial tasks, run `python \"{ROOT.as_posix()}/scripts/skills.py\" discover \"<task>\" --project .` to load only needed skills.\n"
+            f"- Before concluding, run `python \"{ROOT.as_posix()}/scripts/workflows.py\" verify --workspace .` and report its verdict.\n"
         )
     raise SystemExit(f"Unknown platform {platform!r}")
 
