@@ -1446,7 +1446,7 @@ def _active_workflow_context(project: Path | None) -> dict | None:
         "consulted_references": consulted,
         "next_stage": (next_stage or {}).get("id"),
         "next_stage_skills": stage_skills,
-        "next_stage_unread_refs": stage_refs[:2],
+        "next_stage_unread_refs": stage_refs,
     }
 
 
@@ -1602,20 +1602,23 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
         if canonical in cand_names
     ]
 
-    # Stage-gated essential references (max 2, never dumping 5 upfront)
-    rec_refs: list[str] = list(wf_ctx["next_stage_unread_refs"]) if wf_ctx else []
-    if not rec_refs and tier in ("product", "flagship", "high-risk", "deep"):
-        ref_hints = {
-            "design-system-architect": "design-system-architect/interface-craft.md",
-            "premium-dashboard-builder": "premium-dashboard-builder/operational-craft.md",
-            "premium-landing-builder": "premium-landing-builder/landing-craft.md",
-            "backend-service-engineering": "backend-service-engineering/migration-and-concurrency.md",
-            "security-audit": "security-audit/evidence-contract.md",
-        }
-        for c in candidates:
-            ref = ref_hints.get(c["skill"])
-            if ref and ref not in rec_refs and len(rec_refs) < 2:
-                rec_refs.append(ref)
+    # Stage-gated mandatory references are NEVER truncated; soft cap (<=2) applies only to inferred hints
+    if wf_ctx and wf_ctx["next_stage_unread_refs"]:
+        rec_refs: list[str] = list(wf_ctx["next_stage_unread_refs"])
+    else:
+        rec_refs = []
+        if tier in ("product", "flagship", "high-risk", "deep"):
+            ref_hints = {
+                "design-system-architect": "design-system-architect/interface-craft.md",
+                "premium-dashboard-builder": "premium-dashboard-builder/operational-craft.md",
+                "premium-landing-builder": "premium-landing-builder/landing-craft.md",
+                "backend-service-engineering": "backend-service-engineering/migration-and-concurrency.md",
+                "security-audit": "security-audit/evidence-contract.md",
+            }
+            for c in candidates:
+                ref = ref_hints.get(c["skill"])
+                if ref and ref not in rec_refs and len(rec_refs) < 2:
+                    rec_refs.append(ref)
 
     return {
         "prompt": prompt,
@@ -1630,7 +1633,7 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
         "project_constraints": pctx["constraints"][:4],
         "active_stage": wf_ctx["next_stage"] if wf_ctx else None,
         "skipped_already_loaded": skipped_loaded,
-        "recommended_references": rec_refs[:2],
+        "recommended_references": rec_refs,
         "candidates": candidates,
         "plugin_conflicts": conflicts,
     }

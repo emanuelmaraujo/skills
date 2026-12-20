@@ -43,45 +43,65 @@ def read_stdin_json() -> dict:
 MAX_DISCOVERY_CHARS = 1100
 
 
-def format_discovery_note(prompt: str, cwd: Path) -> str:
+def format_discovery_note(prompt: str, cwd: Path, max_chars: int = MAX_DISCOVERY_CHARS) -> str:
     rep = skills.discover(prompt, project=cwd, top=None)
     if rep["tier"] == "micro":
         return ""
     if not rep["candidates"] and not rep.get("recommended_references"):
         return ""
     wf_py = (ROOT / "scripts" / "workflows.py").as_posix()
-    lines = ["[Adaptive Skills Discovery — smallest sufficient set]"]
+
+    # Mandatory lines are ALWAYS preserved and NEVER silently dropped by character budgets.
+    mandatory_top = ["[Adaptive Skills Discovery — smallest sufficient set]"]
     if rep.get("active_stage"):
-        lines.append(f"Active stage: `{rep['active_stage']}` (already-loaded skills omitted to save context).")
+        mandatory_top.append(f"Active stage: `{rep['active_stage']}` (already-loaded skills omitted to save context).")
     elif rep["workflow"]:
         surf = f"/{rep['surface_mode']}" if rep.get("surface_mode") else ""
         extra = f" + domains: {', '.join(rep['secondary_domains'])}" if rep.get("secondary_domains") else ""
-        lines.append(
+        mandatory_top.append(
             f"Workflow: `{rep['workflow']}` (tier `{rep['tier']}{surf}`{extra}). "
             + (f"Persist state with `python \"{wf_py}\" init`." if rep["tier"] in ("product", "flagship", "high-risk", "deep", "multi-goal") else "")
         )
     if rep.get("composed_stages") and len(rep["composed_stages"]) > 1:
-        lines.append(f"Composed focus: {' -> '.join(rep['composed_stages'][:4])}")
+        mandatory_top.append(f"Composed focus: {' -> '.join(rep['composed_stages'][:4])}")
+
+    mandatory_bottom: list[str] = []
+    if rep.get("recommended_references"):
+        mandatory_bottom.append(f"- Essential refs (mandatory before deciding): {', '.join(f'`{r}`' for r in rep['recommended_references'])}")
+    if rep.get("project_constraints"):
+        mandatory_bottom.append(f"- Project guardrails ({rep.get('project_context_source', 'context')}): {'; '.join(rep['project_constraints'][:3])}")
+
+    # Fill remaining budget with candidates (gracefully shortening descriptions before omitting any)
+    reserved_len = sum(len(x) + 1 for x in mandatory_top + mandatory_bottom)
+    budget_left = max(0, max_chars - reserved_len)
+    cand_lines: list[str] = []
+    omitted_cands = 0
     for c in rep["candidates"]:
         desc = c["description"]
-        if len(desc) > 150:
-            desc = desc[:147].rstrip() + "..."
-        lines.append(f"- `{c['skill']}`: {desc}")
-    if rep.get("recommended_references"):
-        lines.append(f"- Essential refs (read only before deciding): {', '.join(f'`{r}`' for r in rep['recommended_references'])}")
-    if rep.get("project_constraints"):
-        lines.append(f"- Project guardrails ({rep.get('project_context_source', 'context')}): {'; '.join(rep['project_constraints'][:2])}")
+        if len(desc) > 140:
+            desc = desc[:137].rstrip() + "..."
+        line = f"- `{c['skill']}`: {desc}"
+        if len(line) + 1 > budget_left and len(c["skill"]) + 10 <= budget_left:
+            # Keep skill name + shortened description rather than dropping it
+            avail = budget_left - len(c["skill"]) - 10
+            short = (c["description"][: max(0, avail - 3)].rstrip() + "...") if avail >= 18 else ""
+            line = f"- `{c['skill']}`" + (f": {short}" if short else "")
+        if len(line) + 1 <= budget_left or not cand_lines:
+            cand_lines.append(line)
+            budget_left = max(0, budget_left - (len(line) + 1))
+        else:
+            omitted_cands += 1
+
+    conflict_lines: list[str] = []
     for cf in rep["plugin_conflicts"][:2]:
-        lines.append(f"- Conflict note: {cf['guidance']}")
-    # Truncate cleanly on line boundaries so backticks/markdown never break mid-line
-    out_lines: list[str] = []
-    total = 0
-    for ln in lines:
-        add = len(ln) + (1 if out_lines else 0)
-        if total + add > MAX_DISCOVERY_CHARS and out_lines:
-            break
-        out_lines.append(ln)
-        total += add
+        cl = f"- Conflict note: {cf['guidance']}"
+        if len(cl) + 1 <= budget_left:
+            conflict_lines.append(cl)
+            budget_left -= len(cl) + 1
+
+    out_lines = [*mandatory_top, *cand_lines, *mandatory_bottom, *conflict_lines]
+    if omitted_cands > 0:
+        out_lines.append(f"- (+{omitted_cands} candidate(s) omitted for budget; run `skills.py discover` for full list)")
     return "\n".join(out_lines)
 
 

@@ -11,6 +11,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import skills  # noqa: E402
+import adaptive_hook  # noqa: E402
 import workflows as wf  # noqa: E402
 
 
@@ -108,7 +109,16 @@ class DynamicRoutingAndContextTests(unittest.TestCase):
             self.assertIn("design-system-architect", r.stdout)
             self.assertNotIn("- `web-design-orchestrator`", r.stdout)
             self.assertIn("Zero runtime errors", r.stdout)
-            self.assertLessEqual(len(r.stdout), 1105)
+            self.assertLessEqual(len(r.stdout), 1150)
+
+            # Tight char budget must NEVER silently drop mandatory Essential refs or Project guardrails
+            tight = adaptive_hook.format_discovery_note(
+                "Construa um SaaS com dashboard, webhooks idempotentes no backend e analise de KPIs em BI",
+                ws, max_chars=480,
+            )
+            self.assertIn("Essential refs", tight)
+            self.assertIn("Zero runtime errors", tight)
+            self.assertIn("design-system-architect", tight)
 
 
 class MultiTaskRevisionAndHandoffTests(unittest.TestCase):
@@ -164,6 +174,26 @@ class MultiTaskRevisionAndHandoffTests(unittest.TestCase):
             ver1 = wf.verify_workflow(ws, "r1")
             self.assertEqual(ver1["verdict"], "PASS", ver1)
             self.assertIn("REVIEW_CYCLE_LIMIT_REACHED", {w["code"] for w in ver1["warnings"]})
+
+            # Writing workflow/QA metadata does NOT falsely trigger STALE_REVIEW
+            (ws / "qa").mkdir(exist_ok=True)
+            (ws / "qa" / "notes.md").write_text("reviewed\n", encoding="utf-8")
+            self.assertEqual(wf.verify_workflow(ws, "r1")["verdict"], "PASS")
+
+            # Uncommitted edit to tracked code MUST invalidate approval (STALE_REVIEW)
+            (ws / "orders.py").write_text("def refund(): return 999  # sneaky uncommitted edit\n", encoding="utf-8")
+            ver_dirty = wf.verify_workflow(ws, "r1")
+            self.assertEqual(ver_dirty["verdict"], "FAIL")
+            self.assertIn("STALE_REVIEW", {v["code"] for v in ver_dirty["violations"]})
+
+            # Restore tracked file -> PASS again; then new untracked code file MUST trigger STALE_REVIEW
+            (ws / "orders.py").write_text("def refund(): return 1\n", encoding="utf-8")
+            self.assertEqual(wf.verify_workflow(ws, "r1")["verdict"], "PASS")
+            (ws / "untracked_patch.py").write_text("backdoor = True\n", encoding="utf-8")
+            ver_untracked = wf.verify_workflow(ws, "r1")
+            self.assertEqual(ver_untracked["verdict"], "FAIL")
+            self.assertIn("STALE_REVIEW", {v["code"] for v in ver_untracked["violations"]})
+            (ws / "untracked_patch.py").unlink()
 
             # New commit after approval -> STALE_REVIEW violation!
             rev2 = _git_init_commit(ws, "orders.py", "def refund(): return 2\n", "v2")

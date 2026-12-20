@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -61,6 +62,43 @@ def git_rev(workspace: Path) -> str | None:
         return r.stdout.strip() if r.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired):
         return None
+
+
+_FP_IGNORE_PREFIXES = (".skills-workflow/", ".claude/", ".ai/", "qa/")
+_FP_IGNORE_SUFFIXES = (".log", ".png", ".jpg", ".jpeg", ".webp")
+
+
+def workspace_fingerprint(workspace: Path, ignore_paths: set[str] | None = None) -> str | None:
+    """Hash HEAD + uncommitted tracked diff + relevant untracked files so approvals expire on dirty edits."""
+    rev = git_rev(workspace)
+    if not rev:
+        return None
+    ws = workspace.resolve()
+    ignored = {p.replace("\\", "/").lstrip("./") for p in (ignore_paths or set()) if p}
+    h = hashlib.sha256()
+    h.update(f"HEAD:{rev}\n".encode("utf-8"))
+    try:
+        diff = subprocess.run(["git", "-C", str(ws), "diff", "--no-ext-diff", "HEAD"],
+                              capture_output=True, timeout=10)
+        if diff.returncode == 0:
+            h.update(b"DIFF:\n")
+            h.update(diff.stdout)
+        untracked = subprocess.run(["git", "-C", str(ws), "ls-files", "--others", "--exclude-standard"],
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
+        if untracked.returncode == 0:
+            for rel in sorted(untracked.stdout.splitlines()):
+                norm = rel.replace("\\", "/").lstrip("./")
+                if not norm or norm in ignored:
+                    continue
+                if norm.startswith(_FP_IGNORE_PREFIXES) or norm.lower().endswith(_FP_IGNORE_SUFFIXES):
+                    continue
+                fp = (ws / norm).resolve()
+                if fp.is_relative_to(ws) and fp.is_file():
+                    h.update(f"UNTRACKED:{norm}\n".encode("utf-8"))
+                    h.update(fp.read_bytes())
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return h.hexdigest()[:16]
 
 
 def load_manifests() -> dict[str, dict]:
@@ -581,6 +619,20 @@ def verify_workflow(workspace: Path, task_id: str | None = None, log_path: Path 
             if rev_bound and cur_rev and rev_bound != cur_rev:
                 violations.append({"code": "STALE_REVIEW", "review_revision": rev_bound, "current_revision": cur_rev,
                                    "detail": f"Approval was recorded on revision `{rev_bound}`, but HEAD is now `{cur_rev}`; re-verify diff."})
+            else:
+                fp_bound = rv.get("review_fingerprint")
+                if fp_bound:
+                    ev_ignore = {rv.get("evidence_path") or ""}
+                    for s in state.get("stages") or []:
+                        ev_ignore.update(s.get("evidence_paths") or [])
+                    cur_fp = workspace_fingerprint(ws, ev_ignore)
+                    if cur_fp and cur_fp != fp_bound:
+                        violations.append({
+                            "code": "STALE_REVIEW",
+                            "review_fingerprint": fp_bound,
+                            "current_fingerprint": cur_fp,
+                            "detail": "Approval was invalidated by relevant uncommitted changes in the workspace; re-verify diff.",
+                        })
             ev_rel = rv.get("evidence_path")
             if not ev_rel:
                 violations.append({"code": "MISSING_REVIEW_EVIDENCE",
@@ -1165,6 +1217,9 @@ def main(argv: list[str] | None = None) -> int:
         st = json.loads(p.read_text(encoding="utf-8"))
         prev_cycles = int(st["review_state"].get("review_cycles") or 0)
         new_cycles = prev_cycles + (1 if a.status == "done" else 0)
+        ev_ignore = {a.evidence or st["review_state"].get("evidence_path") or ""}
+        for s in st.get("stages") or []:
+            ev_ignore.update(s.get("evidence_paths") or [])
         st["review_state"].update({
             "reviewer_agent": a.agent,
             "status": a.status,
@@ -1172,6 +1227,7 @@ def main(argv: list[str] | None = None) -> int:
             "evidence_path": a.evidence or st["review_state"].get("evidence_path"),
             "reason": a.reason,
             "review_revision": a.revision or git_rev(a.workspace),
+            "review_fingerprint": workspace_fingerprint(a.workspace, ev_ignore),
             "review_cycles": new_cycles,
             "updated_at": now_utc(),
         })
