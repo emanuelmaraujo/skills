@@ -1,0 +1,13 @@
+{
+  "seconds": 8,
+  "fps": 24,
+  "scene": "Uma bola de borracha cai numa mesa de madeira, quica três vezes, rola e derruba um copo de metal vazio, que bate no chão de azulejo.",
+  "events": [
+    {"t": 1.0, "kind": "quica", "force": 1.0},
+    {"t": 1.75, "kind": "quica", "force": 0.6},
+    {"t": 2.25, "kind": "quica", "force": 0.35},
+    {"t": 2.6, "kind": "rola", "until": 4.4},
+    {"t": 4.4, "kind": "encosta no copo"},
+    {"t": 5.0, "kind": "copo no chão", "force": 1.0}
+  ]
+}

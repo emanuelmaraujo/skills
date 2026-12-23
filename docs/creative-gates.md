@@ -7,8 +7,11 @@ How a visual piece goes from brief to release. The gates exist to protect the id
 | Level | When | What is required |
 | --- | --- | --- |
 | **quick** | An adjustment, a variant of an approved piece, a filled template | Gates 3 and 5: measure, look, release |
-| **standard** | Any new piece (the default) | All gates, at least 3 routes thumbnailed as opening frames, one review by someone other than the maker |
+| **single** | One new still that is easy to replace: a poster, a post, a banner | Gates 1 to 3, then one measurement (`level` `quick` in `gate.json`) and your own look at full size and at phone width. No reviewer, no review file, no second round |
+| **standard** | A series, a campaign, or a piece the person will print or pay to show | All gates, at least 3 routes thumbnailed as opening frames, one review by someone other than the maker |
 | **high** | Launch, paid campaign, identity, anything hard to take back | All gates, at least 3 rendered routes, independent review mandatory |
+
+The time belongs to the composition. In one blind comparison, the poster with the longest review trail lost to a plain one made in a third of the time: it had more ideas, each one smaller. At `single`, put the best two routes side by side at full size instead, keep one device that carries the idea, and cut whatever says the same thing twice.
 
 Decide alone what can be decided: format details, layout, type, color inside the brand, which route wins. Ask the person only when the strategy is undefined, a required fact or asset is missing, instructions contradict each other, or the step is external or irreversible (publish, send, pay, upload a private asset). One open fact does not stop the rest: finish everything that does not depend on it, hold only that value, and ask once, with both sources quoted. Never print a disputed value as if it were settled.
 

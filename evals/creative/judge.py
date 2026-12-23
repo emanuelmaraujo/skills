@@ -93,8 +93,8 @@ def ask(judge: str, prompt: str, images: list[str], ws: Path) -> str:
     cmd = [ra.skills.find_codex(), "exec", "--json", "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral"]
     for i in images:
         cmd += ["-i", i]
-    p = subprocess.run([*cmd, "--", prompt], cwd=ws, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900,
-                       stdin=subprocess.DEVNULL)
+    # by stdin: on Windows the .cmd launcher cuts an argument at its first line break, and the judge would see images without the brief
+    p = subprocess.run([*cmd, "-"], input=prompt, cwd=ws, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
     return ra.final_answer("codex", p.stdout) or p.stdout[-600:] + p.stderr[-600:]
 
 
