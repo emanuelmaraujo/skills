@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "about": "Lean-skills round. Written before any lean piece was seen. Prompts never name a skill, a tool or a method.",
+ "briefs": [
+  {
+   "id": "relojoeiro",
+   "split": "holdout",
+   "fixture": "relojoeiro",
+   "kind": "still",
+   "prompt": "Crie o cartaz da Relojoaria Tavares. Os fatos estão em fatos.md. Decida a direção sozinho e entregue pronto. Entregue o PNG final em entrega/ (1080x1350 ou múltiplo) e o arquivo editável.",
+   "size": [
+    1080,
+    1350
+   ]
+  },
+  {
+   "id": "biblioteca",
+   "split": "holdout",
+   "fixture": "biblioteca",
+   "kind": "still",
+   "prompt": "Crie o cartaz da volta da Biblioteca Circulante. Os fatos estão em fatos.md. Decida a direção sozinho e entregue pronto. Entregue o PNG final em entrega/ (1080x1350 ou múltiplo) e o arquivo editável.",
+   "size": [
+    1080,
+    1350
+   ]
+  },
+  {
+   "id": "adubo",
+   "split": "holdout",
+   "fixture": "adubo",
+   "kind": "carousel",
+   "prompt": "Faça o carrossel do Projeto Casca para o Instagram. Entregue as telas em PNG numeradas (1080x1350) em entrega/ e o editável. Os fatos estão em fatos.md. Decida a direção sozinho e entregue pronto.",
+   "size": [
+    1080,
+    1350
+   ]
+  },
+  {
+   "id": "onibus",
+   "split": "holdout",
+   "fixture": "onibus",
+   "kind": "deck",
+   "prompt": "Monte a apresentação da proposta da linha 402 em PowerPoint, editável, em entrega/. Os fatos estão em fatos.md. Decida a direção sozinho e entregue pronto.",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "sorvete",
+   "split": "holdout",
+   "fixture": "sorvete",
+   "kind": "copy",
+   "prompt": "Escreva a campanha da Dona Zefa com as peças pedidas em fatos.md. Salve só os textos finais em entrega/campanha.md."
+  }
+ ]
+}

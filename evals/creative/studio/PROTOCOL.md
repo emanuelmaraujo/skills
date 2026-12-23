@@ -24,3 +24,13 @@ Written on 2026-12-23, before any V6.1 piece was seen.
 - **Judging:** same rubric, prompt and two judges as before. Films are also compared by ear, with `listen.py compare`, reported apart.
 - **Calibration:** the scale is checked with acclaimed public-domain posters shown to the same judges. That result changes how the numbers are read, never the winners.
 - **Failures:** a run that delivers nothing counts as a loss, and is never rerun.
+
+## Lean round
+
+Written on 2026-12-23, before any lean piece was seen.
+
+- **Question:** how much of the V6.1 process can go without losing quality, and what each part of it buys.
+- **Briefs:** five unseen ones in `briefs-lean.json`: two stills, a carousel, a deck, and copy as the positive control.
+- **Arms:** `A` no skills; `B` V6.1 as frozen for its own benchmark (`67a2e03`); `C` lean bodies (120 to 260 words, no gates, no routes, no reviewer, one look with at most three fixes); `D` tools and facts only. B, C and D share descriptions and scripts, so activation is held still.
+- **Reading:** an order-dependent preference is inconclusive. Quality, time and reported cost are shown side by side; a slower arm has to win, not tie. Two runs per arm where the allowance permits; otherwise one, said so.
+- **Judges:** Claude, plus a Gemini model through Antigravity as the independent family.
