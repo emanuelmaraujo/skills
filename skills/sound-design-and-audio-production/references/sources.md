@@ -5,6 +5,10 @@ Terms seen on 2026-12-23. They change: open the licence page again before a comm
 | Source | Use in commercial work | Watch out |
 | --- | --- | --- |
 | Own recording (a phone is enough for foley) | Yes | room noise; record 30 s of room tone too |
+| Internet Archive: Red and SSE Libraries (USC), Designer's Choice, radio aporee | Yes, mostly CC0; `sounds.py` reads the licence of each item | some items declare none (refused); old tapes carry hiss and voices |
+| VSCO 2 CE and VCSL instruments (Versilian) | Yes, CC0; `sounds.py instrument` | few dynamic layers; long bowed notes sound like a pad |
+| BigSoundBank | Yes, CC0 | its robots.txt keeps automatic tools off the audio: a person downloads |
+| Piper voice faber (pt-BR) | Dataset CC0 | clear but flat: guide track, not a final announcer |
 | Sonniss GDC bundles | Yes, royalty-free | tens of GB: ask before downloading |
 | Freesound | Depends on the file: CC0 first, CC BY with credit | CC BY-NC files are mixed in the results |
 | Pixabay audio | Yes, with limits | not in trademarks; tracks may be in Content ID |

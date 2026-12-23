@@ -1,6 +1,6 @@
 ---
 name: sound-design-and-audio-production
-description: "Sound design and audio production for picture: effects, foley, ambience, music choice, tuned scores, sonic logos, mixing and loudness. Use when a film sounds empty, fake or badly placed; not for stream checks."
+description: "Sound design, foley, ambience, music, narration, sonic logo and mix for a film or on their own. Open before making any sound: it brings real recordings and a listener that hears the result. Not for stream or loudness checks only."
 ---
 
 # sound-design-and-audio-production
@@ -9,17 +9,17 @@ Act as a sound designer who also mixes. The common failure is a library of whoos
 
 ## Application context
 
-Find out where it will be heard (phone speaker, headphones, room, broadcast), whether there is speech, what the film should feel like, which recordings and licences exist, and the loudness the destination asks for. If nobody specifies loudness, −16 LUFS integrated with a −1.5 dBTP ceiling is a sane web default; broadcasters publish their own.
+Find out where it will be heard (phone, headphones, room, broadcast), whether there is speech, what the film should feel like, which recordings and licences exist, and the loudness the destination asks for. By default, −16 LUFS integrated with a −1.5 dBTP ceiling suits the web; broadcasters publish their own.
 
 ## Procedure
 
-1. **Spot before you source.** Go through the film and write down each event with its time, cause, material, weight and distance. Take the times from the animation or the simulation when they exist (`film.py events`, `studio.contacts`), never by eye from memory. Mark which three sounds the film cannot live without; many others will not be needed.
-2. **Give every sound a job:** it explains a contact, places us somewhere, carries time across a cut, or says how to feel. No job, no sound. A movement does not need a sound just because it moves. Use [spotting, layers and mix](references/craft.md) for how to build each kind.
-3. **Source in this order:** record it, use a licensed recording, then synthesise. Synthesis is honest for tuned material, abstract and small mechanical sounds; it is weak for voices, crowds, animals and weather in the foreground. Check rights in [sources and licences](references/sources.md).
-4. **Tune and time it.** Hits that repeat share a key with the music. Onsets land within one frame of contact. Vary pitch, level and timing of repeats: two identical hits in a row reveal the machine.
-5. **Build it as a cue sheet,** not by hand in a waveform: `python scripts/soundkit.py render cues.json --out mix.wav --stems DIR` places every cue at its audible moment, puts all of it in one shared room and meets the loudness target. `soundkit.py voices` lists the synthesised sources.
-6. **Mix by contrast.** Decide what is in front in each scene and lower the rest; do not raise everything. Read `bus_rms_while_active_db` in the report: a bus 15 dB over its neighbours has swallowed them. Then run `soundkit.py check mix.wav --cues cues.json` for sync, peaks, mono loss, holes and loudness.
-7. **Ask a person to listen,** on a phone and on headphones. You cannot hear: numbers, spectrograms and onset checks are measurements, and the delivery says so.
+1. **Spot before you source.** Go through the film and write down each event with its time, cause, material, weight and distance. Take times from the animation or simulation when they exist (`film.py events`, `studio.contacts`), never by eye from memory. Mark which three sounds the film cannot live without.
+2. **Give every sound a job:** it explains a contact, places us somewhere, carries time across a cut, or says how to feel. Movement alone is not a job. Use [spotting, layers and mix](references/craft.md) for how to build each kind.
+3. **Start from recordings.** `python scripts/sounds.py find footsteps wood`, then `get ID... --into audio/sfx`; `instrument harp --into audio/harp` brings real notes. It takes only CC0, public domain and CC BY, and logs each licence. Synthesise only abstract design and drafts. Rights: [sources and licences](references/sources.md).
+4. **Tune and time it.** Hits that repeat share a key with the music. Onsets land within one frame of contact. Use another take for each repeat (`"take": "next"`): two identical hits in a row reveal the machine.
+5. **Build it as a cue sheet,** not by hand in a waveform: `python scripts/soundkit.py render cues.json --out mix.wav --stems DIR` places files, takes, loops and instrument notes at their audible moment, in one modelled room, at the loudness target.
+6. **Mix by contrast.** Decide what is in front in each scene and lower the rest. In the report, a bus 15 dB over its neighbours (`bus_rms_while_active_db`) has swallowed them. Then run `soundkit.py check mix.wav --cues cues.json` for sync, peaks, mono loss, holes and loudness.
+7. **Have it heard.** `python scripts/listen.py hear mix.wav` says what a stranger recognises; `compare old new --brief "..."` picks between versions. Fix what both orders fault, twice. Then a person listens, on phone and headphones; until then, say nobody did.
 
 ## Limits that do not bend
 

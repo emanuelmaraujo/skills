@@ -19,13 +19,23 @@ Checked 2026-12-23. Numbers are starting points unless a standard is named.
 
 Weight is low body plus a late, slower tail, not volume. A harder hit is brighter, not only louder. Full vessels ring lower and shorter than empty ones. Before a large hit, 80–200 ms of near silence does more than 6 dB.
 
+## Recorded parts that still sound wrong
+
+- A pour or crowd built from hundreds of single hits sounds like an engine. Put one recording of the whole gesture in front, and single hits only where the eye catches one.
+- Metal striking a cup reads as a bell. Lower the ring and raise the dull body and the contact.
+- An exact tempo gives away real instruments too: let notes fall a few milliseconds off.
+- A place that changes needs the old one to stay audible, muffled, behind the door.
+- A melody at speech height fights the voice even when ducked: let it play only in the pauses.
+- A take that wins alone can lose inside the mix. Choose voices and effects in place.
+- `hear` without a hint finds what `compare` with a brief forgives. Do both.
+
 ## Synchronisation
 
 Viewers begin to notice sound about 45 ms early or 125 ms late (ITU-R BT.1359). Aim for one frame. If in doubt, late is safer than early, as in life. Sustained movement (cloth, a page, a camera pass) peaks where the movement is fastest, not where it starts.
 
 ## A walk that does not sound like a loop
 
-Heel then ball, left and right a little apart in pitch and place, level varying ±1.5 dB, the ground changing with the picture. In the library example each step plays the next note of the tune, so the walk is the score.
+One recorded walk cut into takes, a second layer for the ground (water, gravel) at −5 dB, left and right a little apart in place, the shoe and the room changing with the picture. In the library example each step plays the next note of the tune, so the walk is the score.
 
 ## Mixing order
 
@@ -52,4 +62,4 @@ Two to five notes or one gesture, 0.8–3 s, recognisable from rhythm alone and 
 
 ## What measurements cannot tell
 
-Whether it is beautiful, whether a sound reads as what it represents, whether the music is a cliché. A spectrogram shows gaps, masking and clicks. Nothing replaces a listener.
+Whether it is beautiful, whether a sound reads as what it represents, whether the music is a cliché. `listen.py` answers the second fairly well and the others only by comparison. Nothing replaces a person.

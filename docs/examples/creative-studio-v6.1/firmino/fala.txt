@@ -1,0 +1,10 @@
+# arquivo | andamento | texto (uma respiração por arquivo; a pausa é do cues.json)
+1a | 0.92 | Ouviu?
+1b | 0.88 | Salto solto.
+2 | 0.92 | E esse... chora desde março.
+3a | 0.9 | Agora, esse aqui...
+3b | 0.92 | saiu ontem da Firmino.
+4a | 0.86 | Sapato fala.
+4b | 0.86 | A gente conserta.
+5a | 0.88 | Sapataria Firmino.
+5b | 0.95 | Rua do Meio, quarenta e dois.

@@ -3,12 +3,20 @@
 
   python soundkit.py render cues.json --out mix.wav [--stems DIR]
   python soundkit.py check mix.wav [--cues cues.json] [--target -14] [--picture film.mp4]
+  python soundkit.py hits steps.flac            the separate steps, knocks or clinks inside one recording: time, level, brightness
   python soundkit.py voices
 
 A cue sheet is JSON: {"seconds": 14, "space": {...}, "buses": {...}, "cues": [...]}. Each cue has "t" (seconds, when the
-sound is heard to happen, not when the file starts), "bus", "gain" (dB), "pan" (-1..1), "dist" (0 close .. 1 far) and either
-"file": a recording, or "voice": a synthesised source with its parameters. A real recording beats every voice here: use the
-voices for tuned material, abstract design and drafts, and say in the delivery which sounds are synthetic.
+sound is heard to happen, not when the file starts), "bus", "gain" (dB), "pan" (-1..1), "dist" (0 close .. 1 far) and one source.
+Recordings come first (`sounds.py` finds and downloads them with their licence):
+  {"instrument": "audio/harp", "note": "D4", "strength": .6, "seconds": 2}   real notes; "note" may be a list, "strum" (s) spreads it, "bend" [st, st] glides
+  {"file": "audio/steps.flac", "take": "next"}     one hit of the recording, a different one each time ("take" may be a number or a list; "gap": .05 separates small, fast hits)
+  {"file": "audio/rain.flac", "loop": 12}          a place for 12 s, crossfaded, never at digital zero
+  {"file": "audio/door.flac", "in": 1.2, "out": 3} a passage; "file" may be a list of takes
+Any recording takes "tune" (semitones), "eq" [low, high], "clean" (dB of hiss to remove). Takes, loops and notes are levelled first, so "gain" means the same
+for all; add "level": true to do so for a passage.
+{"voice": ...} synthesises: honest for abstract design and drafts; next to recordings it gives itself away. Say in the delivery which sounds are synthetic.
+"space": {"room": [w, d, h] in metres, "walls": "tile|stone|plaster|wood|soft|open"} models a real room; {"ir": "hall.wav"} uses a recorded one.
 
 Needs numpy, plus ffmpeg to read recordings and to measure loudness. No network access.
 """
@@ -189,11 +197,11 @@ VOICES = {f.__name__: f for f in (struck, pluck, tone, air, thud, grains, room)}
 
 
 # ---------------------------------------------------------------- recordings, space, mix
-def load(path: Path) -> np.ndarray:
+def load(path: Path, clean=0) -> np.ndarray:
     ff = shutil.which("ffmpeg")
     if not ff:
         sys.exit("ffmpeg not found: it is needed to read recordings")
-    raw = subprocess.run([ff, "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True)
+    raw = subprocess.run([ff, "-v", "error", "-i", str(path), *(["-af", f"afftdn=nr={clean}:nf=-40:tn=1"] if clean else []), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True)
     if raw.returncode or not raw.stdout:
         sys.exit(f"cannot read {path}: {raw.stderr.decode(errors='replace')[:200]}")
     return np.frombuffer(raw.stdout, np.float32).reshape(-1, 2).astype(float)
@@ -215,10 +223,174 @@ def impulse(size=0.5, seconds=1.0, tone_hz=5200, predelay=0.012, seed=7):
     return ir / np.sqrt((ir ** 2).sum(0)).max()
 
 
+# share of sound energy each surface swallows: low, middle, high
+WALLS = {"tile": (.02, .03, .05), "stone": (.03, .05, .08), "plaster": (.12, .1, .14), "wood": (.16, .11, .15), "soft": (.2, .42, .6), "open": (.82, .88, .92)}
+
+
+def modelled(room, walls="plaster", seed=7):
+    """Shoebox room by image sources: the first echoes come from real distances and directions, the tail from the volume and the walls (Eyring)."""
+    w, d, h = room
+    rng, volume, area = rng_of(seed), w * d * h, 2 * (w * d + w * h + d * h)
+    absorb = [max(.02, a) for a in WALLS[walls]]
+    decay = [min(6, .161 * volume / (-area * math.log(1 - a) + 4 * volume * m)) for a, m in zip(absorb, (.0002, .0009, .004))]
+    n = int(SR * (max(decay) + .1))
+    ears, src = np.array([[w * .46, d * .4, 1.3], [w * .46 + .18, d * .4, 1.3]]), np.array([w * .58, d * .4 + min(d * .45, 2.4), 1.1])
+    straight = np.linalg.norm(src - ears.mean(0))
+    bands, edges = [np.zeros((n, 2)) for _ in range(3)], ((None, 400), (400, 3000), (3000, None))
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            for k in range(-2, 3):
+                order = abs(i) + abs(j) + abs(k)
+                if not 0 < order <= 5:
+                    continue
+                at = np.array([(i + i % 2) * w + (-1) ** i * src[0], (j + j % 2) * d + (-1) ** j * src[1], (k + k % 2) * h + (-1) ** k * src[2]])
+                at = at + rng.normal(0, .06, 3)  # nobody's walls are perfect mirrors
+                for e in (0, 1):
+                    far = np.linalg.norm(at - ears[e])
+                    p, side = int(SR * (far - straight) / 343), (at[0] - ears[e][0]) / far * (1 if e else -1)
+                    if 0 < p < n:
+                        for b, a in enumerate(absorb):
+                            bands[b][p, e] += (1 - a) ** (order / 2) * straight / far * (.75 + .25 * side)
+    t = np.arange(n) / SR
+    mix = 4 * volume / area / 343 * 1.5  # a couple of mean free paths until the echoes merge
+    out = np.zeros((n, 2))
+    for b, (lo, hi) in enumerate(edges):
+        tail = math.sqrt(max(1e-9, (1 - absorb[b]) ** 2 * 16 * math.pi * straight ** 2 / (area * absorb[b]) * 13.8 / decay[b] / SR))
+        for e in (0, 1):
+            diffuse = rng.standard_normal(n) * np.exp(-6.9 * t / decay[b]) * np.clip(t / mix, 0, 1) * tail
+            out[:, e] += band(bands[b][:, e] + diffuse, lo, hi)
+    return out / np.sqrt((out ** 2).sum(0)).max()
+
+
 def convolve(x, ir):
     n = len(x) + len(ir) - 1
     m = 2 ** math.ceil(math.log2(n))
     return np.stack([np.fft.irfft(np.fft.rfft(x[:, c], m) * np.fft.rfft(ir[:, c], m), m)[:n] for c in (0, 1)], 1)
+
+
+# ---------------------------------------------------------------- takes, loops, sampled instruments
+def onsets(x, gap):
+    """Where separate hits start inside one recording."""
+    hop = 240
+    m = band(x.mean(1), 150, None)
+    e = np.sqrt(np.array([np.mean(m[i:i + hop] ** 2) for i in range(0, len(m) - hop, hop)]) + 1e-12)
+    floor, top = np.percentile(e, 20), np.percentile(e, 99)
+    out, last = [], -9.0
+    for i in range(2, len(e) - 2):
+        if e[i] > max(floor * 2.5, top * .12) and e[i] > 1.9 * e[max(0, i - 6):i - 1].min() and e[i] >= e[i - 1] and i * hop / SR - last > gap:
+            a = max(0, (i - 3) * hop)
+            seg = np.abs(m[a:a + 5 * hop])
+            at = a + int(np.argmax(seg > seg.max() * .25))
+            out.append(at)
+            last = i * hop / SR
+    return out
+
+
+def hits(x, gap=.3):
+    """The hits of a recording, each cut before the next one starts, without the weakest and the freaks. `gap` .3 s keeps heel and ball in one step."""
+    at, out = onsets(x, gap), []
+    for i, a in enumerate(at):
+        b = min(len(x), at[i + 1] - int(.02 * SR) if i + 1 < len(at) else len(x), a + int(1.2 * SR))
+        seg = x[max(0, a - 96):b]
+        if len(seg) > .05 * SR:
+            out.append((a, seg, float(np.abs(seg).max())))
+    if len(out) > 5:
+        mid = np.median([p for *_, p in out])
+        out = [h for h in out if .35 * mid < h[2] < 2.6 * mid]
+    return out
+
+
+def loop(x, seconds, blend=1.5):
+    need, k = int(SR * seconds), int(SR * min(blend, len(x) / SR / 3))
+    out, up = x.copy(), np.sin(np.linspace(0, math.pi / 2, k))[:, None]
+    while len(out) < need:
+        out = np.concatenate([out[:-k], out[-k:] * up[::-1] + x[:k] * up, x[k:]])
+    return out[:need]
+
+
+def shift(x, semitones):
+    """Resample: pitch and length move together, as on tape."""
+    if isinstance(semitones, list):
+        rate = 2 ** (np.linspace(semitones[0], semitones[1], len(x)) / 12)
+        pos = np.cumsum(rate) - rate[0]
+        pos = pos[pos < len(x) - 1]
+    elif abs(semitones) < .01:
+        return x
+    else:
+        r = 2 ** (semitones / 12)
+        if r > 1:
+            x = np.stack([band(x[:, k], None, SR * .46 / r, .1) for k in (0, 1)], 1)
+        pos = np.arange(0, len(x) - 1, r)
+    return np.stack([np.interp(pos, np.arange(len(x)), x[:, k]) for k in (0, 1)], 1)
+
+
+def midi(note):
+    if not isinstance(note, str):
+        return note
+    m = re.fullmatch(r"([A-Ga-g])(#|b)?(-?\d)", note)
+    if not m:
+        sys.exit(f"note {note!r}: write C4 (middle C), F#3, Bb5 or a MIDI number")
+    return (int(m[3]) + 1) * 12 + "C D EF G A B".index(m[1].upper()) + {"#": 1, "b": -1}.get(m[2], 0)
+
+
+def play(folder, cue, turn):
+    """A chord or a note from a sampled instrument: nearest sample, layer by strength, never the same take twice running if there is another."""
+    book = json.loads((folder / "instrument.json").read_text(encoding="utf-8"))["notes"]
+    notes, strength = cue["note"] if isinstance(cue["note"], list) else [cue["note"]], cue.get("strength", .6)
+    rng, out = rng_of(cue.get("seed", turn)), np.zeros((SR * 14, 2))
+    for i, m in enumerate(map(midi, notes)):
+        near = min(abs(b["midi"] - m) for b in book)
+        if near > 7:
+            print(f"warning: {folder.name} has no sample within a fifth of {notes[i]}", file=sys.stderr)
+        layer = sorted((b for b in book if abs(b["midi"] - m) == near), key=lambda b: b["level"])
+        b = layer[min(len(layer) - 1, int(strength * len(layer)))]
+        x = shift(load(folder / b["file"]), m - b["midi"] + rng.normal(0, .025))
+        if cue.get("bend"):
+            x = shift(x, cue["bend"])
+        soft = 18000 * (.12 + .88 * min(1, strength * 1.25))  # a soft touch is darker, not only quieter
+        x = np.stack([band(x[:, k], None, soft) for k in (0, 1)], 1) * (.3 + .7 * strength) * rng.uniform(.93, 1.05)
+        if cue.get("seconds"):
+            x = fade(x[:int(SR * cue["seconds"])], 0, min(cue["seconds"] * .6, cue.get("release", .35)))
+        at = int(SR * i * cue.get("strum", 0))
+        x = x[:len(out) - at]
+        out[at:at + len(x)] += x / max(1, len(notes) ** .6)
+    return out[:max(1, int(np.flatnonzero(np.abs(out).max(1) > 1e-5)[-1])) + 1]
+
+
+def recording(cue, base, turns, memo):
+    """A file cue: one hit out of many, a loop, or a passage."""
+    names = cue["file"] if isinstance(cue["file"], list) else [cue["file"]]
+    key = json.dumps([names, cue.get("take") if isinstance(cue.get("take"), list) else 0])
+    turn = turns[key] = turns.get(key, -1) + 1
+    name = names[turn % len(names)]
+    ident = (name, cue.get("clean", 0))
+    if ident not in memo:
+        memo[ident] = load(base / name, cue.get("clean", 0))
+    x = memo[ident]
+    if "take" in cue:
+        cut = (ident, cue.get("gap", .3))
+        if cut not in memo:
+            memo[cut] = hits(x, cut[1])
+        found, want = memo[cut], cue["take"]
+        if not found:
+            sys.exit(f"{name}: no separate hits found; use in/out")
+        if want == "next":  # a take whose blow comes late would miss its cue; chosen by number, it stays available
+            prompt = [h for h in found if np.argmax(np.abs(h[1]).max(1) > .3 * h[2]) < .06 * SR]
+            found = prompt if len(prompt) > 3 else found
+        k = turn if want == "next" else want[turn % len(want)] if isinstance(want, list) else want
+        _, x, peak = found[k % len(found)]
+        x = fade(x / peak * .8, .0005, min(.08, len(x) / SR / 3))
+        if cue.get("seconds"):
+            x = x[:int(SR * cue["seconds"])]
+    else:
+        if cue.get("in") or cue.get("out"):
+            x = x[int(SR * cue.get("in", 0)):int(SR * cue["out"]) if cue.get("out") else None]
+        if cue.get("loop"):
+            x = loop(x, cue["loop"])
+            x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * .1
+        elif cue.get("level"):
+            x = x / (np.abs(x).max() + 1e-9) * .8
+    return shift(x, cue.get("tune", 0)) if cue.get("tune") else x
 
 
 def follow(x, attack=0.02, release=0.35):
@@ -278,16 +450,25 @@ def build(sheet: dict, base: Path):
     total = int(SR * sheet["seconds"])
     pad = total + SR * 6
     space = sheet.get("space", {})
-    ir = impulse(space.get("size", .4), space.get("seconds", .8), space.get("tone", 5200), space.get("predelay", .01))
+    if space.get("ir"):
+        ir = load(base / space["ir"])
+        ir = ir[int(np.argmax(np.abs(ir).max(1))) + 96:]  # the direct sound is already in the mix
+        ir = ir / np.sqrt((ir ** 2).sum(0)).max()
+    elif space.get("room"):
+        ir = modelled(space["room"], space.get("walls", "plaster"))
+    else:
+        ir = impulse(space.get("size", .4), space.get("seconds", .8), space.get("tone", 5200), space.get("predelay", .01))
     buses = {name: np.zeros((pad, 2)) for name in {c.get("bus", "fx") for c in sheet["cues"]}}
     sends = {name: np.zeros((pad, 2)) for name in buses}
+    turns, memo = {}, {}
     for i, c in enumerate(sheet["cues"]):
         if "file" in c:
-            x = load(base / c["file"])
-            if c.get("in") or c.get("out"):
-                x = x[int(SR * c.get("in", 0)):int(SR * c["out"]) if c.get("out") else None]
-            x = fade(x, c.get("fade_in", .004), c.get("fade_out", .03))
-            lead = c.get("hit", 0)
+            x = recording(c, base, turns, memo)
+            x = fade(x, c.get("fade_in", .4 if c.get("loop") else 0 if "take" in c else .004), c.get("fade_out", .6 if c.get("loop") else .03))
+            lead = c.get("hit", .002 if "take" in c else 0)
+        elif "instrument" in c:
+            x = play(base / c["instrument"], c, i)
+            lead = c.get("hit", .002)
         else:
             if c.get("voice") not in VOICES:
                 sys.exit(f"cue {i}: unknown voice {c.get('voice')!r}; see `soundkit.py voices`")
@@ -306,6 +487,11 @@ def build(sheet: dict, base: Path):
             left, right = np.pad(x, (late if c.get("pan", 0) > 0 else 0, late)), np.pad(x, (late if c.get("pan", 0) < 0 else 0, late))
             m = min(len(left), len(right))
             x = np.stack([left[:m] * math.cos(a), right[:m] * math.sin(a)], 1) * 1.2
+        elif c.get("pan") or far > .3:  # stereo sources: balance, and treble lost with distance
+            if far > .3:
+                x = np.stack([band(x[:, k], None, 18000 * (1 - .72 * far)) for k in (0, 1)], 1)
+            side = c.get("pan", 0)
+            x = np.stack([x[:, 0] * min(1, 1 - side) + x[:, 1] * max(0, -side) * .5, x[:, 1] * min(1, 1 + side) + x[:, 0] * max(0, side) * .5], 1)
         g = db(c.get("gain", 0))
         at = max(0, int(SR * (c["t"] - lead)))
         x = x[:max(0, pad - at)]
@@ -418,7 +604,15 @@ def main() -> int:
     c.add_argument("--target", type=float, default=-14)
     c.add_argument("--picture", type=Path)
     sub.add_parser("voices")
+    h = sub.add_parser("hits")
+    h.add_argument("file", type=Path)
+    h.add_argument("--gap", type=float, default=.3, help="seconds that keep two sounds in the same hit: .3 for steps, .05 for beans")
     a = ap.parse_args()
+    if a.cmd == "hits":
+        for i, (at, seg, peak) in enumerate(hits(load(a.file), a.gap)):
+            m = np.abs(np.fft.rfft(seg.mean(1)))
+            print(f"take {i:3d}  {at / SR:7.2f}s  {len(seg) / SR:4.2f}s long  {20 * math.log10(peak):6.1f} dB  centre {(m * np.fft.rfftfreq(len(seg), 1 / SR)).sum() / m.sum():5.0f} Hz")
+        return 0
     if a.cmd == "voices":
         for name, f in VOICES.items():
             code = f.__code__
