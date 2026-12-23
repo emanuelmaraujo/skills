@@ -90,6 +90,12 @@ def ask(judge: str, prompt: str, images: list[str], ws: Path) -> str:
                "--no-session-persistence", "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", "Read"]
         p = subprocess.run(cmd, cwd=ws, capture_output=True, text=True, encoding="utf-8", timeout=900)
         return json.loads(p.stdout)["result"]
+    if kind == "agy":  # Antigravity is a shell for several families: always name the model. The long prompt goes in a file, the images are opened from the folder
+        (ws / "pedido.md").write_text(prompt, encoding="utf-8")
+        order = "Read pedido.md in this folder and do exactly what it asks. Open every image it names. Read nothing outside this folder, run no command, change nothing. Reply with the JSON only."
+        p = subprocess.run([shutil.which("agy"), "--model", model or "gemini-4-neon-high", "--mode", "auto", "--sandbox", "--output-format", "json", "-p", order],
+                           cwd=ws, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+        return json.loads(p.stdout[p.stdout.find("{"):])["response"]
     cmd = [ra.skills.find_codex(), "exec", "--json", "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral"]
     for i in images:
         cmd += ["-i", i]
