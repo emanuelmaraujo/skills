@@ -1,6 +1,6 @@
 ---
 name: video-editing-and-post-production
-description: "Film editing and post-production: cutting raw footage, rhythm, cutdowns, vertical reframing, colour grading, compositing, subtitles. Use when existing shots must become a better or shorter film; not for authoring animation."
+description: "Film editing: cutting footage, rhythm, cutdowns, vertical reframing, colour grading, compositing, subtitles. Open before running ffmpeg on existing shots. Not for authoring animation or final file checks."
 ---
 
 # video-editing-and-post-production

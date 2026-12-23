@@ -1,0 +1,69 @@
+[
+ {
+  "file": "clarinet/",
+  "title": "VSCO-2-CE: Woodwinds/Clarinet/susLong",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VSCO-2-CE",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 36.5,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "contrabass-pizz/",
+  "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VSCO-2-CE",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 11.4,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "handchimes/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Hand Chimes",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 21.9,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "r23-05-water-running-underwater.flac",
+  "title": "R23-05-Water Running Underwater",
+  "author": "see link",
+  "page": "https://archive.org/details/Red_Library_Water_1",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 1.3,
+  "sha256": "f1a2dd28c94d36bc5783e7b6459ecf1a81c3f27e9d8c87afbb2e69694fa28bc6",
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "watrdrip-cu-on-ceramic-plate.flac",
+  "title": "WATRDrip-Samsung Galaxy Smartphone, CU_On Ceramic Plate_Nicholas Judy_TDC",
+  "author": "Nicholas A. Judy",
+  "page": "https://archive.org/details/designers-choice-complete",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 4.0,
+  "sha256": "0be33293ba81ce99b5ac5d50e00c3d3ddc00e53b89e5d24633ccd7f658d40d71",
+  "seen": "2026-12-23"
+ }
+]

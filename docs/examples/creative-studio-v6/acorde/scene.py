@@ -110,7 +110,15 @@ for k in range(190):  # the handful: left to right, thickening, then gone
     a = rng.uniform(0, 6.28)
     bean(round(142 + u * 44 + rng.uniform(-6, 6)), (n[1] + rad * math.cos(a), n[2] + rad * math.sin(a) * 0.8, H + rng.uniform(0, .9)), 100 + k)
 
-st.bake(sc, beans, OUT / "motion.npy")
+# The film used to open on 1.4 s of empty cup. The first bean now starts already falling: its own baked track is played 30 frames
+# earlier and everybody else keeps theirs, so every frame after the first cut is still the one rendered before.
+EARLY, motion = 30, OUT / "motion.npy"
+if motion.exists() and not (OUT / "early.npy").exists():
+    import numpy as np
+    track = np.load(motion)
+    track[:60, 0] = np.concatenate([track[EARLY:EARLY + 60, 0]])
+    np.save(OUT / "early.npy", track)
+st.bake(sc, beans, OUT / "early.npy" if motion.exists() else motion)
 print("simulation ready", flush=True)
 
 # ---- light: before dawn, then the sun finds the table
@@ -143,8 +151,11 @@ for o, first in ((window, True), (glass, False), *((o, False) for o in sign)):
 st.world(sc, (0.10, 0.15, 0.26), 0.10)
 
 # ---- four shots
-c1 = st.camera((-3.2, -4.6, 1.75), (-2.1, 0.0, 0.6), 80, 0.36, name="close")
-st.move_camera(c1, {1: ((-3.55, -4.7, 1.62), (-1.95, 0.0, 0.66)), 72: ((-3.25, -4.5, 1.50), (-2.05, 0.0, 0.62))}, {1: (-2.4, -0.5, 0.86), 72: (-2.4, -0.5, 0.86)})
+c1 = st.camera((-2.75, -2.55, 1.25), (-2.43, -0.46, 0.9), 70, 0.42, name="close")
+# falls with the bean, meets the rim with it (frame 5), then swings over the cup to watch it run round the bottom
+st.move_camera(c1, {1: ((-2.95, -2.75, 1.45), (-2.42, -0.46, 1.86)), 6: ((-2.95, -2.68, 1.50), (-2.38, -0.42, 0.94)),
+                    22: ((-2.78, -1.85, 2.45), (-2.24, 0.14, 0.30)), 68: ((-2.62, -1.45, 2.42), (-2.25, 0.24, 0.20))},
+               {1: (-2.43, -0.46, 2.0), 6: (-2.43, -0.46, 0.98), 22: (-2.2, 0.25, 0.14), 68: (-2.26, 0.32, 0.14)})
 c2 = st.camera((3.6, -3.0, 0.75), (0.8, 0, 0.45), 60, 0.50, name="row")
 st.move_camera(c2, {66: ((4.3, -4.3, 1.15), (0.85, 0.0, 0.50)), 150: ((3.5, -4.7, 1.25), (0.25, 0.0, 0.52))})
 c3 = st.camera((0, -7.6, 1.9), (0, 0, 0.7), 50, 0.45, name="wide")

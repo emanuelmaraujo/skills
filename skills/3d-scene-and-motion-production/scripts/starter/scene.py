@@ -33,12 +33,14 @@ block = st.box("block", (0.05, 0.05, 0.13), grey, 0.004, (0.10, 0, 0.065))
 
 # ---- action: cause, then effect. Frames from seconds, so the length can change
 f = lambda share: max(1, round(share * END))
-HIT, REST = f(.34), f(.62)
-travel = 0.62
+HIT, REST = f(.22), f(.5)
+travel = 0.42
 st.key(ball, "location", {1: (0.10 - 0.025 - r - travel, 0, r), HIT: (0.10 - 0.025 - r, 0, r), REST: (0.10 - 0.025 - r - .10, 0, r)}, "SINE", "EASE_OUT")
 st.key(ball, "rotation_euler", {1: (0, 0, 0), HIT: (0, travel / r, 0), REST: (0, (travel - .10) / r, 0)}, "SINE", "EASE_OUT")
-rock = {HIT: 0, HIT + 5: .20, HIT + 12: -.09, HIT + 18: .04, HIT + 24: 0}
-st.key(block, "rotation_euler", {k: (0, a, 0) for k, a in rock.items()}, "SINE", "EASE_IN_OUT")
+for curve in st.curves(ball):
+    curve.keyframe_points[0].interpolation = "LINEAR"      # it must still be moving when it hits
+# tips on its own edge, never on its centre: a mass shows where it is standing
+st.tip(block, {HIT: 0, HIT + 5: .20, HIT + 12: -.09, HIT + 18: .04, HIT + 24: 0}, half=.025, height=.065)
 
 # ---- light by role: a key that explains the place, an edge, a dark side you chose
 st.area("key", (-1.1, -0.7, 1.3), (0, 0, .05), (.5, .5), 24, 4200)

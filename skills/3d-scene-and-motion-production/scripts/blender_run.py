@@ -4,7 +4,7 @@
   python blender_run.py where
   python blender_run.py new DIR [--size 1920x1080] [--seconds 8]    START HERE: a running grey block-out to redraw
   python blender_run.py run scene.py [--limit SECONDS] [-- args for the scene script]
-  python blender_run.py sheet FRAMES_DIR_OR_VIDEO --out sheet.png [--count 12]
+  python blender_run.py sheet FRAMES_DIR_OR_VIDEO --out sheet.png [--count 12]    contact sheet, plus how much moves in each half second
   python blender_run.py encode FRAMES_DIR --fps 24 --out film.mp4 [--audio mix.wav]
 
 Blender is often installed and not on PATH: looking only there is how a usable renderer gets reported as missing.
@@ -83,6 +83,8 @@ def run(script: Path, extra: list[str], limit: int) -> int:
 
 
 def sheet(source: Path, out: Path, count: int) -> int:
+    if not source.exists():
+        sys.exit(f"nothing at {source}: render first")
     ff = need("ffmpeg")
     out.parent.mkdir(parents=True, exist_ok=True)
     cols = 4
@@ -102,6 +104,33 @@ def sheet(source: Path, out: Path, count: int) -> int:
     seconds = float(subprocess.run([need("ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(source)],
                                    capture_output=True, text=True).stdout)
     return subprocess.run([ff, "-v", "error", "-y", "-i", str(source), "-vf", f"fps={count / seconds:.5f},{tail}", "-frames:v", "1", str(out)]).returncode
+
+
+def motion(source: Path, fps: int) -> None:
+    """How much the picture changes in each half second. A contact sheet cannot show a frozen opening: twelve stills over fourteen
+    seconds look the same whether the first one holds for two frames or for forty."""
+    if source.is_dir():
+        files = frames_of(source)
+        stem = files[0].stem
+        digits = len(stem) - len(stem.rstrip("0123456789"))
+        numbers = [int(f.stem[-digits:]) for f in files]
+        if numbers != list(range(numbers[0], numbers[0] + len(files))):
+            return print("motion: skipped, these are chosen frames and not a sequence")
+        read = ["-framerate", str(fps), "-start_number", str(numbers[0]), "-i", str(source / f"{stem[:-digits]}%0{digits}d.png")]
+    else:
+        read = ["-i", str(source)]
+    w, h = 96, 54
+    raw = subprocess.run([need("ffmpeg"), "-v", "error", *read, "-vf", f"fps={fps},scale={w}:{h},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    fr = [raw[i:i + w * h] for i in range(0, len(raw) - w * h + 1, w * h)]
+    step = [sum(abs(a - b) for a, b in zip(x, y)) / (w * h) for x, y in zip(fr, fr[1:])]
+    half = max(1, fps // 2)
+    level = [sum(step[i:i + half]) / len(step[i:i + half]) for i in range(0, len(step), half)]
+    print("motion per half second:", " ".join(f"{v:.2f}" for v in level))
+    still = [f"{i / 2:g}s" for i, v in enumerate(level) if v < 0.3]
+    if level and level[0] < 0.6:
+        print("OPENING: almost nothing changes in the first half second. Start inside the action: the first event before 0.5 s.")
+    if still:
+        print("nearly frozen at", ", ".join(still), "- keep only the holds you chose")
 
 
 def encode(folder: Path, fps: int, out: Path, audio: Path | None, crf: int) -> int:
@@ -138,6 +167,7 @@ def new(folder: Path, size: str, seconds: float) -> int:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(errors="replace")  # an object name in another script must not kill a render
     argv = sys.argv[1:]
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
     argv = argv[:argv.index("--")] if "--" in argv else argv
@@ -155,6 +185,7 @@ def main() -> int:
     s.add_argument("source", type=Path)
     s.add_argument("--out", type=Path, required=True)
     s.add_argument("--count", type=int, default=12)
+    s.add_argument("--fps", type=int, default=24)
     e = sub.add_parser("encode")
     e.add_argument("folder", type=Path)
     e.add_argument("--fps", type=int, default=24)
@@ -171,7 +202,10 @@ def main() -> int:
     if a.cmd == "run":
         return run(a.script, extra, a.limit)
     if a.cmd == "sheet":
-        return sheet(a.source, a.out, a.count)
+        code = sheet(a.source, a.out, a.count)
+        if a.count > 1:
+            motion(a.source, a.fps)
+        return code
     return encode(a.folder, a.fps, a.out, a.audio, a.crf)
 
 

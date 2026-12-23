@@ -1,6 +1,6 @@
 ---
 name: 3d-scene-and-motion-production
-description: "3D scenes, product renders and cinematic 3D animation in Blender: modelling, materials, lighting, camera, physics and rendered film. Use when the delivery is a rendered still or film; not for GLB checks or browser 3D."
+description: "3D scenes, product renders and cinematic 3D animation in Blender. Open before modelling: it brings a scene that already renders, materials, light and cameras. Not for GLB checks or browser 3D."
 ---
 
 # 3d-scene-and-motion-production
@@ -23,10 +23,10 @@ Know before drawing: still or film, final size, how exact the product must be (d
 
 1. **Write the shot, not the object.** One sentence with subject, place, hour, lens and what is about to happen. If the frame would work as a flat drawing, use that instead: 3D pays when light, material, depth, physics or camera carry the idea. A film needs its turn first: settle it with `audiovisual-scriptwriting`.
 2. **Block in grey.** Simple shapes, the final camera, the draft mode. Move the camera until the silhouette reads at thumbnail size. Nothing gets a material before this passes.
-3. **Model for the light.** Every edge has a bevel; walls have thickness; objects sit, sink or lean. `scripts/studio.py` has lathe, rounded profiles, cut-out plates, text, scatter and materials with surface variation. Look at real references of the object for proportions.
+3. **Model for the light.** Every edge has a bevel; walls have thickness; objects sit, sink or lean. `scripts/studio.py` builds the shapes, the crowds and the materials (`pbr` scans, `clay`, `wood`). Check proportions on real references.
 4. **Light by role.** One key that explains the place, one shape light for the edge, then darkness you chose. Metal and glass are lit by what they reflect: put large cards and dark flags around them. See [light, lens and material](references/look.md).
-5. **Move with cause.** Physics for what falls, keys for what decides. Simulate with simple proxies, bake, then render, so any frame can be redone alone. One camera intention per shot. See [animation, physics and render](references/motion-and-render.md).
-6. **Climb in cost.** Stills at 25% → every tenth frame → full film at half size → final. Look at the frames at 1:1 at each step. Before the final, state the measured seconds per frame times the number of frames. Renders resume where they stopped.
+5. **Move with cause.** Physics for what falls, keys for what decides; bake before rendering. One camera intention per shot. The subject acts within the first half second. See [animation, physics and render](references/motion-and-render.md).
+6. **Climb in cost.** Stills at 25% → every tenth frame → full film at half size → final. Look at frames at 1:1 at each step, then `sheet` the film: it names a still opening. Before the final, state the measured seconds per frame times the number of frames. Renders resume where they stopped.
 7. **Finish as film.** Contacts exported from the simulation cue the sound (`sound-design-and-audio-production`); assembling and grading go to `video-editing-and-post-production`.
 
 ## Limits that do not bend

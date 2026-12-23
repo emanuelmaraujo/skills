@@ -34,6 +34,24 @@ def world(sc, color, strength=1.0):
     bg.inputs[0].default_value, bg.inputs[1].default_value = (*color, 1), strength
 
 
+def hdri(sc, path, strength=1.0, turn=0, seen=None):
+    """Light the scene with a photographed sky or studio (.hdr). `turn` in degrees moves its sun or window; `seen` paints a flat
+    colour where the camera would see it, so the picture gets the light and the reflections without the photograph."""
+    nt = sc.world.node_tree
+    nt.nodes.clear()
+    new, link = nt.nodes.new, nt.links.new
+    co, mp, env, bg, out = (new("ShaderNode" + k) for k in ("TexCoord", "Mapping", "TexEnvironment", "Background", "OutputWorld"))
+    env.image = bpy.data.images.load(str(Path(path).resolve()), check_existing=True)
+    mp.inputs["Rotation"].default_value[2], bg.inputs[1].default_value = math.radians(turn), strength
+    link(co.outputs["Generated"], mp.inputs[0]), link(mp.outputs[0], env.inputs[0]), link(env.outputs[0], bg.inputs[0])
+    if not seen:
+        link(bg.outputs[0], out.inputs[0])
+        return
+    flat, mix, ray = new("ShaderNodeBackground"), new("ShaderNodeMixShader"), new("ShaderNodeLightPath")
+    flat.inputs[0].default_value = (*seen, 1)
+    link(ray.outputs["Is Camera Ray"], mix.inputs[0]), link(bg.outputs[0], mix.inputs[1]), link(flat.outputs[0], mix.inputs[2]), link(mix.outputs[0], out.inputs[0])
+
+
 def quality(sc, engine="CYCLES", samples=96, scale=100, exposure=0.0, look="AgX - Medium High Contrast", motion_blur=True):
     """Cycles for glass, metal and soft shadow; EEVEE for drafts and stylised work. Returns the device used."""
     sc.render.engine = "CYCLES" if engine == "CYCLES" else "BLENDER_EEVEE"
@@ -69,6 +87,7 @@ def quality(sc, engine="CYCLES", samples=96, scale=100, exposure=0.0, look="AgX 
             for d in prefs.devices:
                 d.use = d.type == kind
             c.device = "GPU"
+            c.denoising_use_gpu = True  # off by default, and then the denoiser costs more than the render
             return f"{kind}: {gpus[0].name}"
     c.device = "CPU"
     return "CPU"
@@ -128,6 +147,90 @@ def material(name, base=(0.8, 0.8, 0.8), rough=0.5, metal=0.0, vary=0.0, vary_sc
         bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = bump, 0.001
         nt.links.new(n.outputs[0], bp.inputs["Height"])
         nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def clay(name, base, rough=0.62, prints=0.35, print_size=0.16, lumps=0.5):
+    """Modelling clay: dents left by thumbs and, inside each dent, the ridges of a fingerprint. `print_size` in scene units."""
+    m = material(name, base, rough, vary=0.06, vary_scale=2.0, Subsurface_Weight=0.12, Subsurface_Scale=0.05)
+    nt = m.node_tree
+    new, link = nt.nodes.new, nt.links.new
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    co, cell, warp, mix = new("ShaderNodeTexCoord"), new("ShaderNodeTexVoronoi"), new("ShaderNodeTexNoise"), new("ShaderNodeMix")
+    warp.inputs["Scale"].default_value, cell.inputs["Scale"].default_value = 0.9 / print_size, 0.55 / print_size
+    mix.data_type, mix.inputs[0].default_value = "VECTOR", 0.10
+    link(co.outputs["Object"], warp.inputs["Vector"]), link(co.outputs["Object"], mix.inputs[4]), link(warp.outputs["Color"], mix.inputs[5])
+    link(mix.outputs[1], cell.inputs["Vector"])
+    ridge, fade = new("ShaderNodeMath"), new("ShaderNodeMapRange")
+    ridge.operation, ridge.inputs[1].default_value = "MULTIPLY", 46
+    wave = new("ShaderNodeMath")
+    wave.operation = "SINE"
+    link(cell.outputs["Distance"], ridge.inputs[0]), link(ridge.outputs[0], wave.inputs[0])
+    for k, v in (("From Min", 0.15), ("From Max", 0.50), ("To Min", 1.0), ("To Max", 0.0)):
+        fade.inputs[k].default_value = v
+    link(cell.outputs["Distance"], fade.inputs["Value"])
+    lines = new("ShaderNodeMath")
+    lines.operation = "MULTIPLY"
+    link(wave.outputs[0], lines.inputs[0]), link(fade.outputs[0], lines.inputs[1])
+    dent, fine = new("ShaderNodeBump"), new("ShaderNodeBump")
+    dent.inputs["Strength"].default_value, dent.inputs["Distance"].default_value = lumps, print_size * 0.16
+    fine.inputs["Strength"].default_value, fine.inputs["Distance"].default_value = prints, print_size * 0.018
+    link(cell.outputs["Distance"], dent.inputs["Height"]), link(lines.outputs[0], fine.inputs["Height"])
+    link(dent.outputs[0], fine.inputs["Normal"]), link(fine.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def pbr(name, folder, size=1.0, bump=0.5, tint=None, wet=0.0, coords="Object"):
+    """Scanned material from a folder of maps (Poly Haven, ambientCG; both CC0). `size` is the width in scene units one tile covers.
+    Box projection, so nothing needs unwrapping; relief comes from the displacement map, because a normal map turns wrong under box
+    projection. `wet` 0..1 darkens and polishes the low parts first, the way water really collects."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    new, link = nt.nodes.new, nt.links.new
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    co, mp = new("ShaderNodeTexCoord"), new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / size,) * 3
+    link(co.outputs[coords], mp.inputs[0])
+
+    def tex(words, data=True):
+        hit = next((f for w in words for f in sorted(Path(folder).resolve().iterdir()) if w in f.name.lower() and f.suffix.lower() in (".jpg", ".png", ".exr")), None)
+        if not hit:
+            return None
+        n = new("ShaderNodeTexImage")
+        n.image, n.projection, n.projection_blend = bpy.data.images.load(str(hit), check_existing=True), "BOX", 0.25
+        if data:
+            n.image.colorspace_settings.name = "Non-Color"
+        link(mp.outputs[0], n.inputs[0])
+        return n.outputs[0]
+
+    def math_(op, a, c):
+        n = new("ShaderNodeMath")
+        n.operation, n.use_clamp = op, True
+        for i, v in enumerate((a, c)):
+            link(v, n.inputs[i]) if hasattr(v, "links") else setattr(n.inputs[i], "default_value", v)
+        return n.outputs[0]
+    colour, rough, height = tex(("diff", "color", "col"), False), tex(("rough",)), tex(("disp", "height"))
+    hue = new("ShaderNodeHueSaturation")
+    link(colour, hue.inputs["Color"])
+    colour = hue.outputs[0]
+    if tint:
+        mx = new("ShaderNodeMix")
+        mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+        mx.inputs[0].default_value, mx.inputs[7].default_value = 1, (*tint, 1)
+        link(colour, mx.inputs[6])
+        colour = mx.outputs[2]
+    link(colour, b.inputs["Base Color"])
+    rough = rough or 0.6
+    if wet:
+        soak = math_("MULTIPLY", math_("SUBTRACT", 1.0, height), 2 * wet) if height else wet
+        rough = math_("MULTIPLY", rough, math_("SUBTRACT", 1.0, math_("MULTIPLY", soak, 0.92)))
+        link(math_("SUBTRACT", 1.0, math_("MULTIPLY", soak, 0.45)), hue.inputs["Value"])
+    link(rough, b.inputs["Roughness"]) if hasattr(rough, "links") else setattr(b.inputs["Roughness"], "default_value", rough)
+    if height:
+        bp = new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = bump, size * 0.02
+        link(height, bp.inputs["Height"]), link(bp.outputs[0], b.inputs["Normal"])
     return m
 
 
@@ -217,6 +320,19 @@ def sweep(name, width=4.0, depth=3.0, height=2.5, radius=0.8, mat=None):
     prof.append((depth / 2, height))
     verts = [(sx * width / 2, y, z) for y, z in prof for sx in (-1, 1)]
     return _object(name, verts, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(prof) - 1)], mat)
+
+
+def model(path, location=(0, 0, 0), turn=0, scale=1.0):
+    """A .glb/.gltf as one object standing on its own base."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(Path(path).resolve()))
+    root = bpy.data.objects.new(Path(path).stem, None)
+    bpy.context.scene.collection.objects.link(root)
+    for ob in set(bpy.data.objects) - before - {root}:
+        if ob.parent is None:
+            ob.parent = root
+    root.location, root.rotation_euler, root.scale = location, (0, 0, math.radians(turn)), (scale,) * 3
+    return root
 
 
 def plate(name, outlines, thick=0.02, bevel=0.004, mat=None, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0)):
@@ -347,6 +463,33 @@ def key(ob, path, frames: dict, ease="BEZIER", mode="AUTO", index=-1):
                 p.interpolation, p.easing = ease, mode
 
 
+def tip(ob, frames: dict, half, height, every=1):
+    """Rock something that stands on a floor: {frame: angle}. It turns on the edge that touches (`half` = half its width along X,
+    `height` = its centre above the floor), never on its centre, which would push a corner through the ground."""
+    x0, z0 = ob.location.x, ob.location.z - height
+    ks = sorted(frames)
+    for a, b in zip(ks, ks[1:]):
+        for f in range(a, b + 1, every):
+            t = (f - a) / (b - a)
+            ang = frames[a] + (frames[b] - frames[a]) * t * t * (3 - 2 * t)
+            edge = math.copysign(half, ang)
+            ob.location.x = x0 + edge - edge * math.cos(ang) + height * math.sin(ang)
+            ob.location.z = z0 + edge * math.sin(ang) + height * math.cos(ang)
+            ob.rotation_euler.y = ang
+            ob.keyframe_insert("location", frame=f)
+            ob.keyframe_insert("rotation_euler", frame=f)
+
+
+def steps(ob, path, frames: dict):
+    """Stop-motion: {frame: value} held, no interpolation. Animate on twos and leave motion blur off, or clay reads as plastic."""
+    for f, v in frames.items():
+        setattr(ob, path, v)
+        ob.keyframe_insert(path, frame=f)
+    for fc in curves(ob):
+        for p in fc.keyframe_points:
+            p.interpolation = "CONSTANT"
+
+
 def move_camera(cam, frames: dict, focus: dict | None = None, ease="SINE"):
     """frames: {frame: (location, target)}. Rotation is keyed as a quaternion, so a long move never flips."""
     cam.rotation_mode = "QUATERNION"
@@ -366,6 +509,97 @@ def move_camera(cam, frames: dict, focus: dict | None = None, ease="SINE"):
         for fc in curves(holder):
             for p in fc.keyframe_points:
                 p.interpolation, p.easing = ease, "EASE_IN_OUT"
+
+
+# ---------------------------------------------------------------- crowds with Geometry Nodes
+class Field:
+    """A value per instance, written as arithmetic: 1 + a * 2, a.sin(), a.clamp(), a.min(b). Each operation becomes a Math node."""
+
+    def __init__(self, nt, socket):
+        self.nt, self.socket = nt, socket
+
+    def _op(self, op, *others, first=None):
+        n = self.nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((self, *others) if first is None else (first, self)):
+            if isinstance(v, Field):
+                self.nt.links.new(v.socket, n.inputs[i])
+            else:
+                n.inputs[i].default_value = v
+        return Field(self.nt, n.outputs[0])
+
+    def __add__(self, o): return self._op("ADD", o)
+    def __sub__(self, o): return self._op("SUBTRACT", o)
+    def __mul__(self, o): return self._op("MULTIPLY", o)
+    def __truediv__(self, o): return self._op("DIVIDE", o)
+    def __pow__(self, o): return self._op("POWER", o)
+    def __gt__(self, o): return self._op("GREATER_THAN", o)
+    def __rsub__(self, o): return self._op("SUBTRACT", first=o)
+    __radd__, __rmul__ = __add__, __mul__
+    def sin(self): return self._op("SINE")
+    def exp(self): return self._op("EXPONENT")
+    def loop(self): return self._op("FRACT")  # 0..1 for ever: rain, ripples, conveyor belts
+    def min(self, o): return self._op("MINIMUM", o)
+    def max(self, o): return self._op("MAXIMUM", o)
+    def clamp(self): return self.max(0.0).min(1.0)
+
+    def back(self, over=1.7):
+        """0..1 in, 0..1 out with one overshoot: a mass that arrives, passes and settles."""
+        u = self.clamp() - 1.0
+        return u * u * u * (over + 1) + u * u * over + 1.0
+
+
+def crowd(name, points, attrs: dict, thing, turn=None, lift=None, size=None):
+    """Thousands of copies of `thing`, one node tree, no keyframes. attrs: {"arrive": [one number per point], ...}.
+    turn(a) gives (axis angle in the floor plane, angle); lift(a) a height; size(a) a scale. `a.frame` is time, `a.arrive` your data.
+
+        crowd("field", pts, {"arrive": when, "axis": ang}, disc, turn=lambda a: (a.axis, ((a.frame - a.arrive) / 11).back() * math.pi))
+    """
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(p) for p in points], [], [])
+    for k, values in attrs.items():
+        me.attributes.new(k, "FLOAT", "POINT").data.foreach_set("value", [float(v) for v in values])
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    thing.hide_render = True
+    nt = bpy.data.node_groups.new(name, "GeometryNodeTree")
+    nt.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    nt.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    new, link = nt.nodes.new, nt.links.new
+
+    class A:
+        frame = Field(nt, new("GeometryNodeInputSceneTime").outputs["Frame"])
+    for k in attrs:
+        n = new("GeometryNodeInputNamedAttribute")
+        n.data_type, n.inputs["Name"].default_value = "FLOAT", k
+        setattr(A, k, Field(nt, next(o for o in n.outputs if o.enabled and o.name == "Attribute")))
+    gi, go, inst, info = new("NodeGroupInput"), new("NodeGroupOutput"), new("GeometryNodeInstanceOnPoints"), new("GeometryNodeObjectInfo")
+    info.inputs["Object"].default_value = thing
+    info.inputs["As Instance"].default_value = True
+
+    def plug(v, socket):
+        link(v.socket, socket) if isinstance(v, Field) else setattr(socket, "default_value", v)
+    points_socket = gi.outputs[0]
+    if lift:
+        sp, xyz = new("GeometryNodeSetPosition"), new("ShaderNodeCombineXYZ")
+        plug(lift(A), xyz.inputs[2]), link(xyz.outputs[0], sp.inputs["Offset"]), link(points_socket, sp.inputs["Geometry"])
+        points_socket = sp.outputs[0]
+    link(points_socket, inst.inputs["Points"]), link(info.outputs["Geometry"], inst.inputs["Instance"])
+    if turn:
+        axis, angle = turn(A)
+        rot, xyz = new("FunctionNodeAxisAngleToRotation"), new("ShaderNodeCombineXYZ")
+        axis = axis if isinstance(axis, Field) else A.frame * 0.0 + axis
+        plug((axis + math.pi / 2).sin(), xyz.inputs[0]), plug(axis.sin(), xyz.inputs[1])
+        link(xyz.outputs[0], rot.inputs["Axis"]), plug(angle, rot.inputs["Angle"]), link(rot.outputs[0], inst.inputs["Rotation"])
+    if size:
+        cb = new("ShaderNodeCombineXYZ")
+        v = size(A)
+        for i in range(3):
+            plug(v, cb.inputs[i])
+        link(cb.outputs[0], inst.inputs["Scale"])
+    link(inst.outputs[0], go.inputs[0])
+    ob.modifiers.new("crowd", "NODES").node_group = nt
+    return ob
 
 
 # ---------------------------------------------------------------- physics and sound
