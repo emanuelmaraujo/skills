@@ -1020,7 +1020,7 @@ def route_check(head: int | None = None) -> dict:
 
 # --------------------------------------------------------------------------- activation lint
 
-WHEN_CUES = re.compile(r"\b(use (when|for|to)|quando|use para|use ao|ao |when )", re.I)
+WHEN_CUES = re.compile(r"\b(use (when|for|to)|quando|abra antes|open before|use para|use ao|ao |when )", re.I)
 BOUNDARY_CUES = re.compile(r"\b(not for|not when|não|nao|instead|em vez|without|sem )", re.I)
 
 

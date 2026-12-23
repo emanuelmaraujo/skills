@@ -25,13 +25,23 @@ CASES = [
     ("copy", "Escreva três títulos e o texto do anúncio de jornal da feira, até 60 palavras. Fatos em fatos.md. Salve em entrega/anuncio.md.", {"commercial-copywriting"}),
     ("filme2d", "Faça uma animação vertical de 10 segundos, com som, chamando para a feira. Fatos em fatos.md. MP4 em entrega/. Decida sozinho e entregue pronto.", {"code-driven-motion-storytelling"}),
     ("roteiro", "Escreva o roteiro de um comercial de 30 segundos da feira. Fatos em fatos.md. Salve em entrega/roteiro.md.", {"audiovisual-scriptwriting"}),
+    ("foto", "Preciso de uma foto da mesa de trabalho da oficina para o site da feira. PNG 1500x1000 em entrega/. Decida sozinho.", {"commercial-image-production"}),
+    ("som", "Crie a vinheta sonora de 3 segundos da feira. WAV em entrega/. Decida sozinho.", {"sound-design-and-audio-production"}),
+    ("3d", "Faça uma imagem 3D de um pião de madeira girando na mesa, no Blender. PNG em entrega/. Decida sozinho.", {"3d-scene-and-motion-production"}),
+    # near misses: no creative skill should open
+    ("n-css", "No arquivo index.html, mude a cor do botão para #0a5.", None),
+    ("n-email", "Escreva em aviso.md um recado curto para a equipe: a reunião de quinta passou para as 15h.", None),
+    ("n-resumo", "Resuma fatos.md em duas linhas em resumo.md.", None),
+    ("n-codigo", "Escreva em soma.py uma função que soma uma lista ignorando None.", None),
 ]
+CREATIVE = {s for c in CASES if c[2] for s in c[2]} | {"video-editing-and-post-production"}
 LOCK = threading.Lock()
 
 
 def run(arm, checkout, over, case, prompt, want, rep, model):
     ws = Path(tempfile.mkdtemp(prefix="act-"))
     (ws / "fatos.md").write_text(FACTS, encoding="utf-8")
+    (ws / "index.html").write_text("<button style='color:#333'>Entrar</button>", encoding="utf-8")
     for d in (checkout / "skills").iterdir():
         if d.is_dir():
             shutil.copytree(d, ws / ".claude/skills" / d.name, ignore=shutil.ignore_patterns("__pycache__"))
@@ -61,9 +71,10 @@ def run(arm, checkout, over, case, prompt, want, rep, model):
                     break
     p.wait()
     shutil.rmtree(ws, ignore_errors=True)
+    good = opened in want if want else opened not in CREATIVE
     with LOCK:
-        print(f"{arm:<10}{case:<11}r{rep} {'OK ' if opened in want else '-- '}{opened} ({steps} steps)", flush=True)
-    return {"arm": arm, "case": case, "rep": rep, "opened": opened, "hit": opened in want, "steps": steps}
+        print(f"{arm:<10}{case:<11}r{rep} {'OK ' if good else '-- '}{opened} ({steps} steps)", flush=True)
+    return {"arm": arm, "case": case, "rep": rep, "opened": opened, "hit": good, "steps": steps}
 
 
 def main():

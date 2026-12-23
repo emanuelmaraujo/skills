@@ -165,6 +165,12 @@ class Router(unittest.TestCase):
             self.assertEqual((r["workflow"], r["surface_mode"]), ("creative-production", surface), prompt)
             self.assertEqual(r["candidates"][0]["skill"], lead, prompt)
 
+    def test_creative_descriptions_say_when_to_open_and_what_they_bring(self):
+        import skills
+        for text in ("Cartaz. Abra antes de desenhar: traz gerador de imagem.", "3D scenes. Open before modelling: it brings a scene."):
+            self.assertTrue(skills.WHEN_CUES.search(text), text)
+        self.assertIsNone(skills.WHEN_CUES.search("Peças gráficas estáticas de marca."))
+
     def test_a_film_inside_a_page_does_not_take_over_the_page(self):
         import skills
         self.assertEqual(skills.discover("landing page da cafeteria com vídeo 3D")["workflow"], "web-product")
