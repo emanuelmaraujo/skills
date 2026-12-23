@@ -49,3 +49,7 @@ Keep one thing alive across every change: the actor, the direction, an object, a
 ## Engines
 
 Canvas or SVG with the kit covers illustrated films and explainers. Use Remotion or HyperFrames when the project already has them (check Remotion's company licence), Rive for rigs that ship in a product, Manim for mathematics, `3d-scene-and-motion-production` when light and matter carry the idea. Frame-by-frame acting still belongs to an animator in a drawing program: say so instead of faking it.
+
+## Standing is a pose too
+
+A walk needs the hip a little lower than the leg is long, and a figure that stops must rise again: blend the hip height from about 0.93 of the leg while walking to 0.985 when standing, over a third of a second, with both feet planted under the body and the weight on one of them. A figure that waits with both knees bent looks seated on nothing. Check one full-size frame of every pause, not only the strides.

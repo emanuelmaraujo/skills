@@ -9,3 +9,8 @@ Frozen before the first run. Any later change to the skills, the briefs or the r
 - **Rubric (100):** concept 20, execution 20, message 15, impact on the audience 15, finish 15, coherence 10, technical 5. Severe errors are listed apart and never averaged in.
 - **Anchors:** 30 = amateur, 50 = correct and forgettable, 70 = professional, 85 = would be shown in a portfolio, 95 = remembered next year. Most competent work sits between 50 and 70.
 - **Reading:** one run per arm and brief is an observation, not a rate. Losses are reported. A person's listening and taste are not replaced.
+
+## Record of changes
+
+- After development run 1 (`padaria`): `new` beat `current` 2 of 2 and lost to `none` 0 of 2. The motion and 3D skills were changed (runnable starters, staging audit, shorter text). Development run 2 beat `none` and run 1, 2 of 2 each. The rubric and the holdout briefs were not touched.
+- Before the holdout: the `current` arm is not run on `piao`, to stay inside the spending ceiling set for this benchmark. Decided before any holdout result.
