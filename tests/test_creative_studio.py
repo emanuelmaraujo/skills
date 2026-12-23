@@ -29,6 +29,30 @@ def tool(path, *args):
     return subprocess.run([sys.executable, str(S / path), *map(str, args)], capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
+class Images(unittest.TestCase):
+    def test_a_spent_engine_is_named_not_asked_twice_and_the_other_takes_over(self):
+        im = load(S / "commercial-image-production/scripts/imagine.py")
+        calls = []
+
+        def ask(engine, text, refs, tmp):
+            calls.append(engine)
+            if engine == "codex":
+                return [tmp / "out.png"], "You've hit your usage limit. Visit x or try again at 5:54 PM."
+            (tmp / "out.png").write_bytes(b"png")
+            return [tmp / "out.png"], "done"
+        im.ask = ask
+        with tempfile.TemporaryDirectory() as d:
+            for n in "ab":
+                self.assertTrue(im.shoot({"out": f"{d}/{n}.png", "prompt": "x", "engines": ["codex", "agy"]}))
+            log = json.loads(Path(d, "imagens.json").read_text(encoding="utf-8"))
+        self.assertEqual(calls, ["codex", "agy", "agy"])
+        self.assertIn("5:54", im.LIMIT["codex"])
+        self.assertEqual({v["engine"] for v in log.values()}, {"agy"})
+        im.ask = lambda *a: ([], "NO IMAGE RESOURCE_EXHAUSTED (code 429): Your quota will reset after 4h28m33s.")
+        self.assertFalse(im.shoot({"out": "nada.png", "prompt": "x", "engines": ["agy"]}))
+        self.assertIn("4h28m33s", im.LIMIT["agy"])
+
+
 class Editing(unittest.TestCase):
     EDIT = "video-editing-and-post-production/scripts/edit.py"
 

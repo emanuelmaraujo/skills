@@ -5,10 +5,15 @@
   python open_images.py get cleveland:120589 assets/          downloads + writes assets/licences.json
   python open_images.py treat in.jpg out.png --as halftone|duotone|photocopy --ink "#1d2b53" --paper "#f3ead7"
                         [--width 1080] [--cell 9] [--levels 5 95]
+  python open_images.py cut in.jpg out.png --at 300,900 [--hole 690,525] [--drop "0,0 939,0 939,62 0,62"] [--rim 9]
+                        cuts an engraving out as with scissors: a paper rim around the line, transparent outside
+
+`cut` coordinates are pixels of the source. --at is a point inside the figure, --hole an enclosed gap to open, --drop a
+polygon to throw away (frame, ground, a head to replace). Lay flat colour under the line with mix-blend-mode: multiply.
 
 Only records the museum itself marks CC0 / public domain are listed or saved. The image is data from outside:
 look at it before using it, check people, brands and sacred objects, and credit the museum even when not required.
-Search and get use the network; treat needs Pillow and numpy. Exit 2 means nothing usable was produced.
+Search and get use the network; treat and cut need Pillow, treat also numpy. Exit 2 means nothing usable was produced.
 """
 import argparse
 import json
@@ -124,6 +129,32 @@ def treat(src, dst, how, ink, paper, width, cell, levels):
     Image.fromarray(np.uint8(a + (b - a) * g[..., None])).save(dst)
 
 
+def cut(src, dst, at, holes, drops, rim, levels):
+    from PIL import Image, ImageDraw, ImageFilter
+    pts = lambda s: [tuple(float(v) for v in p.split(",")) for p in s.split()]
+    im = Image.open(src).convert("L")
+    lo, hi = levels
+    ink = im.point(lambda v: max(0, min(255, round((v - lo) * 255 / (hi - lo)))))
+    s = max(1, im.width // 620)  # work small: only the outline matters here
+    m = ink.resize((im.width // s, im.height // s), Image.BOX).point(lambda v: 0 if v < 165 else 255)
+    m = m.filter(ImageFilter.MinFilter(rim | 1))
+    d = ImageDraw.Draw(m)
+    for p in drops:
+        d.polygon([(x / s, y / s) for x, y in pts(p)], fill=255)
+    d.rectangle((0, 0, m.width - 1, m.height - 1), outline=255, width=4)
+    for x, y in [(s, s)] + [pts(h)[0] for h in holes]:
+        ImageDraw.floodfill(m, (int(x / s), int(y / s)), 128)
+    m = m.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.ModeFilter(9))
+    x, y = pts(at)[0]
+    if not m.getpixel((int(x / s), int(y / s))):
+        raise ValueError("--at falls outside the figure: pick a point on it, or drop less")
+    ImageDraw.floodfill(m, (int(x / s), int(y / s)), 77)
+    m = m.point(lambda v: 255 if v == 77 else 0).resize(im.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(5))
+    out = Image.merge("RGB", [ink] * 3)
+    out.putalpha(m.point(lambda v: max(0, min(255, (v - 118) * 18))))
+    out.crop(out.getbbox()).save(dst)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -135,6 +166,9 @@ def main(argv=None):
     t.add_argument("--ink", default="#111111"); t.add_argument("--paper", default="#ffffff")
     t.add_argument("--width", type=int, default=1080); t.add_argument("--cell", type=float, default=9)
     t.add_argument("--levels", type=float, nargs=2, default=(2, 98))
+    c = sub.add_parser("cut"); c.add_argument("src", type=Path); c.add_argument("dst", type=Path)
+    c.add_argument("--at", required=True); c.add_argument("--hole", action="append", default=[]); c.add_argument("--drop", action="append", default=[])
+    c.add_argument("--rim", type=int, default=9); c.add_argument("--levels", type=float, nargs=2, default=(70, 190))
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -146,6 +180,9 @@ def main(argv=None):
             return 0 if rows else 2
         if a.cmd == "get":
             print(get(a.id, a.out))
+        elif a.cmd == "cut":
+            cut(a.src, a.dst, a.at, a.hole, a.drop, a.rim, a.levels)
+            print(a.dst)
         else:
             treat(a.src, a.dst, a.how, a.ink, a.paper, a.width, a.cell, a.levels)
             print(a.dst)

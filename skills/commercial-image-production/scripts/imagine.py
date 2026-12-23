@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make or edit real images (photograph, painting, collage piece, texture, 3D-looking object) with the image model of the person's own Codex login.
+"""Make or edit real images (photograph, painting, collage piece, texture, 3D-looking object) with the image model behind the person's own Codex or Antigravity login.
 
   python imagine.py check                                             is there a generator here?
   python imagine.py shot --out foto.png --prompt "..." [--ref a.png ...] [--n 3] [--shape portrait|landscape|square]
@@ -7,62 +7,110 @@
 
 Inside Codex or Antigravity use the native image tool instead; this file exists for agents that have none. --ref passes images to look at: a
 subject to keep, a light to match, a picture to edit (say which in the prompt). About one minute an image. Every file is logged as
-ai-generated in imagens.json next to it. References are sent to the provider: never a private asset without the person's yes, never a real
+ai-generated in imagens.json next to it. Codex goes first; when its allowance is spent, Antigravity (agy) takes over. --engine picks one. References are sent to the provider: never a private asset without the person's yes, never a real
 person's face to alter. No key, no extra charge: it spends the subscription's allowance. Exit 3 = no generator, so choose another medium.
+Exit 4 = every allowance spent until the hour printed (it is shared with the person's own Codex use): shoot what decides the piece first.
 """
 import argparse
 import concurrent.futures as cf
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import uuid
 from pathlib import Path
 
 LOCK = threading.Lock()
+LIMIT = {}  # engine: when it comes back. A spent engine is not asked again in this run
 ASK = """Use your built-in image generation tool to make ONE image and save it in this folder as out.png. Do not draw it with code, do not look for other tools, do not improve the idea.
 {refs}Shape: {shape}.
 DIRECTION (follow it literally; any text not quoted here must not appear in the image):
 {prompt}
-If you cannot generate images, answer exactly NO IMAGE."""
+If the image tool refuses or is missing, do not try again: answer NO IMAGE and copy its error message word for word, including when the quota resets."""
 
 
 def codex():
     return shutil.which("codex")
 
 
-def can() -> bool:
-    if not codex():
+def engines() -> list[str]:
+    found = []
+    if codex():
+        r = subprocess.run([codex(), "features", "list"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if any(l.split()[0] == "image_generation" and l.split()[-1] == "true" for l in r.stdout.splitlines() if l.strip()):
+            found.append("codex")
+    return found + (["agy"] if shutil.which("agy") else [])
+
+
+def ask(engine: str, text: str, refs: list, tmp: Path) -> tuple[list, str]:
+    """One request to one engine: where the image may be, and what was said."""
+    if engine == "codex":
+        cmd = [codex(), "exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "--ephemeral"]
+        for r in refs:
+            cmd += ["-i", str(r)]
+        p = subprocess.run([*cmd, "-"], input=text, cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        session = re.search(r"session id: ([\w-]+)", p.stderr)
+        own = sorted((Path.home() / ".codex/generated_images" / session.group(1)).glob("*.png")) if session else []
+        return [tmp / "out.png", *own[-1:]], p.stdout + p.stderr  # Codex keeps its own copy of what this session made
+    # the Windows launcher cuts an argument at a line break, so the direction travels in a file
+    (tmp / "pedido.txt").write_text(text, encoding="utf-8")
+    for r in refs:
+        shutil.copyfile(r, tmp / r.name)
+    said, talk = "", []
+    # the image is made in the background, and agy may end its turn before it lands, which cancels it: wake the same conversation and wait again
+    for order in ("Read pedido.txt in this folder and do exactly what it asks. The attached images are files in this folder. The image tool runs in the background: "
+                  "do not end your turn until you have seen out.png in this folder.",
+                  *["out.png is not in this folder yet. Wait for the image tool, or call it again if it stopped, save out.png here, and only then answer."] * 2):
+        p = subprocess.run([shutil.which("agy"), "--mode", "auto", "--output-format", "json", *talk, "-p", order],
+                           stdin=subprocess.DEVNULL, cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        said += p.stdout + p.stderr
+        ident = re.search(r'"conversation_id":\s*"([\w-]+)"', p.stdout)
+        if (tmp / "out.png").is_file() or not ident or re.search(r"NO IMAGE|quota|RESOURCE_EXHAUSTED", said, re.I):
+            break
+        talk = ["--conversation", ident.group(1)]
+    return [tmp / "out.png"], said
+
+
+def attempt(engine: str, job: dict, refs: list, out: Path) -> bool:
+    # plain mkdir: since Python 3.12.4 tempfile makes owner-only folders on Windows, and what Codex's sandbox user writes there cannot be read back
+    tmp = Path(tempfile.gettempdir()) / f"imagine-{uuid.uuid4().hex[:10]}"
+    tmp.mkdir()
+    try:
+        text = ASK.format(refs="".join(f"Attached image {i} is {r.name}.\n" for i, r in enumerate(refs, 1)), shape=job.get("shape", "portrait"), prompt=job["prompt"])
+        try:
+            places, said = ask(engine, text, refs, tmp)
+        except subprocess.TimeoutExpired:
+            places, said = [], "no answer in 10 minutes"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        for made in places:
+            try:
+                shutil.copyfile(made, out)
+                return True
+            except OSError:
+                continue
+        if re.search(r"hit your usage limit|quota|RESOURCE_EXHAUSTED", said, re.I):
+            back = re.search(r"try again (?:at|in) [^\n.\"]*|reset after \w+", said)
+            LIMIT[engine] = back.group(0) if back else "hour unknown"
+        print(f"{engine} did not make {out.name}: {said.strip()[-300:]}", file=sys.stderr)
         return False
-    r = subprocess.run([codex(), "features", "list"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return any(l.split()[0] == "image_generation" and l.split()[-1] == "true" for l in r.stdout.splitlines() if l.strip())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def shoot(job: dict) -> bool:
     out = Path(job["out"]).resolve()
     refs = [Path(r).resolve() for r in job.get("refs") or []]
-    with tempfile.TemporaryDirectory(prefix="imagine-", ignore_cleanup_errors=True) as tmp:
-        cmd = [codex(), "exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "--ephemeral"]
-        for r in refs:
-            cmd += ["-i", str(r)]
-        text = ASK.format(refs="".join(f"Attached image {i} is {r.name}.\n" for i, r in enumerate(refs, 1)), shape=job.get("shape", "portrait"), prompt=job["prompt"])
-        try:
-            p = subprocess.run([*cmd, "-"], input=text, cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
-        except subprocess.TimeoutExpired:
-            print(f"FAILED {out.name}: no answer in 10 minutes", file=sys.stderr)
-            return False
-        made = Path(tmp) / "out.png"
-        if not made.is_file():
-            print(f"FAILED {out.name}: {(p.stdout.strip() or p.stderr.strip())[-300:]}", file=sys.stderr)
-            return False
-        out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(made, out)
+    engine = next((e for e in job["engines"] if e not in LIMIT and attempt(e, job, refs, out)), None)
+    if not engine:
+        return False
     with LOCK:
         log = out.parent / "imagens.json"
         data = json.loads(log.read_text(encoding="utf-8")) if log.is_file() else {}
-        data[out.name] = {"origin": "ai-generated", "prompt": job["prompt"], "refs": [r.name for r in refs], "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+        data[out.name] = {"origin": "ai-generated", "engine": engine, "prompt": job["prompt"], "refs": [r.name for r in refs], "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
         log.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out, flush=True)
     return True
@@ -82,12 +130,14 @@ def main() -> int:
     b.add_argument("file", type=Path)
     for x in (s, b):
         x.add_argument("--parallel", type=int, default=3)
+        x.add_argument("--engine", choices=("codex", "agy"))
     a = ap.parse_args()
-    if not can():
-        print("NO GENERATOR: Codex is not installed or its image tool is off. Use a photo, an open archive, 3D or drawing.")
+    have = [e for e in engines() if getattr(a, "engine", None) in (None, e)]
+    if not have:
+        print("NO GENERATOR: neither Codex nor Antigravity is here. Use a photo, an open archive, 3D or drawing.")
         return 3
     if a.do == "check":
-        print("ok: Codex can generate images here")
+        print("ok:", " then ".join(have), "(the allowance left cannot be seen from here)")
         return 0
     if a.do == "batch":
         jobs = json.loads(a.file.read_text(encoding="utf-8"))
@@ -95,8 +145,14 @@ def main() -> int:
         text = Path(a.prompt[1:]).read_text(encoding="utf-8") if a.prompt.startswith("@") else a.prompt
         o = Path(a.out)
         jobs = [{"out": str(o if a.n == 1 else o.with_name(f"{o.stem}-{i}{o.suffix}")), "prompt": text, "refs": a.ref, "shape": a.shape} for i in range(1, a.n + 1)]
+    for j in jobs:
+        j["engines"] = have
     with cf.ThreadPoolExecutor(a.parallel) as ex:
-        return 0 if all(list(ex.map(shoot, jobs))) else 1
+        done = list(ex.map(shoot, jobs))
+    if LIMIT and not all(done):
+        print(f"ALLOWANCE SPENT: {LIMIT}. Still missing: " + ", ".join(j["out"] for j, ok in zip(jobs, done) if not ok), file=sys.stderr)
+        return 4
+    return 0 if all(done) else 1
 
 
 if __name__ == "__main__":

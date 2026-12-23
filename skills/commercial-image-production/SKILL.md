@@ -1,6 +1,6 @@
 ---
 name: commercial-image-production
-description: "Imagens comerciais e fotografia de produto: foto, composição híbrida, geração ou edição por IA, cenas, fundos e variações. Use quando a entrega é a imagem; não para diagramar a peça final nem vetor."
+description: "Fotografia de produto, cena, ilustração e textura como imagem pronta, criadas ou editadas. Abra antes de dizer que não há foto: traz gerador de imagem e busca em acervo aberto. Não para diagramar a peça final nem vetor."
 ---
 
 # commercial-image-production
@@ -21,7 +21,7 @@ Atue como diretor de fotografia comercial e diretor de arte. Uma imagem comercia
    - **Edição/geração integral com lettering:** válida quando a integração orgânica entre letra e matéria (ex.: lettering escultural acompanhando a luz da cena) for o centro estético de uma peça única — sempre inspecionando ortografia, textura e fidelidade do produto na saída final.
    - **Plano B (macro / detalhe):** em campanhas ou vídeos, dirija um segundo plano fotográfico focado na matéria ou no gesto principal do produto para gerar ritmo real sem depender apenas de zoom digital.
 3. **Direção narrativa (não lista solta de adjetivos).** Ao dirigir fotografia ou redigir prompt, descreva a cena como um diretor de fotografia: posição exata do sujeito nos terços, direção/dureza da luz, cor e textura do fundo, lente/profundidade de campo, área reservada limpa para copy e invariantes explícitos do produto. Para séries ou carrosséis, use a primeira imagem aprovada como âncora visual de luz e cor.
-4. **Se a geração não estiver disponível ou autorizada,** não simule fotografia com degradê, sombra CSS ou ícone. Diga o que faltou e ofereça a rota que este ambiente faz bem: foto aprovada existente, obra de acervo aberto, desenho autoral, tipografia ou dado encenado. `python scripts/open_images.py` busca peças CC0 de museus, baixa com o registro de licença (`licences.json`) e aplica retícula, duotone ou fotocópia. Imagem gerada que pareça registro real precisa ser identificada como `ai-generated` na entrega e, se puder enganar, na própria peça.
+4. **Antes de dizer que não há gerador, rode `python scripts/imagine.py check`.** Sem gerador, sem cota ou sem autorização, não simule foto com degradê, sombra CSS ou ícone: diga e use foto aprovada, desenho autoral, tipografia, dado encenado ou acervo aberto. `python scripts/open_images.py` busca peças CC0 de museus com a licença, recorta gravura como tesoura (`cut`) e aplica retícula ou duotone (`treat`). Imagem gerada que pareça registro real precisa ser identificada como `ai-generated` na entrega e, se puder enganar, na própria peça.
 5. **Conferência lado a lado com a referência.** Compare cada candidato com a referência do produto na mesma escala. Verifique silhueta, contagem de partes, acabamento, cor, rótulos, bordas, sombras de contato e ausência de texto indesejado ou artefatos de compressão. Descarte qualquer variação que deforme o produto.
 
 ## Deliverables
