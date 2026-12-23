@@ -18,7 +18,7 @@ Find out where it will be heard (phone, headphones, room, broadcast), whether th
 3. **Start from recordings.** `python scripts/sounds.py find footsteps wood`, then `get ID... --into audio/sfx`; `instrument harp --into audio/harp` brings real notes. It takes only CC0, public domain and CC BY, and logs each licence. Synthesise only abstract design and drafts. Rights: [sources and licences](references/sources.md).
 4. **Tune and time it.** Hits that repeat share a key with the music. Onsets land within one frame of contact. Use another take for each repeat (`"take": "next"`): two identical hits in a row reveal the machine.
 5. **Build it as a cue sheet,** not by hand in a waveform: `python scripts/soundkit.py render cues.json --out mix.wav --stems DIR` places files, takes, loops and instrument notes at their audible moment, in one modelled room, at the loudness target.
-6. **Mix by contrast.** Decide what is in front in each scene and lower the rest. A bus 15 dB over its neighbours (`bus_rms_while_active_db`) swallows them. Then run `soundkit.py check mix.wav --cues cues.json` for sync, peaks, mono loss, loudness and hiss; cure hiss in the sample (`clean`).
+6. **Mix by contrast.** Decide what is in front in each scene and lower the rest. A bus 15 dB over its neighbours (`bus_rms_while_active_db`) swallows them. Then run `soundkit.py check mix.wav --cues cues.json` for sync, peaks, mono loss, loudness and hiss; `clean` only what hisses.
 7. **Have it heard.** `python scripts/listen.py hear mix.wav` says what a stranger recognises; `compare old new --brief "..."` hints: it preferred a piece a person found noisy. A person decides, on phone and headphones; till then, nobody heard it.
 
 ## Limits that do not bend

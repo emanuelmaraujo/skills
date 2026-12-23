@@ -14,7 +14,7 @@ n = lambda t, inst, note, strength, gain, seconds, **k: {"t": round(t, 3), "bus"
 tac = lambda t, gain=-12, f=520: {"t": round(t, 3), "bus": "wood", "voice": "struck", "body": "wood", "freq": f, "damp": .8, "strength": .5, "click": .1, "gain": gain, "dist": .1}
 
 
-def encaixe(b=.27, up=0, soft=0.0, tail=1.9, start=.08):
+def encaixe(b=.27, soft=0.0, tail=1.9, start=.08):
     """b: seconds a step. The two outer voices are a tenth apart, then a sixth, then a third, then one note."""
     c, st = [], .62 - soft
     for i, (hi, lo) in enumerate((("A5", "F#4"), ("F#5", "A4"), ("E5", "C#5"))):
@@ -55,8 +55,8 @@ def sheet(name, seconds, cues, fade=.9):
                "buses": {"notes": {"verb": 2, "eq": [None, 9000]}, "wood": {"verb": -3}}, "cues": sorted(cues, key=lambda c: c["t"])}, open(f"{out}/{name}.json", "w"), indent=1)
 
 
-sheet("encaixe", 3.0, encaixe())
+sheet("encaixe", 3.0, encaixe())                                     # the one a person chose, blind, over batida
+sheet("encaixe-curta", 1.5, encaixe(.13, tail=.85, start=.05), .3)   # the same mark at the end of a post
+sheet("encaixe-noite", 3.9, encaixe(.38, soft=.14, tail=2.4), 1.2)   # an app at night: slower and softer, same notes
 sheet("batida", 3.6, batida())
-sheet("batida-curta", 1.5, batida(.062, .04, .65), .35)              # the same tune at the end of a post
-sheet("batida-noite", 4.2, batida(.17, .1, 2.0, -.3), 1.2)           # an app at night: slower and softer, same notes
 sheet("segredo", 2.8, segredo())

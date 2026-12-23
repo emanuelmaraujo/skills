@@ -70,7 +70,8 @@
 "file": "audio/muscperc-cu-bongo-small-hit.flac",
 "take": "next",
 "gain": -8,
-"tune": 5
+"tune": 5,
+"clean": 18
 },
 {
 "t": 1.75,
@@ -78,7 +79,8 @@
 "file": "audio/muscperc-cu-bongo-small-hit.flac",
 "take": "next",
 "gain": -12,
-"tune": 7
+"tune": 7,
+"clean": 18
 },
 {
 "t": 2.0,
@@ -110,7 +112,8 @@
 "file": "audio/muscperc-cu-bongo-large-hit.flac",
 "take": "next",
 "gain": -6,
-"tune": 6
+"tune": 6,
+"clean": 18
 },
 {
 "t": 2.75,

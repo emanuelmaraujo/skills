@@ -22,7 +22,7 @@ Weight is low body plus a late, slower tail, not volume. A harder hit is brighte
 ## Recorded parts that still sound wrong
 
 - A pour or crowd is heard as noise, whether built from hundreds of hits or recorded whole. Put the twenty or so contacts the eye can separate in front, tuned and climbing to the chord; keep the rest synthesised, short and 10 dB lower.
-- Hiss beats realism: a person preferred clean synthesis to a noisy recording. Clean each sample (`clean`), cut what lies above its last partial, and leave out the ones that still hiss.
+- Audible hiss spoils realism; so does curing it where nobody hears it. `clean` the notes and pads that hiss. Never cap the treble of shakers, steps or a crowd: it is their beat and the air (that lost to the noisier mix).
 - Metal striking a cup reads as a bell. Lower the ring and raise the dull body and the contact.
 - An exact tempo gives away real instruments too: let notes fall a few milliseconds off.
 - A place that changes needs the old one to stay audible, muffled, behind the door.

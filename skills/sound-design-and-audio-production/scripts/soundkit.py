@@ -13,7 +13,7 @@ Recordings come first (`sounds.py` finds and downloads them with their licence):
   {"file": "audio/steps.flac", "take": "next"}     one hit of the recording, a different one each time ("take" may be a number or a list; "gap": .05 separates small, fast hits)
   {"file": "audio/rain.flac", "loop": 12}          a place for 12 s, crossfaded, never at digital zero
   {"file": "audio/door.flac", "in": 1.2, "out": 3} a passage; "file" may be a list of takes
-Any recording or instrument takes "tune" (semitones), "eq" [low, high], "clean" (dB of hiss to remove, 18 is usual; at the top of the sheet it serves every cue). Takes, loops and notes are levelled first, so "gain" means the same
+Any recording or instrument takes "tune" (semitones), "eq" [low, high], "clean" (dB of hiss to remove, 18 is usual; at the top of the sheet it serves the notes only: steps, shakers and places are noise by nature). Takes, loops and notes are levelled first, so "gain" means the same
 for all; add "level": true to do so for a passage.
 {"voice": ...} synthesises: honest for abstract design and drafts; next to recordings it gives itself away. Say in the delivery which sounds are synthetic.
 "space": {"room": [w, d, h] in metres, "walls": "tile|stone|plaster|wood|soft|open"} models a real room; {"ir": "hall.wav"} uses a recorded one.
@@ -462,7 +462,7 @@ def build(sheet: dict, base: Path):
     sends = {name: np.zeros((pad, 2)) for name in buses}
     turns, memo = {}, {}
     for i, c in enumerate(sheet["cues"]):
-        if "clean" in sheet:
+        if "clean" in sheet and "instrument" in c:
             c = {"clean": sheet["clean"], **c}
         if "file" in c:
             x = recording(c, base, turns, memo)
@@ -584,8 +584,8 @@ def check(path: Path, cues: Path | None, target: float, picture: Path | None) ->
         bad.append(f"a phone speaker keeps {kept:.0f} dB of the energy: the weight lives where nobody will hear it")
     share, worst = hiss(mono) if len(mono) > 4096 else (0, 0)
     report = {"seconds": round(secs, 2), **m, "phone_band_db": round(kept, 1), "hiss_over_notes_pct": round(share, 1)}
-    if share > 3.5:  # advice, not a failure: set on ten clips one person judged (complaints 4.6 and up, the clips preferred 2.5 and down); the s of a voice also counts
-        report["listen_for"] = f"hiss over the notes, worst near {worst:.1f}s: clean the recording, swap the take or lower its treble"
+    if share > 4:  # advice, not a failure: set on the clips one person judged: rejected at 4.4 and up (one of 14 tied), preferred at 3.6 and down; the s of a voice also counts
+        report["listen_for"] = f"hiss over the notes, worst near {worst:.1f}s: find the source, clean or swap that one and keep the treble of the rest"
     if cues:
         sheet, off, n = json.loads(cues.read_text(encoding="utf-8")), [], 0
         hop = 120

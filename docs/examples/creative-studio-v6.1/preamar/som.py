@@ -26,7 +26,7 @@ reed(84, "B3", 1.3, -3, fade_in=.5, release=.4)                                 
 reed(99, "D4", 2.9, -2, fade_in=.3, release=2.2)
 add(98, "low", instrument=A + "contrabass-pizz", note="D2", strength=.6, gain=-2, seconds=2.6, release=1.2)
 for f, n, p in ((57, 0, -.3), (66, 5, .25), (108, 7, -.2), (117, 0, .3), (124, 3, .1), (136, -2, -.25), (141, 5, .2), (152, 0, -.1)):   # what stays on the glass
-    add(f, "drops", file=DRIP, take=[0, 1, 2, 3], gap=.1, tune=n, gain=-7, pan=p, dist=.2, seconds=.4, eq=[250, 7000])
+    add(f, "drops", file=DRIP, take=[0, 1, 2, 3], gap=.1, tune=n, gain=-7, pan=p, dist=.2, seconds=.4, clean=20, eq=[250, 7000])
 for i, f in enumerate((100, 124, 148)):                 # the only hand moves: three soft steps, a second apart, then nothing until the next tide
     add(f, "watch", voice="struck", body="bell", freq=1174.7, damp=.22, strength=.4, click=.1, gain=-9 - 2 * i, dist=.1, seed=i, **({"sync": True} if not i else {}))
 add(148, "watch", instrument=A + "handchimes", note=["D4", "A4"], strength=.5, gain=-3, seconds=.95, release=.8)
