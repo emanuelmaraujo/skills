@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Pão velho não está seco</title><style>
+@font-face{font-family:Y;src:url(../fonts-grafico/YoungSerif-Regular.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;font-family:Y;color:#fff3d6}
+.t{position:relative;width:1080px;height:1350px;overflow:hidden;background:#00148f}
+.t>*{position:absolute}.t p{line-height:1.02;letter-spacing:-.02em}
+.m{font-size:46px;line-height:1.22!important;letter-spacing:-.005em!important}
+</style><body>
+<section class="t"><img src="pao-capa-1.webp" style="width:1080px;top:-52px;clip-path:inset(0)"><p style="left:60px;top:40px;width:1000px;font-size:104px">Pão velho<br>não está seco.</p></section>
+<section class="t"><img src="pao-miolo.webp" style="width:1080px;left:0;top:0"><p style="left:764px;top:64px;width:300px;font-size:76px">A água ainda está aí dentro.</p></section>
+<section class="t" style="background:#e9ad52;color:#00148f"><canvas id="am" width="1080" height="1350"></canvas><p style="left:60px;top:64px;width:900px;font-size:66px;line-height:1.1">No pão quente, o amido está solto e inchado.</p><p style="left:60px;bottom:64px;width:940px;font-size:66px;line-height:1.1">Frio, ele se arruma em cristais. É isso que endurece.</p></section>
+<section class="t" style="background:linear-gradient(#f7fbff,#dfeaf6 70%,#c9d9ea);color:#00148f">
+<div style="left:0;right:0;top:842px;height:15px;background:linear-gradient(#fff,#a9c3da 40%,#e6f0f8)"></div><div style="left:0;right:0;top:857px;height:60px;background:linear-gradient(rgba(80,120,160,.28),transparent)"></div>
+<div style="left:455px;top:822px;width:290px;height:26px;border-radius:50%;background:rgba(30,50,90,.45);filter:blur(9px)"></div><img src="pao-recorte.webp" style="width:220px;left:430px;top:606px;filter:saturate(.8) brightness(1.02)">
+<p style="left:60px;top:64px;width:960px;font-size:112px">A geladeira é o pior lugar.</p><p class="m" style="left:60px;bottom:64px;width:900px">Perto dos 4 graus o amido cristaliza mais depressa que na bancada. No congelador ele quase para.</p></section>
+<section class="t"><canvas id="ag" width="1080" height="1350"></canvas><p style="left:60px;top:64px;font-size:112px;width:960px">Molhe a casca. Sem dó.</p><p class="m" style="left:64px;top:330px;width:900px;">Depois, forno quente por uns oito minutos. Quando o miolo passa dos 60 graus, os cristais se desfazem.</p></section>
+<section class="t"><img src="pao-fim-1.webp" style="width:1080px;top:-238px"><p style="left:60px;top:64px;font-size:112px;width:960px">Coma já. Frio, ele endurece de novo.</p><p class="m" style="left:60px;bottom:50px;font-size:40px">Padaria do Fole.<br>Fornada às 6h e às 16h.</p></section>
+<script>
+let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+// amido: as mesmas 150 cadeias, soltas em cima e empilhadas embaixo
+{const g=am.getContext('2d');g.strokeStyle='#00148f';g.lineCap='round';g.lineWidth=9;
+for(let i=0;i<54;i++){let x=(i%14)*82+R()*50-20,y=330+Math.floor(i/14)*100+R()*60,a=R()*7,w=(R()-.5)*.5;g.beginPath();g.moveTo(x,y);for(let k=0;k<44;k++){w=w*.93+(R()-.5)*.13;a+=w;if(y<345||y>625){let alvo=y<345?1.57:-1.57,d=Math.atan2(Math.sin(alvo-a),Math.cos(alvo-a));w=Math.sign(d)*.2*Math.min(1,Math.abs(d))}x+=Math.cos(a)*6;y+=Math.sin(a)*6;g.lineTo(x,y)}g.stroke()}
+for(let b=0;b<6;b++)for(let i=0;i<13;i++){let x0=60+b*163,y=800+i*21;g.beginPath();g.moveTo(x0,y);for(let k=0;k<5;k++)g.lineTo(x0+14+k*29,y+(k%2?-7:7));g.stroke()}}
+// água sobre o recorte
+{const g=ag.getContext('2d'),im=new Image();im.onload=()=>{const W=1000,H=W*im.height/im.width;g.save();g.translate(600,1130);g.rotate(.42);g.drawImage(im,-W/2,-H/2,W,H);g.restore();
+const px=g.getImageData(0,0,1080,1350).data,on=(x,y)=>px[((y|0)*1080+(x|0))*4+3]>250;
+for(let i=0;i<900;i++){let x=R()*1080,y=520+R()*830,r=2+R()**3*11;if(!on(x,y)||!on(x+r,y+r)||!on(x-r,y-r))continue;
+ g.fillStyle='rgba(60,25,0,.34)';g.beginPath();g.ellipse(x+r*.3,y+r*.35,r,r*1.08,0,0,7);g.fill();
+ let q=g.createRadialGradient(x-r*.2,y-r*.3,0,x,y,r*1.1);q.addColorStop(0,'rgba(120,60,10,.30)');q.addColorStop(.7,'rgba(255,236,190,.35)');q.addColorStop(1,'rgba(255,250,235,.42)');g.fillStyle=q;g.beginPath();g.ellipse(x,y,r,r*1.06,0,0,7);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.ellipse(x-r*.38,y-r*.42,r*.24,r*.16,-.6,0,7);g.fill()}
+g.lineCap='round';for(let i=0;i<150;i++){let x=R()*1180,y=560+R()*700,l=30+R()*120;g.strokeStyle=`rgba(235,245,255,${.25+R()*.55})`;g.lineWidth=1.5+R()*4;g.beginPath();g.moveTo(x,y);g.lineTo(x-l*.22,y+l);g.stroke()}document.body.dataset.ok=1};im.src='pao-recorte.webp'}
+</script></html>

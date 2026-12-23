@@ -6,7 +6,10 @@
    I.plate('#ff5a36', draw, {dx: 3, dy: -2, mode: 'multiply'})             one ink of a riso or silkscreen, slightly out of register
    I.halftone(path, '#111', {cell: 14, angle: .4, from: [x, y], to: [x, y]}) dots growing from `from` to `to`
    I.rough(points, {amp: 3, seed: 1})   a closed outline cut by hand     I.curve(points, closed)   a smooth one
-   I.paper(.12)                         last: tooth of the paper over everything                                      */
+   I.paper(.12)                         last: tooth of the paper over everything
+   Cut paper, in SVG: put Ink.cut() in <defs>, then one <g filter="url(#sheet)" fill="..."> per layer (small bits: #scrap).
+   Ink.tube([[x, y, halfWidth], ...])   polygon points for a limb, tail, stem or finger of changing width.
+   Rotate the points, never the <g>: the light and the shadow must keep one direction.                              */
 function Ink(g) {
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const hash = (n, s = 0) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -65,3 +68,13 @@ function Ink(g) {
   };
   return api;
 }
+Ink.tube = (axis, n = 14) => {
+  const c = [], at = i => axis[Math.min(axis.length - 1, Math.max(0, i))], L = [], R = [];
+  for (let i = 0; i < axis.length - 1; i++) for (let k = 0; k < n; k++) { const t = k / n, [a, b, d, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    c.push([0, 1, 2].map(j => .5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t ** 3))); }
+  c.push(at(axis.length));
+  c.forEach((q, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], t = Math.atan2(b[1] - a[1], b[0] - a[0]), w = Math.max(.5, q[2]), u = Math.sin(t) * w, v = Math.cos(t) * w;
+    L.push([q[0] - u, q[1] + v]); R.unshift([q[0] + u, q[1] - v]); });
+  return [...L, ...R].map(p => p.map(v => v.toFixed(1)).join()).join(' ');
+};
+Ink.cut = (shadow = '#0b1030') => `<filter id="sheet" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="1.5" diffuseConstant="1.02" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.1" k2=".02"/><feComposite in2="SourceAlpha" operator="in" result="p"/><feDropShadow in="p" dx="7" dy="11" stdDeviation="8" flood-color="${shadow}" flood-opacity=".42"/></filter><filter id="scrap" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1.5" dy="3" stdDeviation="1.6" flood-color="${shadow}" flood-opacity=".4"/></filter>`;

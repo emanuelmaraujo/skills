@@ -1,6 +1,6 @@
 ---
 name: commercial-copywriting
-description: "Copy e redação publicitária: título, slogan, conceito de campanha, texto de anúncio, página de venda, e-mail comercial, nome e chamada. Use quando a frase precisa convencer; não para roteiro de vídeo, e-mail interno nem calendário."
+description: "Copy publicitária: título, slogan, anúncio, campanha, página de venda, e-mail comercial, nome. Abra antes de escrever a primeira frase, mesmo em texto curto: traz o método que tira a frase do genérico. Não para roteiro de vídeo nem e-mail interno."
 ---
 
 # commercial-copywriting

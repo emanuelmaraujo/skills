@@ -8,7 +8,7 @@
 | Forma chapada com granulado | calor, ofício, editorial | parecer banco de ilustração |
 | Gravura, retícula, risografia | impresso, urgente, popular | textura por cima de desenho fraco |
 | Só tipografia | convicção | precisa de uma frase que aguente |
-| Colagem | choque de contextos | direitos de cada pedaço |
+| Colagem (`open_images.py cut` + cor chapada por baixo do traço) | choque de contextos | direitos de cada pedaço |
 | Diagrama, régua, mapa | prova, precisão | dado inventado |
 | Traço à mão | intimidade, humor | fonte "manuscrita" no lugar do traço |
 
@@ -16,7 +16,7 @@ O mesmo estúdio faz um cartaz quase vazio e outro lotado. Vazio serve quando um
 
 ## Desenhar em código sem parecer código
 
-`scripts/ink.js` dá tinta a um canvas: massas com sombra granulada, traço, registro fora do lugar, retícula, papel. Copie-o para junto da peça e use `film.py shots` (skill `code-driven-motion-storytelling`) ou qualquer navegador para exportar.
+`scripts/ink.js` dá tinta a um canvas: massas com sombra granulada, traço, registro fora do lugar, retícula, papel; e papel recortado em SVG (`Ink.cut`, `Ink.tube`). Copie-o para junto da peça e use `film.py shots` (skill `code-driven-motion-storytelling`) ou qualquer navegador para exportar.
 
 1. Silhueta primeiro, em preto. Se não se reconhece, não detalhe.
 2. Três valores: claro, médio, escuro. Só depois a cor.

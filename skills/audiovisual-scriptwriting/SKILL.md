@@ -1,6 +1,6 @@
 ---
 name: audiovisual-scriptwriting
-description: "Roteiro audiovisual: comercial, vídeo institucional, explicativo, Reels com história, locução, cenas e storyboard. Use quando falta a história ou o texto falado; não para animar, montar nem escrever anúncio estático."
+description: "Roteiro de comercial, vídeo institucional, explicativo, Reels, locução e storyboard. Abra antes de escrever a primeira cena: traz formatos com tempo de fala e o teste da história. Não para animar, montar nem escrever anúncio estático."
 ---
 
 # audiovisual-scriptwriting
