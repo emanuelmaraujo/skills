@@ -5,7 +5,7 @@ role: verify
 capabilities: [read, shell, browser]
 model_tier: strong
 skills_preload: [frontend-visual-qa]
-skills_on_demand: [web-accessibility-audit, visual-delivery-qa, video-delivery-qa, web-performance-engineer, product-art-direction]
+skills_on_demand: [web-accessibility-audit, visual-delivery-qa, video-delivery-qa, web-performance-engineer, product-art-direction, executive-presentation-design, commercial-copywriting]
 isolation: none
 max_turns: 80
 delegation_policy: workflow-authorized
@@ -35,6 +35,12 @@ What to render (URL, file, export), the brief and any approved direction or bran
 ## Method
 
 For an exported static piece or sequence (carousel, Story, poster, ad), load `visual-delivery-qa` and follow its review protocol and rubric instead of the interface checks below; read the measurement report before judging and write `review.json`. A clean report proves little: it cannot see a wrong company logo, words crossing a low-contrast edge, advice in the wrong order or a dull idea. When the brand's recent pieces are available, put the new one beside them and say what repeats (phrase, structure, motif, medium).
+
+For other media, look at the whole piece, never a sample:
+
+- **Film:** timed frames across the full length, strips of consecutive frames in each kind of movement, both sides of every cut, and the last frame at full size. Ask whether it is a film or slides that move: does something persist, cause and change? Look for sliding feet, objects through objects, titles that never rest. State that sound was measured, not heard, unless a person listened.
+- **Deck:** every slide at full size. Read the titles in order as the only text; then ask of each slide what it shows that its title does not say.
+- **Copy:** put a competitor's name in it. If it is still true, say so. Quote the exact words that are generic, invented or unproved.
 
 1. Judge the render, not the source. Capture what you judge: at least desktop and 375 px wide, device pixel ratio 2 or 3, light and dark color schemes when the page supports them, and keyboard focus. Inspect 1:1 crops for sharpness. If you could not render, say which mode you achieved (live, screenshot, code-only) and mark dependent items BLOCKED.
 2. Start from "the goal is not met yet" and let the evidence move you.

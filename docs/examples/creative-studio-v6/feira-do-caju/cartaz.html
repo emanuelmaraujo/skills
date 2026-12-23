@@ -27,7 +27,7 @@ const draw=()=>{g.setTransform(2,0,0,2,0,0);I=Ink(g);I.g=g;
   for(let k=0;k<30;k++){const a=k/30*6.283;g.save();g.translate(760,250);g.rotate(a);I.fill(`M236 -9L${k%2?300:352} 0L236 9Z`,YEL);g.restore()}
   /* foliage, back to front */
   [[1090,120,360,2.7],[1100,430,380,3.05],[640,-20,330,1.75],[930,-30,320,1.35],[1090,650,360,2.75],[560,640,330,-.5],[30,20,330,.5],[-20,520,330,-.75],[-10,300,300,.1]].forEach(([x,y,L,a],i)=>leaf(I,x,y,L,a,INK,GREEN,GREEN));
-  [[1096,260,330,2.6],[1096,560,320,2.95],[600,560,330,-.15],[620,60,270,.35],[-20,140,280,.12],[-14,680,300,-.5],[1000,-20,250,1.9]].forEach(([x,y,L,a])=>leaf(I,x,y,L,a,'#19a06f',GREEN,CREAM));
+  [[1096,260,330,2.6],[1096,560,320,2.95],[600,560,330,-.15],[620,60,270,.35],[-20,140,280,.12],[-14,680,300,-.5],[1000,-20,250,1.9],[850,330,330,2.86]].forEach(([x,y,L,a])=>leaf(I,x,y,L,a,'#19a06f',GREEN,CREAM));
   [[1096,60,250,2.35,PINK,RED],[610,330,250,-.55,YEL,'#e98a1f'],[1096,690,250,3.3,YEL,'#e98a1f'],[-14,400,210,-.3,PINK,RED]].forEach(([x,y,L,a,c1,c2])=>leaf(I,x,y,L,a,c1,c2,INK));
   caju(I,935,205,.60,-.25);caju(I,700,190,.42,.35,{col:'#e98a1f'});caju(I,975,545,.54,.22,{col:RED});
   bird(I,745,560,.95,1);
@@ -44,7 +44,7 @@ const draw=()=>{g.setTransform(2,0,0,2,0,0);I=Ink(g);I.g=g;
   const N=[[288,664],[176,680],[84,770],[64,890],[116,1000],[226,1052],[340,1040],[400,984],[388,932],[326,934],[262,930],[214,872],[232,800],[298,772],[372,780],[404,734],[368,682]];
   g.save();g.translate(13,12);I.fill(I.curve(N),INK);g.restore();I.fill(I.curve(N),CREAM,['#e98a1f',60,1050,-.75,300,620,.9]);I.stroke(I.curve([[118,850],[130,790],[176,736]],false),'#fff',12);
   /* juice */
-  g.globalCompositeOperation='multiply';for(const [x,y,r,s] of [[872,1196,86,3],[1010,1300,30,8]]){const p=splat(I,x,y,r,s);I.fill(p,'#ffb48a',['#f2683f',x+r*1.6,y+r*.5,Math.PI*1.04,r*2.4,r*5,.75]);I.stroke(p,'#f2683f',2)}g.globalCompositeOperation='source-over';
+  g.globalCompositeOperation='multiply';for(const [x,y,r,s] of [[900,1200,84,3],[1010,1300,30,8]]){const p=splat(I,x,y,r,s);I.fill(p,'#ffb48a',['#f2683f',x+r*1.6,y+r*.5,Math.PI*1.04,r*2.4,r*5,.75]);I.stroke(p,'#f2683f',2)}g.globalCompositeOperation='source-over';
   g.fillStyle=INK;g.fontStretch='semi-condensed';g.font='800 66px BG';g.fillText('Venha de camisa velha.',60,1168);
   g.fontStretch='normal';g.font='600 29px BG';g.fillText('Feira do Caju de Aratuba do Norte',62,1230);g.font='500 29px BG';g.fillText('6 a 8 de novembro, das 16h até acabar o doce',62,1270);g.fillText('Praça do Mercado, entrada livre',62,1310);
   I.paper(.10)};
