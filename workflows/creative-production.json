@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "creative-production",
+  "title": "Creative Production: Idea, Words, Craft, Finish & Fresh Eyes",
+  "domains": [
+    "brand-visual",
+    "motion-media",
+    "social-growth"
+  ],
+  "surface_modes": {
+    "still": {
+      "examples": [
+        "poster",
+        "banner",
+        "cover",
+        "infographic",
+        "ad",
+        "packaging"
+      ],
+      "default_builder": "graphic-design-production",
+      "companion_skills": [
+        "commercial-image-production",
+        "3d-scene-and-motion-production",
+        "vector-asset-production"
+      ],
+      "optional_research": true
+    },
+    "sequence": {
+      "examples": [
+        "carousel",
+        "stories",
+        "series of posts"
+      ],
+      "default_builder": "social-content-production",
+      "companion_skills": [
+        "graphic-design-production"
+      ],
+      "optional_research": true
+    },
+    "film-2d": {
+      "examples": [
+        "animated spot",
+        "explainer",
+        "character piece",
+        "kinetic typography"
+      ],
+      "default_builder": "code-driven-motion-storytelling",
+      "companion_skills": [
+        "sound-design-and-audio-production"
+      ],
+      "optional_research": true
+    },
+    "film-3d": {
+      "examples": [
+        "product film",
+        "cinematic opening",
+        "physics or material piece"
+      ],
+      "default_builder": "3d-scene-and-motion-production",
+      "companion_skills": [
+        "sound-design-and-audio-production",
+        "video-editing-and-post-production"
+      ],
+      "optional_research": true
+    },
+    "edit": {
+      "examples": [
+        "cutdown",
+        "vertical version",
+        "footage assembly",
+        "captions and grade"
+      ],
+      "default_builder": "video-editing-and-post-production",
+      "optional_research": false
+    },
+    "deck": {
+      "examples": [
+        "sales deck",
+        "board presentation",
+        "keynote"
+      ],
+      "default_builder": "executive-presentation-design",
+      "companion_skills": [
+        "graphic-design-production"
+      ],
+      "optional_research": false
+    }
+  },
+  "tiers": {
+    "micro": {
+      "description": "One change to an existing piece, or a single line of copy. Do it and show it; no state, no routes, no reviewer.",
+      "required_stages": [
+        "produce"
+      ],
+      "review_required": false
+    },
+    "standard": {
+      "description": "One new piece in one medium.",
+      "required_stages": [
+        "idea-and-words",
+        "produce",
+        "look-and-listen"
+      ],
+      "review_required": false
+    },
+    "product": {
+      "description": "A film with sound, a deck to be presented, a series, or anything that will be paid to appear.",
+      "required_stages": [
+        "idea-and-words",
+        "rough",
+        "produce",
+        "look-and-listen",
+        "independent-review",
+        "finish"
+      ],
+      "review_required": true,
+      "reviewer_agent": "visual-critic"
+    },
+    "flagship": {
+      "description": "Campaign or launch in several media, sharing one idea.",
+      "required_stages": [
+        "routes",
+        "idea-and-words",
+        "rough",
+        "produce",
+        "look-and-listen",
+        "independent-review",
+        "finish"
+      ],
+      "review_required": true,
+      "reviewer_agent": "visual-critic"
+    }
+  },
+  "stages": [
+    {
+      "id": "routes",
+      "title": "Open routes that differ in mechanism and medium",
+      "requirement": "conditional",
+      "condition": "Flagship work or an open brief; the creative-director agent may do this when the user asks for it.",
+      "depends_on": [],
+      "owner_skills": [
+        "product-art-direction"
+      ],
+      "companion_skills": [
+        "web-reference-researcher"
+      ],
+      "required_references": [
+        "product-art-direction/concept-territories.md"
+      ],
+      "entry_criteria": "Audience, purpose, facts and channels known or written as assumptions.",
+      "exit_criteria": "One route chosen by looking at small sketches side by side, with the reason and the obvious version it beat.",
+      "evidence_required": true
+    },
+    {
+      "id": "idea-and-words",
+      "title": "State the truth, then the words that carry it",
+      "requirement": "mandatory",
+      "depends_on": [],
+      "owner_skills": [
+        "commercial-copywriting"
+      ],
+      "companion_skills": [
+        "audiovisual-scriptwriting"
+      ],
+      "required_references": [],
+      "entry_criteria": "Facts and restrictions available.",
+      "exit_criteria": "One sentence with the specific truth; title or script timed aloud; every claim has its source. For edits of approved text, record that it is approved.",
+      "evidence_required": false
+    },
+    {
+      "id": "rough",
+      "title": "See it before making it",
+      "requirement": "conditional",
+      "condition": "Mandatory for product and flagship tiers.",
+      "depends_on": [
+        "idea-and-words"
+      ],
+      "owner_skills": [
+        "audiovisual-scriptwriting",
+        "product-art-direction"
+      ],
+      "required_references": [],
+      "entry_criteria": "Words or script chosen.",
+      "exit_criteria": "Grey thumbnails, key frames at real timings with scratch sound, or slide titles read in order. Understood without explanation.",
+      "evidence_required": true
+    },
+    {
+      "id": "produce",
+      "title": "Make it with the instrument the idea needs",
+      "requirement": "mandatory",
+      "depends_on": [
+        "idea-and-words"
+      ],
+      "owner_skills": [
+        "graphic-design-production",
+        "social-content-production",
+        "code-driven-motion-storytelling",
+        "3d-scene-and-motion-production",
+        "sound-design-and-audio-production",
+        "video-editing-and-post-production",
+        "executive-presentation-design"
+      ],
+      "companion_skills": [
+        "commercial-image-production",
+        "vector-asset-production",
+        "logo-animation"
+      ],
+      "required_references": [
+        "agent-skill-quality-engineer/tool-intelligence.md"
+      ],
+      "entry_criteria": "Installed tools looked for, including outside PATH. One owner skill chosen by surface mode; the others are opened only if their craft is used.",
+      "exit_criteria": "Editable source and a complete export. Sound cues come from events in the picture.",
+      "evidence_required": true
+    },
+    {
+      "id": "look-and-listen",
+      "title": "Measure, then look at everything at real size",
+      "requirement": "mandatory",
+      "depends_on": [
+        "produce"
+      ],
+      "owner_skills": [
+        "visual-delivery-qa",
+        "video-delivery-qa"
+      ],
+      "required_references": [],
+      "entry_criteria": "Final export exists.",
+      "exit_criteria": "Every screen, slide, shot and join opened at 1:1 and at the size of use; audio measured; listening by a person requested or recorded as missing.",
+      "evidence_required": true
+    },
+    {
+      "id": "independent-review",
+      "title": "One look by someone who did not make it",
+      "requirement": "conditional",
+      "condition": "Mandatory for product and flagship tiers.",
+      "depends_on": [
+        "look-and-listen"
+      ],
+      "owner_skills": [
+        "visual-delivery-qa"
+      ],
+      "required_references": [],
+      "entry_criteria": "Export, brief and facts, without the author's reasoning.",
+      "exit_criteria": "Reviewer lists severe errors apart from craft, and names what is generic or interchangeable. One pass per revision.",
+      "evidence_required": true,
+      "reviewer_agent": "visual-critic"
+    },
+    {
+      "id": "finish",
+      "title": "Fix causes, export per destination, file the sources",
+      "requirement": "conditional",
+      "condition": "Mandatory for product and flagship tiers.",
+      "depends_on": [
+        "independent-review"
+      ],
+      "owner_skills": [
+        "visual-delivery-qa",
+        "video-delivery-qa"
+      ],
+      "required_references": [],
+      "entry_criteria": "Severe errors known.",
+      "exit_criteria": "Causes fixed in the source and measured again; versions per channel; licences, fonts and synthetic material listed; what a person must still check stated.",
+      "evidence_required": true
+    }
+  ]
+}

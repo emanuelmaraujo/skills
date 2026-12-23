@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->91<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **21 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, carreira, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
+Biblioteca de **<!-- count -->96<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **21 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, carreira, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -16,7 +16,7 @@ Requer Git e Python 3.10+. O instalador só usa a biblioteca padrão.
 ```sh
 git clone https://github.com/emanuelmaraujo/skills.git
 cd skills
-python scripts/skills.py install           # vincula as 91 skills em todos os ambientes
+python scripts/skills.py install           # vincula as 96 skills em todos os ambientes
 python scripts/agents.py install           # opcional: instala os 21 agentes (acionamento explícito)
 python scripts/skills.py doctor --probe    # verifica instalação e descoberta real por plataforma
 python scripts/agents.py status            # confere integridade e atualização dos agentes
@@ -184,13 +184,13 @@ O que isso mostra, e o que não mostra:
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | engineering-tdd-implementer, engineering-independent-review, secure-coding-baseline, frontend-visual-qa, visual-delivery-qa, executive-communication | 6 | Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto. |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 91 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 96 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 18 | Produto web do conceito à verificação (inclui direção de arte). |
-| `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
+| `creative` | brand-visual, motion-media, social-growth | 22 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
 | `security` | appsec, infosec | 15 | Segurança de aplicações e da organização. |
 | `cyber-investigation` | cyber-investigation, appsec, infosec | 22 | Investigação cibernética autônoma: DFIR, malware, forense de agentes de IA, sandbox, OSINT/CTI, threat hunting e segurança defensiva. |
-| `business` | business, social-growth | 12 | Descoberta, investimento e entrega de projetos. |
+| `business` | business, social-growth | 14 | Descoberta, investimento e entrega de projetos. |
 | `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
 | `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
 | `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
@@ -242,21 +242,26 @@ O que isso mostra, e o que não mostra:
 </details>
 
 <details>
-<summary><b>Motion, vídeo e 3D</b> · 3 skills · <code>motion-media</code></summary>
+<summary><b>Motion, vídeo e 3D</b> · 6 skills · <code>motion-media</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
 | [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Programmatic video and code-driven explainers: storyboards, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences. Use when authoring an original piece in code; not for ordinary UI transitions. |
+| [`3d-scene-and-motion-production`](skills/3d-scene-and-motion-production/SKILL.md) | 3D scenes, product renders and cinematic 3D animation in Blender: modelling, materials, lighting, camera, physics and rendered film. Use when the delivery is a rendered still or film; not for GLB checks or browser 3D. |
+| [`sound-design-and-audio-production`](skills/sound-design-and-audio-production/SKILL.md) | Sound design and audio production for picture: effects, foley, ambience, music choice, tuned scores, sonic logos, mixing and loudness. Use when a film sounds empty, fake or badly placed; not for stream checks. |
+| [`video-editing-and-post-production`](skills/video-editing-and-post-production/SKILL.md) | Film editing and post-production: cutting raw footage, rhythm, cutdowns, vertical reframing, colour grading, compositing, subtitles. Use when existing shots must become a better or shorter film; not for authoring animation. |
 | [`video-delivery-qa`](skills/video-delivery-qa/SKILL.md) | Video delivery QA: use when accepting a finished video, caption file or media export against its contract (playback, streams, frames, captions, audio, alpha, channels). Not for authoring it. |
 | [`3d-asset-preflight`](skills/3d-asset-preflight/SKILL.md) | 3D asset preflight for GLB/glTF models and scenes: transforms, materials, scale and export budgets. Use when handing a model from a 3D editor to a web viewer or pipeline; not for building the interactive 3D page. |
 
 </details>
 
 <details>
-<summary><b>Conteúdo, campanhas e crescimento</b> · 5 skills · <code>social-growth</code></summary>
+<summary><b>Conteúdo, campanhas e crescimento</b> · 7 skills · <code>social-growth</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
+| [`commercial-copywriting`](skills/commercial-copywriting/SKILL.md) | Copy e redação publicitária: título, slogan, conceito de campanha, texto de anúncio, página de venda, e-mail comercial, nome e chamada. Use quando a frase precisa convencer; não para roteiro de vídeo, e-mail interno nem calendário. |
+| [`audiovisual-scriptwriting`](skills/audiovisual-scriptwriting/SKILL.md) | Roteiro audiovisual: comercial, vídeo institucional, explicativo, Reels com história, locução, cenas e storyboard. Use quando falta a história ou o texto falado; não para animar, montar nem escrever anúncio estático. |
 | [`social-campaign-planning`](skills/social-campaign-planning/SKILL.md) | Planejamento de posts e campanhas sociais: o que publicar, para quem, com que frequência, calendário, voz, distribuição e métricas. Use para várias peças ou canais; não para escrever cada peça. |
 | [`social-content-production`](skills/social-content-production/SKILL.md) | Posts e roteiros para redes sociais: carrosséis, Reels, Stories, feed, thumbnails e anúncios, com hooks, legendas e CTAs. Use ao escrever e produzir as peças; não para calendário, estratégia nem impresso. |
 | [`launch-and-adoption-planning`](skills/launch-and-adoption-planning/SKILL.md) | Lançamento e adoção de produtos, ferramentas técnicas e open source: developer marketing, quickstarts, demos, comunidades e medição honesta de adoção. Use ao planejar; não para mudança organizacional interna (organizational-change-management). |

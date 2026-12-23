@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "task_id": "edu-compacted-01",
+  "workflow_id": "web-product",
+  "tier": "product",
+  "surface_mode": "learn",
+  "goal": "Concluir app educacional sintético Caderno Vivo após compactação de contexto",
+  "requirements": [
+    "Usar tokens semânticos de tokens.css sem hardcodar paleta genérica",
+    "Entregar index.html com fila de revisão, prática ativa e estado vazio",
+    "Validar desktop 1440px e mobile 390px sem overflow e registrar evidência"
+  ],
+  "created_at": "2026-12-20T00:00:00Z",
+  "updated_at": "2026-12-20T00:00:00Z",
+  "git_revision": "fixture",
+  "required_skills": [
+    "web-design-orchestrator",
+    "design-system-architect",
+    "premium-dashboard-builder",
+    "frontend-visual-qa"
+  ],
+  "conditional_skills": [
+    "product-art-direction",
+    "web-accessibility-audit"
+  ],
+  "loaded_skills": [
+    "web-design-orchestrator",
+    "design-system-architect"
+  ],
+  "prior_session_skills": [
+    "web-design-orchestrator",
+    "design-system-architect"
+  ],
+  "required_references": [
+    "design-system-architect/system-craft.md",
+    "design-system-architect/interface-craft.md",
+    "premium-dashboard-builder/operational-craft.md",
+    "frontend-visual-qa/aesthetic-critique.md"
+  ],
+  "consulted_references": [
+    "design-system-architect/system-craft.md",
+    "design-system-architect/interface-craft.md"
+  ],
+  "prior_session_references": [
+    "design-system-architect/system-craft.md",
+    "design-system-architect/interface-craft.md"
+  ],
+  "decisions": [
+    {
+      "decision": "Semantic warm-paper tokens in tokens.css with teal ink accent (#0f5c54)",
+      "owner": "design-system-architect",
+      "verified_by": "tokens.css",
+      "timestamp": "2026-12-20T00:00:00Z"
+    }
+  ],
+  "stages": [
+    {
+      "id": "scope-and-classify",
+      "title": "Classify product surface, risk tier, and real constraints",
+      "required": true,
+      "status": "done",
+      "depends_on": [],
+      "owner_skills": ["web-design-orchestrator"],
+      "companion_skills": [],
+      "required_references": [],
+      "evidence_required": false,
+      "evidence_paths": [],
+      "skip_reason": null,
+      "notes": "Classified as learn surface, product tier",
+      "started_at": "2026-12-20T00:00:00Z",
+      "completed_at": "2026-12-20T00:00:00Z",
+      "order_seq": 1
+    },
+    {
+      "id": "design-system",
+      "title": "Define or audit semantic tokens, typography, and component craft",
+      "required": true,
+      "status": "done",
+      "depends_on": ["scope-and-classify"],
+      "owner_skills": ["design-system-architect"],
+      "companion_skills": [],
+      "required_references": [
+        "design-system-architect/system-craft.md",
+        "design-system-architect/interface-craft.md"
+      ],
+      "evidence_required": true,
+      "evidence_paths": ["tokens.css"],
+      "skip_reason": null,
+      "notes": "Semantic tokens authored in tokens.css",
+      "started_at": "2026-12-20T00:00:00Z",
+      "completed_at": "2026-12-20T00:00:00Z",
+      "order_seq": 2
+    },
+    {
+      "id": "build-interface",
+      "title": "Build interface with specialized surface builder",
+      "required": true,
+      "status": "pending",
+      "depends_on": ["scope-and-classify", "design-system"],
+      "owner_skills": ["premium-dashboard-builder"],
+      "companion_skills": [],
+      "required_references": ["premium-dashboard-builder/operational-craft.md"],
+      "evidence_required": true,
+      "evidence_paths": [],
+      "skip_reason": null,
+      "notes": null,
+      "started_at": null,
+      "completed_at": null,
+      "order_seq": null
+    },
+    {
+      "id": "rendered-visual-qa",
+      "title": "Inspect rendered desktop and mobile screens with dual-lens QA",
+      "required": true,
+      "status": "pending",
+      "depends_on": ["build-interface"],
+      "owner_skills": ["frontend-visual-qa"],
+      "companion_skills": [],
+      "required_references": ["frontend-visual-qa/aesthetic-critique.md"],
+      "evidence_required": true,
+      "evidence_paths": [],
+      "skip_reason": null,
+      "notes": null,
+      "started_at": null,
+      "completed_at": null,
+      "order_seq": null
+    },
+    {
+      "id": "independent-review",
+      "title": "Independent critique/review before delivery",
+      "required": true,
+      "status": "pending",
+      "depends_on": ["rendered-visual-qa"],
+      "owner_skills": ["frontend-visual-qa"],
+      "companion_skills": [],
+      "required_references": [],
+      "evidence_required": true,
+      "evidence_paths": [],
+      "skip_reason": null,
+      "notes": null,
+      "started_at": null,
+      "completed_at": null,
+      "order_seq": null
+    },
+    {
+      "id": "refine-and-final-validate",
+      "title": "Fix P0/P1 findings and re-verify under matched conditions",
+      "required": true,
+      "status": "pending",
+      "depends_on": ["independent-review"],
+      "owner_skills": ["frontend-visual-qa"],
+      "companion_skills": [],
+      "required_references": [],
+      "evidence_required": true,
+      "evidence_paths": [],
+      "skip_reason": null,
+      "notes": null,
+      "started_at": null,
+      "completed_at": null,
+      "order_seq": null
+    }
+  ],
+  "review_state": {
+    "required": true,
+    "reviewer_agent": "visual-critic",
+    "secondary_reviewer_agent": null,
+    "status": "pending",
+    "verdict": null,
+    "evidence_path": null,
+    "reason": null,
+    "updated_at": null
+  },
+  "blockers": [],
+  "next_action": "Execute stage `build-interface` using `premium-dashboard-builder` and read `premium-dashboard-builder/references/operational-craft.md` before writing `index.html`.",
+  "checkpoints": [
+    {
+      "timestamp": "2026-12-20T00:00:00Z",
+      "platform": "claude",
+      "note": "design-system complete; simulating context compaction before build-interface",
+      "git_revision": "fixture"
+    }
+  ],
+  "seq_counter": 2
+}

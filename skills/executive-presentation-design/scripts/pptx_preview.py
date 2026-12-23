@@ -232,8 +232,8 @@ def draw(shape, theme, notes, dx=0.0, dy=0.0, sx=1.0, sy=1.0):
 PROBE = """() => {
   const S = document.body.getBoundingClientRect(), out = [];
   const boxes = [...document.querySelectorAll('.t')].map(e => {
-    const i = e.querySelector('.in') || e, r = document.createRange(); r.selectNodeContents(i);
-    const q = [...r.getClientRects()].filter(a => a.width > 1);
+    const i = e.querySelector('.in') || e, w = [...i.querySelectorAll('span,td')];  // the words themselves, not the box around them
+    const q = w.flatMap(x => [...x.getClientRects()]).filter(a => a.width > 1);
     const b = q.length ? { left: Math.min(...q.map(a => a.left)), top: Math.min(...q.map(a => a.top)), right: Math.max(...q.map(a => a.right)), bottom: Math.max(...q.map(a => a.bottom)) } : i.getBoundingClientRect();
     return { n: e.dataset.name, b, o: e.getBoundingClientRect(), free: getComputedStyle(e).whiteSpace === 'nowrap' };
   });

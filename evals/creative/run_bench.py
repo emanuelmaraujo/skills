@@ -31,10 +31,14 @@ TOOLS = ["Skill", "Read", "Glob", "Grep", "Edit", "Write", "Agent", "Task", "Web
          *[f"{sh}({c}:*)" for sh in ("Bash", "PowerShell")
            for c in ("python", "py", "node", "npx", "npm", "git", "ls", "cat", "cd", "head", "grep", "mkdir", "cp",
                      "mv", "curl", "ffmpeg", "find", "echo", "for", "sed", "fc-list", "which", "wc", "pip")]]
+# Media briefs: every arm gets the same renderers, and none may install or download (that needs the operator's consent).
+STUDIO_TOOLS = [t for t in TOOLS if not any(x in t for x in ("(npx", "(npm", "(curl", "(pip", "WebFetch"))] + [
+    f"{sh}({c}:*)" for sh in ("Bash", "PowerShell") for c in ("ffprobe", "blender", "\"C:/Program Files/Blender Foundation", "\"/c/Program Files/Blender Foundation",
+                                                             "tail", "sleep", "cut", "sort", "test", "date", "Get-ChildItem", "Get-Content", "Test-Path", "Get-Command")]
 PROBES = {
     "ran_gate": r"visual_gate\.py", "release_check": r"visual_gate\.py[^\n]{0,200}release",
     "contact_sheet": r"contact_sheet\.py", "chromium": r"playwright|--headless|chromium|msedge|chrome\.exe",
-    "pillow_layout": r"ImageDraw", "mobile_review": r"\b3[569]0\b", "font_files": r"\.woff2?|\.ttf|fonts\.googleapis|fontsource",
+    "pillow_layout": r"ImageDraw", "blender": r"blender", "film_kit": r"film\.py|motion\.js", "sound_kit": r"soundkit\.py", "deck_preview": r"pptx_preview\.py", "mobile_review": r"\b3[569]0\b", "font_files": r"\.woff2?|\.ttf|fonts\.googleapis|fontsource",
 }
 
 
@@ -48,7 +52,7 @@ def collect(raw: str, names: set[str]) -> dict:
             "subagents": ra.delegations("claude", raw), **ra.usage("claude", raw)}
 
 
-def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Path, model: str, limit: int) -> dict:
+def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Path, model: str, limit: int, budget: float | None = None) -> dict:
     tag = f"{brief['id']}-{arm}-r{rep}"
     ws = Path(tempfile.mkdtemp(prefix=f"cb-{brief['id']}-"))  # the arm name never reaches the workspace path
     shutil.copytree(fixtures / brief["fixture"], ws, dirs_exist_ok=True)
@@ -64,7 +68,8 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
     cmd, env = ra.command("claude", brief["prompt"], ws, write=True)
     cmd = [shutil.which("claude"), "-p", brief["prompt"], "--model", model, "--output-format", "stream-json", "--verbose",
            "--max-turns", "150", "--no-session-persistence", "--permission-mode", "acceptEdits",
-           "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", *TOOLS]
+           "--setting-sources", "project,local", "--strict-mcp-config", *(["--max-budget-usd", str(budget)] if budget else []),
+           "--allowedTools", *(STUDIO_TOOLS if brief.get("kind") in ("film", "still", "deck", "copy") else TOOLS)]
     out.mkdir(parents=True, exist_ok=True)
     log, t0, status = out / f"{tag}.jsonl", time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
@@ -85,6 +90,7 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
            "final_checks": {k: bool(re.search(rx, ra.final_answer("claude", raw), re.I)) for k, rx in brief.get("final_must", {}).items()},
            "seconds": round(time.time() - t0), "revision": ra.skills.git("rev-parse", "--short=10", "HEAD", cwd=checkout),
            "png": sorted(str(f.relative_to(dest)).replace("\\", "/") for f in dest.glob("entrega/**/*.png")),
+           "delivered": {str(f.relative_to(dest)).replace("\\", "/"): f.stat().st_size for f in sorted(dest.glob("entrega/**/*")) if f.is_file()},
            **collect(raw, names)}
     (out / f"{tag}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{tag:<22} {status} {rec['seconds']}s ${rec['cost_usd']} png {len(rec['png'])} "
@@ -102,12 +108,13 @@ def main() -> int:
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--model", default="claude-opus-5-5")
     ap.add_argument("--limit", type=int, default=3000, help="seconds per run; a timeout is recorded, never retried")
+    ap.add_argument("--budget", type=float, help="spending limit per run in USD, the same for every arm")
     a = ap.parse_args()
     data = json.loads(a.briefs.read_text(encoding="utf-8"))
     briefs = [b for b in data["briefs"] if not a.brief or b["id"] in a.brief]
     arms = [x.split("=", 1) for x in a.arm]
     with cf.ThreadPoolExecutor(a.parallel) as ex:
-        futs = [ex.submit(run, b, n, Path(c).resolve(), r + 1, a.briefs.parent / "fixtures", a.out.resolve(), a.model, a.limit)
+        futs = [ex.submit(run, b, n, Path(c).resolve(), r + 1, a.briefs.parent / "fixtures", a.out.resolve(), a.model, a.limit, a.budget)
                 for b in briefs for n, c in arms for r in range(a.repeat)]
         for f in futs:
             f.result()

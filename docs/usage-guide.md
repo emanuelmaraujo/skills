@@ -1,13 +1,13 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: reúne as **91 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **21 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
+Este guia é prático: reúne as **96 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **21 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
 
 ## 1. Instalar e conferir
 
 ```
 cd D:\Dev\skills
 git pull
-python scripts/skills.py install          # instala todas as 91 skills (Claude Code, Codex, Gemini CLI e Antigravity)
+python scripts/skills.py install          # instala todas as 96 skills (Claude Code, Codex, Gemini CLI e Antigravity)
 python scripts/agents.py install          # instala todos os 21 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
 python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
@@ -20,12 +20,12 @@ python scripts/agents.py status
 
 ## 2. Skills, perfis e diferenças entre roteamento, descoberta e eficácia
 
-A biblioteca cobre **91 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
+A biblioteca cobre **96 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | 6 skills transversais | 6 | Núcleo mantido por `focus` em todo projeto |
-| `all` | todos os 16 grupos | 91 | Biblioteca inteira |
+| `all` | todos os 16 grupos | 96 | Biblioteca inteira |
 | `web` | `web-build`, `web-quality`, `seo` | 17 | Produto web do conceito à verificação |
 | `creative` | `brand-visual`, `motion-media`, `social-growth` | 17 | Marca, peças, motion e campanhas |
 | `engineering` | `engineering`, `appsec`, `ai` | 18 | Backend, APIs, SaaS e segurança de aplicação |

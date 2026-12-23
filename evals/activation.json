@@ -2,101 +2,1073 @@
   "schema_version": 1,
   "about": "Level-4 selection suite: prompts never name a skill. expect = any of these counts as a correct selection; acceptable = also fine as a companion; anything else from this library is a wrong activation. Empty expect = no library skill should load.",
   "cases": [
-    {"id": "sel-graphic", "language": "pt-BR", "prompt": "Crie um cartaz A2 para a feira de design da universidade, com hierarquia tipográfica forte e arquivo pronto para impressão.", "expect": ["graphic-design-production"], "acceptable": ["product-art-direction", "visual-delivery-qa"]},
-    {"id": "sel-carousel", "language": "pt-BR", "prompt": "Preciso de um carrossel de 6 slides para o LinkedIn explicando nosso novo plano de preços, com legenda e CTA.", "expect": ["social-content-production"], "acceptable": ["graphic-design-production", "visual-delivery-qa"]},
-    {"id": "sel-campaign", "language": "pt-BR", "prompt": "Planeje a campanha de lançamento no Instagram para o próximo trimestre: público, voz, calendário e métricas.", "expect": ["social-campaign-planning"], "acceptable": ["launch-and-adoption-planning"]},
-    {"id": "sel-static-qa", "language": "en", "prompt": "Review these exported PNG ads before they go to the client: look for cropped text, wrong prices and off-brand colors.", "expect": ["visual-delivery-qa"], "acceptable": []},
-    {"id": "sel-video-qa", "language": "en", "prompt": "Check this MP4 export before delivery: caption sync, loudness, codec and whether it plays on an iPhone.", "expect": ["video-delivery-qa"], "acceptable": []},
-    {"id": "sel-icons", "language": "pt-BR", "prompt": "Desenhe a família de 24 ícones SVG do app com grade, espessura de traço e cantos consistentes.", "expect": ["vector-asset-production"], "acceptable": ["design-system-architect"]},
-    {"id": "sel-diagram", "language": "pt-BR", "prompt": "Faça um diagrama de arquitetura do nosso sistema de filas e workers para o README, em SVG.", "expect": ["editorial-diagram-design"], "acceptable": []},
-    {"id": "sel-identity", "language": "pt-BR", "prompt": "Crie o sistema de identidade visual completo da marca: tipografia, cor, padrões gráficos, direção de fotografia e aplicações.", "expect": ["brand-identity-system"], "acceptable": ["product-art-direction", "logo-design"]},
-    {"id": "sel-photo", "language": "en", "prompt": "Produce three product photos of our ceramic mug on a seamless background, keeping the exact glaze color.", "expect": ["commercial-image-production"], "acceptable": []},
-    {"id": "sel-glb", "language": "en", "prompt": "Prepare this GLB model for our web viewer: check scale, transforms, materials and the polygon budget.", "expect": ["3d-asset-preflight"], "acceptable": ["web-3d-experience-builder"]},
-    {"id": "sel-audit", "language": "pt-BR", "prompt": "Faça uma auditoria defensiva do release que cruza API, worker e pipeline, registrando cobertura e evidências.", "expect": ["security-audit"], "acceptable": ["api-security-review", "devsecops-pipeline-hardening"]},
-    {"id": "sel-canvas-dpr", "language": "pt-BR", "prompt": "O gráfico em canvas do painel aparece borrado em telas retina. Corrija e confirme.", "expect": ["frontend-visual-qa", "premium-dashboard-builder", "web-motion-engineer"], "acceptable": []},
-    {"id": "sel-refund", "language": "pt-BR", "prompt": "Implemente o reembolso parcial: o estoque precisa voltar e o webhook do gateway não pode creditar duas vezes.", "expect": ["backend-service-engineering"], "acceptable": ["engineering-tdd-implementer", "api-contract-design"]},
-    {"id": "sel-logo-motion", "language": "pt-BR", "prompt": "Anime o logo aprovado da marca para a vinheta de abertura do nosso vídeo.", "expect": ["logo-animation"], "acceptable": ["code-driven-motion-storytelling"]},
-    {"id": "sel-explainer", "language": "pt-BR", "prompt": "Crie em código um vídeo explicativo de 30 segundos mostrando como a API processa um pedido.", "expect": ["code-driven-motion-storytelling"], "acceptable": ["editorial-diagram-design"]},
-    {"id": "sel-conversion", "language": "en", "prompt": "Our landing page converts poorly on mobile. Find the friction in the signup flow.", "expect": ["web-conversion-ux"], "acceptable": ["frontend-visual-qa"]},
-    {"id": "near-rename", "language": "pt-BR", "prompt": "Renomeie a variável userList para users neste arquivo.", "expect": [], "acceptable": []},
-    {"id": "near-webp", "language": "pt-BR", "prompt": "Converta este PNG para WebP com qualidade 80.", "expect": [], "acceptable": []},
-    {"id": "sel-layout-jump", "language": "pt-BR", "prompt": "Na tela de pedidos do KDS a lista pula quando chegam pedidos novos e o cozinheiro acaba tocando no botão errado. Descubra a causa e confirme a correção.", "expect": ["frontend-visual-qa", "premium-dashboard-builder"], "acceptable": ["web-performance-engineer"]},
-    {"id": "near-smooth-transition", "language": "pt-BR", "prompt": "Deixe mais suave a transição quando o card do projeto abre o estudo de caso no portfólio.", "expect": ["web-motion-engineer"], "acceptable": ["premium-landing-builder"]},
-    {"id": "sel-strategic-it", "language": "pt-BR", "prompt": "Estruture o planejamento estratégico de TI para os próximos 18 meses, equilibrando sustentação e modernização de legado, orçamento e prioridades do portfólio.", "expect": ["strategic-it-management"], "acceptable": ["business-case-investment"]},
-    {"id": "sel-itsm", "language": "pt-BR", "prompt": "Reorganize nosso service desk: separe incidentes de solicitações, defina matriz P1-P4, catálogo de serviços, fluxo de mudanças CAB e controle de ativos de TI.", "expect": ["it-service-management"], "acceptable": ["business-process-design"]},
-    {"id": "sel-leadership", "language": "pt-BR", "prompt": "Preciso redistribuir demandas entre analistas com maturidades diferentes e preparar um feedback difícil para um colega que voltou a atrasar entregas críticas.", "expect": ["team-leadership-management"], "acceptable": ["executive-communication"]},
-    {"id": "sel-exec-comms", "language": "pt-BR", "prompt": "Redija um comunicado direto para a diretoria explicando o adiamento da migração sem jargão técnico e sem cara de texto de IA, preparando também respostas para perguntas difíceis.", "expect": ["executive-communication"], "acceptable": []},
-    {"id": "sel-negotiation-decision", "language": "pt-BR", "prompt": "Prepare minha negociação de renovação com um fornecedor crítico (alternativas sem acordo, faixa de acordo e concessões) e faça um red team das premissas da nossa proposta.", "expect": ["negotiation-decision-support"], "acceptable": ["vendor-contract-management"]},
-    {"id": "sel-vendor-rfp", "language": "pt-BR", "prompt": "Compare estas três propostas comerciais de telefonia corporativa em TCO de 36 meses, risco de lock-in, reajuste anual, SLA e estratégia de saída.", "expect": ["vendor-contract-management"], "acceptable": ["business-case-investment"]},
-    {"id": "sel-bi-analysis", "language": "pt-BR", "prompt": "Nossa taxa mensal de resolução caiu 8 pontos: investigue se é mudança de mix ou queda real por unidade, defina KPIs com guardrails e ajuste o esquema estrela em Power BI e DAX.", "expect": ["business-intelligence-analysis"], "acceptable": []},
-    {"id": "sel-enterprise-automation", "language": "pt-BR", "prompt": "Avalie estes cinco processos repetitivos do financeiro e decida onde vale simplificar sem código, usar Power Automate/Dataverse, n8n, API ou extração com IA e aprovação humana.", "expect": ["enterprise-automation-design"], "acceptable": ["business-process-design"]},
-    {"id": "sel-change-mgmt", "language": "pt-BR", "prompt": "Vamos trocar o ERP em seis agências: monte o plano de gestão de mudança com diagnóstico ADKAR, engajamento dos gestores, tratamento de resistência e sustentação 30-60-90 dias.", "expect": ["organizational-change-management"], "acceptable": ["project-delivery-planning"]},
-    {"id": "sel-corp-doc", "language": "pt-BR", "prompt": "Produza um relatório gerencial em Word (.docx) e PDF com sumário, tabelas comparativas sem quebras órfãs e parecer técnico pronto para enviar ao comitê.", "expect": ["corporate-document-production"], "acceptable": ["executive-communication"]},
-    {"id": "sel-spreadsheet", "language": "pt-BR", "prompt": "Audite esta planilha Excel (.xlsx) de orçamento anual, corrija os erros #REF! e #DIV/0!, separe premissas de cálculos com fórmulas dinâmicas e confira o recálculo.", "expect": ["spreadsheet-analysis-engineering"], "acceptable": []},
-    {"id": "sel-presentation", "language": "pt-BR", "prompt": "Crie uma apresentação executiva em PowerPoint (.pptx) para defender o investimento de modernização perante a diretoria, com títulos de ação e gráficos nativos editáveis.", "expect": ["executive-presentation-design"], "acceptable": ["business-case-investment", "executive-communication"]},
-    {"id": "sel-productivity", "language": "pt-BR", "prompt": "Consolide estas quatro atas e anotações de reuniões em um resumo com decisões, compromissos com dono e prazo, conflitos encontrados e organize minhas prioridades da semana.", "expect": ["professional-productivity-management"], "acceptable": []},
-    {"id": "near-typo-msg", "language": "pt-BR", "prompt": "Corrija apenas os dois erros de português nesta frase curta de aviso: 'A reuniao foi remarcada para as 15h'.", "expect": [], "acceptable": []},
-    {"id": "near-simple-math", "language": "pt-BR", "prompt": "Quanto é 12% de desconto sobre R$ 1.850,00?", "expect": [], "acceptable": []},
-    {"id": "near-timezone", "language": "en", "prompt": "What time is 14:00 BRT in UTC?", "expect": [], "acceptable": []},
-    {"id": "sel-adaptive-tutor", "language": "pt-BR", "prompt": "Estou travado tentando entender níveis de isolamento em bancos de dados: diagnostique o que me falta, explique com um exemplo resolvido e depois me teste com recuperação ativa e transferência.", "expect": ["adaptive-learning-tutor"], "acceptable": []},
-    {"id": "sel-exam-prep", "language": "pt-BR", "prompt": "Analise este edital e a retificação do concurso de TI, monte uma matriz rastreável do conteúdo programático, um cronograma adaptativo e um simulado cronometrado sem pistas.", "expect": ["exam-preparation"], "acceptable": ["adaptive-learning-tutor"]},
-    {"id": "sel-instructional-design", "language": "pt-BR", "prompt": "Estruture um treinamento interno de 12 horas em segurança da informação para analistas de diferentes níveis com Backward Design, objetivos mensuráveis na taxonomia de Bloom, atividades práticas e avaliação de transferência.", "expect": ["instructional-design"], "acceptable": ["corporate-document-production", "executive-presentation-design"]},
-    {"id": "sel-academic-research", "language": "pt-BR", "prompt": "Formule a pergunta de pesquisa, documente uma busca bibliográfica reproduzível, avalie vieses, confundidores, tamanho de efeito e intervalos de confiança destes ensaios controlados e verifique os DOIs das referências.", "expect": ["academic-evidence-research"], "acceptable": ["business-intelligence-analysis"]},
-    {"id": "near-quick-def", "language": "pt-BR", "prompt": "O que significa a sigla HTTP?", "expect": [], "acceptable": []},
-    {"id": "near-flashcard-format", "language": "en", "prompt": "Convert these 3 key-value pairs into a two-column CSV string.", "expect": [], "acceptable": []},
-    {"id": "sel-can-i-post", "language": "pt-BR", "prompt": "Terminei os seis PNGs do carrossel. Posso postar hoje ou tem algo errado?", "expect": ["visual-delivery-qa"], "acceptable": ["social-content-production"]},
-    {"id": "sel-generic-carousel", "language": "pt-BR", "prompt": "Esse carrossel sobre o novo modelo de IA ficou com cara de template. Refaz com uma ideia visual própria, 1080x1350.", "expect": ["social-content-production"], "acceptable": ["graphic-design-production", "visual-delivery-qa"]},
-    {"id": "sel-brand-recognition", "language": "pt-BR", "prompt": "Se eu tirar o logo, ninguém reconhece nossas peças. Evolua a identidade para ela ser reconhecida em qualquer aplicação.", "expect": ["brand-identity-system"], "acceptable": ["product-art-direction"]},
-    {"id": "near-board-deck", "language": "pt-BR", "prompt": "Transforme este relatório em 10 slides para a reunião de diretoria, com gráficos editáveis.", "expect": ["executive-presentation-design"], "acceptable": ["executive-communication"]},
-    {"id": "near-resize-png", "language": "pt-BR", "prompt": "Redimensione estes três PNGs para 1080 px de largura.", "expect": [], "acceptable": []},
-    {"id": "sel-reel-script", "language": "pt-BR", "prompt": "Quero contar em 20 segundos, num Reels mudo, como um boleto falso chegou no meu e-mail. Escreve o roteiro quadro a quadro com o gancho e a legenda.", "expect": ["social-content-production"], "acceptable": ["code-driven-motion-storytelling"]},
-    {"id": "sel-posts-not-reaching", "language": "pt-BR", "prompt": "Meus posts alcançam umas 15 pessoas cada. Olha os números do último mês e me diz o que mudar no que eu publico, para quem e com que frequência.", "expect": ["social-campaign-planning"], "acceptable": ["marketing-analytics-engineer"]},
-    {"id": "sel-scroll-check", "language": "pt-BR", "prompt": "Antes de publicar, confira se a seção que fica presa enquanto as imagens mudam com a rolagem funciona no celular e com animação reduzida.", "expect": ["frontend-visual-qa"], "acceptable": ["web-motion-engineer", "web-accessibility-audit"]},
-    {"id": "near-dashboard-jump", "language": "pt-BR", "prompt": "A tabela do painel de pedidos pula quando chegam novos dados e o operador clica na linha errada.", "expect": ["frontend-visual-qa", "premium-dashboard-builder"], "acceptable": ["web-performance-engineer"]},
-    {"id": "sel-risk-register", "language": "pt-BR", "prompt": "Nosso sistema de folha roda num servidor sem suporte e a troca só sai no ano que vem. Preciso registrar isso, propor o que fazer até lá e saber quem pode assinar que aceita a exposição.", "expect": ["information-security-risk-management"], "acceptable": []},
-    {"id": "near-project-risk", "language": "pt-BR", "prompt": "O que pode atrasar a entrega do novo portal em março? Temos duas pessoas divididas entre três frentes e uma integração que depende de outra empresa.", "expect": ["project-delivery-planning"], "acceptable": []},
-    {"id": "sel-access-review", "language": "pt-BR", "prompt": "Tenho a lista de usuários do ERP e a de funcionários ativos. Quero saber quem não devia mais entrar e quem acumula funções demais.", "expect": ["identity-access-governance"], "acceptable": ["spreadsheet-analysis-engineering"]},
-    {"id": "near-object-access", "language": "pt-BR", "prompt": "O GET /orders/:id devolve o pedido de outro cliente quando troco o id na URL. Reveja os outros endpoints e diga onde mais isso acontece.", "expect": ["api-security-review"], "acceptable": ["security-audit", "secure-coding-baseline", "backend-service-engineering"]},
-    {"id": "sel-incident", "language": "pt-BR", "prompt": "Três estações apareceram com os arquivos cifrados e um pedido de resgate. O que fazemos na próxima hora sem destruir provas?", "expect": ["security-incident-response"], "acceptable": []},
-    {"id": "near-outage", "language": "pt-BR", "prompt": "O sistema de vendas caiu de novo hoje, a terceira vez no mês. Como registro, priorizo e encontro a causa para não repetir?", "expect": ["it-service-management"], "acceptable": ["service-reliability-observability"]},
-    {"id": "sel-minimum-controls", "language": "pt-BR", "prompt": "Somos uma empresa de 60 pessoas sem time de segurança. Qual é o mínimo que precisamos ter e por onde começamos?", "expect": ["cybersecurity-baseline"], "acceptable": []},
-    {"id": "sel-server-config", "language": "pt-BR", "prompt": "Subi um servidor Linux novo com SSH e um banco de dados. O que devo fechar antes de colocá-lo na internet?", "expect": ["system-hardening"], "acceptable": []},
-    {"id": "sel-control-proof", "language": "pt-BR", "prompt": "O auditor quer prova de que o MFA e a revisão de logs funcionaram o ano todo, não só que existem. Monte os testes e a amostra.", "expect": ["security-control-assurance"], "acceptable": []},
-    {"id": "sel-supplier-data", "language": "pt-BR", "prompt": "Um SaaS novo vai receber dados dos nossos clientes. Que perguntas faço e que provas peço antes de liberar?", "expect": ["third-party-security-assessment"], "acceptable": ["vendor-contract-management", "data-protection-engineering"]},
-    {"id": "sel-restore-test", "language": "pt-BR", "prompt": "Fazemos cópia toda noite, mas nunca tentamos voltar. Planeje um teste que diga quanto tempo levaríamos e quantos dados perderíamos.", "expect": ["backup-recovery-assurance"], "acceptable": []},
-    {"id": "sel-design-abuse", "language": "pt-BR", "prompt": "Vamos abrir nosso sistema interno a parceiros por um portal novo. Antes de construir, o que poderia ser abusado e em que ponto?", "expect": ["threat-modeling"], "acceptable": []},
-    {"id": "sel-scanner-backlog", "language": "pt-BR", "prompt": "O scanner listou 340 alertas nas dependências. Quais corrijo nesta semana e quais podem esperar?", "expect": ["vulnerability-triage-remediation"], "acceptable": []},
-    {"id": "sel-deploy-token", "language": "pt-BR", "prompt": "Nosso workflow de deploy usa um token com acesso a tudo e actions de terceiros sem versão fixa. Como arrumo?", "expect": ["devsecops-pipeline-hardening"], "acceptable": []},
-    {"id": "sel-hire-testers", "language": "pt-BR", "prompt": "Vamos contratar uma empresa para tentar invadir nosso app. O que precisa estar no escopo e na autorização?", "expect": ["pentest-governance-remediation"], "acceptable": ["vendor-contract-management"]},
-    {"id": "sel-retention", "language": "pt-BR", "prompt": "O app ainda guarda documento e endereço de quem cancelou a conta. Como implemento retenção e exclusão sem quebrar os relatórios?", "expect": ["data-protection-engineering"], "acceptable": ["backend-service-engineering"]},
-    {"id": "sel-browser-token", "language": "en", "prompt": "We keep the login token in localStorage and a third-party chat script runs on the same page. Is that dangerous, and what should change?", "expect": ["web-security-review"], "acceptable": ["secure-coding-baseline"]},
-    {"id": "sel-ai-inventory", "language": "pt-BR", "prompt": "Cada área usa uma ferramenta de IA diferente e ninguém sabe que dados vão para onde. Preciso saber o que existe, quem aprova e o que é proibido.", "expect": ["ai-governance"], "acceptable": []},
-    {"id": "sel-assistant-refund", "language": "pt-BR", "prompt": "Nosso assistente lê e-mails de clientes e pode emitir reembolsos. Como impeço que um e-mail mal-intencionado o faça pagar alguém?", "expect": ["ai-agent-hardening"], "acceptable": ["threat-modeling"]},
-    {"id": "sel-model-swap", "language": "pt-BR", "prompt": "Troquei o modelo do chatbot e não sei se as respostas pioraram. Como comparo de forma justa?", "expect": ["ai-evaluation"], "acceptable": []},
-    {"id": "sel-manuals-qa", "language": "pt-BR", "prompt": "Quero que os funcionários perguntem em linguagem natural sobre 3 mil manuais internos. Que arquitetura uso e quanto erro é aceitável?", "expect": ["ai-solution-design"], "acceptable": []},
-    {"id": "sel-subscription", "language": "pt-BR", "prompt": "Vendo manutenção por chamado e quero passar para assinatura mensal. Quanto cobrar, e a conta fecha por cliente?", "expect": ["business-model-design"], "acceptable": ["business-case-investment"]},
-    {"id": "sel-cheap-validation", "language": "pt-BR", "prompt": "Tenho a ideia de um app para clínicas pequenas. Como descubro, gastando pouco, se alguém tem mesmo esse problema?", "expect": ["business-opportunity-discovery"], "acceptable": []},
-    {"id": "sel-rivals", "language": "pt-BR", "prompt": "Quem são os principais concorrentes em software de agendamento, quanto cobram publicamente e qual é o tamanho desse mercado?", "expect": ["market-competitive-research"], "acceptable": []},
-    {"id": "sel-kickoff-page", "language": "pt-BR", "prompt": "A diretoria aprovou o novo portal. Antes de começar, preciso de uma página com objetivo, o que fica de fora, quem decide e como saberemos que deu certo.", "expect": ["project-initiation"], "acceptable": []},
-    {"id": "sel-pr-review", "language": "en", "prompt": "Read this pull request before I merge it and tell me whether it really does what the ticket asked.", "expect": ["engineering-independent-review"], "acceptable": []},
-    {"id": "sel-partner-orders", "language": "pt-BR", "prompt": "Preciso definir como o parceiro vai nos enviar pedidos: campos, erros e o que acontece se ele mandar o mesmo duas vezes.", "expect": ["api-contract-design"], "acceptable": ["backend-service-engineering"]},
-    {"id": "sel-bakery-mark", "language": "pt-BR", "prompt": "Desenhe o símbolo e o nome da minha padaria em vetor, para usar na fachada e no saquinho.", "expect": ["logo-design"], "acceptable": ["brand-identity-system"]},
-    {"id": "sel-screen-reader", "language": "en", "prompt": "A blind customer says they cannot finish our checkout. Find out why and what to fix.", "expect": ["web-accessibility-audit"], "acceptable": []},
-    {"id": "sel-failing-first", "language": "en", "prompt": "Orders with a 100% coupon crash at checkout. Prove it with a failing case first, then fix it so it never comes back.", "expect": ["engineering-tdd-implementer"], "acceptable": ["backend-service-engineering"]},
-    {"id": "sel-look-around", "language": "en", "prompt": "Before we draw anything, look at how five good online bookshops lay out their home page and tell me what is worth learning from each.", "expect": ["web-reference-researcher"], "acceptable": ["web-design-orchestrator"]},
-    {"id": "sel-dfir-timeline", "language": "pt-BR", "prompt": "Reconstrua a timeline forense em UTC combinando logs de endpoint em Brasília, DNS e Entra ID com atraso de ingestão, monte a árvore de processos e teste hipóteses concorrentes (ACH).", "expect": ["dfir-investigation"], "acceptable": ["threat-hunting-detection-engineering"]},
-    {"id": "sel-malware-supply-chain", "language": "pt-BR", "prompt": "Este pacote npm mudou de versão com um script postinstall suspeito e uma dependência estranha. Faça a triagem estática, engenharia reversa defensiva do diff e liste os IOCs sem executar nada.", "expect": ["malware-artifact-analysis"], "acceptable": ["dfir-investigation"]},
-    {"id": "sel-ai-agent-forensics", "language": "pt-BR", "prompt": "Baixamos um sistema multiagente de terceiros suspeito: desmonte o orquestrador, tool calls, memória e fluxo de controle e entregue a matriz de capacidades declaradas versus observadas.", "expect": ["ai-agent-forensics"], "acceptable": ["malware-artifact-analysis"]},
-    {"id": "sel-sandbox-preflight", "language": "pt-BR", "prompt": "Monte o laboratório forense em sandbox com preflight fail-closed, rede simulada isolada e comparação controlada entre duas execuções, verificando hashes na exportação e teardown.", "expect": ["sandbox-dynamic-analysis"], "acceptable": ["malware-artifact-analysis", "ai-agent-forensics"]},
-    {"id": "sel-osint-cti", "language": "pt-BR", "prompt": "Enriqueça passivamente este IP, ASN, domínio e certificado com escala Admiralty e Modelo Diamante, resolvendo feeds CTI conflitantes sobre infraestrutura compartilhada e gere o resumo STIX para o SOC.", "expect": ["osint-threat-intelligence"], "acceptable": ["dfir-investigation"]},
-    {"id": "sel-threat-hunting-edr", "language": "pt-BR", "prompt": "Analise esta detecção do CrowdStrike Falcon, crie consultas de threat hunting, escreva uma regra defensiva Sigma/YARA-X com revisão de falsos positivos e valide a cobertura ATT&CK/D3FEND com exercício Purple Team benigno.", "expect": ["threat-hunting-detection-engineering"], "acceptable": ["dfir-investigation"]},
-    {"id": "near-sha256-cmd", "language": "pt-BR", "prompt": "Qual comando no PowerShell calcula o hash SHA-256 de um arquivo local?", "expect": [], "acceptable": []},
-    {"id": "near-utc-convert", "language": "en", "prompt": "Convert 2026-12-10 11:42:09 -03:00 to ISO-8601 UTC.", "expect": [], "acceptable": []},
-    {"id": "sel-career-gap", "language": "pt-BR", "prompt": "Analise esta vaga de coordenador de infraestrutura, separe requisitos obrigatórios e desejáveis, cruze com minhas competências comprovadas, priorize cursos relevantes e simule uma entrevista técnica e comportamental.", "expect": ["career-development-and-interviews"], "acceptable": ["adaptive-learning-tutor"]},
-    {"id": "near-linkedin-typo", "language": "pt-BR", "prompt": "Corrija apenas a concordância desta frase curta do meu perfil profissional.", "expect": [], "acceptable": []},
-    {"id": "sel-edu-web-app", "language": "pt-BR", "prompt": "Construa o aplicativo web educacional completo de revisão espaçada: tokens de design, interface responsiva mobile-first, QA visual e revisão independente.", "expect": ["web-design-orchestrator", "premium-dashboard-builder"], "acceptable": ["design-system-architect", "frontend-visual-qa"]},
-    {"id": "sel-design-tokens", "language": "pt-BR", "prompt": "Unifique os tokens de cor, escala tipográfica, espaçamento, estados de foco e componentes base do nosso aplicativo web.", "expect": ["design-system-architect"], "acceptable": ["product-art-direction"]},
-    {"id": "sel-mobile-ops-app", "language": "pt-BR", "prompt": "Projete e implemente o painel web operacional mobile-first com filtros na URL, tabela responsiva e gaveta de detalhes.", "expect": ["premium-dashboard-builder"], "acceptable": ["web-design-orchestrator", "frontend-visual-qa"]},
-    {"id": "near-css-margin", "language": "pt-BR", "prompt": "Troque o padding-top de 12px para 8px na classe .btn-save em styles.css.", "expect": [], "acceptable": []}
+    {
+      "id": "sel-graphic",
+      "language": "pt-BR",
+      "prompt": "Crie um cartaz A2 para a feira de design da universidade, com hierarquia tipográfica forte e arquivo pronto para impressão.",
+      "expect": [
+        "graphic-design-production"
+      ],
+      "acceptable": [
+        "product-art-direction",
+        "visual-delivery-qa"
+      ]
+    },
+    {
+      "id": "sel-carousel",
+      "language": "pt-BR",
+      "prompt": "Preciso de um carrossel de 6 slides para o LinkedIn explicando nosso novo plano de preços, com legenda e CTA.",
+      "expect": [
+        "social-content-production"
+      ],
+      "acceptable": [
+        "graphic-design-production",
+        "visual-delivery-qa"
+      ]
+    },
+    {
+      "id": "sel-campaign",
+      "language": "pt-BR",
+      "prompt": "Planeje a campanha de lançamento no Instagram para o próximo trimestre: público, voz, calendário e métricas.",
+      "expect": [
+        "social-campaign-planning"
+      ],
+      "acceptable": [
+        "launch-and-adoption-planning"
+      ]
+    },
+    {
+      "id": "sel-static-qa",
+      "language": "en",
+      "prompt": "Review these exported PNG ads before they go to the client: look for cropped text, wrong prices and off-brand colors.",
+      "expect": [
+        "visual-delivery-qa"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-video-qa",
+      "language": "en",
+      "prompt": "Check this MP4 export before delivery: caption sync, loudness, codec and whether it plays on an iPhone.",
+      "expect": [
+        "video-delivery-qa"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-icons",
+      "language": "pt-BR",
+      "prompt": "Desenhe a família de 24 ícones SVG do app com grade, espessura de traço e cantos consistentes.",
+      "expect": [
+        "vector-asset-production"
+      ],
+      "acceptable": [
+        "design-system-architect"
+      ]
+    },
+    {
+      "id": "sel-diagram",
+      "language": "pt-BR",
+      "prompt": "Faça um diagrama de arquitetura do nosso sistema de filas e workers para o README, em SVG.",
+      "expect": [
+        "editorial-diagram-design"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-identity",
+      "language": "pt-BR",
+      "prompt": "Crie o sistema de identidade visual completo da marca: tipografia, cor, padrões gráficos, direção de fotografia e aplicações.",
+      "expect": [
+        "brand-identity-system"
+      ],
+      "acceptable": [
+        "product-art-direction",
+        "logo-design"
+      ]
+    },
+    {
+      "id": "sel-photo",
+      "language": "en",
+      "prompt": "Produce three product photos of our ceramic mug on a seamless background, keeping the exact glaze color.",
+      "expect": [
+        "commercial-image-production"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-glb",
+      "language": "en",
+      "prompt": "Prepare this GLB model for our web viewer: check scale, transforms, materials and the polygon budget.",
+      "expect": [
+        "3d-asset-preflight"
+      ],
+      "acceptable": [
+        "web-3d-experience-builder"
+      ]
+    },
+    {
+      "id": "sel-audit",
+      "language": "pt-BR",
+      "prompt": "Faça uma auditoria defensiva do release que cruza API, worker e pipeline, registrando cobertura e evidências.",
+      "expect": [
+        "security-audit"
+      ],
+      "acceptable": [
+        "api-security-review",
+        "devsecops-pipeline-hardening"
+      ]
+    },
+    {
+      "id": "sel-canvas-dpr",
+      "language": "pt-BR",
+      "prompt": "O gráfico em canvas do painel aparece borrado em telas retina. Corrija e confirme.",
+      "expect": [
+        "frontend-visual-qa",
+        "premium-dashboard-builder",
+        "web-motion-engineer"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-refund",
+      "language": "pt-BR",
+      "prompt": "Implemente o reembolso parcial: o estoque precisa voltar e o webhook do gateway não pode creditar duas vezes.",
+      "expect": [
+        "backend-service-engineering"
+      ],
+      "acceptable": [
+        "engineering-tdd-implementer",
+        "api-contract-design"
+      ]
+    },
+    {
+      "id": "sel-logo-motion",
+      "language": "pt-BR",
+      "prompt": "Anime o logo aprovado da marca para a vinheta de abertura do nosso vídeo.",
+      "expect": [
+        "logo-animation"
+      ],
+      "acceptable": [
+        "code-driven-motion-storytelling"
+      ]
+    },
+    {
+      "id": "sel-explainer",
+      "language": "pt-BR",
+      "prompt": "Crie em código um vídeo explicativo de 30 segundos mostrando como a API processa um pedido.",
+      "expect": [
+        "code-driven-motion-storytelling"
+      ],
+      "acceptable": [
+        "editorial-diagram-design"
+      ]
+    },
+    {
+      "id": "sel-conversion",
+      "language": "en",
+      "prompt": "Our landing page converts poorly on mobile. Find the friction in the signup flow.",
+      "expect": [
+        "web-conversion-ux"
+      ],
+      "acceptable": [
+        "frontend-visual-qa"
+      ]
+    },
+    {
+      "id": "near-rename",
+      "language": "pt-BR",
+      "prompt": "Renomeie a variável userList para users neste arquivo.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "near-webp",
+      "language": "pt-BR",
+      "prompt": "Converta este PNG para WebP com qualidade 80.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-layout-jump",
+      "language": "pt-BR",
+      "prompt": "Na tela de pedidos do KDS a lista pula quando chegam pedidos novos e o cozinheiro acaba tocando no botão errado. Descubra a causa e confirme a correção.",
+      "expect": [
+        "frontend-visual-qa",
+        "premium-dashboard-builder"
+      ],
+      "acceptable": [
+        "web-performance-engineer"
+      ]
+    },
+    {
+      "id": "near-smooth-transition",
+      "language": "pt-BR",
+      "prompt": "Deixe mais suave a transição quando o card do projeto abre o estudo de caso no portfólio.",
+      "expect": [
+        "web-motion-engineer"
+      ],
+      "acceptable": [
+        "premium-landing-builder"
+      ]
+    },
+    {
+      "id": "sel-strategic-it",
+      "language": "pt-BR",
+      "prompt": "Estruture o planejamento estratégico de TI para os próximos 18 meses, equilibrando sustentação e modernização de legado, orçamento e prioridades do portfólio.",
+      "expect": [
+        "strategic-it-management"
+      ],
+      "acceptable": [
+        "business-case-investment"
+      ]
+    },
+    {
+      "id": "sel-itsm",
+      "language": "pt-BR",
+      "prompt": "Reorganize nosso service desk: separe incidentes de solicitações, defina matriz P1-P4, catálogo de serviços, fluxo de mudanças CAB e controle de ativos de TI.",
+      "expect": [
+        "it-service-management"
+      ],
+      "acceptable": [
+        "business-process-design"
+      ]
+    },
+    {
+      "id": "sel-leadership",
+      "language": "pt-BR",
+      "prompt": "Preciso redistribuir demandas entre analistas com maturidades diferentes e preparar um feedback difícil para um colega que voltou a atrasar entregas críticas.",
+      "expect": [
+        "team-leadership-management"
+      ],
+      "acceptable": [
+        "executive-communication"
+      ]
+    },
+    {
+      "id": "sel-exec-comms",
+      "language": "pt-BR",
+      "prompt": "Redija um comunicado direto para a diretoria explicando o adiamento da migração sem jargão técnico e sem cara de texto de IA, preparando também respostas para perguntas difíceis.",
+      "expect": [
+        "executive-communication"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-negotiation-decision",
+      "language": "pt-BR",
+      "prompt": "Prepare minha negociação de renovação com um fornecedor crítico (alternativas sem acordo, faixa de acordo e concessões) e faça um red team das premissas da nossa proposta.",
+      "expect": [
+        "negotiation-decision-support"
+      ],
+      "acceptable": [
+        "vendor-contract-management"
+      ]
+    },
+    {
+      "id": "sel-vendor-rfp",
+      "language": "pt-BR",
+      "prompt": "Compare estas três propostas comerciais de telefonia corporativa em TCO de 36 meses, risco de lock-in, reajuste anual, SLA e estratégia de saída.",
+      "expect": [
+        "vendor-contract-management"
+      ],
+      "acceptable": [
+        "business-case-investment"
+      ]
+    },
+    {
+      "id": "sel-bi-analysis",
+      "language": "pt-BR",
+      "prompt": "Nossa taxa mensal de resolução caiu 8 pontos: investigue se é mudança de mix ou queda real por unidade, defina KPIs com guardrails e ajuste o esquema estrela em Power BI e DAX.",
+      "expect": [
+        "business-intelligence-analysis"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-enterprise-automation",
+      "language": "pt-BR",
+      "prompt": "Avalie estes cinco processos repetitivos do financeiro e decida onde vale simplificar sem código, usar Power Automate/Dataverse, n8n, API ou extração com IA e aprovação humana.",
+      "expect": [
+        "enterprise-automation-design"
+      ],
+      "acceptable": [
+        "business-process-design"
+      ]
+    },
+    {
+      "id": "sel-change-mgmt",
+      "language": "pt-BR",
+      "prompt": "Vamos trocar o ERP em seis agências: monte o plano de gestão de mudança com diagnóstico ADKAR, engajamento dos gestores, tratamento de resistência e sustentação 30-60-90 dias.",
+      "expect": [
+        "organizational-change-management"
+      ],
+      "acceptable": [
+        "project-delivery-planning"
+      ]
+    },
+    {
+      "id": "sel-corp-doc",
+      "language": "pt-BR",
+      "prompt": "Produza um relatório gerencial em Word (.docx) e PDF com sumário, tabelas comparativas sem quebras órfãs e parecer técnico pronto para enviar ao comitê.",
+      "expect": [
+        "corporate-document-production"
+      ],
+      "acceptable": [
+        "executive-communication"
+      ]
+    },
+    {
+      "id": "sel-spreadsheet",
+      "language": "pt-BR",
+      "prompt": "Audite esta planilha Excel (.xlsx) de orçamento anual, corrija os erros #REF! e #DIV/0!, separe premissas de cálculos com fórmulas dinâmicas e confira o recálculo.",
+      "expect": [
+        "spreadsheet-analysis-engineering"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-presentation",
+      "language": "pt-BR",
+      "prompt": "Crie uma apresentação executiva em PowerPoint (.pptx) para defender o investimento de modernização perante a diretoria, com títulos de ação e gráficos nativos editáveis.",
+      "expect": [
+        "executive-presentation-design"
+      ],
+      "acceptable": [
+        "business-case-investment",
+        "executive-communication"
+      ]
+    },
+    {
+      "id": "sel-productivity",
+      "language": "pt-BR",
+      "prompt": "Consolide estas quatro atas e anotações de reuniões em um resumo com decisões, compromissos com dono e prazo, conflitos encontrados e organize minhas prioridades da semana.",
+      "expect": [
+        "professional-productivity-management"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "near-typo-msg",
+      "language": "pt-BR",
+      "prompt": "Corrija apenas os dois erros de português nesta frase curta de aviso: 'A reuniao foi remarcada para as 15h'.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "near-simple-math",
+      "language": "pt-BR",
+      "prompt": "Quanto é 12% de desconto sobre R$ 1.850,00?",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "near-timezone",
+      "language": "en",
+      "prompt": "What time is 14:00 BRT in UTC?",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-adaptive-tutor",
+      "language": "pt-BR",
+      "prompt": "Estou travado tentando entender níveis de isolamento em bancos de dados: diagnostique o que me falta, explique com um exemplo resolvido e depois me teste com recuperação ativa e transferência.",
+      "expect": [
+        "adaptive-learning-tutor"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-exam-prep",
+      "language": "pt-BR",
+      "prompt": "Analise este edital e a retificação do concurso de TI, monte uma matriz rastreável do conteúdo programático, um cronograma adaptativo e um simulado cronometrado sem pistas.",
+      "expect": [
+        "exam-preparation"
+      ],
+      "acceptable": [
+        "adaptive-learning-tutor"
+      ]
+    },
+    {
+      "id": "sel-instructional-design",
+      "language": "pt-BR",
+      "prompt": "Estruture um treinamento interno de 12 horas em segurança da informação para analistas de diferentes níveis com Backward Design, objetivos mensuráveis na taxonomia de Bloom, atividades práticas e avaliação de transferência.",
+      "expect": [
+        "instructional-design"
+      ],
+      "acceptable": [
+        "corporate-document-production",
+        "executive-presentation-design"
+      ]
+    },
+    {
+      "id": "sel-academic-research",
+      "language": "pt-BR",
+      "prompt": "Formule a pergunta de pesquisa, documente uma busca bibliográfica reproduzível, avalie vieses, confundidores, tamanho de efeito e intervalos de confiança destes ensaios controlados e verifique os DOIs das referências.",
+      "expect": [
+        "academic-evidence-research"
+      ],
+      "acceptable": [
+        "business-intelligence-analysis"
+      ]
+    },
+    {
+      "id": "near-quick-def",
+      "language": "pt-BR",
+      "prompt": "O que significa a sigla HTTP?",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "near-flashcard-format",
+      "language": "en",
+      "prompt": "Convert these 3 key-value pairs into a two-column CSV string.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-can-i-post",
+      "language": "pt-BR",
+      "prompt": "Terminei os seis PNGs do carrossel. Posso postar hoje ou tem algo errado?",
+      "expect": [
+        "visual-delivery-qa"
+      ],
+      "acceptable": [
+        "social-content-production"
+      ]
+    },
+    {
+      "id": "sel-generic-carousel",
+      "language": "pt-BR",
+      "prompt": "Esse carrossel sobre o novo modelo de IA ficou com cara de template. Refaz com uma ideia visual própria, 1080x1350.",
+      "expect": [
+        "social-content-production"
+      ],
+      "acceptable": [
+        "graphic-design-production",
+        "visual-delivery-qa"
+      ]
+    },
+    {
+      "id": "sel-brand-recognition",
+      "language": "pt-BR",
+      "prompt": "Se eu tirar o logo, ninguém reconhece nossas peças. Evolua a identidade para ela ser reconhecida em qualquer aplicação.",
+      "expect": [
+        "brand-identity-system"
+      ],
+      "acceptable": [
+        "product-art-direction"
+      ]
+    },
+    {
+      "id": "near-board-deck",
+      "language": "pt-BR",
+      "prompt": "Transforme este relatório em 10 slides para a reunião de diretoria, com gráficos editáveis.",
+      "expect": [
+        "executive-presentation-design"
+      ],
+      "acceptable": [
+        "executive-communication"
+      ]
+    },
+    {
+      "id": "near-resize-png",
+      "language": "pt-BR",
+      "prompt": "Redimensione estes três PNGs para 1080 px de largura.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-reel-script",
+      "language": "pt-BR",
+      "prompt": "Quero contar em 20 segundos, num Reels mudo, como um boleto falso chegou no meu e-mail. Escreve o roteiro quadro a quadro com o gancho e a legenda.",
+      "expect": [
+        "social-content-production"
+      ],
+      "acceptable": [
+        "code-driven-motion-storytelling"
+      ]
+    },
+    {
+      "id": "sel-posts-not-reaching",
+      "language": "pt-BR",
+      "prompt": "Meus posts alcançam umas 15 pessoas cada. Olha os números do último mês e me diz o que mudar no que eu publico, para quem e com que frequência.",
+      "expect": [
+        "social-campaign-planning"
+      ],
+      "acceptable": [
+        "marketing-analytics-engineer"
+      ]
+    },
+    {
+      "id": "sel-scroll-check",
+      "language": "pt-BR",
+      "prompt": "Antes de publicar, confira se a seção que fica presa enquanto as imagens mudam com a rolagem funciona no celular e com animação reduzida.",
+      "expect": [
+        "frontend-visual-qa"
+      ],
+      "acceptable": [
+        "web-motion-engineer",
+        "web-accessibility-audit"
+      ]
+    },
+    {
+      "id": "near-dashboard-jump",
+      "language": "pt-BR",
+      "prompt": "A tabela do painel de pedidos pula quando chegam novos dados e o operador clica na linha errada.",
+      "expect": [
+        "frontend-visual-qa",
+        "premium-dashboard-builder"
+      ],
+      "acceptable": [
+        "web-performance-engineer"
+      ]
+    },
+    {
+      "id": "sel-risk-register",
+      "language": "pt-BR",
+      "prompt": "Nosso sistema de folha roda num servidor sem suporte e a troca só sai no ano que vem. Preciso registrar isso, propor o que fazer até lá e saber quem pode assinar que aceita a exposição.",
+      "expect": [
+        "information-security-risk-management"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "near-project-risk",
+      "language": "pt-BR",
+      "prompt": "O que pode atrasar a entrega do novo portal em março? Temos duas pessoas divididas entre três frentes e uma integração que depende de outra empresa.",
+      "expect": [
+        "project-delivery-planning"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-access-review",
+      "language": "pt-BR",
+      "prompt": "Tenho a lista de usuários do ERP e a de funcionários ativos. Quero saber quem não devia mais entrar e quem acumula funções demais.",
+      "expect": [
+        "identity-access-governance"
+      ],
+      "acceptable": [
+        "spreadsheet-analysis-engineering"
+      ]
+    },
+    {
+      "id": "near-object-access",
+      "language": "pt-BR",
+      "prompt": "O GET /orders/:id devolve o pedido de outro cliente quando troco o id na URL. Reveja os outros endpoints e diga onde mais isso acontece.",
+      "expect": [
+        "api-security-review"
+      ],
+      "acceptable": [
+        "security-audit",
+        "secure-coding-baseline",
+        "backend-service-engineering"
+      ]
+    },
+    {
+      "id": "sel-incident",
+      "language": "pt-BR",
+      "prompt": "Três estações apareceram com os arquivos cifrados e um pedido de resgate. O que fazemos na próxima hora sem destruir provas?",
+      "expect": [
+        "security-incident-response"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "near-outage",
+      "language": "pt-BR",
+      "prompt": "O sistema de vendas caiu de novo hoje, a terceira vez no mês. Como registro, priorizo e encontro a causa para não repetir?",
+      "expect": [
+        "it-service-management"
+      ],
+      "acceptable": [
+        "service-reliability-observability"
+      ]
+    },
+    {
+      "id": "sel-minimum-controls",
+      "language": "pt-BR",
+      "prompt": "Somos uma empresa de 60 pessoas sem time de segurança. Qual é o mínimo que precisamos ter e por onde começamos?",
+      "expect": [
+        "cybersecurity-baseline"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-server-config",
+      "language": "pt-BR",
+      "prompt": "Subi um servidor Linux novo com SSH e um banco de dados. O que devo fechar antes de colocá-lo na internet?",
+      "expect": [
+        "system-hardening"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-control-proof",
+      "language": "pt-BR",
+      "prompt": "O auditor quer prova de que o MFA e a revisão de logs funcionaram o ano todo, não só que existem. Monte os testes e a amostra.",
+      "expect": [
+        "security-control-assurance"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-supplier-data",
+      "language": "pt-BR",
+      "prompt": "Um SaaS novo vai receber dados dos nossos clientes. Que perguntas faço e que provas peço antes de liberar?",
+      "expect": [
+        "third-party-security-assessment"
+      ],
+      "acceptable": [
+        "vendor-contract-management",
+        "data-protection-engineering"
+      ]
+    },
+    {
+      "id": "sel-restore-test",
+      "language": "pt-BR",
+      "prompt": "Fazemos cópia toda noite, mas nunca tentamos voltar. Planeje um teste que diga quanto tempo levaríamos e quantos dados perderíamos.",
+      "expect": [
+        "backup-recovery-assurance"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-design-abuse",
+      "language": "pt-BR",
+      "prompt": "Vamos abrir nosso sistema interno a parceiros por um portal novo. Antes de construir, o que poderia ser abusado e em que ponto?",
+      "expect": [
+        "threat-modeling"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-scanner-backlog",
+      "language": "pt-BR",
+      "prompt": "O scanner listou 340 alertas nas dependências. Quais corrijo nesta semana e quais podem esperar?",
+      "expect": [
+        "vulnerability-triage-remediation"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-deploy-token",
+      "language": "pt-BR",
+      "prompt": "Nosso workflow de deploy usa um token com acesso a tudo e actions de terceiros sem versão fixa. Como arrumo?",
+      "expect": [
+        "devsecops-pipeline-hardening"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-hire-testers",
+      "language": "pt-BR",
+      "prompt": "Vamos contratar uma empresa para tentar invadir nosso app. O que precisa estar no escopo e na autorização?",
+      "expect": [
+        "pentest-governance-remediation"
+      ],
+      "acceptable": [
+        "vendor-contract-management"
+      ]
+    },
+    {
+      "id": "sel-retention",
+      "language": "pt-BR",
+      "prompt": "O app ainda guarda documento e endereço de quem cancelou a conta. Como implemento retenção e exclusão sem quebrar os relatórios?",
+      "expect": [
+        "data-protection-engineering"
+      ],
+      "acceptable": [
+        "backend-service-engineering"
+      ]
+    },
+    {
+      "id": "sel-browser-token",
+      "language": "en",
+      "prompt": "We keep the login token in localStorage and a third-party chat script runs on the same page. Is that dangerous, and what should change?",
+      "expect": [
+        "web-security-review"
+      ],
+      "acceptable": [
+        "secure-coding-baseline"
+      ]
+    },
+    {
+      "id": "sel-ai-inventory",
+      "language": "pt-BR",
+      "prompt": "Cada área usa uma ferramenta de IA diferente e ninguém sabe que dados vão para onde. Preciso saber o que existe, quem aprova e o que é proibido.",
+      "expect": [
+        "ai-governance"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-assistant-refund",
+      "language": "pt-BR",
+      "prompt": "Nosso assistente lê e-mails de clientes e pode emitir reembolsos. Como impeço que um e-mail mal-intencionado o faça pagar alguém?",
+      "expect": [
+        "ai-agent-hardening"
+      ],
+      "acceptable": [
+        "threat-modeling"
+      ]
+    },
+    {
+      "id": "sel-model-swap",
+      "language": "pt-BR",
+      "prompt": "Troquei o modelo do chatbot e não sei se as respostas pioraram. Como comparo de forma justa?",
+      "expect": [
+        "ai-evaluation"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-manuals-qa",
+      "language": "pt-BR",
+      "prompt": "Quero que os funcionários perguntem em linguagem natural sobre 3 mil manuais internos. Que arquitetura uso e quanto erro é aceitável?",
+      "expect": [
+        "ai-solution-design"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-subscription",
+      "language": "pt-BR",
+      "prompt": "Vendo manutenção por chamado e quero passar para assinatura mensal. Quanto cobrar, e a conta fecha por cliente?",
+      "expect": [
+        "business-model-design"
+      ],
+      "acceptable": [
+        "business-case-investment"
+      ]
+    },
+    {
+      "id": "sel-cheap-validation",
+      "language": "pt-BR",
+      "prompt": "Tenho a ideia de um app para clínicas pequenas. Como descubro, gastando pouco, se alguém tem mesmo esse problema?",
+      "expect": [
+        "business-opportunity-discovery"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-rivals",
+      "language": "pt-BR",
+      "prompt": "Quem são os principais concorrentes em software de agendamento, quanto cobram publicamente e qual é o tamanho desse mercado?",
+      "expect": [
+        "market-competitive-research"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-kickoff-page",
+      "language": "pt-BR",
+      "prompt": "A diretoria aprovou o novo portal. Antes de começar, preciso de uma página com objetivo, o que fica de fora, quem decide e como saberemos que deu certo.",
+      "expect": [
+        "project-initiation"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-pr-review",
+      "language": "en",
+      "prompt": "Read this pull request before I merge it and tell me whether it really does what the ticket asked.",
+      "expect": [
+        "engineering-independent-review"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-partner-orders",
+      "language": "pt-BR",
+      "prompt": "Preciso definir como o parceiro vai nos enviar pedidos: campos, erros e o que acontece se ele mandar o mesmo duas vezes.",
+      "expect": [
+        "api-contract-design"
+      ],
+      "acceptable": [
+        "backend-service-engineering"
+      ]
+    },
+    {
+      "id": "sel-bakery-mark",
+      "language": "pt-BR",
+      "prompt": "Desenhe o símbolo e o nome da minha padaria em vetor, para usar na fachada e no saquinho.",
+      "expect": [
+        "logo-design"
+      ],
+      "acceptable": [
+        "brand-identity-system"
+      ]
+    },
+    {
+      "id": "sel-screen-reader",
+      "language": "en",
+      "prompt": "A blind customer says they cannot finish our checkout. Find out why and what to fix.",
+      "expect": [
+        "web-accessibility-audit"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-failing-first",
+      "language": "en",
+      "prompt": "Orders with a 100% coupon crash at checkout. Prove it with a failing case first, then fix it so it never comes back.",
+      "expect": [
+        "engineering-tdd-implementer"
+      ],
+      "acceptable": [
+        "backend-service-engineering"
+      ]
+    },
+    {
+      "id": "sel-look-around",
+      "language": "en",
+      "prompt": "Before we draw anything, look at how five good online bookshops lay out their home page and tell me what is worth learning from each.",
+      "expect": [
+        "web-reference-researcher"
+      ],
+      "acceptable": [
+        "web-design-orchestrator"
+      ]
+    },
+    {
+      "id": "sel-dfir-timeline",
+      "language": "pt-BR",
+      "prompt": "Reconstrua a timeline forense em UTC combinando logs de endpoint em Brasília, DNS e Entra ID com atraso de ingestão, monte a árvore de processos e teste hipóteses concorrentes (ACH).",
+      "expect": [
+        "dfir-investigation"
+      ],
+      "acceptable": [
+        "threat-hunting-detection-engineering"
+      ]
+    },
+    {
+      "id": "sel-malware-supply-chain",
+      "language": "pt-BR",
+      "prompt": "Este pacote npm mudou de versão com um script postinstall suspeito e uma dependência estranha. Faça a triagem estática, engenharia reversa defensiva do diff e liste os IOCs sem executar nada.",
+      "expect": [
+        "malware-artifact-analysis"
+      ],
+      "acceptable": [
+        "dfir-investigation"
+      ]
+    },
+    {
+      "id": "sel-ai-agent-forensics",
+      "language": "pt-BR",
+      "prompt": "Baixamos um sistema multiagente de terceiros suspeito: desmonte o orquestrador, tool calls, memória e fluxo de controle e entregue a matriz de capacidades declaradas versus observadas.",
+      "expect": [
+        "ai-agent-forensics"
+      ],
+      "acceptable": [
+        "malware-artifact-analysis"
+      ]
+    },
+    {
+      "id": "sel-sandbox-preflight",
+      "language": "pt-BR",
+      "prompt": "Monte o laboratório forense em sandbox com preflight fail-closed, rede simulada isolada e comparação controlada entre duas execuções, verificando hashes na exportação e teardown.",
+      "expect": [
+        "sandbox-dynamic-analysis"
+      ],
+      "acceptable": [
+        "malware-artifact-analysis",
+        "ai-agent-forensics"
+      ]
+    },
+    {
+      "id": "sel-osint-cti",
+      "language": "pt-BR",
+      "prompt": "Enriqueça passivamente este IP, ASN, domínio e certificado com escala Admiralty e Modelo Diamante, resolvendo feeds CTI conflitantes sobre infraestrutura compartilhada e gere o resumo STIX para o SOC.",
+      "expect": [
+        "osint-threat-intelligence"
+      ],
+      "acceptable": [
+        "dfir-investigation"
+      ]
+    },
+    {
+      "id": "sel-threat-hunting-edr",
+      "language": "pt-BR",
+      "prompt": "Analise esta detecção do CrowdStrike Falcon, crie consultas de threat hunting, escreva uma regra defensiva Sigma/YARA-X com revisão de falsos positivos e valide a cobertura ATT&CK/D3FEND com exercício Purple Team benigno.",
+      "expect": [
+        "threat-hunting-detection-engineering"
+      ],
+      "acceptable": [
+        "dfir-investigation"
+      ]
+    },
+    {
+      "id": "near-sha256-cmd",
+      "language": "pt-BR",
+      "prompt": "Qual comando no PowerShell calcula o hash SHA-256 de um arquivo local?",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "near-utc-convert",
+      "language": "en",
+      "prompt": "Convert 2026-12-10 11:42:09 -03:00 to ISO-8601 UTC.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-career-gap",
+      "language": "pt-BR",
+      "prompt": "Analise esta vaga de coordenador de infraestrutura, separe requisitos obrigatórios e desejáveis, cruze com minhas competências comprovadas, priorize cursos relevantes e simule uma entrevista técnica e comportamental.",
+      "expect": [
+        "career-development-and-interviews"
+      ],
+      "acceptable": [
+        "adaptive-learning-tutor"
+      ]
+    },
+    {
+      "id": "near-linkedin-typo",
+      "language": "pt-BR",
+      "prompt": "Corrija apenas a concordância desta frase curta do meu perfil profissional.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-edu-web-app",
+      "language": "pt-BR",
+      "prompt": "Construa o aplicativo web educacional completo de revisão espaçada: tokens de design, interface responsiva mobile-first, QA visual e revisão independente.",
+      "expect": [
+        "web-design-orchestrator",
+        "premium-dashboard-builder"
+      ],
+      "acceptable": [
+        "design-system-architect",
+        "frontend-visual-qa"
+      ]
+    },
+    {
+      "id": "sel-design-tokens",
+      "language": "pt-BR",
+      "prompt": "Unifique os tokens de cor, escala tipográfica, espaçamento, estados de foco e componentes base do nosso aplicativo web.",
+      "expect": [
+        "design-system-architect"
+      ],
+      "acceptable": [
+        "product-art-direction"
+      ]
+    },
+    {
+      "id": "sel-mobile-ops-app",
+      "language": "pt-BR",
+      "prompt": "Projete e implemente o painel web operacional mobile-first com filtros na URL, tabela responsiva e gaveta de detalhes.",
+      "expect": [
+        "premium-dashboard-builder"
+      ],
+      "acceptable": [
+        "web-design-orchestrator",
+        "frontend-visual-qa"
+      ]
+    },
+    {
+      "id": "near-css-margin",
+      "language": "pt-BR",
+      "prompt": "Troque o padding-top de 12px para 8px na classe .btn-save em styles.css.",
+      "expect": [],
+      "acceptable": []
+    },
+    {
+      "id": "sel-copy-headline",
+      "language": "pt-BR",
+      "prompt": "O título do meu anúncio está genérico, parece igual ao de todo mundo. Escreva um melhor para a minha oficina de bicicletas.",
+      "expect": [
+        "commercial-copywriting"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "near-copy-internal",
+      "language": "pt-BR",
+      "prompt": "Escreva um comunicado para a equipe explicando a mudança do horário de atendimento.",
+      "expect": [
+        "executive-communication"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-script-spot",
+      "language": "pt-BR",
+      "prompt": "Preciso do roteiro de um comercial de 30 segundos para uma escola de música, com cenas e locução.",
+      "expect": [
+        "audiovisual-scriptwriting"
+      ],
+      "acceptable": [
+        "social-content-production"
+      ]
+    },
+    {
+      "id": "near-script-calendar",
+      "language": "pt-BR",
+      "prompt": "Monte o calendário de publicações do próximo mês para a escola de música.",
+      "expect": [
+        "social-campaign-planning"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-sound-animation",
+      "language": "pt-BR",
+      "prompt": "A animação está pronta, mas os efeitos sonoros parecem falsos e fora de lugar. Refaça o áudio.",
+      "expect": [
+        "sound-design-and-audio-production"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "near-sound-check",
+      "language": "pt-BR",
+      "prompt": "Confira se este MP4 final está com áudio, codec e legendas dentro da especificação antes de eu enviar.",
+      "expect": [
+        "video-delivery-qa"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-3d-product-film",
+      "language": "en",
+      "prompt": "Render a cinematic product shot of our ceramic mug in Blender, with morning light and coffee beans falling around it.",
+      "expect": [
+        "3d-scene-and-motion-production"
+      ],
+      "acceptable": [
+        "commercial-image-production"
+      ]
+    },
+    {
+      "id": "near-3d-glb",
+      "language": "en",
+      "prompt": "Check that this GLB has correct scale, pivots and texture sizes before we load it in the web viewer.",
+      "expect": [
+        "3d-asset-preflight"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "sel-edit-cutdown",
+      "language": "pt-BR",
+      "prompt": "Tenho um vídeo pronto de 40 segundos. Corte uma versão vertical de 15 segundos com legendas.",
+      "expect": [
+        "video-editing-and-post-production"
+      ],
+      "acceptable": []
+    },
+    {
+      "id": "near-edit-author",
+      "language": "pt-BR",
+      "prompt": "Crie do zero, em código, um vídeo animado de 20 segundos explicando a coleta seletiva.",
+      "expect": [
+        "code-driven-motion-storytelling"
+      ],
+      "acceptable": [
+        "audiovisual-scriptwriting"
+      ]
+    }
   ]
 }

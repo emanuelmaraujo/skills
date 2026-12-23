@@ -23,6 +23,10 @@ Choose the combination that delivers the strongest real artifact rather than for
 | Creative Intent | Prefer | Avoid as a lazy default |
 | --- | --- | --- |
 | Product / UI launch video | Live Chromium capture of real interactions + kinetic HTML/CSS/SVG or Remotion/HyperFrames + synchronized audio mixed & measured via FFmpeg | Static PNG slides with linear opacity crossfades and no audio |
+| Illustrated film or character | `motion.js` + `film.py` (`code-driven-motion-storytelling`), sound cued from exported events (`soundkit.py`) | Cut-outs that slide and fade; a whoosh for each movement |
+| Product, matter, light, physics | Blender headless through `studio.py` (`3d-scene-and-motion-production`) | CSS gradients and drop shadows imitating objects |
+| Short versions, captions, grade | Edit list with `edit.py` (`video-editing-and-post-production`), or the user's own editor | Speeding the whole film up |
+| Deck without an office suite | `python-pptx` + `pptx_preview.py` (`executive-presentation-design`), every page opened | Declaring the visual check impossible |
 | Brand mark & logo evolution | Outlined pure Bézier `<path>` SVG masters (zero `<text>` dependencies in distribution files) + optical B&W naked review + separate editable source | Rasterized logos or distribution SVGs dependent on external fonts |
 | Photographic art direction | Native image generation/editing or verified real photography calibrated to lighting/materiality | Generic stock placeholders or CSS gradients pretending to be photography |
 | Interactive spatial/data motion | Real continuous geometric morphing (`from → to`), delta-time (`dt`), viewport-gated `rAF`, touch/scrubber parity | Crossfading disconnected layers or hover-only physics |
@@ -32,7 +36,7 @@ Choose the combination that delivers the strongest real artifact rather than for
 
 When the ideal tool for a high-craft deliverable is not currently available:
 
-1. **Check outside `PATH` first** (standard install directories, local project `node_modules`, virtual environments) in read-only mode.
+1. **Check outside `PATH` first** (standard install directories, local project `node_modules`, virtual environments, browsers already installed) in read-only mode. This library once reported Blender as absent on a machine where it was installed: `blender_run.py where` in `3d-scene-and-motion-production` looks in the usual places.
 2. **Evaluate strong already-installed alternatives** (e.g., live Playwright Chromium + FFmpeg + `numpy` audio synthesis when Remotion/HyperFrames is absent) and verify whether they achieve the target craft without compromise.
 3. **Weigh real benefit vs. overhead:** only propose installing a new tool when it materially improves visual quality, fidelity, or workflow velocity.
 4. **Research before proposing:** confirm the official source/maintainer, **exact license** (OSI open source vs. source-available/company-licensed tools such as Remotion vs. proprietary), whether a local project install suffices vs. global install, disk/system impact, and any API/service cost. Never mislabel source-available or commercially restricted tools as open source.

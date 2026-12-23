@@ -10,7 +10,7 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Wo
 ## Procedure
 
 1. Confirm exact file, version, target player or editor, expected dimensions, aspect ratio, duration, frame rate, codecs, and requirements for audio, captions or alpha.
-2. Inspect stream metadata with an available tool. Decode the requested streams and review playback. Use the [media acceptance checklist](references/media-acceptance.md) for reproducible probe and decode examples.
+2. Inspect stream metadata with an available tool; `film.py check` (skill `code-driven-motion-storytelling`) also reports freezes and slide-like rhythm, and `soundkit.py check` (`sound-design-and-audio-production`) sync, holes and mono loss. Decode the requested streams and review playback. Use the [media acceptance checklist](references/media-acceptance.md) for reproducible probe and decode examples.
 3. Inspect labeled frames at the opening, each risky transition, densest caption or composition, final content and loop seam where applicable. Listen for sync, speech intelligibility, clipping and missing audio. Review caption timing, wording, visual placement and collisions. When transparency matters, inspect decoded alpha over light and dark backgrounds.
 4. Record timestamp, expected result and evidence for each failure. Repeat checks on the final, exact deliverable if a correction was requested. Keep preview, metadata, decode and destination-player evidence distinct.
 

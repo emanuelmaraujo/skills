@@ -1,0 +1,53 @@
+{
+ "width": 1080,
+ "height": 1350,
+ "fps": 24,
+ "lufs": -15,
+ "shots": [
+  {
+   "src": "../../../../build/v6/leve/leve-emprestado.mp4",
+   "in": 0.88,
+   "out": 1.88,
+   "focus": [
+    0.5,
+    0.47
+   ]
+  },
+  {
+   "src": "../../../../build/v6/leve/leve-emprestado.mp4",
+   "in": 5.2303,
+   "out": 6.7455,
+   "focus": [
+    0.5,
+    0.44
+   ],
+   "audio_in": -0.25,
+   "audio_out": 0.2
+  },
+  {
+   "src": "../../../../build/v6/leve/leve-emprestado.mp4",
+   "in": 8.3092,
+   "out": 9.9758,
+   "focus": [
+    0.5,
+    0.44
+   ],
+   "audio_in": -0.1,
+   "audio_out": 0.3
+  },
+  {
+   "src": "../../../../build/v6/leve/leve-emprestado.mp4",
+   "in": 12.6003,
+   "out": 18.0,
+   "focus": [
+    0.5,
+    0.47
+   ],
+   "focus_to": [
+    0.5,
+    0.4
+   ],
+   "audio_in": -0.3
+  }
+ ]
+}
