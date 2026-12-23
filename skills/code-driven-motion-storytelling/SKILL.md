@@ -1,6 +1,6 @@
 ---
 name: code-driven-motion-storytelling
-description: "Programmatic video and code-driven explainers: storyboards, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences. Use when authoring an original piece in code; not for ordinary UI transitions."
+description: "Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes de desenhar o primeiro quadro: traz um filme que já roda, com som e render. Não para logo (logo-animation), interface web nem vídeo gravado."
 ---
 
 # code-driven-motion-storytelling
@@ -20,7 +20,7 @@ This gives a running film in grey: camera, depth, cause and effect, a title, and
 
 1. **Words and story first.** Without an approved script, open `audiovisual-scriptwriting` now and settle three things: the object that carries the idea, the turn, the last line. Write the obvious version too, and do not make that one. Facts, numbers and claims come only from the source.
 2. **Fix it in grey.** Change the times in `T` and the shapes until the story reads with the sound off and no title. One continuous place, or cuts that answer each other, beats a row of separate cards. Frame 0 is the thumbnail: start inside the action.
-3. **Draw it.** Choose a visual language that belongs to the subject and to nobody else in its trade; [characters and 2D](references/character-and-2d.md) has order of work, walks, weight and texture (`ink.js`). Mark faces, signs and products with `M.keep`. Put words through `M.words`: few, still while they are read, never repeating what the picture shows.
+3. **Draw it.** Choose a visual language that belongs to the subject and to nobody else in its trade; [characters and 2D](references/character-and-2d.md) has painted actors (`pieces.py`), acting letters (`glyphs.py`), walks. Finish two frames first. Mark faces and signs with `M.keep`. Words go through `M.words`: few, still, never repeating the picture.
 4. **Direct the movement.** Ease by role, anticipation before force, follow-through after it, stillness on purpose. A camera move needs a reason. [Motion craft](references/motion-craft.md) has the repertoire for cuts and carriers.
 5. **Sound from the action.** Give every event its cue in `score.json`; for anything beyond a draft, open `sound-design-and-audio-production`. No whoosh over a movement that has no air.
 6. **Look at it as its enemy.** Run `make` without `--draft`, fix every staging note, open the frame sheet, then `film.py strip` around each fast passage and each title, and a few frames at full size and at 360 px. Ask which three seconds could belong to a competitor, and redo those. The end card is a shot too: the story ends in it, it does not stop for it.

@@ -1,0 +1,200 @@
+{
+ "fonte": {
+  "nome": "Gabarito",
+  "origem": "google/fonts ofl/gabarito",
+  "licenca": "SIL OFL 1.1"
+ },
+ "imagens": "nenhuma: desenho em código",
+ "sons": [
+  {
+   "file": "r17-41-wooden-chair.flac",
+   "title": "R17-41-Wooden Chair",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Creaks",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.7,
+   "sha256": "9317c3a1b0f1ca0ac3cb3846327b281fd8886ae73877af144c154cf4a382dd43",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "objbook-book-page-turn-03.flac",
+   "title": "OBJBook-Blue Snowball Microphone_Book, Page, Turn 03_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.1,
+   "sha256": "0d7c346081a0fcc6d9a9c4de604c12cba3c9e0d8dd80a491a1c74e89c0fc0fce",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-egg-shakers-shaking.flac",
+   "title": "MUSCPerc-Blue Snowball Microphone, CU_Egg Shakers, Shaking_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.2,
+   "sha256": "b0c6a0e2ef037da35fd8012e3f127bffd60c112b33b8c2cf0342b365a67aa4a7",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-bongo-small-hit.flac",
+   "title": "MUSCPerc-Blue Snowball Microphone, CU_Bongo, Small, Hit_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.0,
+   "sha256": "fdb159db3962c535c9b68ed8483351b547751fda1b8d1418d4b93cc3f1551a57",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "marimba/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 21.0,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "contrabass-pizz/",
+   "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 11.4,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "clarinet-short/",
+   "title": "VSCO-2-CE: Woodwinds/Clarinet/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "bassoon-short/",
+   "title": "VSCO-2-CE: Woodwinds/Bassoon/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.5,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "harp/",
+   "title": "VCSL: Chordophones/Composite Chordophones/Concert Harp",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 66.7,
+   "octave_shift_measured": [
+    12,
+    12,
+    12
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "vibraphone/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Vibraphone/Soft Mallets",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 42.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r10-16-high-heels-on-wooden-floor.flac",
+   "title": "R10-16-High Heels on Wooden Floor",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Footsteps_1",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.2,
+   "sha256": "129d7edb8f91ccca9324aaab27c30642bd0cf1667887cb7311846c2521014dc7",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r28-55-thumps-on-large-hollow-wooden-surface.flac",
+   "title": "R28-55-Thumps on Large Hollow Wooden Surface",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Impacts",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.2,
+   "sha256": "5b685dc096f1d0d4a0f1dae932c4fee41a8b039b0f4f8c3248056f3464bf1271",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "comcell-vibration.flac",
+   "title": "COMCell-Blue Snowball Microphone_Samsung Galaxy Smartphone, Vibration_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.1,
+   "sha256": "3d2be75faa4905c1e7e1481465f167b0c093af508ba24d0f6cb93fdc643a32ac",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r05-32-car-or-bus-sound.flac",
+   "title": "R05-32-Car or Bus Sound",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Trucks",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.6,
+   "sha256": "bb7de528f06e0fe732997f92990ac18b01acbfa00973a8ac2d967cf58b103a42",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "vehbus-partridge-family-school-bus-in-and-stop.flac",
+   "title": "VEHBus_Partridge Family school bus; in and stop_CS_USC",
+   "author": "see link",
+   "page": "https://archive.org/details/SSE_Library_VEHICLES",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.8,
+   "sha256": "b8f29a395f361ab5a7b9f1635cf09e2af721458837fddcacebf591f0a5f0c10b",
+   "seen": "2026-12-23"
+  }
+ ],
+ "render": "python skills/code-driven-motion-storytelling/scripts/film.py render scene.html --out filme.mp4 --audio mix.wav"
+}

@@ -46,9 +46,23 @@ Keep one thing alive across every change: the actor, the direction, an object, a
 | tweezers or a hat | two silhouettes touching: separate them by value or place |
 | slides | each scene enters, waits and leaves |
 
+## Painted actors
+
+The richest look tested: finished paintings that code makes act. Vector limbs alone rarely reach it.
+
+1. Solve two or three styleframes as finished illustrations with `commercial-image-production/scripts/imagine.py`, and choose by looking. The film only moves what these already are.
+2. From the approved frame, and with it as reference every time, ask for: the empty set; the body without its head, once per key pose; a sheet of heads, one per expression, **eyes white and without pupils**; the props. Actors go on one flat colour the art does not use, well apart, with no cast shadow.
+3. `scripts/pieces.py cut sheet.png --out p --names calm,alert,furious` gives transparent pieces; `--whole` keeps poses in register.
+4. Swap drawings for poses, hinge only what must travel (`M.limb`), and draw the pupils in code: the look carries most of the acting. Squash the body for two frames at every swap, or the change reads as a cut.
+5. Actor on twos, camera on ones, a fast gesture on ones with one painted smear. Between two far poses, author the passing pose: a straight blend collapses in the middle.
+
+## Letters as actors
+
+`scripts/glyphs.py FONT.ttf --text "TRIGO" --axis wdth=50,100,150 --out letras.js`, then `scripts/letters.js`: width per letter, any point displaced, one letter turned into another. Use a variable OFL font. The word should do what it says; a word that only arrives is a caption.
+
 ## Engines
 
-Canvas or SVG with the kit covers illustrated films and explainers. Use Remotion or HyperFrames when the project already has them (check Remotion's company licence), Rive for rigs that ship in a product, Manim for mathematics, `3d-scene-and-motion-production` when light and matter carry the idea. Frame-by-frame acting still belongs to an animator in a drawing program: say so instead of faking it.
+The same cat, leap and moon was built in five engines. The canvas kit, Remotion, HyperFrames and Motion Canvas gave the same picture from the same data: the engine does not make the quality. Two renders of the kit, and of Remotion, matched frame by frame; two of HyperFrames did not. Grease Pencil (Blender 5.2) alone added brush and hatching for free, in about three times the render time: give each stroke its fill, and turn lights off on layer and object, or it comes out grey. Remotion needs a paid licence in companies above three people. Motion Canvas has no command-line render. Rive is for rigs that ship in a product, Manim for mathematics.
 
 ## Standing is a pose too
 

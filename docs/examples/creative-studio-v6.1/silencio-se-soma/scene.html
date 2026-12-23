@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>Silêncio se faz somando</title>
+<style>@font-face{font-family:Familjen;src:url(Familjen.ttf);font-weight:400 700}html,body{margin:0;background:#fff}canvas{display:block}</style><canvas></canvas>
+<script src="motion.js"></script><script>
+/* Duas tintas. O ruído é um mar vermelho; o fone devolve o mesmo mar virado, em azul; onde os dois se encontram a linha fica reta.
+   A onda desenhada é a onda somada: vermelho + azul = zero, ponto a ponto. */
+const W=1920,H=1080,S=16.4,c=document.querySelector('canvas'),g=c.getContext('2d'),dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';
+const {ramp,lerp,clamp,track,spring,hash,noise,TAU}=M;const RED='#ff4a3d',BLUE='#1d3fbf',PAPER='#fbfaf6';
+const T={plane:1.45,phone:3.7,listen:4.45,flip:6.15,bars:7.35,zero:9.2,lie:11.0,title:12.0,brand:13.2};
+const events=[{t:0,kind:'avião'},{t:T.phone+.55,kind:'fone'},{t:T.listen,kind:'escuta'},{t:T.flip+.1,kind:'vira'},{t:T.bars,kind:'barras'},{t:T.zero,kind:'zero'},{t:T.lie+.4,kind:'deita'},{t:T.title,kind:'título'}];
+const Y0=700,BX=960;
+/* ---------- a onda */
+const swell=(x,t,lag=0)=>{const u=t-lag;return 104*Math.sin(x*.0078+u*3.1)+44*Math.sin(x*.0171+u*4.7+1.1)+15*Math.sin(x*.041+u*8.2+2)};
+const calm=(x,t)=>{/* a calma nasce no fone e se espalha */const h=t-T.zero-Math.abs(x-BX)/1500;if(h<0)return 1;return Math.exp(-5.2*h)*Math.cos(h*8.5)};
+const born=(x,t)=>ramp(planeX(t)-x,-30,360,'out');
+const planeX=t=>210+t/T.plane*2150*(.72+.28*t/T.plane);
+const sono=(x,t)=>ramp(t,T.lie+.6,T.lie+1.6)*5*Math.sin(Math.abs(x-BX)*.012-t*2.6)*Math.exp(-Math.abs(x-BX)/520);
+const red=(x,t,lag=0)=>swell(x,t,lag)*born(x,t)*calm(x,t)-sono(x,t);
+const flip=t=>track([[T.flip-.32,1],[T.flip,1.22],[T.flip+.42,-1.16,'inOut'],[T.flip+.72,-.95],[T.flip+.95,-1]],t);
+const blue=(x,t,lag=0)=>red(x,t,lag)*flip(t-lag*.0);
+const reach=t=>t<T.listen?-1:ramp(t,T.listen,T.listen+1.15,'inOut')*1500;
+/* ---------- duas chapas de tinta */
+const plate=()=>{const k=document.createElement('canvas');k.width=W*dpr;k.height=H*dpr;const x=k.getContext('2d');return[k,x]};const [cr,R]=plate(),[cb,A]=plate();
+const both=f=>{f(R);f(A)};const knock=p=>both(x=>{x.save();x.globalCompositeOperation='destination-out';x.fill(p);x.restore()});
+const speck=(()=>{const n=700,k=document.createElement('canvas');k.width=k.height=n;const x=k.getContext('2d'),d=x.createImageData(n,n);let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n*n;i++){const v=r();d.data[i*4+3]=v>.985?210:v>.8?46*r():10}x.putImageData(d,0,0);x.globalCompositeOperation='destination-out';for(let i=0;i<60;i++){}return k})();
+const print=(k,x,dx,dy,s)=>{x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-out';x.translate(-hash(s)*600,-hash(s,2)*600);x.fillStyle=x.createPattern(speck,'repeat');x.fillRect(0,0,k.width+700,k.height+700);x.restore();g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.drawImage(k,dx*dpr,dy*dpr);g.restore()};
+/* mar: linhas que repetem a superfície e se acalmam com a profundidade */
+function sea(x,t,fn,dir,ink,n,lim,open){x.strokeStyle=ink;x.lineCap='butt';for(let i=0;i<n;i++){const u=i/n,o=ramp(open,u*.6,u*.6+.4);if(o<=0)continue;const y=Y0+dir*(i?14+i*24+i*i*.55:0),amp=(1-u)**1.25,th=(i?lerp(7.5,2.2,u):9)*o;x.lineWidth=th;x.beginPath();let on=false;for(let px=-40;px<=W+40;px+=10){if(lim>=0&&Math.abs(px-BX)>lim){on=false;continue}const v=y+fn(px,t,i*.035)*amp;on?x.lineTo(px,v):x.moveTo(px,v);on=true}x.stroke()}}
+/* ---------- avião: a linha é o rastro dele */
+function plane(t,q){const x=q?-420+(t-13.35)*900:planeX(t);if(x>W+500||x<-430)return;const y=(q?Y0-150:Y0-70-Math.sin(clamp(t/T.plane)*Math.PI)*60)+noise(t*9)*5,s=1.5;const P=d=>new Path2D(d);both(k=>{k.save();k.translate(x,y);k.scale(s,s);k.rotate(-.05)});
+ const b=P('M-190,6 C-150,-6 -60,-40 60,-40 C130,-40 176,-22 178,-4 C178,14 130,26 60,26 L-120,26 C-160,24 -184,16 -190,6 Z'),tail=P('M-188,4 L-232,-84 L-196,-84 L-128,-14 Z'),wing=P('M28,4 L-70,92 L-112,92 L-56,4 Z'),eng=P('M-20,46 h50 a12,12 0 0 1 0,24 h-50 z');
+ for(const p of[tail,b,wing])knock(p);A.fillStyle=BLUE;A.fill(b);A.fill(tail);R.fillStyle=RED;R.fill(wing);A.globalCompositeOperation='destination-out';for(let i=0;i<9;i++){A.beginPath();A.arc(-96+i*24,-8,6,0,TAU);A.fill()}A.fill(P('M118,-22 h26 q18,6 22,14 h-48 z'));A.globalCompositeOperation='source-over';both(k=>k.restore())}
+/* ---------- a cama-barco e quem quer dormir */
+function bed(t){const back=t-.05,y=Y0+red(BX,back)-6,sl=(red(BX+130,back)-red(BX-130,back))/260,sl2=(red(BX+130,t-.2)-red(BX-130,t-.2))/260;const inn=born(BX,t);if(inn<=0)return;const drop=spring(t-1.02,2.6,.45);
+ const lie=ramp(t,T.lie,T.lie+.75,'inOut'),on=ramp(t,T.phone,T.phone+.55,'inOut'),fall=(1-drop)*-520*(t<1.02+.001?1:1);
+ if(t<1.0)return;const yy=y+fall*(1-0);
+ both(k=>{k.save();k.translate(BX,yy);k.rotate(Math.atan(sl)*.92);k.scale(1.32,1.32)});
+ const p=d=>new Path2D(d),wob=(sl2-sl);
+ const base=p('M-196,-18 h392 a14,14 0 0 1 14,14 v12 a26,26 0 0 1 -26,26 h-368 a26,26 0 0 1 -26,-26 v-12 a14,14 0 0 1 14,-14z'),matt=p('M-190,-58 h378 a20,20 0 0 1 20,20 v14 h-418 v-14 a20,20 0 0 1 20,-20z'),head=p('M-226,-150 q-2,-14 12,-14 h10 q14,0 14,14 v158 h-36z');
+ /* pillow */
+ const px=lerp(-150,-140,lie),py=lerp(-84,-72,lie);const pil=new Path2D();{const q=new DOMMatrix().translate(px,py).rotate(lerp(-68,-8,lie)+wob*30);pil.addPath(p('M-52,-22 q52,-14 104,0 q10,22 0,44 q-52,12 -104,0 q-10,-22 0,-44z'),q)}
+ for(const s of[base,matt,head,pil])knock(s);
+ A.fillStyle=BLUE;A.fill(base);A.fill(head);A.strokeStyle=BLUE;A.lineWidth=6;A.lineJoin='round';A.stroke(matt);A.stroke(pil);
+ /* tronco: sentado, depois deitado; gira no quadril */
+ const hip=[-62,-72],an=lerp(-1.42,-2.93,lie)+wob*.55*(1-lie),L=92,sh=[hip[0]+Math.cos(an)*L,hip[1]+Math.sin(an)*L],nk=an+wob*.5*(1-lie)+lerp(.10,.12,lie),hd=[sh[0]+Math.cos(nk)*50,sh[1]+Math.sin(nk)*50];
+ const tor=new Path2D();{const q=new DOMMatrix().translate(...hip).rotate((an+Math.PI/2)*180/Math.PI);tor.addPath(p('M-34,8 C-40,-40 -38,-80 -24,-96 Q0,-108 24,-96 C38,-80 40,-40 34,8z'),q)}
+ knock(tor);A.fill(tor);A.save();A.clip(tor);A.globalCompositeOperation='destination-out';A.translate(...hip);A.rotate(an+Math.PI/2);for(let i=0;i<6;i++)A.fillRect(-60,-6-i*19,120,5);A.restore();
+ /* cabeça */
+ const hr=nk+Math.PI/2+lerp(0,.18,lie);const at=(x,y)=>[hd[0]+Math.cos(hr)*x-Math.sin(hr)*y,hd[1]+Math.sin(hr)*x+Math.cos(hr)*y];const hm=new DOMMatrix().translate(...hd).rotate(hr*180/Math.PI),HP=d=>{const q=new Path2D();q.addPath(p(d),hm);return q};
+ const face=HP('M-34,-14 C-36,-46 36,-46 36,-10 C36,-2 44,4 42,10 C40,14 34,12 34,14 C32,36 10,44 -8,40 C-28,36 -34,14 -34,-14z'),hair=HP('M-38,14 C-52,-30 -30,-58 6,-54 C34,-52 42,-34 38,-20 C20,-22 8,-30 0,-28 C-6,-14 -18,-10 -20,4 C-24,2 -30,4 -28,14 C-28,22 -34,24 -38,14z');
+ knock(face);R.save();R.globalAlpha=.36;R.fillStyle=RED;R.fill(face);R.restore();A.fillStyle=BLUE;A.fill(hair);
+ const calmF=ramp(t,T.zero+.1,T.zero+.5),shut=ramp(t,T.lie-.1,T.lie+.15),bl=Math.min(1,Math.abs(((t+.4)%2.3)-1.2)*14);
+ A.strokeStyle=BLUE;A.lineWidth=4.5;A.lineCap='round';const line=(...q)=>{A.beginPath();q.forEach((v,i)=>i?A.lineTo(...at(...v)):A.moveTo(...at(...v)));A.stroke()};
+ for(const ex of[4,26]){if(shut>.5){A.beginPath();for(let i=0;i<=6;i++){const u=i/6;A.lineTo(...at(ex-7+u*14,-2+Math.sin(u*Math.PI)*6))}A.stroke()}else{const [a,b]=at(ex,-3);A.save();A.translate(a,b);A.rotate(hr);const op=Math.max(.12,bl*(1-calmF*.5));A.fillStyle=PAPER;A.save();A.globalCompositeOperation='destination-out';A.beginPath();A.ellipse(0,0,10*(1-calmF*.4),11*op*(1-calmF*.4),0,0,TAU);A.fill();A.restore();R.save();R.globalCompositeOperation='destination-out';R.beginPath();R.ellipse(a,b,10,11*op,hr,0,TAU);R.fill();R.restore();A.beginPath();A.ellipse(0,0,10,11*op,0,0,TAU);if(calmF<.6)A.stroke();A.fillStyle=BLUE;A.beginPath();A.arc((1-calmF)*(sl*6),0,4.4*Math.min(1,op+.3),0,TAU);A.fill();A.restore()}}
+ {A.beginPath();const m=lerp(-5,5,calmF);for(let i=0;i<=6;i++){const u=i/6;A.lineTo(...at(8+u*18,22+Math.sin(u*Math.PI)*m+(1-calmF)*Math.sin(u*9+t*16)*2))}A.stroke()}
+ /* fone: sai de trás do travesseiro, sobe em arco e assenta na cabeça */
+ if(t>T.phone-.02){const from=[-150,-60],to=at(-2,-6),u=on,q=[lerp(from[0],to[0],u),lerp(from[1],to[1],u)-Math.sin(u*Math.PI)*95],r=lerp(-1.6,hr,u),set=1+.22*Math.exp(-9*Math.max(0,t-T.phone-.55))*Math.sin((t-T.phone-.55)*30)*(t>T.phone+.55);
+  const pulse=t>T.listen-.1&&t<T.zero?1+.09*Math.sin(t*26):1;A.save();A.translate(...q);A.rotate(r);A.scale(set,2-set);A.lineWidth=13;A.strokeStyle=BLUE;A.beginPath();A.arc(0,-6,50,Math.PI*1.02,-.02);A.stroke();const cup=p('M-20,-16 a16,16 0 0 1 16,-16 h8 a16,16 0 0 1 16,16 v36 a16,16 0 0 1 -16,16 h-8 a16,16 0 0 1 -16,-16z');A.restore();const km=new DOMMatrix().translate(...q).rotate(r*180/Math.PI).translate(-10,8).scale(1.0*pulse),cp=new Path2D();cp.addPath(cup,km);knock(cp);R.fillStyle=RED;R.fill(cp);A.lineWidth=7;A.stroke(cp);}
+ /* braços: seguram a coberta; um deles leva o fone */
+ const arm=(s,e,b)=>{const k=M.limb(s,e,52,50,b);A.strokeStyle=BLUE;A.lineWidth=20;A.lineCap='round';A.lineJoin='round';A.beginPath();A.moveTo(...s);A.lineTo(...k.joint);A.lineTo(...k.end);A.stroke();A.save();A.globalCompositeOperation='destination-out';A.beginPath();A.arc(...k.end,11,0,TAU);A.fill();A.restore();A.lineWidth=5;A.beginPath();A.arc(...k.end,11,0,TAU);A.stroke()};
+ const s0=[sh[0]+6,sh[1]+22],rest=[lerp(-4,-20,lie),-92],hand=t<T.phone-.25?rest:t<T.phone+.95?(()=>{const g1=ramp(t,T.phone-.25,T.phone),q=[lerp(-150,at(-8,4)[0],on),lerp(-60,at(-8,4)[1],on)-Math.sin(on*Math.PI)*95],g2=ramp(t,T.phone+.62,T.phone+.95);const a=[lerp(rest[0],q[0],g1),lerp(rest[1],q[1],g1)];return[lerp(a[0],rest[0],g2),lerp(a[1],rest[1],g2)]})():rest;
+ /* coberta: joelhos sobem com o susto e descem com a calma */
+ const kn=lerp(-128,-92,calmF)-sl*20+(lie*4)+Math.sin(t*1.9)*2.5*lie,bl2=p(`M-82,-54 C-76,-104 -30,-108 -4,-100 C30,-88 40,${kn} 74,${kn} C112,${kn} 130,-86 158,-92 Q196,-96 200,-54 L200,-34 Q194,-26 186,-34 T158,-34 T130,-34 T102,-34 T74,-34 T46,-34 T18,-34 T-10,-34 T-38,-34 T-66,-34 L-82,-34z`);
+ knock(bl2);R.fillStyle=RED;R.fill(bl2);A.save();A.clip(bl2);A.lineWidth=6;A.strokeStyle=BLUE;for(let i=-5;i<9;i++){A.beginPath();A.moveTo(i*34,-160);A.quadraticCurveTo(i*34+16,-90,i*34-6,-20);A.stroke()}A.restore();
+ arm(s0,hand,lie>.5?1:-1);both(k=>k.restore())}
+/* ---------- barras: para cada subida, a mesma descida */
+function bars(t){if(t<T.bars||t>T.zero+1.6)return;for(let i=-32;i<=32;i++){const x=BX+i*46,o=ramp(t,T.bars+Math.abs(i)*.022,T.bars+.3+Math.abs(i)*.022,'out')*(1-ramp(t,T.zero+Math.abs(i)*.03,T.zero+.4+Math.abs(i)*.03));if(o<=0||Math.abs(x-BX)<290)continue;const r=red(x,t)*o,b=blue(x,t)*o;R.fillStyle=RED;R.fillRect(x-7,Math.min(Y0,Y0+r),14,Math.abs(r));A.fillStyle=BLUE;A.fillRect(x-7,Math.min(Y0,Y0+b),14,Math.abs(b))}}
+function say(t,s,a,b,o={}){M.words(g,t,s,{x:120,y:86,size:86,font:'Familjen',weight:700,color:'#17307f',lead:1.0,tracking:-2,from:a,to:b,fade:.14,...o})}
+function draw(t){g.setTransform(dpr,0,0,dpr,0,0);M.begin(W,H);g.fillStyle=PAPER;g.fillRect(0,0,W,H);both(k=>{k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,W*dpr,H*dpr);k.setTransform(dpr,0,0,dpr,0,0)});
+ const z=track([[0,1.0],[2.4,1.12],[T.phone-.4,1.12],[T.phone+.6,1.24],[T.flip-.4,1.18],[T.flip+.5,1.0,'inOut'],[T.zero,1.0],[T.lie,1.12],[T.title,1.02],[S,1.0]],t),fy=Y0-(720-540)/z;both(k=>{k.translate(W/2,H/2);k.scale(z,z);k.translate(-W/2,-fy)});
+ sea(R,t,red,1,RED,17,-1,1);const op=ramp(t,T.flip+.12,T.flip+.9);if(t>=T.listen)sea(A,t,blue,-1,BLUE,op>0?12:1,reach(t),op>0?Math.max(op,.41):1);
+ bars(t);if(t>13.3)plane(t,1);bed(t);plane(t);both(k=>k.setTransform(dpr,0,0,dpr,0,0));
+ const f=Math.floor(t*8);print(cr,R,0,0,f);print(cb,A,2.5,-2,f+50);
+ say(t,'O ronco do avião é uma onda.',1.5,3.55);say(t,'O fone escuta essa onda',4.4,6.0);say(t,'e devolve a mesma, virada.',6.3,8.95);say(t,'Subida com descida: a soma é zero.',9.15,11.7);
+ say(t,'Silêncio se faz somando.',T.title,S+1,{size:138,x:120,y:92,tracking:-5});say(t,'Maré. O fone que cancela o barulho.',T.brand,S+1,{size:46,x:128,y:256,tracking:0,weight:700});}
+M.define({width:W,height:H,fps:24,seconds:S,draw,events,ready:document.fonts.load('700 90px Familjen')});
+</script>

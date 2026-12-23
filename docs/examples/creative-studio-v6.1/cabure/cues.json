@@ -1,0 +1,390 @@
+{
+"seconds": 9,
+"cues": [
+{
+"t": 0,
+"bus": "lugar",
+"file": "audio/r01-26-crickets-chirping-at-night.flac",
+"out": 4.8,
+"level": true,
+"gain": -9,
+"fade_out": 0.6
+},
+{
+"t": 0,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.6,
+"seconds": 1.2,
+"gain": -2
+},
+{
+"t": 0.0,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "E4",
+"strength": 0.45,
+"seconds": 1.6,
+"gain": -6
+},
+{
+"t": 0.35,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "A4",
+"strength": 0.45,
+"seconds": 1.6,
+"gain": -7
+},
+{
+"t": 0.7,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "C5",
+"strength": 0.45,
+"seconds": 1.4,
+"gain": -7
+},
+{
+"t": 1.0,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "E4",
+"strength": 0.6,
+"seconds": 0.35,
+"gain": -2,
+"bend": [
+0,
+-1
+]
+},
+{
+"t": 1.63,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8,
+"tune": 5
+},
+{
+"t": 1.75,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -12,
+"tune": 7
+},
+{
+"t": 2.0,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": [
+"A3",
+"E4"
+],
+"strength": 0.6,
+"seconds": 0.8,
+"gain": -3
+},
+{
+"t": 2.2,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": [
+"A4",
+"E5"
+],
+"strength": 0.5,
+"seconds": 0.8,
+"gain": -5
+},
+{
+"t": 2.56,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -6,
+"tune": 6
+},
+{
+"t": 2.75,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.7,
+"seconds": 0.3,
+"gain": -1,
+"bend": [
+-2,
+1
+]
+},
+{
+"t": 3.05,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "E4",
+"strength": 0.6,
+"seconds": 0.3,
+"gain": -2,
+"bend": [
+1,
+-1
+]
+},
+{
+"t": 3.3,
+"bus": "foley",
+"file": "audio/objbook-book-page-turn-01.flac",
+"level": true,
+"gain": 1,
+"out": 0.9
+},
+{
+"t": 3.36,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.8,
+"seconds": 0.6,
+"gain": 0
+},
+{
+"t": 4.18,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E2",
+"strength": 0.6,
+"seconds": 0.3,
+"gain": -3,
+"bend": [
+0,
+-2
+]
+},
+{
+"t": 4.45,
+"bus": "foley",
+"file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
+"level": true,
+"gain": -7.0,
+"out": 0.26,
+"pan": 0
+},
+{
+"t": 4.55,
+"bus": "foley",
+"file": "audio/objbook-book-page-turn-03.flac",
+"level": true,
+"gain": 0,
+"out": 0.8
+},
+{
+"t": 4.84,
+"bus": "foley",
+"file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
+"level": true,
+"gain": -8.2,
+"out": 0.26,
+"pan": -0.6
+},
+{
+"t": 5.0,
+"bus": "foley",
+"file": "audio/objbook-book-page-turn-05.flac",
+"level": true,
+"gain": -6,
+"out": 0.6,
+"pan": -0.4
+},
+{
+"t": 5.17,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A3",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1,
+"pan": -0.5
+},
+{
+"t": 5.17,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.6,
+"seconds": 0.14,
+"gain": -4
+},
+{
+"t": 5.23,
+"bus": "foley",
+"file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
+"level": true,
+"gain": -9.4,
+"out": 0.26,
+"pan": -0.4
+},
+{
+"t": 5.325,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "C4",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1,
+"pan": -0.3
+},
+{
+"t": 5.325,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.6,
+"seconds": 0.14,
+"gain": -4
+},
+{
+"t": 5.48,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1,
+"pan": -0.09999999999999998
+},
+{
+"t": 5.48,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.6,
+"seconds": 0.14,
+"gain": -4
+},
+{
+"t": 5.62,
+"bus": "foley",
+"file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
+"level": true,
+"gain": -10.6,
+"out": 0.26,
+"pan": 0.1
+},
+{
+"t": 5.635,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1,
+"pan": 0.10000000000000009
+},
+{
+"t": 5.635,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.6,
+"seconds": 0.14,
+"gain": -4
+},
+{
+"t": 5.79,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1,
+"pan": 0.30000000000000004
+},
+{
+"t": 5.79,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.6,
+"seconds": 0.14,
+"gain": -4
+},
+{
+"t": 5.945,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "C5",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1,
+"pan": 0.5
+},
+{
+"t": 5.945,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.6,
+"seconds": 0.14,
+"gain": -4
+},
+{
+"t": 6.01,
+"bus": "foley",
+"file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
+"level": true,
+"gain": -11.8,
+"out": 0.26,
+"pan": 0.5
+},
+{
+"t": 6.35,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": [
+"A2",
+"E3",
+"A3",
+"C4",
+"E4",
+"B4"
+],
+"strength": 0.65,
+"seconds": 2.4,
+"gain": -1,
+"strum": 0.03
+},
+{
+"t": 6.35,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.85,
+"seconds": 1.2,
+"gain": 0
+},
+{
+"t": 6.37,
+"bus": "foley",
+"file": "audio/objbook-book-page-turn-05.flac",
+"level": true,
+"gain": -5,
+"out": 0.4
+}
+],
+"space": {
+"room": [
+6,
+5,
+3
+],
+"walls": "wood"
+},
+"buses": {
+"foley": {
+"gain": 2
+}
+}
+}

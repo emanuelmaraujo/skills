@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8"><title>Três tigres</title>
+<style>@font-face{font-family:Anybody;src:url(Anybody.ttf);font-weight:100 900}html,body{margin:0;background:#111}canvas{display:block}</style><canvas></canvas>
+<script src="motion.js"></script><script src="letras.js"></script><script src="tipo.js"></script><script>
+/* Trava-língua popular. Cada palavra faz o que diz: prato gira, trigo balança, tigre anda, triste murcha. */
+const W=1920,H=1080,S=14.6,c=document.querySelector('canvas'),g=c.getContext('2d'),dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';
+const {ramp,lerp,clamp,track,spring,hash,noise,TAU,mix}=M;
+const K={ink:'#16120f',wheat:'#f4bd1c',dark:'#c5850f',sky:'#b9ddec',cream:'#fbf6ea',cobalt:'#1c47b0',sad:'#2b57a6'};
+const T={r1:.5,r2:1.2,r3:1.78,dive:2.55,field:3.12,part:5.35,stop:9.0,morph:9.25,sad:10.0,tear:11.05,drop:11.72,read:12.0};
+const events=[{t:T.r1,kind:'prato'},{t:T.r2,kind:'prato'},{t:T.r3,kind:'prato'},{t:T.dive,kind:'mergulho'},{t:T.field,kind:'trigo'},{t:T.part,kind:'abre'},...[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>({t:5.6+i*.27,kind:'passo'})),{t:T.morph,kind:'troca'},{t:T.sad,kind:'murcha'},{t:T.drop,kind:'gota'}];
+/* ---------- prato: gira como moeda e assenta (a mancha roda cada vez mais depressa enquanto o tombo diminui) */
+function plate(x,y,r,{spin=0,tip=0,phase=0}={}){g.save();g.translate(x,y);g.rotate(phase);g.scale(1,Math.max(.06,1-tip));g.rotate(-phase+spin);
+ g.fillStyle=K.cream;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();g.strokeStyle=K.cobalt;g.lineWidth=r*.07;g.beginPath();g.arc(0,0,r*.9,0,TAU);g.stroke();
+ g.lineWidth=r*.055;for(let i=0;i<18;i++){const a=i/18*TAU;g.beginPath();g.moveTo(Math.cos(a)*r*.72,Math.sin(a)*r*.72);g.quadraticCurveTo(Math.cos(a+.16)*r*.78,Math.sin(a+.16)*r*.78,Math.cos(a+.04)*r*.85,Math.sin(a+.04)*r*.85);g.stroke()}
+ g.fillStyle=K.sky;g.beginPath();g.arc(0,0,r*.6,0,TAU);g.fill();g.restore()}
+/* ---------- cena 1 */
+const row=[{y:470,at:T.r1},{y:745,at:T.r2,from:1},{y:1020,at:T.r3,from:-1}],CAP=222,X1=800,PR=CAP/2;
+const rowLayout=(()=>Tipo.word('PRATOS',{cap:CAP,w:()=>1.0,gap:10,slot:i=>i==4?CAP*1.02:0}))(),RW=rowLayout.width,FIT=(W-X1-70)/RW;
+function pratos(t){g.fillStyle=K.wheat;g.fillRect(-W,-H,3*W,3*H);
+ row.forEach((r,k)=>{const slotX=X1+(rowLayout[4].x+CAP*.51)*FIT,h=t-r.at,done=h>=0,fall=k==1,dur=k?.6:.62,v=(slotX-(k?-300:760))/dur;
+  const px=done||fall?slotX:slotX+h*v*(1+.25*h/-dur*0),drop=fall&&!done?1150*(h*h)/(.34*.34)*.8:0;if(fall?h<-.4:px<-250)return;
+  const lift=i=>{const L=rowLayout[i],cx=X1+(L.x+L.adv/2)*FIT;const wait=fall?Math.abs(cx-slotX)/2600:i==5?.03:(cx-slotX)/v+.02;return spring(h-wait,3.3,.34)};
+  const lay=Tipo.word('PRATOS',{cap:CAP,w:()=>1,gap:10,slot:i=>i==4?CAP*1.02:0,warp:(x,y,i)=>{const l=lift(i),lean=clamp(1-l)*(fall?(i<4?-1:1):1)*.9;return[X1+x*FIT+(-y)*lean,r.y+y*Math.max(0,l)]}});
+  g.fillStyle=K.ink;lay.forEach(L=>L.path&&lift(L.i)>.02&&g.fill(L.path));
+  const tip=done?(fall?.75:.55)*Math.exp(-2.4*h):0,hop=done?Math.abs(Math.sin(h*13))*60*Math.exp(-6*h):Math.abs(Math.sin(h*9))*34;
+  plate(px,r.y-PR*FIT-hop-drop,PR*FIT*1.12,{spin:(px-slotX)/(PR*FIT)+(fall?h*2*(done?0:1):0),tip,phase:done?9*h+11*h*h:0});
+ });
+ /* TRÊS conta: cresce uma linha por prato */
+ const n=1+spring(t-T.r2,3.4,.42)*(t>T.r2)+spring(t-T.r3,3.4,.42)*(t>T.r3),born=spring(t-T.r1+.12,3.4,.42),capH=(222+275*(n-1))*(t<T.r1-.12?0:born);
+ if(capH>4){const base=222,wd=Tipo.word('TRÊS',{cap:base,w:()=>.55,gap:4}),fx=(X1-130)/wd.width;const wob=ramp(t,T.r3,T.r3+.05)*Math.exp(-4*(t-T.r3));
+  const p=Tipo.word('TRÊS',{cap:base,w:()=>.55,gap:4,warp:(x,y,i)=>{const acc=y<-base*1.02?0:1;return[70+x*fx+Math.sin(-y/base*3+i)*10*wob,row[0].y+275*(n-1)+(y>=-base*1.0?y*capH/base:-capH+(y+base)*Math.min(1,capH/base)*1.0)]}});
+  g.fillStyle=K.ink;p.forEach(L=>g.fill(L.path))}}
+/* ---------- trigo: a palavra é o caule */
+const WCAP=[58,80,104,220];
+function stalk(x,base,cap,{sway,grow,col,seed,awn=true,cut}){if(grow<=.01)return;const L=stalk.c[cap]||(stalk.c[cap]=Tipo.word('DE TRIGO',{cap,w:()=>.9,gap:cap*.07}).width),k=sway/L;
+ const at=(s,n)=>{const th=k*s,q=Math.abs(k)<1e-6?[0,s]:[(1-Math.cos(th))/k,Math.sin(th)/k];return[x+q[0]+n*Math.cos(th),base-(q[1]-n*Math.sin(th))+(1-grow)*(L*1.6)]};
+ g.fillStyle=col;const w=Tipo.word('DE TRIGO',{cap,w:()=>.9,gap:cap*.07,warp:(a,b)=>at(a,b+cap/2)});w.forEach(o=>g.fill(o.path));
+ g.strokeStyle=col;g.lineCap='round';g.lineWidth=cap*.09;const a=at(L+cap*.05,0),b=at(L+cap*2.6,0);g.beginPath();g.moveTo(...a);for(let i=1;i<=6;i++)g.lineTo(...at(L+cap*(.05+i*.42),0));g.stroke();
+ for(let i=0;i<11;i++){const s=L+cap*(.55+i*.2),sd=i%2?1:-1,p=at(s,sd*cap*.17),th=k*s;g.save();g.translate(p[0],p[1]);g.rotate(th+sd*.42);g.beginPath();g.ellipse(0,0,cap*.12,cap*.27,0,0,TAU);g.fill();g.restore();
+  if(awn){const e=at(s+cap*.95,sd*cap*.55);g.lineWidth=cap*.025;g.beginPath();g.moveTo(p[0],p[1]);g.quadraticCurveTo(...at(s+cap*.5,sd*cap*.3),...e);g.stroke()}}}
+stalk.c={};
+const wind=(x,t)=>.30*Math.sin(x*.0032-t*2.6)+.13*Math.sin(x*.009-t*4.3+1);
+const wilt=t=>ramp(t,T.sad,T.sad+1.1);
+function rowOf(t,d,cap,base,col,step,seed,push){for(let i=-6;i<16;i++){const x=i*step+hash(i,seed)*step*.5;const delay=T.field-.30+(hash(i,seed+3)*.35+Math.abs(x-W/2)/W*.35);
+  let sw=wind(x+seed*300,t)*1.0;if(push)sw+=push(x);sw=lerp(sw,1.25*(hash(i,seed)>.5?1:-1)*(.7+.5*hash(i,9)),wilt(t));stalk(x,base,cap,{sway:sw,grow:spring(t-delay,1.5,.5),col,seed:i})}}
+/* ---------- tigres */
+const COL=440,gait=.54;
+const words3=['PARA','TRÊS','TIGRES'],WD=[1,1,.62],WS=.36,wid=words3.map((w,k)=>Tipo.word(w,{cap:COL*.8,w:()=>WD[k],gap:8}).width),GAP=330;
+const walk=t=>{/* posição do focinho do primeiro; desacelera e para com TIGRES no centro */const v=-1190,t0=5.45,ts=T.stop;const dur=ts-t0;const u=clamp((t-t0)/dur);const total=W+100-(W/2+760-wid[2]/2-wid[0]-wid[1]-2*GAP);
+  const s=u<.8?u/.9:( .8/.9 + (1-(1-(u-.8)/.2)**2)*.1111);return W+100-total*Math.min(1,s)};
+const steps=t=>{const x=walk(t);return (W+100-x)/520};
+function skin(L,cap,warp,x0,total){g.strokeStyle=K.ink;g.lineWidth=20;g.lineJoin='round';L.forEach(o=>g.stroke(o.path));g.fillStyle='#ffcb2e';L.forEach(o=>g.fill(o.path));g.save();const all=new Path2D();L.forEach(o=>all.addPath(o.path));g.clip(all);g.fillStyle=K.ink;
+ for(let i=0,x=-20;x<total+40;i++,x+=cap*.15){const top=i%2==0,th=cap*(.036+.02*hash(i,4)),len=cap*(.36+.22*hash(i,5)),pt=[],lean=cap*.10*(hash(i,6)-.3);
+  for(let j=0;j<=8;j++){const u=j/8,h=top?-cap*1.32+u*(len+cap*.32):cap*.05-u*len;pt.push([x+lean*u+Math.sin(u*5+i)*cap*.018-th*(1-u**1.6),h])}
+  for(let j=8;j>=0;j--){const u=j/8,h=top?-cap*1.32+u*(len+cap*.32):cap*.05-u*len;pt.push([x+lean*u+Math.sin(u*5+i)*cap*.018+th*(1-u**1.6),h])}
+  g.beginPath();pt.forEach((p,j)=>{const q=warp(p[0],p[1],Math.max(0,L.findIndex(o=>p[0]<o.x+o.adv)));j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.fill()}
+ g.restore()}
+function tiger(t,k,ground){const cap=COL*.8;let x0=walk(t);for(let j=0;j<k;j++)x0+=wid[j]+GAP;
+ const morph=k==2?i=>ramp(t,T.morph+i*.07,T.morph+.42+i*.07):null,sad=k==2?wilt(t):0,ph=steps(t),alive=1-ramp(t,T.stop-.25,T.stop+.05);
+ const A='TIGRES ',B='TRISTES';const shape=morph?(i)=>{const u=morph(i);if(i==6){const e=Tipo.glyph('S',WS);return{adv:e.adv*u,cs:e.cs.map(c=>c.map(p=>[p[0]*u,p[1]*u]))}}return Tipo.morph(A[i],B[i],u,lerp(WD[2],WS,u))}:null;
+ const str=words3[k],n=str.length;let tw=wid[k];
+ const bump=k==2?Math.exp(-5*Math.max(0,t-T.stop))*Math.sin(Math.max(0,t-T.stop)*16)*.05*(t>T.stop):0;
+ const grow=morph?ramp(t,T.morph,T.morph+.8):0;
+ const warp=(x,y,i)=>{const h=clamp(-y/cap,0,1.4),s=M.step(ph+(i%2)*.5+k*.21,{stride:210,duty:.56,lift:74}),dn=(1-Math.min(1,h))**1.5;
+  let px=x+s.x*dn*alive,py=y+s.y*dn*alive+Math.sin(x*.0062+ph*TAU*2)*17*alive*Math.min(1,h);
+  px+=(-y)*(.10*alive+bump);
+  if(sad){/* murcha: o topo cede para os lados, a base espalha, a palavra se apoia no chão */const cx=(x-tw/2)/tw;const mel=Math.sin(x*.011+1.2)*.5+.5;
+   py=y*(1-sad*(.12+.20*mel))+sad*Math.sin(x*.02)*14*h;px+=sad*(cx*60*(1-h)**2+(-y)*.16*Math.sin(x*.008+.6));}
+  return[x0+px-grow*(lerp(0,(Tipo.word('TRISTES',{cap,w:()=>WS,gap:8}).width-wid[2])/2,1)),ground+py]};
+ const str2=morph&&t>T.morph?'TRISTES':str;const L=Tipo.word(str2,{cap,w:()=>WD[k],gap:8,shape:morph&&t>T.morph?shape:null,warp});tw=L.width;
+ /* rabo: atrasado em relação ao corpo */
+ const E=warp(tw-cap*.12,-cap*.93,n-1);const tail=[];for(let j=0;j<=14;j++){const u=j/14,a=-.35-1.9*u+Math.sin(t*4.2-u*2.6)*.55*u*(1-.75*sad)+sad*2.35*u;const l=cap*.075;tail.push(j?[tail[j-1][0]+Math.cos(a)*l,tail[j-1][1]+Math.sin(a)*l]:E)}
+ g.lineCap='round';for(let j=1;j<15;j++){g.strokeStyle=(j%3==0||j>12)?K.ink:K.wheat;g.lineWidth=cap*.12*(1-.3*j/14);g.beginPath();g.moveTo(...tail[j-1]);g.lineTo(...tail[j]);g.stroke()}
+ /* orelhas atrás da primeira letra */
+ const e0=L[0],ew=e0.adv;for(const s of[.20,.70]){const a=warp(ew*s-cap*.09,-cap*.96,0),b=warp(ew*s+cap*.11,-cap*.96,0),fl=sad*.9;const mx=(a[0]+b[0])/2+(s<.5?-1:1)*fl*cap*.14,my=(a[1]+b[1])/2-cap*.23*(1-fl*.75)+Math.sin(ph*TAU*2-.8)*5*alive;
+  g.fillStyle=K.ink;g.beginPath();g.moveTo(a[0]-7,a[1]+8);g.quadraticCurveTo(mx-cap*.05,my,mx,my-6);g.quadraticCurveTo(mx+cap*.05,my,b[0]+7,b[1]+8);g.fill();
+  g.fillStyle=K.wheat;g.beginPath();g.moveTo(a[0]+8,a[1]+8);g.lineTo(mx,my+cap*.06);g.lineTo(b[0]-8,b[1]+8);g.fill()}
+ skin(L,cap,warp,x0,tw);
+ /* olhos na barra da primeira letra */
+ const eyes=[.27,.60].map(s=>warp(ew*s,-cap*.865,0));const lid=Math.max(sad*.55,ramp(t,T.stop+.05,T.stop+.1)*(1-ramp(t,T.stop+.16,T.stop+.22)));
+ eyes.forEach((p,j)=>{const r=cap*.062;g.save();g.beginPath();g.arc(p[0],p[1],r*1.25,0,TAU);g.fillStyle=K.wheat;g.fill();g.beginPath();g.arc(p[0],p[1],r,0,TAU);g.fillStyle=K.cream;g.fill();g.clip();g.fillStyle=K.ink;g.beginPath();g.arc(p[0]-r*.38*(1-sad),p[1]+r*(.05+.42*sad),r*.52,0,TAU);g.fill();
+  g.translate(p[0],p[1]);g.rotate((j?1:-1)*.38*sad);g.fillStyle=K.wheat;g.fillRect(-r*2,-r*2.2,r*4,r*(1.2+2*lid*.95));g.fillStyle=K.ink;g.fillRect(-r*2,-r*2.2+r*(1.2+2*lid*.95)-3,r*4,lid>.05||sad?5:0);g.restore()});
+ return{eye:eyes[0],L}}
+/* ---------- quadro */
+const rise=t=>ramp(t,T.tear,T.drop,u=>u*u*u);
+function field(t){const s=wilt(t);g.fillStyle=M.tint(K.sky,K.sad,s*.92);g.fillRect(0,0,W,H);
+ const down=rise(t),cam={x:W/2+ramp(t,T.part-.2,T.stop,'inOut')*760-down*715,y:H/2+M.track([[T.field,-120],[T.part,0],[T.stop,40]],t)+down*900,zoom:M.track([[T.field-.3,1.25,'out'],[T.part,1.0],[T.stop,1.0],[T.sad+1,1.1]],t)};
+ const cA=M.tint(K.cream,K.sad,.35+.5*s),dk=u=>M.tint(K.wheat,'#6d5a2a',s*.55*u);
+ M.layer(g,cam,.3,()=>{g.fillStyle=M.tint('#fff3c4','#7f9fd0',s);g.beginPath();g.arc(1500,330,150,0,TAU);g.fill();g.fillStyle=M.tint('#94c4c9','#23478c',s);g.beginPath();g.moveTo(-900,820);for(let x=-900;x<3400;x+=60)g.lineTo(x,760+Math.sin(x*.0024)*70+Math.sin(x*.007)*18);g.lineTo(3400,2600);g.lineTo(-900,2600);g.fill()});
+ M.layer(g,cam,.5,()=>rowOf(t,.5,WCAP[0],1010,M.tint('#c9cfa6','#3b63ad',s),120,11));
+ M.layer(g,cam,.72,()=>rowOf(t,.72,WCAP[1],1120,M.tint('#d8c479','#34579b',s),190,23));
+ let info;const open=ramp(t,T.part-.25,T.part+.35);
+ const push=x=>{let p=0;const sx=x;for(let k=0;k<3;k++){let a=walk(t);for(let j=0;j<k;j++)a+=wid[j]+GAP;const b=a+wid[k];const cx=(a+b)/2,hw=(b-a)/2+120;if(Math.abs(sx-cx)<hw)p+=(sx<cx?-1:1)*1.15*(1-Math.abs(sx-cx)/hw*.55)}return p*open};
+ M.layer(g,cam,1,()=>{g.fillStyle=M.tint('#e2b04a','#1f4488',s);g.fillRect(-2000,1010,7000,2400);
+  if(t>5.3){for(let k=0;k<3;k++){const q=tiger(t,k,985);if(k==2)info=q}}});
+ /* fileira da frente: abre como cortina para os lados; depois só passam hastes rápidas em primeiro plano */
+ if(t<T.part+1)for(let i=0;i<6;i++){const sd=i<3?-1:1,x=[110,480,850,1130,1490,1850][i],u=ramp(t,T.part-.35+Math.abs(x-W/2)*-.00022+.2,T.part+.55,'in'),delay=T.field-.24+Math.abs(x-W/2)/W*.3;
+  stalk(x+sd*u*1300,1092+u*60,WCAP[2],{sway:lerp(wind(x,t)*.75,sd*1.5,ramp(t,T.part-.3,T.part+.3)),grow:spring(t-delay,1.4,.48),col:i%2?K.wheat:'#efae10',seed:i})}
+ [[5.9,0],[6.9,1],[7.7,2]].forEach(([at,k])=>{const u=(t-at)/.75;if(u>0&&u<1){stalk(lerp(W+500,-900,u),1500,210,{sway:-.5+.6*u,grow:1,col:'#b97a08',seed:k})}});
+ {const q=ramp(t,T.tear,T.drop,u=>u*u*u);if(q>0){const z=1.22;plate(W/2-(1-q)*786,H+330-q*760,250,{tip:.62})}}
+ if(info&&t>T.sad+.35){/* lágrima: enche no olho e cai */const f=ramp(t,T.sad+.35,T.tear,'inOut'),e=info.eye;M.layer(g,cam,1,()=>{const y=e[1]+20+down*(1330);info.ty=y;const r=26*f,st=1+down*.8;g.fillStyle='#dff3ff';g.beginPath();g.moveTo(e[0]-6,y-r*1.7*st);g.bezierCurveTo(e[0]+r*.3,y-r*.6,e[0]+r,y-r*.2,e[0]+r-6,y+r*.35);g.arc(e[0]-6,y+r*.35,r,0,Math.PI);g.bezierCurveTo(e[0]-r-6,y-r*.2,e[0]-r*.3-6,y-r*.6,e[0]-6,y-r*1.7*st);g.fill()})}}
+function punch(t){const h=t-T.drop;g.fillStyle=K.wheat;g.fillRect(0,0,W,H);const z=lerp(250/505,1,spring(h+.04,1.9,.62)),tp=.62*Math.exp(-9*h);const R=505,wob=Math.exp(-3*h)*Math.sin(h*24)*.03;
+ g.save();g.translate(W/2,H/2);g.scale(z*(1+wob),z*(1-wob));g.translate(-W/2,-H/2);
+ g.fillStyle='rgba(120,70,0,.28)';g.beginPath();g.ellipse(W/2+26,H/2+38*(1-tp),R,R*(1-tp),0,0,TAU);g.fill();plate(W/2,H/2,R,{tip:tp});if(tp>.02)return g.restore();
+ g.fillStyle=K.cream;g.beginPath();g.arc(W/2,H/2,R*.68,0,TAU);g.fill();
+ g.save();g.beginPath();g.arc(W/2,H/2,R*.68,0,TAU);g.clip();for(let i=0;i<4;i++){const r=(h-i*.13)*900;if(r>0){g.globalAlpha=Math.exp(-3.2*h);g.strokeStyle=K.sky;g.lineWidth=26-4*i;g.beginPath();g.arc(W/2,H/2,r,0,TAU);g.stroke()}}g.restore();g.restore();
+ g.save();g.beginPath();g.arc(W/2,H/2,Math.max(0,h*1100-40),0,TAU);g.clip();
+ M.words(g,t,'Tigre\nnão come\ntrigo.',{x:W/2,y:H/2-172,size:118,font:'Anybody',weight:900,color:K.ink,align:'center',lead:.98,from:T.drop+.04,to:S,fade:.05});g.restore();
+ /* o rabo fica: última palavra é do bicho */
+ const a=ramp(t,T.read+.35,T.read+1.2,'out'),pts=[];let p=[W+90-a*40,H-40],an=Math.PI+.62;for(let j=0;j<=20;j++){const u=j/20;pts.push([...p]);an+=(.02+.135*u)*Math.sin(t*3.1-u*2.4)*1.1+.012;p=[p[0]+Math.cos(an)*36*a,p[1]-Math.sin(an-Math.PI)*36*a*1]}
+ if(a>0){g.lineCap='round';for(let j=1;j<=20;j++){g.strokeStyle=(j%4==0||j>17)?K.ink:'#ffd45c';g.lineWidth=92*(1-.35*j/20);g.beginPath();g.moveTo(...pts[j-1]);g.lineTo(...pts[j]);g.stroke()}}}
+/* grão de impressão, em doze por segundo */
+const tile=(()=>{const n=512,k=document.createElement('canvas');k.width=k.height=n;const x=k.getContext('2d'),d=x.createImageData(n,n);let s=7;for(let i=0;i<n*n;i++){s=(s*16807)%2147483647;const v=s/2147483647;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v>.5?255:0;d.data[i*4+3]=Math.abs(v-.5)*34}x.putImageData(d,0,0);return k})();
+function draw(t){g.setTransform(dpr,0,0,dpr,0,0);M.begin(W,H);
+ if(t<T.field){const u=ramp(t,T.dive,T.field,q=>q*q*q),tx=X1+(rowLayout[4].x+CAP*.51)*FIT,ty=row[1].y-PR*FIT,close=1-ramp(t,.35,1.75,'inOut');
+  const z=lerp(1,1.85,close)*Math.exp(u*2.9),fx=lerp(lerp(W/2,1010,close),tx,Math.min(1,u*0+ramp(t,T.dive-.25,T.dive+.35,'inOut'))),fy=lerp(lerp(H/2,370,close),ty,ramp(t,T.dive-.25,T.dive+.35,'inOut'));
+  g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-fx,-fy);pratos(t);g.restore()}
+ else if(t<T.drop)field(t);else punch(t);
+ const f=Math.floor(t*12);g.save();g.globalCompositeOperation='multiply';g.fillStyle=g.createPattern(tile,'repeat');g.translate(-hash(f)*512,-hash(f,2)*512);g.globalAlpha=.55;g.fillRect(0,0,W+512,H+512);g.restore()}
+M.define({width:W,height:H,fps:24,seconds:S,draw,events,ready:document.fonts.load('900 100px Anybody')});
+</script>

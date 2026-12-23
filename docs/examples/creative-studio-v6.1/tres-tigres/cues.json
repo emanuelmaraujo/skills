@@ -1,0 +1,992 @@
+{
+"seconds": 14.6,
+"cues": [
+{
+"t": 0,
+"bus": "foley",
+"file": "audio/cermmisc-cu-ceramic-plate-spinning-long.flac",
+"in": 3.2,
+"out": 3.75,
+"level": true,
+"gain": -10,
+"pan": -0.4,
+"fade_in": 0.05
+},
+{
+"t": 0.3572,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -0.58
+},
+{
+"t": 0.48,
+"bus": "foley",
+"file": "audio/cermmisc-cu-ceramic-plate-spinning-short.flac",
+"out": 0.95,
+"level": true,
+"gain": -3,
+"tune": 0,
+"pan": 0.315,
+"fade_out": 0.25
+},
+{
+"t": 0.4956,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -0.51
+},
+{
+"t": 0.5002,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -2.44,
+"tune": 0
+},
+{
+"t": 0.6294,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -2.06
+},
+{
+"t": 1.0553,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -1.22
+},
+{
+"t": 1.18,
+"bus": "foley",
+"file": "audio/cermmisc-cu-ceramic-plate-spinning-short.flac",
+"out": 0.95,
+"level": true,
+"gain": -2,
+"tune": 3,
+"pan": 0.315,
+"fade_out": 0.25
+},
+{
+"t": 1.1913,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -0.5
+},
+{
+"t": 1.2004,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -3.85,
+"tune": 3
+},
+{
+"t": 1.323,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D5",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": 1.68
+},
+{
+"t": 1.4812,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -1.75
+},
+{
+"t": 1.6269,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "C5",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": 0.57
+},
+{
+"t": 1.76,
+"bus": "foley",
+"file": "audio/cermmisc-cu-ceramic-plate-spinning-short.flac",
+"out": 0.95,
+"level": true,
+"gain": -1,
+"tune": -3,
+"pan": 0.315,
+"fade_out": 0.25
+},
+{
+"t": 1.7787,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E5",
+"strength": 0.65,
+"seconds": 0.4,
+"gain": -3.34
+},
+{
+"t": 1.7852,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -4.91,
+"tune": -4
+},
+{
+"t": 2.5519,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": [
+"E3",
+"B3",
+"E4",
+"G4",
+"B4",
+"E5"
+],
+"strength": 0.5,
+"seconds": 1.2,
+"gain": -4.35,
+"strum": 0.07
+},
+{
+"t": 3.0,
+"bus": "trigo",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"in": 6.1,
+"out": 7.3,
+"level": true,
+"gain": -4,
+"fade_in": 0.3,
+"fade_out": 0.5,
+"pan": -0.3,
+"eq": [
+1500,
+9000
+]
+},
+{
+"t": 3.133,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -6.11,
+"pan": -0.4
+},
+{
+"t": 3.1348,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.5,
+"seconds": 0.6,
+"gain": -4.74
+},
+{
+"t": 3.4062,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -5.03,
+"pan": -0.29000000000000004
+},
+{
+"t": 3.6774,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -4.91,
+"pan": -0.18000000000000002
+},
+{
+"t": 3.6827,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.5,
+"seconds": 0.6,
+"gain": -3.13
+},
+{
+"t": 3.961,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -5.96,
+"pan": -0.07
+},
+{
+"t": 4.1,
+"bus": "trigo",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"in": 6.1,
+"out": 7.3,
+"level": true,
+"gain": -7,
+"fade_in": 0.4,
+"fade_out": 0.4,
+"pan": 0.3,
+"eq": [
+1500,
+8000
+]
+},
+{
+"t": 4.2152,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D5",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -5.3,
+"pan": 0.03999999999999998
+},
+{
+"t": 4.2207,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.5,
+"seconds": 0.6,
+"gain": -4.33
+},
+{
+"t": 4.4966,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -5.85,
+"pan": 0.15000000000000002
+},
+{
+"t": 4.7681,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.5,
+"seconds": 0.6,
+"gain": -3.52
+},
+{
+"t": 4.7686,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -6.57,
+"pan": 0.26
+},
+{
+"t": 5.0238,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.45,
+"seconds": 0.6,
+"gain": -5.07,
+"pan": 0.37
+},
+{
+"t": 5.05,
+"bus": "trigo",
+"file": "audio/objbook-book-page-turn-01.flac",
+"level": true,
+"gain": -9,
+"out": 1
+},
+{
+"t": 5.5946,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -3.8,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 5.5986,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 1.46
+},
+{
+"t": 5.8666,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -6.58,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 5.874,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": -0.01
+},
+{
+"t": 6.0018,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "B2",
+"strength": 0.5,
+"seconds": 0.18,
+"gain": -5.71
+},
+{
+"t": 6.1339,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 1.57
+},
+{
+"t": 6.1367,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -2.61,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 6.1423,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "E5",
+"strength": 0.5,
+"seconds": 0.2,
+"gain": -7.31,
+"bend": [
+0,
+-2
+]
+},
+{
+"t": 6.4108,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -8.65,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 6.414,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A#2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 0.33
+},
+{
+"t": 6.5454,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.5,
+"seconds": 0.18,
+"gain": -3.93
+},
+{
+"t": 6.6829,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "B2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 1.19
+},
+{
+"t": 6.6889,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -3.51,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 6.9486,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -10.03,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 6.9618,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A#2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": -1.82
+},
+{
+"t": 7.0899,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.5,
+"seconds": 0.18,
+"gain": -4.89
+},
+{
+"t": 7.2078,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -2.47,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 7.212,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.5,
+"seconds": 0.2,
+"gain": -8.52,
+"bend": [
+0,
+-2
+]
+},
+{
+"t": 7.2301,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": -0.44
+},
+{
+"t": 7.4869,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -6.78,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 7.4889,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 0.75
+},
+{
+"t": 7.6137,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "B2",
+"strength": 0.5,
+"seconds": 0.18,
+"gain": -2.92
+},
+{
+"t": 7.7596,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 0.14
+},
+{
+"t": 7.7635,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -3.8,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 8.0293,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -6.47,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 8.0312,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": -1.11
+},
+{
+"t": 8.1713,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.5,
+"seconds": 0.18,
+"gain": -5.14
+},
+{
+"t": 8.2985,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.5,
+"seconds": 0.2,
+"gain": -7.61,
+"bend": [
+0,
+-2
+]
+},
+{
+"t": 8.3005,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 0.41
+},
+{
+"t": 8.3034,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -3.75,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 8.5701,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -2.83,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 8.5767,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A#2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": 0.35
+},
+{
+"t": 8.7103,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.5,
+"seconds": 0.18,
+"gain": -3.98
+},
+{
+"t": 8.8409,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "B2",
+"strength": 0.75,
+"seconds": 0.22,
+"gain": -1.22
+},
+{
+"t": 8.8468,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -4.11,
+"tune": -5,
+"seconds": 0.25
+},
+{
+"t": 9.2503,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -2.77
+},
+{
+"t": 9.2561,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.71,
+"tune": 0
+},
+{
+"t": 9.3201,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -1.48
+},
+{
+"t": 9.3234,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -12.23,
+"tune": 1
+},
+{
+"t": 9.3902,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.18,
+"tune": 2
+},
+{
+"t": 9.3945,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -3.82
+},
+{
+"t": 9.4612,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.7,
+"tune": 3
+},
+{
+"t": 9.4614,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E5",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -1.59
+},
+{
+"t": 9.5361,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -11.07,
+"tune": 4
+},
+{
+"t": 9.537,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D5",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -4.68
+},
+{
+"t": 9.6025,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -12.92,
+"tune": 5
+},
+{
+"t": 9.6071,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -5.02
+},
+{
+"t": 9.9974,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "B3",
+"strength": 0.55,
+"seconds": 0.4,
+"gain": 0.02,
+"bend": [
+0,
+-1.5
+]
+},
+{
+"t": 10.283,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "A3",
+"strength": 0.55,
+"seconds": 0.4,
+"gain": 2.37,
+"bend": [
+0,
+-1.5
+]
+},
+{
+"t": 10.571,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "G3",
+"strength": 0.55,
+"seconds": 0.4,
+"gain": -1.61,
+"bend": [
+0,
+-1.5
+]
+},
+{
+"t": 10.8355,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": 1.5,
+"bend": [
+0,
+-1.5
+]
+},
+{
+"t": 10.8426,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.4,
+"seconds": 1,
+"gain": -7.64
+},
+{
+"t": 11.74,
+"bus": "foley",
+"file": "audio/watrdrip-cu-on-ceramic-plate.flac",
+"take": 0,
+"gain": 3
+},
+{
+"t": 11.95,
+"bus": "foley",
+"file": "audio/cermmisc-cu-ceramic-plate-spinning-short.flac",
+"in": 2.15,
+"out": 2.9,
+"level": true,
+"gain": -15
+},
+{
+"t": 11.9949,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -9.51
+},
+{
+"t": 12.0029,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": -2.35
+},
+{
+"t": 12.1284,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": 1.7
+},
+{
+"t": 12.1323,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8.13
+},
+{
+"t": 12.2991,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8.32
+},
+{
+"t": 12.3151,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": -1.55
+},
+{
+"t": 12.4725,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": -1.37
+},
+{
+"t": 12.4787,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8.35
+},
+{
+"t": 12.5949,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -9.17
+},
+{
+"t": 12.6034,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": -0.73
+},
+{
+"t": 12.7997,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E5",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": -3.75
+},
+{
+"t": 12.8001,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -7.9
+},
+{
+"t": 12.9509,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.7,
+"seconds": 0.35,
+"gain": -1.09
+},
+{
+"t": 12.9521,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8.42
+},
+{
+"t": 12.9539,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.85,
+"seconds": 0.9,
+"gain": -1.95
+},
+{
+"t": 14.0055,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "B2",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -4.05
+},
+{
+"t": 14.1375,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-large-hit.flac",
+"take": "next",
+"gain": -6.95
+},
+{
+"t": 14.1429,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.7,
+"seconds": 0.5,
+"gain": -1.56
+}
+],
+"space": {
+"room": [
+6,
+5,
+3
+],
+"walls": "wood"
+},
+"buses": {
+"foley": {
+"gain": 0
+}
+}
+}

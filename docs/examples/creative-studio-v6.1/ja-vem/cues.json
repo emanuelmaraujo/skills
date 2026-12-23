@@ -1,0 +1,1289 @@
+{
+"seconds": 13.4,
+"cues": [
+{
+"t": 0,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.58
+},
+{
+"t": 0,
+"bus": "onibus",
+"file": "audio/vehbus-partridge-family-school-bus-in-and-stop.flac",
+"in": 2,
+"out": 3.9,
+"level": true,
+"gain": -16,
+"fade_in": 0.1,
+"fade_out": 0.4,
+"eq": [
+100,
+1500
+],
+"pan": -0.4
+},
+{
+"t": 0.0002,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -1.44
+},
+{
+"t": 0.0058,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -5.68,
+"pan": -0.2
+},
+{
+"t": 0.2546,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -18.51
+},
+{
+"t": 0.2551,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "B4",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -5.07,
+"pan": -0.2
+},
+{
+"t": 0.2578,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"B3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -8.06,
+"pan": 0.2
+},
+{
+"t": 0.4961,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -23.22
+},
+{
+"t": 0.5003,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -11.85,
+"tune": 4
+},
+{
+"t": 0.7511,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -18.5
+},
+{
+"t": 0.7525,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"B3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -4.32,
+"pan": 0.2
+},
+{
+"t": 0.7559,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -6.02,
+"pan": -0.2
+},
+{
+"t": 1.001,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -23.75
+},
+{
+"t": 1.0021,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "G5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -6.92,
+"pan": -0.2
+},
+{
+"t": 1.0043,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -3.91
+},
+{
+"t": 1.2474,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -17.43
+},
+{
+"t": 1.2489,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"B3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -9.34,
+"pan": 0.2
+},
+{
+"t": 1.4941,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -24.11
+},
+{
+"t": 1.5016,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -11.35,
+"tune": 4
+},
+{
+"t": 1.7,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": 13,
+"gain": 0,
+"seconds": 0.12
+},
+{
+"t": 1.7469,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -19.03
+},
+{
+"t": 1.7479,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"B3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6.91,
+"pan": 0.2
+},
+{
+"t": 1.996,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -23.3
+},
+{
+"t": 2.0,
+"bus": "foley",
+"file": "audio/objbook-book-page-turn-03.flac",
+"level": true,
+"gain": -9,
+"out": 0.7
+},
+{
+"t": 2.0092,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -2.96
+},
+{
+"t": 2.2555,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -19.85
+},
+{
+"t": 2.2572,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"B3"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -8.57,
+"pan": 0.2
+},
+{
+"t": 2.4948,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -11.07,
+"tune": 4
+},
+{
+"t": 2.4957,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -23.74
+},
+{
+"t": 2.6478,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "B4",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -4.98,
+"pan": -0.2
+},
+{
+"t": 2.7506,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"B3"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -7.33,
+"pan": 0.2
+},
+{
+"t": 2.7523,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -18.13
+},
+{
+"t": 2.9988,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -21.54
+},
+{
+"t": 3.0025,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -2.63,
+"pan": -0.2
+},
+{
+"t": 3.0067,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "E2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -1.52
+},
+{
+"t": 3.2455,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -18.8
+},
+{
+"t": 3.2533,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"B3"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -7.01,
+"pan": 0.2
+},
+{
+"t": 3.4971,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.58,
+"tune": 4
+},
+{
+"t": 3.4973,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -23.71
+},
+{
+"t": 3.5092,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "E5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -6.61,
+"pan": -0.2
+},
+{
+"t": 3.7449,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -17.43
+},
+{
+"t": 3.7473,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"B3"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -5.61,
+"pan": 0.2
+},
+{
+"t": 4.0019,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -2.31
+},
+{
+"t": 4.0033,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.67
+},
+{
+"t": 4.0493,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.6,
+"seconds": 0.5,
+"gain": -3.32
+},
+{
+"t": 4.05,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.2,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.2504,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"C4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -5.93,
+"pan": 0.2
+},
+{
+"t": 4.2507,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -20.65
+},
+{
+"t": 4.33,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.45,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.4521,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "F#5",
+"strength": 0.6,
+"seconds": 0.5,
+"gain": -3.37
+},
+{
+"t": 4.5024,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -9.81,
+"tune": 4
+},
+{
+"t": 4.5075,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.51
+},
+{
+"t": 4.57,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.68,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.7488,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"C4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -10.03,
+"pan": 0.2
+},
+{
+"t": 4.7599,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -20.82
+},
+{
+"t": 4.78,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 4.7873,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "A5",
+"strength": 0.6,
+"seconds": 0.5,
+"gain": -3.35
+},
+{
+"t": 4.95,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+8,
+9
+],
+"gain": -14,
+"seconds": 0.05,
+"tune": 9
+},
+{
+"t": 5.0041,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -1.89
+},
+{
+"t": 5.0084,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -23.44
+},
+{
+"t": 5.2399,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -17.47
+},
+{
+"t": 5.2433,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"C4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -8.52,
+"pan": 0.2
+},
+{
+"t": 5.4528,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": "G4",
+"strength": 0.4,
+"seconds": 0.4,
+"gain": -8.73
+},
+{
+"t": 5.4962,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "G5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -3.5,
+"pan": -0.2
+},
+{
+"t": 5.4975,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.78
+},
+{
+"t": 5.4991,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.25,
+"tune": 4
+},
+{
+"t": 5.7406,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -16.92
+},
+{
+"t": 5.7497,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"C4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6.86,
+"pan": 0.2
+},
+{
+"t": 5.9157,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": "F#4",
+"strength": 0.4,
+"seconds": 0.4,
+"gain": -10.17
+},
+{
+"t": 6.001,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -24.11
+},
+{
+"t": 6.0022,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "E5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -6.64,
+"pan": -0.2
+},
+{
+"t": 6.0029,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": -1.8
+},
+{
+"t": 6.2494,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -18.47
+},
+{
+"t": 6.2552,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"A3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -7.14,
+"pan": 0.2
+},
+{
+"t": 6.3897,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": "E4",
+"strength": 0.4,
+"seconds": 0.4,
+"gain": -11.75
+},
+{
+"t": 6.5005,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.59,
+"tune": 4
+},
+{
+"t": 6.5024,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -6.35,
+"pan": -0.2
+},
+{
+"t": 6.5029,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.75
+},
+{
+"t": 6.7487,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -19.61
+},
+{
+"t": 6.7556,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"A3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6.65,
+"pan": 0.2
+},
+{
+"t": 6.8601,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": "D4",
+"strength": 0.4,
+"seconds": 0.4,
+"gain": -8.9
+},
+{
+"t": 6.9957,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "B4",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -6.51,
+"pan": -0.2
+},
+{
+"t": 7.0001,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.65,
+"seconds": 0.3,
+"gain": 2.17
+},
+{
+"t": 7.0044,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -21.98
+},
+{
+"t": 7.2508,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -20.22
+},
+{
+"t": 7.2557,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"A3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -7.11,
+"pan": 0.2
+},
+{
+"t": 7.35,
+"bus": "foley",
+"file": "audio/comcell-vibration.flac",
+"out": 0.42,
+"level": true,
+"gain": -2
+},
+{
+"t": 7.3607,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": [
+"D5",
+"G5"
+],
+"strength": 0.7,
+"seconds": 0.9,
+"gain": -3.09
+},
+{
+"t": 7.5003,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -9.77,
+"tune": 4
+},
+{
+"t": 7.5051,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.71
+},
+{
+"t": 7.7501,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -16.48
+},
+{
+"t": 7.7529,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"A3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -8.23,
+"pan": 0.2
+},
+{
+"t": 7.9,
+"bus": "onibus",
+"file": "audio/vehbus-partridge-family-school-bus-in-and-stop.flac",
+"in": 24.2,
+"out": 26.6,
+"level": true,
+"gain": 2,
+"tune": -4,
+"fade_in": 0.5,
+"fade_out": 0.4,
+"pan": -0.2
+},
+{
+"t": 7.9,
+"bus": "onibus",
+"file": "audio/r05-32-car-or-bus-sound.flac",
+"in": 2,
+"out": 5,
+"level": true,
+"gain": -1,
+"tune": -9,
+"fade_in": 0.5,
+"fade_out": 1.4,
+"eq": [
+40,
+700
+]
+},
+{
+"t": 9.33,
+"bus": "foley",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"in": 6.1,
+"out": 6.5,
+"level": true,
+"gain": -6,
+"fade_out": 0.25
+},
+{
+"t": 9.4987,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "E5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -2.3,
+"pan": -0.2
+},
+{
+"t": 9.5002,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -22.18
+},
+{
+"t": 9.5038,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.82,
+"tune": 4
+},
+{
+"t": 9.751,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"B3",
+"D4"
+],
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6.7,
+"pan": 0.2
+},
+{
+"t": 9.7512,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -16.59
+},
+{
+"t": 9.7519,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "G5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -5.13,
+"pan": -0.2
+},
+{
+"t": 9.78,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 10,
+"gain": -6
+},
+{
+"t": 10.2,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1
+],
+"gain": -8,
+"seconds": 0.2
+},
+{
+"t": 10.2626,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "A5",
+"strength": 0.55,
+"seconds": 0.7,
+"gain": -5.55,
+"pan": -0.2
+},
+{
+"t": 10.62,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 10,
+"gain": -7,
+"tune": -2
+},
+{
+"t": 10.85,
+"bus": "onibus",
+"file": "audio/r05-32-car-or-bus-sound.flac",
+"in": 0.4,
+"out": 1.7,
+"level": true,
+"gain": -5,
+"tune": -5,
+"fade_in": 0.1,
+"fade_out": 0.9,
+"pan": 0.3
+},
+{
+"t": 11.2518,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.8,
+"seconds": 1.2,
+"gain": -0.42
+},
+{
+"t": 11.2532,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"G3",
+"B3",
+"D4"
+],
+"strength": 0.65,
+"seconds": 0.8,
+"gain": -4.95
+},
+{
+"t": 11.2546,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "G5",
+"strength": 0.6,
+"seconds": 1.4,
+"gain": -5.05
+},
+{
+"t": 11.6224,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -5.56
+},
+{
+"t": 11.7479,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -5.95
+},
+{
+"t": 11.8767,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.6,
+"seconds": 0.8,
+"gain": -5.3
+},
+{
+"t": 11.994,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.6,
+"seconds": 0.8,
+"gain": -2.74
+}
+],
+"space": {
+"room": [
+5,
+4,
+3
+],
+"walls": "soft"
+},
+"buses": {
+"onibus": {
+"gain": 0
+},
+"foley": {
+"gain": 2
+}
+}
+}

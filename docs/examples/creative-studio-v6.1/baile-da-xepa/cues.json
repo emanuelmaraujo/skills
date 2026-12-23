@@ -1,0 +1,2857 @@
+{
+"seconds": 13,
+"cues": [
+{
+"t": 0,
+"bus": "lugar",
+"file": "audio/ambpubl-crowd-walla-at-outdoor-farmers-market.flac",
+"loop": 13,
+"gain": -13,
+"dist": 0.6,
+"eq": [
+200,
+5000
+]
+},
+{
+"t": 0.0,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 0,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.6,
+"seconds": 0.4,
+"gain": -0.25
+},
+{
+"t": 0,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -8.41
+},
+{
+"t": 0.1281,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -16.44
+},
+{
+"t": 0.25,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 0.2537,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -10.83
+},
+{
+"t": 0.3736,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -16.52
+},
+{
+"t": 0.4998,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -14.41
+},
+{
+"t": 0.5,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 0.5027,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.6,
+"seconds": 0.4,
+"gain": -2.87
+},
+{
+"t": 0.53,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+13,
+12,
+9,
+8,
+6,
+4,
+3,
+1
+],
+"gain": -5,
+"pan": 0.15,
+"tune": -5,
+"seconds": 0.2,
+"eq": [
+80,
+5000
+]
+},
+{
+"t": 0.6068,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -19.25
+},
+{
+"t": 0.75,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 0.7526,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -12.66
+},
+{
+"t": 0.78,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+13,
+12,
+9,
+8,
+6,
+4,
+3,
+1
+],
+"gain": -5,
+"pan": 0.15,
+"tune": -5,
+"seconds": 0.2,
+"eq": [
+80,
+5000
+]
+},
+{
+"t": 0.877,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -15.3
+},
+{
+"t": 0.9949,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.6,
+"seconds": 0.4,
+"gain": -3.93
+},
+{
+"t": 0.995,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -13.78
+},
+{
+"t": 1.0,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 1.03,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+13,
+12,
+9,
+8,
+6,
+4,
+3,
+1
+],
+"gain": -5,
+"pan": 0.15,
+"tune": -5,
+"seconds": 0.2,
+"eq": [
+80,
+5000
+]
+},
+{
+"t": 1.055,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+6,
+8,
+9,
+12,
+13
+],
+"gain": -6,
+"pan": 0.45,
+"tune": -8,
+"seconds": 0.2,
+"eq": [
+80,
+3500
+]
+},
+{
+"t": 1.1223,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -17.13
+},
+{
+"t": 1.2474,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -12.88
+},
+{
+"t": 1.25,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 1.28,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+13,
+12,
+9,
+8,
+6,
+4,
+3,
+1
+],
+"gain": -5,
+"pan": 0.15,
+"tune": -5,
+"seconds": 0.2,
+"eq": [
+80,
+5000
+]
+},
+{
+"t": 1.305,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+6,
+8,
+9,
+12,
+13
+],
+"gain": -6,
+"pan": 0.45,
+"tune": -8,
+"seconds": 0.2,
+"eq": [
+80,
+3500
+]
+},
+{
+"t": 1.3688,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -21.22
+},
+{
+"t": 1.4901,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.6,
+"seconds": 0.4,
+"gain": -3.39
+},
+{
+"t": 1.5,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 1.5141,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -13.73
+},
+{
+"t": 1.53,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+13,
+12,
+9,
+8,
+6,
+4,
+3,
+1
+],
+"gain": -5,
+"pan": 0.15,
+"tune": -5,
+"seconds": 0.2,
+"eq": [
+80,
+5000
+]
+},
+{
+"t": 1.555,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+6,
+8,
+9,
+12,
+13
+],
+"gain": -6,
+"pan": 0.45,
+"tune": -8,
+"seconds": 0.2,
+"eq": [
+80,
+3500
+]
+},
+{
+"t": 1.6267,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -18.08
+},
+{
+"t": 1.7443,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -8.96
+},
+{
+"t": 1.75,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+1,
+3,
+4,
+6,
+8,
+9,
+12,
+13
+],
+"gain": -1,
+"pan": -0.2,
+"seconds": 0.2
+},
+{
+"t": 1.78,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+13,
+12,
+9,
+8,
+6,
+4,
+3,
+1
+],
+"gain": -5,
+"pan": 0.15,
+"tune": -5,
+"seconds": 0.2,
+"eq": [
+80,
+5000
+]
+},
+{
+"t": 1.805,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": [
+6,
+8,
+9,
+12,
+13
+],
+"gain": -6,
+"pan": 0.45,
+"tune": -8,
+"seconds": 0.2,
+"eq": [
+80,
+3500
+]
+},
+{
+"t": 1.8765,
+"bus": "perc",
+"file": "audio/muscperc-cu-egg-shakers-shaking.flac",
+"take": [
+0,
+1,
+4,
+6
+],
+"gain": -19.62
+},
+{
+"t": 2.0117,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8
+],
+"gain": -2.78,
+"tune": -2,
+"seconds": 0.6
+},
+{
+"t": 2.25,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 3,
+"tune": -2,
+"pan": -0.5,
+"seconds": 0.5
+},
+{
+"t": 2.2531,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "G2",
+"strength": 0.75,
+"seconds": 0.3,
+"gain": -3.21
+},
+{
+"t": 2.3435,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -7.38,
+"tune": -3
+},
+{
+"t": 2.5,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 3,
+"tune": -4,
+"pan": -0.15,
+"seconds": 0.5
+},
+{
+"t": 2.5058,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "B2",
+"strength": 0.75,
+"seconds": 0.3,
+"gain": -0.81
+},
+{
+"t": 2.5978,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -9.34,
+"tune": -2
+},
+{
+"t": 2.75,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 3,
+"tune": 2,
+"pan": 0.2,
+"seconds": 0.5
+},
+{
+"t": 2.7527,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.75,
+"seconds": 0.3,
+"gain": -1.97
+},
+{
+"t": 2.8476,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -6.55,
+"tune": 1
+},
+{
+"t": 2.9945,
+"bus": "perc",
+"file": "audio/muscperc-cu-tambourine-hits-x5.flac",
+"take": 0,
+"gain": -6.5,
+"seconds": 0.5,
+"pan": 0.5
+},
+{
+"t": 2.9952,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "G3",
+"strength": 0.75,
+"seconds": 0.3,
+"gain": -0.99
+},
+{
+"t": 3,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 3,
+"tune": 0,
+"pan": 0.5,
+"seconds": 0.5
+},
+{
+"t": 3.1109,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -6.41,
+"tune": 3
+},
+{
+"t": 3.4932,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": -1.93,
+"seconds": 0.35
+},
+{
+"t": 3.4934,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -21.83,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 3.4997,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.6326168314081021,
+"seconds": 0.25,
+"gain": -1.87,
+"pan": -0.1
+},
+{
+"t": 3.5028,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": 1.2
+},
+{
+"t": 3.6229,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -19.77,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 3.684,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -26.43,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 3.7411,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.36330301913591795,
+"seconds": 0.2,
+"gain": -8.39,
+"pan": -0.35
+},
+{
+"t": 3.7552,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.5861081119807505,
+"seconds": 0.25,
+"gain": 0.61,
+"pan": -0.1
+},
+{
+"t": 3.763,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.93,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 3.8727,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -20.0,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 3.8796,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -5.01,
+"seconds": 0.3
+},
+{
+"t": 3.8816,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": 0.1
+},
+{
+"t": 3.8885,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.6886203849137384,
+"seconds": 0.35,
+"gain": -2.44,
+"pan": -0.1
+},
+{
+"t": 3.9398,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -25.81,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 3.9847,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8.5,
+"tune": 4
+},
+{
+"t": 4.0017,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -20.88,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 4.1284,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -20.65,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 4.2096,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -25.84,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 4.2248,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.95,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 4.2397,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.43031820289701495,
+"seconds": 0.2,
+"gain": -8.29,
+"pan": -0.35
+},
+{
+"t": 4.2515,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -1.63
+},
+{
+"t": 4.2573,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.6042402947808436,
+"seconds": 0.25,
+"gain": -0.66,
+"pan": -0.1
+},
+{
+"t": 4.3525,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.44,
+"tune": 4
+},
+{
+"t": 4.3591,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.03,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 4.431,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -29.33,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 4.4871,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": 0.59
+},
+{
+"t": 4.4979,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "E5",
+"strength": 0.8712842650807017,
+"seconds": 0.35,
+"gain": -0.06,
+"pan": -0.1
+},
+{
+"t": 4.4984,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -22.49,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 4.5214,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": -0.08,
+"seconds": 0.35
+},
+{
+"t": 4.6313,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.03,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 4.6765,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.12,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 4.7487,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.40533652868829007,
+"seconds": 0.2,
+"gain": -6.03,
+"pan": -0.35
+},
+{
+"t": 4.7557,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -22.49,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 4.7618,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.830158323023533,
+"seconds": 0.25,
+"gain": 0.46,
+"pan": -0.1
+},
+{
+"t": 4.8722,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": -3.16
+},
+{
+"t": 4.888,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -5.57,
+"seconds": 0.3
+},
+{
+"t": 4.8953,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -19.93,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 4.9583,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -26.73,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 4.982,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.8178069108769035,
+"seconds": 0.25,
+"gain": 0.22,
+"pan": -0.1
+},
+{
+"t": 5.0122,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -20.06,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 5.0185,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -7.05,
+"tune": 4
+},
+{
+"t": 5.1212,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.6276748614916112,
+"seconds": 0.25,
+"gain": -0.55,
+"pan": -0.1
+},
+{
+"t": 5.1288,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -23.21,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 5.1724,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.03,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 5.254,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -19.72,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 5.2588,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.3845329058570738,
+"seconds": 0.2,
+"gain": -8.56,
+"pan": -0.35
+},
+{
+"t": 5.2699,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -3.87
+},
+{
+"t": 5.365,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.7378380028611848,
+"seconds": 0.16999999999999998,
+"gain": 2.08,
+"pan": -0.1
+},
+{
+"t": 5.3658,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -17.05,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 5.3915,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -9.98,
+"tune": 4
+},
+{
+"t": 5.4415,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.79,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 5.4766,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": -1.65,
+"seconds": 0.35
+},
+{
+"t": 5.506,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "F4",
+"strength": 0.5871641523510356,
+"seconds": 0.25,
+"gain": 0.55,
+"pan": -0.1
+},
+{
+"t": 5.5097,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": 2.02
+},
+{
+"t": 5.5098,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -24.16,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 5.642,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.65,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 5.6925,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -25.72,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 5.744,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "C3",
+"strength": 0.5113304693404648,
+"seconds": 0.2,
+"gain": -6.88,
+"pan": -0.35
+},
+{
+"t": 5.7549,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.44,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 5.7549,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.6250401514026208,
+"seconds": 0.25,
+"gain": -1.23,
+"pan": -0.1
+},
+{
+"t": 5.8634,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": -0.09
+},
+{
+"t": 5.8766,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -20.92,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 5.8777,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "C5",
+"strength": 0.8746164709998212,
+"seconds": 0.35,
+"gain": -4.64,
+"pan": -0.1
+},
+{
+"t": 5.8787,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -4.56,
+"seconds": 0.3
+},
+{
+"t": 5.9439,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -27.71,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 5.9864,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.29,
+"tune": 4
+},
+{
+"t": 6.0062,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -20.49,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 6.1191,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.3,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 6.2017,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.43,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 6.2405,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.8401220170724468,
+"seconds": 0.25,
+"gain": -1.72,
+"pan": -0.1
+},
+{
+"t": 6.2475,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -0.92
+},
+{
+"t": 6.2578,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -21.95,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 6.2586,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "C3",
+"strength": 0.5100895677085933,
+"seconds": 0.2,
+"gain": -6.94,
+"pan": -0.35
+},
+{
+"t": 6.365,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -20.51,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 6.3654,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -13.13,
+"tune": 4
+},
+{
+"t": 6.4378,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.8,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 6.5065,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": 0.28
+},
+{
+"t": 6.5085,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -18.9,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 6.5098,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": 0.12,
+"seconds": 0.35
+},
+{
+"t": 6.5141,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.6177024663067341,
+"seconds": 0.16999999999999998,
+"gain": -1.03,
+"pan": -0.1
+},
+{
+"t": 6.6168,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.49,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 6.6294,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.6584474850548375,
+"seconds": 0.16999999999999998,
+"gain": -0.16,
+"pan": -0.1
+},
+{
+"t": 6.6826,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -25.2,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 6.7422,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "C5",
+"strength": 0.7694414608445955,
+"seconds": 0.25,
+"gain": -1.96,
+"pan": -0.1
+},
+{
+"t": 6.7576,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -21.1,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 6.7583,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "A2",
+"strength": 0.5260101502722399,
+"seconds": 0.2,
+"gain": -6.72,
+"pan": -0.35
+},
+{
+"t": 6.8664,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -3.2,
+"seconds": 0.3
+},
+{
+"t": 6.8802,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -20.39,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 6.8857,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": -4.08
+},
+{
+"t": 6.9355,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.17,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 6.9994,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -21.67,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 6.9996,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.8061631481075513,
+"seconds": 0.25,
+"gain": -2.22,
+"pan": -0.1
+},
+{
+"t": 7.0025,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -7.51,
+"tune": 4
+},
+{
+"t": 7.1468,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -19.51,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 7.1978,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -29.52,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 7.2344,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "A2",
+"strength": 0.36734365052698437,
+"seconds": 0.2,
+"gain": -7.99,
+"pan": -0.35
+},
+{
+"t": 7.2426,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -3.13
+},
+{
+"t": 7.2537,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "F#4",
+"strength": 0.8491269252969715,
+"seconds": 0.25,
+"gain": -1.19,
+"pan": -0.1
+},
+{
+"t": 7.2578,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -25.71,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 7.3815,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.22,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 7.3851,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -10.71,
+"tune": 4
+},
+{
+"t": 7.4283,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -26.94,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 7.62,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 10,
+"gain": -7
+},
+{
+"t": 7.9978,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.7,
+"seconds": 0.25,
+"gain": -3.32,
+"bend": [
+0,
+7
+]
+},
+{
+"t": 8.0,
+"bus": "foley",
+"file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
+"level": true,
+"gain": -7,
+"out": 0.5
+},
+{
+"t": 8.4789,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.8,
+"seconds": 0.18,
+"gain": -6.84
+},
+{
+"t": 8.5,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 5,
+"tune": -5,
+"pan": -0.5,
+"seconds": 0.6
+},
+{
+"t": 8.501,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0
+],
+"gain": 0.41,
+"seconds": 0.4
+},
+{
+"t": 8.5073,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.9,
+"seconds": 0.2,
+"gain": -0.96
+},
+{
+"t": 8.7365,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0
+],
+"gain": 0.72,
+"seconds": 0.4
+},
+{
+"t": 8.748,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.8,
+"seconds": 0.18,
+"gain": -1.39
+},
+{
+"t": 8.75,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 5,
+"tune": -5,
+"pan": -0.15,
+"seconds": 0.6
+},
+{
+"t": 8.7557,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "B2",
+"strength": 0.9,
+"seconds": 0.2,
+"gain": 0.08
+},
+{
+"t": 8.9866,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0
+],
+"gain": -1.61,
+"seconds": 0.4
+},
+{
+"t": 8.9936,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.8,
+"seconds": 0.18,
+"gain": -4.01
+},
+{
+"t": 9,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 5,
+"tune": -5,
+"pan": 0.2,
+"seconds": 0.6
+},
+{
+"t": 9.012,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.9,
+"seconds": 0.2,
+"gain": -0.68
+},
+{
+"t": 9.25,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+2,
+1,
+4,
+0
+],
+"gain": 5,
+"tune": -5,
+"pan": 0.5,
+"seconds": 0.6
+},
+{
+"t": 9.2519,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0
+],
+"gain": -0.5,
+"seconds": 0.4
+},
+{
+"t": 9.2607,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.9,
+"seconds": 0.2,
+"gain": -1.05
+},
+{
+"t": 9.2764,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G5",
+"strength": 0.8,
+"seconds": 0.18,
+"gain": -3.78
+},
+{
+"t": 9.4782,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.18,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 9.4926,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "G4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -8.9,
+"pan": 0.25
+},
+{
+"t": 9.4985,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": 1.65
+},
+{
+"t": 9.5,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 7,
+"seconds": 0.15,
+"pan": -0.4
+},
+{
+"t": 9.5009,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": -2.89,
+"seconds": 0.35
+},
+{
+"t": 9.5098,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.762048159301958,
+"seconds": 0.25,
+"gain": 2.54,
+"pan": -0.1
+},
+{
+"t": 9.6242,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.06,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 9.625,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 8,
+"seconds": 0.15,
+"pan": -0.28
+},
+{
+"t": 9.6922,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -26.4,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 9.7466,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.7850955097807657,
+"seconds": 0.25,
+"gain": 0.06,
+"pan": -0.1
+},
+{
+"t": 9.7481,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.444717577517029,
+"seconds": 0.2,
+"gain": -5.82,
+"pan": -0.35
+},
+{
+"t": 9.75,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 9,
+"seconds": 0.15,
+"pan": -0.16000000000000003
+},
+{
+"t": 9.7577,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -21.72,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 9.8708,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D5",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -4.61,
+"pan": 0.25
+},
+{
+"t": 9.8747,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": -0.87
+},
+{
+"t": 9.875,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 7,
+"seconds": 0.15,
+"pan": -0.040000000000000036
+},
+{
+"t": 9.8756,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -3.65,
+"seconds": 0.3
+},
+{
+"t": 9.8773,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -19.61,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 9.884,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.7270838214986454,
+"seconds": 0.35,
+"gain": 2.84,
+"pan": -0.1
+},
+{
+"t": 9.9474,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -27.06,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 10.0,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 8,
+"seconds": 0.15,
+"pan": 0.07999999999999996
+},
+{
+"t": 10.0051,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -8.31,
+"tune": 4
+},
+{
+"t": 10.0108,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.58,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 10.1235,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -22.32,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 10.125,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 9,
+"seconds": 0.15,
+"pan": 0.19999999999999996
+},
+{
+"t": 10.2077,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -27.96,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 10.2478,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -24.01,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 10.2497,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.6122265609842746,
+"seconds": 0.25,
+"gain": 1.59,
+"pan": -0.1
+},
+{
+"t": 10.25,
+"bus": "foley",
+"file": "audio/r28-55-thumps-on-large-hollow-wooden-surface.flac",
+"take": [
+1,
+6
+],
+"gain": -7,
+"tune": 7,
+"seconds": 0.15,
+"pan": 0.31999999999999995
+},
+{
+"t": 10.2513,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.36786924145307803,
+"seconds": 0.2,
+"gain": -6.22,
+"pan": -0.35
+},
+{
+"t": 10.2671,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -3.47
+},
+{
+"t": 10.37,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -22.41,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 10.3784,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -15.34,
+"tune": 4
+},
+{
+"t": 10.4299,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -27.61,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 10.4883,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "E5",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6.61,
+"pan": 0.25
+},
+{
+"t": 10.4903,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": -2.6,
+"seconds": 0.35
+},
+{
+"t": 10.505,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": 0.77
+},
+{
+"t": 10.5081,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -22.6,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 10.5098,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "E5",
+"strength": 0.8771059273649678,
+"seconds": 0.35,
+"gain": -1.57,
+"pan": -0.1
+},
+{
+"t": 10.6348,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -22.48,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 10.6863,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -27.4,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 10.7355,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -24.4,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 10.7461,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "D5",
+"strength": 0.8529194595647791,
+"seconds": 0.25,
+"gain": -2.07,
+"pan": -0.1
+},
+{
+"t": 10.7617,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.46447336033717834,
+"seconds": 0.2,
+"gain": -7.34,
+"pan": -0.35
+},
+{
+"t": 10.8706,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -17.83,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 10.8739,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -6.0,
+"seconds": 0.3
+},
+{
+"t": 10.8847,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": 0.59
+},
+{
+"t": 10.9497,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.3,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 10.9738,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "B4",
+"strength": 0.7416736043554689,
+"seconds": 0.25,
+"gain": -0.8,
+"pan": -0.1
+},
+{
+"t": 11.0,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "B4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -4.93,
+"pan": 0.25
+},
+{
+"t": 11.0124,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -21.48,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 11.0138,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -12.78,
+"tune": 4
+},
+{
+"t": 11.1228,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G4",
+"strength": 0.6550860088506637,
+"seconds": 0.25,
+"gain": 0.53,
+"pan": -0.1
+},
+{
+"t": 11.1244,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -16.84,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 11.1859,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.17,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 11.2529,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -3.04
+},
+{
+"t": 11.26,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.37,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 11.2685,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.5264634479757581,
+"seconds": 0.2,
+"gain": -3.03,
+"pan": -0.35
+},
+{
+"t": 11.3659,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -17.43,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 11.3695,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -16.47,
+"tune": 4
+},
+{
+"t": 11.3726,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.8681046012951403,
+"seconds": 0.16999999999999998,
+"gain": -1.83,
+"pan": -0.1
+},
+{
+"t": 11.3891,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -4.79,
+"pan": 0.25
+},
+{
+"t": 11.4548,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -29.13,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 11.495,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "F4",
+"strength": 0.8468154308782722,
+"seconds": 0.25,
+"gain": -0.84,
+"pan": -0.1
+},
+{
+"t": 11.5002,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "F4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6.68,
+"pan": 0.25
+},
+{
+"t": 11.503,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.23,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 11.505,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.85,
+"seconds": 0.32,
+"gain": -0.69
+},
+{
+"t": 11.5145,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8,
+0,
+10
+],
+"gain": -1.7,
+"seconds": 0.35
+},
+{
+"t": 11.6156,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.59,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 11.6991,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -26.65,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 11.7478,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.7279303313664631,
+"seconds": 0.25,
+"gain": -0.03,
+"pan": -0.1
+},
+{
+"t": 11.7552,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "C3",
+"strength": 0.4362086034586614,
+"seconds": 0.2,
+"gain": -5.4,
+"pan": -0.35
+},
+{
+"t": 11.7649,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -22.42,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 11.8744,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "C5",
+"strength": 0.6948811150961063,
+"seconds": 0.35,
+"gain": 1.31,
+"pan": -0.1
+},
+{
+"t": 11.8799,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -21.02,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 11.8804,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "C5",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6.08,
+"pan": 0.25
+},
+{
+"t": 11.885,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+10,
+8
+],
+"gain": -4.61,
+"seconds": 0.3
+},
+{
+"t": 11.8923,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.7,
+"seconds": 0.12,
+"gain": -1.98
+},
+{
+"t": 11.9342,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -29.63,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 11.9973,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -23.65,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 12.0052,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -6.81,
+"tune": 4
+},
+{
+"t": 12.1258,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -19.73,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 12.2058,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -29.42,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 12.241,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.65,
+"seconds": 0.22,
+"gain": -3.56
+},
+{
+"t": 12.2475,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -19.35,
+"seconds": 0.09,
+"pan": 0.4
+},
+{
+"t": 12.2541,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.7596193652664963,
+"seconds": 0.25,
+"gain": -0.44,
+"pan": -0.1
+},
+{
+"t": 12.2622,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "C3",
+"strength": 0.3822641212243217,
+"seconds": 0.2,
+"gain": -6.97,
+"pan": -0.35
+},
+{
+"t": 12.3644,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -18.76,
+"seconds": 0.2,
+"pan": 0.4
+},
+{
+"t": 12.3865,
+"bus": "perc",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -14.69,
+"tune": 4
+},
+{
+"t": 12.4443,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring-muted.flac",
+"take": 0,
+"gain": -28.18,
+"seconds": 0.05,
+"pan": 0.4
+},
+{
+"t": 12.5,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "G5",
+"strength": 0.9,
+"seconds": 0.35,
+"gain": 0
+},
+{
+"t": 12.5,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "G2",
+"strength": 0.9,
+"seconds": 0.35,
+"gain": 0
+},
+{
+"t": 12.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G2",
+"strength": 0.95,
+"seconds": 0.45,
+"gain": 1
+},
+{
+"t": 12.5,
+"bus": "perc",
+"file": "audio/muscperc-cu-bass-drum-bang-hit.flac",
+"take": [
+8
+],
+"gain": 0,
+"seconds": 0.5
+},
+{
+"t": 12.5,
+"bus": "foley",
+"file": "audio/r10-16-high-heels-on-wooden-floor.flac",
+"take": 13,
+"gain": -2
+},
+{
+"t": 12.52,
+"bus": "perc",
+"file": "audio/musctnprc-cu-triangle-ring.flac",
+"take": 0,
+"gain": -16,
+"pan": 0.4
+}
+],
+"space": {
+"room": [
+7,
+6,
+3
+],
+"walls": "wood"
+},
+"buses": {
+"lugar": {
+"gain": 0,
+"verb": -30
+},
+"foley": {
+"gain": 1
+}
+}
+}
