@@ -116,6 +116,25 @@ class Film(unittest.TestCase):
             self.assertTrue(any("crosses hero" in n for n in notes), notes)
 
 
+    def test_a_still_has_the_size_the_scale_asks_for_and_the_browsers_own_pixels(self):
+        import io
+        import numpy as np
+        from PIL import Image
+        film = load(S / self.KIT)
+        scene = ROOT / "docs/examples/creative-studio-v6.1/cabure/scene.html"
+        with tempfile.TemporaryDirectory() as d:
+            for scale, size in ((.5, (960, 540)), (1, (1920, 1080)), (2, (3840, 2160))):
+                stage = film.Stage(scene, scale)
+                try:
+                    stage.still(4, Path(d) / "a.png")
+                    plain = Image.open(io.BytesIO(stage.page.screenshot(type="png"))).convert("RGB")
+                    fast = Image.open(Path(d) / "a.png").convert("RGB")
+                    self.assertEqual(size, fast.size)
+                    self.assertLessEqual(int(np.abs(np.asarray(plain, int) - np.asarray(fast, int)).max()), 1)
+                finally:
+                    stage.close()
+
+
 @unittest.skipUnless(HAS_FFMPEG and has("numpy"), "needs ffmpeg and numpy")
 class Sound(unittest.TestCase):
     def test_hits_land_on_their_cue_and_the_level_is_met(self):
