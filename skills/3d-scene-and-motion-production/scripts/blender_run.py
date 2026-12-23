@@ -2,6 +2,7 @@
 """Find Blender and run a scene script headless, with the studio library importable and the result checked.
 
   python blender_run.py where
+  python blender_run.py new DIR [--size 1920x1080] [--seconds 8]    START HERE: a running grey block-out to redraw
   python blender_run.py run scene.py [--limit SECONDS] [-- args for the scene script]
   python blender_run.py sheet FRAMES_DIR_OR_VIDEO --out sheet.png [--count 12]
   python blender_run.py encode FRAMES_DIR --fps 24 --out film.mp4 [--audio mix.wav]
@@ -123,6 +124,19 @@ def encode(folder: Path, fps: int, out: Path, audio: Path | None, crf: int) -> i
     return subprocess.run(cmd).returncode
 
 
+def new(folder: Path, size: str, seconds: float) -> int:
+    page = folder / "scene.py"
+    if page.exists():
+        sys.exit(f"{page} already exists")
+    w, h = size.lower().split("x")
+    folder.mkdir(parents=True, exist_ok=True)
+    text = (HERE / "starter/scene.py").read_text(encoding="utf-8")
+    page.write_text(text.replace("__W__", w).replace("__H__", h).replace("__S__", f"{seconds:g}"), encoding="utf-8")
+    print(f"{page} runs as it is: python {Path(__file__).name} run {page} -- draft {folder / 'draft'}\n"
+          "Fix size, camera and timing in grey, look at the frames, then materials and light. Nothing grey is deliverable.")
+    return 0
+
+
 def main() -> int:
     argv = sys.argv[1:]
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
@@ -130,6 +144,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("where")
+    n = sub.add_parser("new")
+    n.add_argument("dir", type=Path)
+    n.add_argument("--size", default="1920x1080")
+    n.add_argument("--seconds", type=float, default=8)
     r = sub.add_parser("run")
     r.add_argument("script", type=Path)
     r.add_argument("--limit", type=int, default=7200)
@@ -148,6 +166,8 @@ def main() -> int:
         exe = find_blender()
         print(exe or "BLOCKED: Blender not found")
         return 0 if exe else 3
+    if a.cmd == "new":
+        return new(a.dir, a.size, a.seconds)
     if a.cmd == "run":
         return run(a.script, extra, a.limit)
     if a.cmd == "sheet":

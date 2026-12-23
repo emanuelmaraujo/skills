@@ -68,6 +68,30 @@ class Editing(unittest.TestCase):
             self.assertIn("past the end", done.stderr)
 
 
+@unittest.skipUnless(HAS_FFMPEG and has("numpy", "playwright", "PIL"), "needs ffmpeg, numpy, Playwright and Pillow")
+class Film(unittest.TestCase):
+    KIT = "code-driven-motion-storytelling/scripts/film.py"
+
+    def test_the_starter_is_a_film_with_sound_and_the_audit_sees_words_crossing_a_sign(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "f"
+            self.assertEqual(tool(self.KIT, "new", d, "--size", "360x640", "--seconds", "3").returncode, 0)
+            self.assertNotEqual(tool(self.KIT, "new", d).returncode, 0, "never overwrites a scene")
+            done = tool(self.KIT, "make", d, "--draft")
+            if "no usable Chromium" in done.stderr:
+                self.skipTest("no browser")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn("still the greybox", done.stdout)
+            self.assertNotIn("crosses", done.stdout)
+            self.assertIn("aac 48000", done.stdout)
+            page = d / "scene.html"
+            page.write_text(page.read_text(encoding="utf-8").replace("y: H * .2,", "y: H * .66,"), encoding="utf-8")
+            film = load(S / self.KIT)
+            _info, happened, notes = film.staging(page)
+            self.assertEqual([e["kind"] for e in happened], ["bump", "leap", "land", "words"])
+            self.assertTrue(any("crosses hero" in n for n in notes), notes)
+
+
 @unittest.skipUnless(HAS_FFMPEG and has("numpy"), "needs ffmpeg and numpy")
 class Sound(unittest.TestCase):
     def test_hits_land_on_their_cue_and_the_level_is_met(self):

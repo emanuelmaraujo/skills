@@ -1,7 +1,8 @@
 /* Small deterministic animation kit: every function is a pure function of time, so any frame can be drawn alone.
    Load with <script src="motion.js"></script>; copy it beside the scene when you deliver. No dependencies.
 
-   M.define({width, height, fps, seconds, draw(t), events}) registers window.film for film.py and gives a scrubber in a browser. */
+   M.define({width, height, fps, seconds, draw(t), events}) registers window.film for film.py and gives a scrubber in a browser.
+   Staging: M.begin, M.layer (camera and depth), M.words (titles), M.keep (what titles must not cross). */
 const M = (() => {
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u;
   const mix = (a, b, u) => typeof a === 'number' ? lerp(a, b, u) : Array.isArray(a) ? a.map((v, i) => mix(v, b[i], u))
@@ -66,8 +67,41 @@ const M = (() => {
     return closed ? s + 'Z' : s;
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), tint = (a, b, u) => `rgb(${mix(rgb(a), rgb(b), u).map(Math.round)})`;
+  /* --- staging. Call begin() first in draw(): it empties the ledger that film.py make reads to find words crossing things --- */
+  let ledger = { words: [], keep: [] }, W = 0, H = 0;
+  const begin = (w, h) => { W = w; H = h; ledger = { words: [], keep: [] }; };
+  /* draw a plane of the world as the camera sees it. cam = {x, y, zoom}; depth 0 = horizon, 1 = subject, >1 = passes in front */
+  const layer = (g, cam, depth, paint) => {
+    const z = 1 + ((cam.zoom || 1) - 1) * depth;
+    g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2 - (cam.x - W / 2) * depth, -H / 2 - (cam.y - H / 2) * depth); paint(); g.restore();
+  };
+  /* mark what words must not cross: a face, a sign, the product. Same coordinates you are drawing in */
+  const keep = (g, id, x, y, w, h) => {
+    const m = g.getTransform(), k = g.canvas.width / W, q = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => [(m.a * a + m.c * b + m.e) / k, (m.b * a + m.d * b + m.f) / k]);
+    const xs = q.map(p => p[0]), ys = q.map(p => p[1]), l = Math.min(...xs), t = Math.min(...ys);
+    ledger.keep.push({ id, x: l, y: t, w: Math.max(...xs) - l, h: Math.max(...ys) - t });
+  };
+  /* words on the screen: wrapped to width, in and out on time, no movement while they are read. Returns the height used */
+  const words = (g, t, text, { x, y, size, width = 1e9, font = 'sans-serif', weight = 400, style = '', color = '#000', align = 'left', lead = 1.12, from = 0, to = 1e9, fade = .18, rise = 0, tracking = 0 }) => {
+    if (t < from || t >= to) return 0;
+    const a = Math.min(from <= 0 ? 1 : ramp(t, from, from + fade, 'out'), to >= window.film?.seconds ? 1 : 1 - ramp(t, to - fade, to, 'in'));
+    g.save(); g.setTransform(g.canvas.width / W, 0, 0, g.canvas.width / W, 0, 0);
+    g.font = `${style} ${weight} ${size}px ${font}`; g.textAlign = align; g.textBaseline = 'alphabetic'; g.letterSpacing = tracking + 'px'; g.fillStyle = color; g.globalAlpha = a;
+    const lines = [];
+    for (const hard of String(text).split('\n')) {
+      let line = '';
+      for (const w of hard.split(' ')) { const next = line ? line + ' ' + w : w; if (line && g.measureText(next).width > width) { lines.push(line); line = w; } else line = next; }
+      lines.push(line);
+    }
+    const dy = rise * (1 - a), wide = Math.max(...lines.map(l => g.measureText(l).width)), left = align === 'center' ? x - wide / 2 : align === 'right' ? x - wide : x;
+    lines.forEach((l, i) => g.fillText(l, x, y + dy + size * (.78 + i * lead)));
+    g.restore();
+    const box = { text: String(text), x: left, y, w: wide, h: size * (.98 + (lines.length - 1) * lead), size, alpha: a };
+    ledger.words.push(box);
+    return box.h;
+  };
   const define = o => {
-    window.film = { fps: 24, ...o, seek: t => o.draw(clamp(t, 0, o.seconds)) };
+    window.film = { fps: 24, ...o, ledger: () => ledger, seek: t => o.draw(clamp(t, 0, o.seconds)) };
     if (location.search.includes('capture')) return;
     Promise.all([document.fonts.ready, o.ready]).then(() => {
       const bar = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: o.seconds, step: 1 / film.fps, value: 0 });
@@ -79,5 +113,5 @@ const M = (() => {
       (function go(now) { if (on) { t = (t + Math.min(.1, (now - last) / 1000)) % o.seconds; bar.value = t; film.seek(t); } last = now; requestAnimationFrame(go); })(last);
     });
   };
-  return { TAU, clamp, lerp, mix, ease, ramp, track, spring, drag, stepped, hash, noise, arc, limb, step, curve, tint, define };
+  return { TAU, clamp, lerp, mix, ease, ramp, track, spring, drag, stepped, hash, noise, arc, limb, step, curve, tint, begin, layer, keep, words, define };
 })();

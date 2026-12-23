@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Turn a page that can draw any instant into a film, and look at the film before anyone else does.
 
+  python film.py new    DIR [--size 1080x1920] [--seconds 10]      START HERE: a running greybox with camera, depth, titles and sound to redraw
+  python film.py make   DIR [--draft] [--out film.mp4]             picture + sound from its events + the audits below, in one command
   python film.py shots  scene.html --at 0,1.5,4 --out DIR          stills at given seconds, for looking while you animate
   python film.py render scene.html --out film.mp4 [--audio mix.wav] [--from 2 --to 5] [--scale 0.5] [--workers 4] [--crf 16] [--mbps 16]
   python film.py events scene.html --out events.json               what the scene says happened when (footsteps, hits): cue it
@@ -160,6 +162,113 @@ def eval_rate(r: str) -> float:
     return float(a) / float(b or 1)
 
 
+def new(a) -> int:
+    w, h = (int(x) for x in a.size.lower().split("x"))
+    here = Path(__file__).resolve().parent
+    if (a.dir / "scene.html").exists():
+        sys.exit(f"{a.dir / 'scene.html'} already exists")
+    a.dir.mkdir(parents=True, exist_ok=True)
+    page = (here / "starter/scene.html").read_text(encoding="utf-8")
+    shutil.copy(here / "motion.js", a.dir)
+    ink = here.parents[1] / "graphic-design-production/scripts/ink.js"
+    if ink.exists():
+        shutil.copy(ink, a.dir)
+    else:
+        page = page.replace('<script src="ink.js"></script>', "")
+    for k, v in (("__W__", w), ("__H__", h), ("__S__", a.seconds)):
+        page = page.replace(k, f"{v:g}")
+    (a.dir / "scene.html").write_text(page, encoding="utf-8")
+    shutil.copy(here / "starter/score.json", a.dir)
+    print(f"{a.dir}/scene.html and score.json run as they are: python {Path(__file__).name} make {a.dir} --draft\n"
+          "Fix the story and the timing in grey first, look at it, then draw. Nothing grey is deliverable.")
+    return 0
+
+
+def score(sheet: Path, seconds: float, happened: list, out: Path) -> list[str]:
+    """score.json + the events of the scene -> a cue sheet for soundkit. Returns events nobody gave a sound to."""
+    d = json.loads(sheet.read_text(encoding="utf-8"))
+    cues = [{**c, "seconds": seconds} if c.get("seconds") == "all" else dict(c) for c in d.get("beds", [])]
+    for e in happened:
+        for c in d.get("on", {}).get(e["kind"], []):
+            c = dict(c)
+            cues.append({**c, "t": round(e["t"] + c.pop("late", 0), 4)})
+    for c in cues:
+        c.pop("late", None)
+        if "file" in c:
+            c["file"] = str((sheet.parent / c["file"]).resolve())
+    keep = {k: v for k, v in d.items() if k not in ("beds", "on", "about")}
+    out.write_text(json.dumps({**keep, "seconds": seconds, "cues": sorted(cues, key=lambda c: c["t"])}, indent=1), encoding="utf-8")
+    return sorted({e["kind"] for e in happened} - set(d.get("on", {})))
+
+
+def staging(scene: Path) -> tuple[dict, list, list[str]]:
+    """Walk the film and ask the scene where its words and its important things are."""
+    s = Stage(scene)
+    info = s.info
+    happened = s.page.evaluate("() => { const e = film.events; return typeof e === 'function' ? e() : e || [] }")
+    seen = s.page.evaluate("""([fps, n]) => { const all = []; if (!film.ledger) return all;
+        for (let i = 0; i < n; i += 3) { film.seek(i / fps); all.push([i / fps, JSON.parse(JSON.stringify(film.ledger()))]); } return all }""", [info["fps"], round(info["seconds"] * info["fps"])])
+    s.close()
+    w, h = info["width"], info["height"]
+    found, shown = {}, {}
+
+    def note(key, t):
+        found.setdefault(key, [t, t])[1] = t
+    for t, led in seen:
+        read = [x for x in led["words"] if x["alpha"] > .15]
+        for i, a in enumerate(read):
+            shown.setdefault(a["text"], [t, t])[1] = t
+            hit = lambda b: min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]) > 2 and min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]) > 2
+            for b in read[i + 1:]:
+                if hit(b):
+                    note(f'words over words: "{a["text"][:30]}" and "{b["text"][:30]}"', t)
+            for b in led["keep"]:
+                if hit(b):
+                    note(f'"{a["text"][:30]}" crosses {b["id"]}', t)
+            if a["x"] < w * .03 or a["x"] + a["w"] > w * .97 or a["y"] < h * .03 or a["y"] + a["h"] > h * .97:
+                note(f'"{a["text"][:30]}" touches the edge of the picture', t)
+            if h > w and (a["y"] < h * .08 or a["y"] + a["h"] > h * .82):
+                note(f'"{a["text"][:30]}" sits where phone apps put their own buttons', t)
+            if a["size"] < min(w, h) * .032:
+                note(f'"{a["text"][:30]}" is too small for a phone ({a["size"]:.0f}px)', t)
+    out = [f"{k} at {a:.2f}-{b:.2f}s" for k, (a, b) in found.items()]
+    for text, (a, b) in shown.items():
+        need_s = .5 + .28 * len(text.split())
+        if b - a + 3 / info["fps"] < need_s and b < info["seconds"] - .3:
+            out.append(f'"{text[:30]}" stays {b - a:.1f}s; reading it takes about {need_s:.1f}s')
+    if seen and not shown:
+        out.append("no words drawn with M.words, so nothing here checked them")
+    return info, happened, out
+
+
+def make(a) -> int:
+    scene = a.dir / "scene.html"
+    info, happened, notes = staging(scene)
+    out = a.out or a.dir / ("draft.mp4" if a.draft else "film.mp4")
+    mix = None
+    kit = Path(__file__).resolve().parents[2] / "sound-design-and-audio-production/scripts/soundkit.py"
+    if (a.dir / "score.json").exists() and kit.exists():
+        silent = score(a.dir / "score.json", info["seconds"], happened, a.dir / "cues.json")
+        if silent:
+            notes.append("events without a sound: " + ", ".join(silent) + " (right if they are silent in the world)")
+        mix = a.dir / "mix.wav"
+        done = subprocess.run([sys.executable, str(kit), "render", str(a.dir / "cues.json"), "--out", str(mix)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if done.returncode:
+            sys.exit("sound: " + (done.stderr or done.stdout)[-800:])
+    elif not kit.exists():
+        notes.append("sound-design-and-audio-production is not installed beside this skill: the film is silent")
+    ns = argparse.Namespace(scene=scene, out=out, audio=mix, fps=None, start=None, end=None, scale=.5 if a.draft else 1, workers=a.workers, crf=26 if a.draft else 16, mbps=a.mbps)
+    render(ns)
+    sheet = out.with_name(out.stem + "-frames.png")
+    strip(argparse.Namespace(film=out, out=sheet, start=None, end=None, count=24, cols=8 if info["height"] > info["width"] else 6, width=220 if info["height"] > info["width"] else 320))
+    if "GREYBOX = true" in scene.read_text(encoding="utf-8"):
+        notes.append("still the greybox: judge the timing, then redraw it")
+    print(json.dumps({"staging": notes or "words are clear of each other, of what you marked and of the edges"}, indent=1, ensure_ascii=False))
+    check(argparse.Namespace(film=out))
+    print(f"now open {sheet}")
+    return 0
+
+
 def strip(a) -> int:
     from PIL import Image, ImageDraw
     frames, fps, _ = grab(a.film, a.width, "", a.start, a.end)
@@ -220,6 +329,16 @@ def check(a) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
+    q = s.add_parser("new")
+    q.add_argument("dir", type=Path)
+    q.add_argument("--size", default="1080x1920")
+    q.add_argument("--seconds", type=float, default=10)
+    q = s.add_parser("make")
+    q.add_argument("dir", type=Path)
+    q.add_argument("--draft", action="store_true", help="half size, quick")
+    q.add_argument("--out", type=Path)
+    q.add_argument("--workers", type=int, default=4)
+    q.add_argument("--mbps", type=float, default=16)
     for name in ("shots", "render", "events"):
         q = s.add_parser(name)
         q.add_argument("scene", type=Path)
@@ -247,7 +366,9 @@ def main() -> int:
     q = s.add_parser("check")
     q.add_argument("film", type=Path)
     a = p.parse_args()
-    return {"shots": shots, "render": render, "events": events, "strip": strip, "check": check}[a.cmd](a)
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    return {"new": new, "make": make, "shots": shots, "render": render, "events": events, "strip": strip, "check": check}[a.cmd](a)
 
 
 if __name__ == "__main__":

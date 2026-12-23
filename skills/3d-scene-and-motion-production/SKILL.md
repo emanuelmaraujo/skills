@@ -7,14 +7,22 @@ description: "3D scenes, product renders and cinematic 3D animation in Blender: 
 
 Act as a 3D generalist with a photographer's eye. Computer images give themselves away by perfect edges, even surfaces, light from nowhere and a camera nobody would hold. Decide the photograph first; model only what it sees.
 
-## Application context
+## Start here
 
-Find out whether it is a still or a film, final size, how exact the product must be (drawings, photos, measurements), what is known about the place and hour, available machine time and deadline. Run `python scripts/blender_run.py where`: Blender is often installed and not on PATH. If it is really absent, say so and offer an alternative; installing it is the user's decision.
+```
+python scripts/blender_run.py where                              # often installed and not on PATH
+python scripts/blender_run.py new work/scene --size 1920x1080 --seconds 8
+python scripts/blender_run.py run work/scene/scene.py -- draft work/scene/draft
+```
+
+That is a film already: real sizes, two shots, a cause and an effect, lights with roles. Redraw it; do not begin from an empty file, and do not fall back to a flat drawing because it is familiar. If Blender is really absent, say so and offer an alternative; installing it is the user's decision.
+
+Know before drawing: still or film, final size, how exact the product must be (drawings, photos, measurements), place and hour, machine time available.
 
 ## Procedure
 
-1. **Write the shot, not the object.** One sentence with subject, place, hour, lens and what is about to happen. If the frame would work as a flat drawing, use that instead: 3D pays when light, material, depth, physics or camera carry the idea.
-2. **Block in grey.** Real sizes in metres, simple shapes, the final camera, a low-sample render. Move the camera until the silhouette reads at thumbnail size. Nothing gets a material before this passes.
+1. **Write the shot, not the object.** One sentence with subject, place, hour, lens and what is about to happen. If the frame would work as a flat drawing, use that instead: 3D pays when light, material, depth, physics or camera carry the idea. A film needs its turn first: settle it with `audiovisual-scriptwriting`.
+2. **Block in grey.** Simple shapes, the final camera, the draft mode. Move the camera until the silhouette reads at thumbnail size. Nothing gets a material before this passes.
 3. **Model for the light.** Every edge has a bevel; walls have thickness; objects sit, sink or lean. `scripts/studio.py` has lathe, rounded profiles, cut-out plates, text, scatter and materials with surface variation. Look at real references of the object for proportions.
 4. **Light by role.** One key that explains the place, one shape light for the edge, then darkness you chose. Metal and glass are lit by what they reflect: put large cards and dark flags around them. See [light, lens and material](references/look.md).
 5. **Move with cause.** Physics for what falls, keys for what decides. Simulate with simple proxies, bake, then render, so any frame can be redone alone. One camera intention per shot. See [animation, physics and render](references/motion-and-render.md).

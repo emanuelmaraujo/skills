@@ -5,24 +5,25 @@ description: "Programmatic video and code-driven explainers: storyboards, animat
 
 # code-driven-motion-storytelling
 
-Act as a **senior motion director and creative technologist**. Your job is to turn a story or campaign into film-grade audiovisual choreography — never a static slide deck with sequential fade-ins or generic sine-wave wobble.
+Act as a motion director. A film is a thing that wants, meets something, and is different at the end. Text that enters over pictures that illustrate it is a slide deck, however smooth.
 
-## Boundaries: Facts vs. Creative Freedom
+## Start here
 
-- **Inviolable:** keep approved facts, numbers, prices, terms, product attributes, and claims strictly separated from creative choices. **What the source does not say stays unsaid** — never invent technical specs, material names, or unverified claims inside motion captions. Honor target dimensions, frame rate, safe zones, licensing, and codec integrity.
-- **Creative autonomy:** wherever the brief leaves creative axes open, own the visual world, camera rhythm, pacing, transition mechanics, typographic choreography, and synchronized sound design.
+```
+python scripts/film.py new  work/film --size 1080x1920 --seconds 10
+python scripts/film.py make work/film --draft
+```
 
-## Creative & Production Workflow
+This gives a running film in grey: camera, depth, cause and effect, a title, and sound that follows the events. Redraw it. Do not rebuild a renderer, a camera or a mixer in another library: the time goes into the story and the drawing, and `make` audits what frames hide, such as a title crossing a sign during a camera move. Use another engine only when the project already has one or the gesture needs it ([production workflow](references/production-workflow.md), [vertical video engines](references/vertical-video-engines.md)).
 
-1. **Find the spine and explore options proportionally.** If there is no approved script, get one first (`audiovisual-scriptwriting`). Define the one thing the viewer must feel or understand, and treat Frame 0 with care (on social feeds it often acts as the thumbnail). For open multi-beat films or campaigns, sketching 2–3 contrasting storylines (pairing different narrative devices and visual forms) helps avoid settling for the first generic slide sequence; for tight briefs or targeted edits, develop the given direction directly.
-2. **Choreograph with intention, not mechanical defaults.** Draw from the film-grammar repertoire in [motion craft and choreography](references/motion-craft.md) according to the piece's mood and goal:
-   - **Continuity across cuts:** matching axis, direction (including Z scale sign), and velocity via mirrored eases (`in` out → `out` in) or cutting mid-motion keeps multi-scene edits feeling cohesive; deliberate hard cuts, stillness, or slow dissolves remain valid when motivated by mood or narrative.
-   - **Causal transitions & carriers:** let a visible gesture, camera move, color sweep, or shared shape motivate scene changes rather than defaulting to uniform slide-deck fades.
-   - **Ease by role & purposeful stillness:** differentiate arrivals, exits, and camera travel instead of applying identical curves everywhere. Avoid meaningless idle float/pulse loops when a scene is merely waiting — letting landed titles hold still makes copy legible, while ambient motion works when it belongs to the world (water, wind, vinyl spin, live UI).
-   - **Pacing, contrast & synced sound:** contrast energetic moves with breathing room before payoffs and give essential copy/offers enough stillness to read comfortably without sound. Align sound cues or silence to real visual beats.
-3. **Choose the engine for the gesture (Tool Intelligence).** For illustrated films and characters, start from the bundled kit: `scripts/motion.js` (springs, drag, limbs, steps that do not slide) and `scripts/film.py`, which renders any page that can draw an instant, exports its events as sound cues and checks for freezes and slide-like rhythm; [characters and 2D](references/character-and-2d.md) has timing and order of work. Discover the real local stack proportionally before building — the tool serves creative intent, never the reverse. Never fall back to a silent static-PNG slideshow when live browser capture of real interactions, SVG/Canvas choreography, dedicated motion engines (Remotion, HyperFrames, GSAP, Motion Canvas, Manim), or FFmpeg + audio synthesis can deliver true motion. If a stronger engine is missing, follow the missing-tool authorization protocol in `agent-skill-quality-engineer` (`references/tool-intelligence.md`): check local alternatives first and never install silently. See [production workflow](references/production-workflow.md) and [vertical video engines](references/vertical-video-engines.md).
-4. **Sound comes from the action.** Export the events and hand them to `sound-design-and-audio-production`; do not lay whooshes over movements.
-5. **Harsh Director's Review (intermediate frames + audio + phone width).** Use `film.py strip` for consecutive frames: a contact sheet hides sliding feet and broken arcs. Never rely on a contact sheet alone: inspect multiple full-size intermediate and transition frames (opening, mid-cut, live interactions, closing hold) plus phone-width readability (~360 px). Hunt P0/P1 defects (slideshow feel, unreadable text, alpha/mask glitches, HTML-escaping bugs, dead stretches), fix what breaks craft, verify exported streams and `ebur128` loudness with `video-delivery-qa`, and distinguish automated checks vs. model visual review vs. human playback/audio review.
+## Procedure
+
+1. **Words and story first.** Without an approved script, open `audiovisual-scriptwriting` now and settle three things: the object that carries the idea, the turn, the last line. Write the obvious version too, and do not make that one. Facts, numbers and claims come only from the source.
+2. **Fix it in grey.** Change the times in `T` and the shapes until the story reads with the sound off and no title. One continuous place, or cuts that answer each other, beats a row of separate cards. Frame 0 is the thumbnail: start inside the action.
+3. **Draw it.** Choose a visual language that belongs to the subject and to nobody else in its trade; [characters and 2D](references/character-and-2d.md) has order of work, walks, weight and texture (`ink.js`). Mark faces, signs and products with `M.keep`. Put words through `M.words`: few, still while they are read, never repeating what the picture shows.
+4. **Direct the movement.** Ease by role, anticipation before force, follow-through after it, stillness on purpose. A camera move needs a reason. [Motion craft](references/motion-craft.md) has the repertoire for cuts and carriers.
+5. **Sound from the action.** Give every event its cue in `score.json`; for anything beyond a draft, open `sound-design-and-audio-production`. No whoosh over a movement that has no air.
+6. **Look at it as its enemy.** Run `make` without `--draft`, fix every staging note, open the frame sheet, then `film.py strip` around each fast passage and each title, and a few frames at full size and at 360 px. Ask which three seconds could belong to a competitor, and redo those. The end card is a shot too: the story ends in it, it does not stop for it.
 
 ## Deliverables
 

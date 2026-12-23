@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>animatic</title>
+<style>html,body{margin:0;background:#111}canvas{display:block}</style><canvas></canvas>
+<script src="motion.js"></script><script src="ink.js"></script>
+<script>
+/* A running greybox: one thing wants to get past another, fails, gets across, and the title answers it.
+   Keep the bones (camera, depth, cause and effect, words that never cross what matters, events that become sound).
+   Replace the story, every shape and every colour. Delete the GREYBOX line when nothing of it is left. */
+const GREYBOX = true;
+const W = __W__, H = __H__, S = __S__, G = H * .72, R = W * .06;   /* G is the ground, R the hero's radius */
+const c = document.querySelector('canvas'), g = c.getContext('2d'), dpr = devicePixelRatio || 1;
+c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px';
+
+/* what happens when: change these and picture, camera and sound move together */
+const T = { bump: S * .22, crouch: S * .36, leap: S * .42, land: S * .54, words: S * .62 };
+const events = [{ t: T.bump, kind: 'bump' }, { t: T.leap, kind: 'leap' }, { t: T.land, kind: 'land' }, { t: T.words, kind: 'words' }];
+
+const wall = W * .95, x0 = W * .17, stop = wall - R * 1.5, x1 = W * 1.55;
+const hero = t => {
+  const x = t < T.leap ? M.track([[0, x0], [T.bump, stop, 'in'], [T.bump + .35, stop - R, 'out']], t) : M.lerp(stop - R, x1, M.ramp(t, T.leap, T.land, 'linear'));
+  const y = t > T.leap && t < T.land ? M.arc([0, 0], [0, 0], M.ramp(t, T.leap, T.land, 'linear'), R * 7)[1] : 0;
+  const hit = t > T.land ? Math.exp(-7 * (t - T.land)) * Math.cos(20 * (t - T.land)) * .35 : 0;
+  const squash = .38 * M.ramp(t, T.crouch, T.leap - .06) * (1 - M.ramp(t, T.leap - .06, T.leap + .05)) + hit;
+  return { x, y, squash, roll: x / R };
+};
+/* the camera arrives a little after the hero */
+const cam = t => ({ x: M.drag(u => Math.max(W * .5, hero(Math.max(0, u)).x), t, .1, .6), y: H / 2, zoom: M.track([[0, 1.12], [T.crouch, 1.12], [T.land, 1], [S, 1.05]], t) });
+
+function draw(t) {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); M.begin(W, H);
+  g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, W, H);
+  const k = cam(t), h = hero(t);
+  /* depth: 0 is infinitely far, 1 is where the hero lives, above 1 passes in front */
+  M.layer(g, k, .25, () => { g.fillStyle = '#c6c6c6'; for (let i = -2; i < 9; i++) g.fillRect(i * W * .34, G - H * (.18 + .16 * M.hash(i)), W * .26, H); });
+  M.layer(g, k, 1, () => {
+    g.fillStyle = '#9a9a9a'; g.fillRect(-W, G, W * 5, H);
+    g.fillStyle = '#6f6f6f'; g.fillRect(wall, G - R * 4, R * 1.2, R * 4);
+    M.keep(g, 'wall', wall, G - R * 4, R * 1.2, R * 4);
+    g.save(); g.translate(h.x, G + h.y); g.scale(1 + h.squash * .7, 1 - h.squash); g.translate(0, -R); g.rotate(h.roll);
+    g.fillStyle = '#333'; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.fillStyle = '#eee'; g.fillRect(R * .3, -R * .12, R * .5, R * .24); g.restore();
+    M.keep(g, 'hero', h.x - R, G + h.y - 2 * R, 2 * R, 2 * R);
+  });
+  M.layer(g, k, 1.7, () => { g.fillStyle = '#777'; for (let i = 0; i < 5; i++) g.fillRect(i * W * 1.1 + W * .7, H * .9, W * .16, H); });
+  /* words live on the screen, not in the world, and are checked against everything marked with keep() */
+  M.words(g, t, 'What changed, in few words', { x: W * .08, y: H * .2, size: W * .075, width: W * .8, font: 'system-ui', weight: 700, color: '#222', from: T.words, to: S });
+}
+M.define({ width: W, height: H, fps: 24, seconds: S, draw, events });
+</script>
