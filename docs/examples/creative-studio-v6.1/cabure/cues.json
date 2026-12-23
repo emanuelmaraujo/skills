@@ -7,8 +7,13 @@
 "file": "audio/r01-26-crickets-chirping-at-night.flac",
 "out": 4.8,
 "level": true,
-"gain": -9,
-"fade_out": 0.6
+"gain": -13,
+"fade_out": 0.6,
+"clean": 12,
+"eq": [
+1500,
+6000
+]
 },
 {
 "t": 0,
@@ -139,7 +144,12 @@
 "file": "audio/objbook-book-page-turn-01.flac",
 "level": true,
 "gain": 1,
-"out": 0.9
+"out": 0.9,
+"clean": 16,
+"eq": [
+150,
+7500
+]
 },
 {
 "t": 3.36,
@@ -168,9 +178,14 @@
 "bus": "foley",
 "file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
 "level": true,
-"gain": -7.0,
+"gain": -8.0,
 "out": 0.26,
-"pan": 0
+"pan": 0,
+"clean": 20,
+"eq": [
+120,
+3800
+]
 },
 {
 "t": 4.55,
@@ -178,16 +193,26 @@
 "file": "audio/objbook-book-page-turn-03.flac",
 "level": true,
 "gain": 0,
-"out": 0.8
+"out": 0.8,
+"clean": 16,
+"eq": [
+150,
+7500
+]
 },
 {
 "t": 4.84,
 "bus": "foley",
 "file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
 "level": true,
-"gain": -8.2,
+"gain": -9.2,
 "out": 0.26,
-"pan": -0.6
+"pan": -0.6,
+"clean": 20,
+"eq": [
+120,
+3800
+]
 },
 {
 "t": 5.0,
@@ -196,7 +221,12 @@
 "level": true,
 "gain": -6,
 "out": 0.6,
-"pan": -0.4
+"pan": -0.4,
+"clean": 16,
+"eq": [
+150,
+7500
+]
 },
 {
 "t": 5.17,
@@ -222,9 +252,14 @@
 "bus": "foley",
 "file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
 "level": true,
-"gain": -9.4,
+"gain": -10.4,
 "out": 0.26,
-"pan": -0.4
+"pan": -0.4,
+"clean": 20,
+"eq": [
+120,
+3800
+]
 },
 {
 "t": 5.325,
@@ -269,9 +304,14 @@
 "bus": "foley",
 "file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
 "level": true,
-"gain": -10.6,
+"gain": -11.6,
 "out": 0.26,
-"pan": 0.1
+"pan": 0.1,
+"clean": 20,
+"eq": [
+120,
+3800
+]
 },
 {
 "t": 5.635,
@@ -335,9 +375,14 @@
 "bus": "foley",
 "file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
 "level": true,
-"gain": -11.8,
+"gain": -12.8,
 "out": 0.26,
-"pan": 0.5
+"pan": 0.5,
+"clean": 20,
+"eq": [
+120,
+3800
+]
 },
 {
 "t": 6.35,
@@ -371,7 +416,12 @@
 "file": "audio/objbook-book-page-turn-05.flac",
 "level": true,
 "gain": -5,
-"out": 0.4
+"out": 0.4,
+"clean": 16,
+"eq": [
+150,
+7500
+]
 }
 ],
 "space": {
@@ -386,5 +436,6 @@
 "foley": {
 "gain": 2
 }
-}
+},
+"clean": 18
 }

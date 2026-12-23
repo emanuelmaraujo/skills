@@ -10,8 +10,9 @@
 "dist": 0.6,
 "eq": [
 200,
-5000
-]
+3000
+],
+"clean": 12
 },
 {
 "t": 0.0,
@@ -29,7 +30,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 0,
@@ -50,7 +56,12 @@
 4,
 6
 ],
-"gain": -8.41
+"gain": -12.41,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.1281,
@@ -62,7 +73,12 @@
 4,
 6
 ],
-"gain": -16.44
+"gain": -20.44,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.25,
@@ -80,7 +96,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 0.2537,
@@ -92,7 +113,12 @@
 4,
 6
 ],
-"gain": -10.83
+"gain": -14.83,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.3736,
@@ -104,7 +130,12 @@
 4,
 6
 ],
-"gain": -16.52
+"gain": -20.52,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.4998,
@@ -116,7 +147,12 @@
 4,
 6
 ],
-"gain": -14.41
+"gain": -18.41,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.5,
@@ -134,7 +170,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 0.5027,
@@ -165,8 +206,9 @@
 "seconds": 0.2,
 "eq": [
 80,
-5000
-]
+3600
+],
+"clean": 20
 },
 {
 "t": 0.6068,
@@ -178,7 +220,12 @@
 4,
 6
 ],
-"gain": -19.25
+"gain": -23.25,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.75,
@@ -196,7 +243,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 0.7526,
@@ -208,7 +260,12 @@
 4,
 6
 ],
-"gain": -12.66
+"gain": -16.66,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.78,
@@ -230,8 +287,9 @@
 "seconds": 0.2,
 "eq": [
 80,
-5000
-]
+3600
+],
+"clean": 20
 },
 {
 "t": 0.877,
@@ -243,7 +301,12 @@
 4,
 6
 ],
-"gain": -15.3
+"gain": -19.3,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 0.9949,
@@ -264,7 +327,12 @@
 4,
 6
 ],
-"gain": -13.78
+"gain": -17.78,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.0,
@@ -282,7 +350,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 1.03,
@@ -304,8 +377,9 @@
 "seconds": 0.2,
 "eq": [
 80,
-5000
-]
+3600
+],
+"clean": 20
 },
 {
 "t": 1.055,
@@ -325,7 +399,8 @@
 "eq": [
 80,
 3500
-]
+],
+"clean": 20
 },
 {
 "t": 1.1223,
@@ -337,7 +412,12 @@
 4,
 6
 ],
-"gain": -17.13
+"gain": -21.13,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.2474,
@@ -349,7 +429,12 @@
 4,
 6
 ],
-"gain": -12.88
+"gain": -16.88,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.25,
@@ -367,7 +452,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 1.28,
@@ -389,8 +479,9 @@
 "seconds": 0.2,
 "eq": [
 80,
-5000
-]
+3600
+],
+"clean": 20
 },
 {
 "t": 1.305,
@@ -410,7 +501,8 @@
 "eq": [
 80,
 3500
-]
+],
+"clean": 20
 },
 {
 "t": 1.3688,
@@ -422,7 +514,12 @@
 4,
 6
 ],
-"gain": -21.22
+"gain": -25.22,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.4901,
@@ -449,7 +546,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 1.5141,
@@ -461,7 +563,12 @@
 4,
 6
 ],
-"gain": -13.73
+"gain": -17.73,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.53,
@@ -483,8 +590,9 @@
 "seconds": 0.2,
 "eq": [
 80,
-5000
-]
+3600
+],
+"clean": 20
 },
 {
 "t": 1.555,
@@ -504,7 +612,8 @@
 "eq": [
 80,
 3500
-]
+],
+"clean": 20
 },
 {
 "t": 1.6267,
@@ -516,7 +625,12 @@
 4,
 6
 ],
-"gain": -18.08
+"gain": -22.08,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.7443,
@@ -528,7 +642,12 @@
 4,
 6
 ],
-"gain": -8.96
+"gain": -12.96,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 1.75,
@@ -546,7 +665,12 @@
 ],
 "gain": -1,
 "pan": -0.2,
-"seconds": 0.2
+"seconds": 0.2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 1.78,
@@ -568,8 +692,9 @@
 "seconds": 0.2,
 "eq": [
 80,
-5000
-]
+3600
+],
+"clean": 20
 },
 {
 "t": 1.805,
@@ -589,7 +714,8 @@
 "eq": [
 80,
 3500
-]
+],
+"clean": 20
 },
 {
 "t": 1.8765,
@@ -601,7 +727,12 @@
 4,
 6
 ],
-"gain": -19.62
+"gain": -23.62,
+"clean": 12,
+"eq": [
+1500,
+6500
+]
 },
 {
 "t": 2.0117,
@@ -768,9 +899,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -21.83,
+"gain": -23.83,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 3.4997,
@@ -796,18 +928,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -19.77,
+"gain": -21.77,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 3.684,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -26.43,
+"gain": -28.43,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 3.7411,
@@ -834,18 +968,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.93,
+"gain": -25.93,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 3.8727,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -20.0,
+"gain": -22.0,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 3.8796,
@@ -882,9 +1018,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -25.81,
+"gain": -27.81,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 3.9847,
@@ -899,36 +1036,40 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -20.88,
+"gain": -22.88,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.1284,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -20.65,
+"gain": -22.65,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.2096,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -25.84,
+"gain": -27.84,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.2248,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.95,
+"gain": -25.95,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.2397,
@@ -972,18 +1113,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.03,
+"gain": -20.03,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.431,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -29.33,
+"gain": -31.33,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.4871,
@@ -1009,9 +1152,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -22.49,
+"gain": -24.49,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.5214,
@@ -1030,18 +1174,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.03,
+"gain": -20.03,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.6765,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.12,
+"gain": -30.12,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.7487,
@@ -1058,9 +1204,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -22.49,
+"gain": -24.49,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.7618,
@@ -1097,18 +1244,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -19.93,
+"gain": -21.93,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.9583,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -26.73,
+"gain": -28.73,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 4.982,
@@ -1125,9 +1274,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -20.06,
+"gain": -22.06,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.0185,
@@ -1152,27 +1302,30 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -23.21,
+"gain": -25.21,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.1724,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.03,
+"gain": -30.03,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.254,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -19.72,
+"gain": -21.72,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.2588,
@@ -1208,9 +1361,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -17.05,
+"gain": -19.05,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.3915,
@@ -1225,9 +1379,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.79,
+"gain": -30.79,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.4766,
@@ -1265,27 +1420,30 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -24.16,
+"gain": -26.16,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.642,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.65,
+"gain": -20.65,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.6925,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -25.72,
+"gain": -27.72,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.744,
@@ -1302,9 +1460,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.44,
+"gain": -25.44,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.7549,
@@ -1330,9 +1489,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -20.92,
+"gain": -22.92,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.8777,
@@ -1360,9 +1520,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -27.71,
+"gain": -29.71,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 5.9864,
@@ -1377,27 +1538,30 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -20.49,
+"gain": -22.49,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.1191,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.3,
+"gain": -20.3,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.2017,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.43,
+"gain": -30.43,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.2405,
@@ -1423,9 +1587,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -21.95,
+"gain": -23.95,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.2586,
@@ -1442,9 +1607,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -20.51,
+"gain": -22.51,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.3654,
@@ -1459,9 +1625,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.8,
+"gain": -30.8,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.5065,
@@ -1477,9 +1644,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -18.9,
+"gain": -20.9,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.5098,
@@ -1508,9 +1676,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.49,
+"gain": -20.49,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.6294,
@@ -1527,9 +1696,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -25.2,
+"gain": -27.2,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.7422,
@@ -1546,9 +1716,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -21.1,
+"gain": -23.1,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.7583,
@@ -1576,9 +1747,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -20.39,
+"gain": -22.39,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.8857,
@@ -1594,18 +1766,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.17,
+"gain": -30.17,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.9994,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -21.67,
+"gain": -23.67,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 6.9996,
@@ -1630,18 +1804,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -19.51,
+"gain": -21.51,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 7.1978,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -29.52,
+"gain": -31.52,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 7.2344,
@@ -1677,18 +1853,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -25.71,
+"gain": -27.71,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 7.3815,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.22,
+"gain": -20.22,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 7.3851,
@@ -1703,9 +1881,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -26.94,
+"gain": -28.94,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 7.62,
@@ -1732,8 +1911,13 @@
 "bus": "foley",
 "file": "audio/wingbird-mcu-pigeon-flap-away-simulated.flac",
 "level": true,
-"gain": -7,
-"out": 0.5
+"gain": -8,
+"out": 0.5,
+"clean": 24,
+"eq": [
+120,
+2200
+]
 },
 {
 "t": 8.4789,
@@ -1916,9 +2100,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.18,
+"gain": -25.18,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 9.4926,
@@ -1979,9 +2164,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.06,
+"gain": -20.06,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 9.625,
@@ -2001,9 +2187,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -26.4,
+"gain": -28.4,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 9.7466,
@@ -2043,9 +2230,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -21.72,
+"gain": -23.72,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 9.8708,
@@ -2095,9 +2283,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -19.61,
+"gain": -21.61,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 9.884,
@@ -2114,9 +2303,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -27.06,
+"gain": -29.06,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.0,
@@ -2144,18 +2334,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.58,
+"gain": -25.58,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.1235,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -22.32,
+"gain": -24.32,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.125,
@@ -2175,18 +2367,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -27.96,
+"gain": -29.96,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.2478,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -24.01,
+"gain": -26.01,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.2497,
@@ -2235,9 +2429,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -22.41,
+"gain": -24.41,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.3784,
@@ -2252,9 +2447,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -27.61,
+"gain": -29.61,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.4883,
@@ -2292,9 +2488,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -22.6,
+"gain": -24.6,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.5098,
@@ -2311,27 +2508,30 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -22.48,
+"gain": -24.48,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.6863,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -27.4,
+"gain": -29.4,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.7355,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -24.4,
+"gain": -26.4,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.7461,
@@ -2358,9 +2558,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -17.83,
+"gain": -19.83,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.8739,
@@ -2387,9 +2588,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.3,
+"gain": -30.3,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 10.9738,
@@ -2416,9 +2618,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -21.48,
+"gain": -23.48,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.0138,
@@ -2443,18 +2646,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -16.84,
+"gain": -18.84,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.1859,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.17,
+"gain": -30.17,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.2529,
@@ -2470,9 +2675,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.37,
+"gain": -25.37,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.2685,
@@ -2489,9 +2695,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -17.43,
+"gain": -19.43,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.3695,
@@ -2526,9 +2733,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -29.13,
+"gain": -31.13,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.495,
@@ -2555,9 +2763,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.23,
+"gain": -25.23,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.505,
@@ -2585,18 +2794,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.59,
+"gain": -20.59,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.6991,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -26.65,
+"gain": -28.65,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.7478,
@@ -2623,9 +2834,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -22.42,
+"gain": -24.42,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.8744,
@@ -2642,9 +2854,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -21.02,
+"gain": -23.02,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.8804,
@@ -2681,18 +2894,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -29.63,
+"gain": -31.63,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 11.9973,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -23.65,
+"gain": -25.65,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 12.0052,
@@ -2707,18 +2922,20 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -19.73,
+"gain": -21.73,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 12.2058,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -29.42,
+"gain": -31.42,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 12.241,
@@ -2734,9 +2951,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -19.35,
+"gain": -21.35,
 "seconds": 0.09,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 12.2541,
@@ -2763,9 +2981,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -18.76,
+"gain": -20.76,
 "seconds": 0.2,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 12.3865,
@@ -2780,9 +2999,10 @@
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring-muted.flac",
 "take": 0,
-"gain": -28.18,
+"gain": -30.18,
 "seconds": 0.05,
-"pan": 0.4
+"pan": 0.4,
+"clean": 12
 },
 {
 "t": 12.5,
@@ -2826,15 +3046,21 @@
 "bus": "foley",
 "file": "audio/r10-16-high-heels-on-wooden-floor.flac",
 "take": 13,
-"gain": -2
+"gain": -2,
+"clean": 20,
+"eq": [
+80,
+3600
+]
 },
 {
 "t": 12.52,
 "bus": "perc",
 "file": "audio/musctnprc-cu-triangle-ring.flac",
 "take": 0,
-"gain": -16,
-"pan": 0.4
+"gain": -18,
+"pan": 0.4,
+"clean": 12
 }
 ],
 "space": {
@@ -2853,5 +3079,6 @@
 "foley": {
 "gain": 1
 }
-}
+},
+"clean": 18
 }

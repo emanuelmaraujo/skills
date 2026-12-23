@@ -21,13 +21,13 @@ Weight is low body plus a late, slower tail, not volume. A harder hit is brighte
 
 ## Recorded parts that still sound wrong
 
-- A pour or crowd built from hundreds of single hits sounds like an engine. Put one recording of the whole gesture in front, and single hits only where the eye catches one.
+- A pour or crowd is heard as noise, whether built from hundreds of hits or recorded whole. Put the twenty or so contacts the eye can separate in front, tuned and climbing to the chord; keep the rest synthesised, short and 10 dB lower.
+- Hiss beats realism: a person preferred clean synthesis to a noisy recording. Clean each sample (`clean`), cut what lies above its last partial, and leave out the ones that still hiss.
 - Metal striking a cup reads as a bell. Lower the ring and raise the dull body and the contact.
 - An exact tempo gives away real instruments too: let notes fall a few milliseconds off.
 - A place that changes needs the old one to stay audible, muffled, behind the door.
 - A melody at speech height fights the voice even when ducked: let it play only in the pauses.
 - A take that wins alone can lose inside the mix. Choose voices and effects in place.
-- `hear` without a hint finds what `compare` with a brief forgives. Do both.
 
 ## Synchronisation
 
@@ -62,4 +62,4 @@ Two to five notes or one gesture, 0.8–3 s, recognisable from rhythm alone and 
 
 ## What measurements cannot tell
 
-Whether it is beautiful, whether a sound reads as what it represents, whether the music is a cliché. `listen.py` answers the second fairly well and the others only by comparison. Nothing replaces a person.
+Whether it is beautiful, whether a sound reads as what it represents, whether the music is a cliché. `listen.py` answers the second fairly well; on the others it agreed with a person in 3 of 5 blind pairs and approved, clearly, the noisy one. When they differ, the person is right.

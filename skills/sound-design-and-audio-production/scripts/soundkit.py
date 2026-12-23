@@ -13,7 +13,7 @@ Recordings come first (`sounds.py` finds and downloads them with their licence):
   {"file": "audio/steps.flac", "take": "next"}     one hit of the recording, a different one each time ("take" may be a number or a list; "gap": .05 separates small, fast hits)
   {"file": "audio/rain.flac", "loop": 12}          a place for 12 s, crossfaded, never at digital zero
   {"file": "audio/door.flac", "in": 1.2, "out": 3} a passage; "file" may be a list of takes
-Any recording takes "tune" (semitones), "eq" [low, high], "clean" (dB of hiss to remove). Takes, loops and notes are levelled first, so "gain" means the same
+Any recording or instrument takes "tune" (semitones), "eq" [low, high], "clean" (dB of hiss to remove, 18 is usual; at the top of the sheet it serves every cue). Takes, loops and notes are levelled first, so "gain" means the same
 for all; add "level": true to do so for a passage.
 {"voice": ...} synthesises: honest for abstract design and drafts; next to recordings it gives itself away. Say in the delivery which sounds are synthetic.
 "space": {"room": [w, d, h] in metres, "walls": "tile|stone|plaster|wood|soft|open"} models a real room; {"ir": "hall.wav"} uses a recorded one.
@@ -344,7 +344,7 @@ def play(folder, cue, turn):
             print(f"warning: {folder.name} has no sample within a fifth of {notes[i]}", file=sys.stderr)
         layer = sorted((b for b in book if abs(b["midi"] - m) == near), key=lambda b: b["level"])
         b = layer[min(len(layer) - 1, int(strength * len(layer)))]
-        x = shift(load(folder / b["file"]), m - b["midi"] + rng.normal(0, .025))
+        x = shift(load(folder / b["file"], cue.get("clean", 0)), m - b["midi"] - b.get("cents", 0) / 100 + rng.normal(0, .025))
         if cue.get("bend"):
             x = shift(x, cue["bend"])
         soft = 18000 * (.12 + .88 * min(1, strength * 1.25))  # a soft touch is darker, not only quieter
@@ -462,6 +462,8 @@ def build(sheet: dict, base: Path):
     sends = {name: np.zeros((pad, 2)) for name in buses}
     turns, memo = {}, {}
     for i, c in enumerate(sheet["cues"]):
+        if "clean" in sheet:
+            c = {"clean": sheet["clean"], **c}
         if "file" in c:
             x = recording(c, base, turns, memo)
             x = fade(x, c.get("fade_in", .4 if c.get("loop") else 0 if "take" in c else .004), c.get("fade_out", .6 if c.get("loop") else .03))
@@ -472,7 +474,7 @@ def build(sheet: dict, base: Path):
         else:
             if c.get("voice") not in VOICES:
                 sys.exit(f"cue {i}: unknown voice {c.get('voice')!r}; see `soundkit.py voices`")
-            args = {k: v for k, v in c.items() if k not in ("t", "voice", "bus", "gain", "pan", "dist", "eq", "why")}
+            args = {k: v for k, v in c.items() if k not in ("t", "voice", "bus", "gain", "pan", "dist", "eq", "why", "clean")}
             args.setdefault("seed", i)
             x = VOICES[c["voice"]](**args)
             lead = c.get("seconds", .6) * c.get("peak", .6) if c["voice"] == "air" else 0
@@ -541,6 +543,23 @@ def render(cues: Path, out: Path, stems_dir: Path | None) -> int:
     return 0
 
 
+def hiss(mono):
+    """Share of the loud time in which notes ring under flat noise (3-9 kHz), and where it is worst. Rain or steps with no note under them do not count."""
+    n, hop = 4096, 1024
+    f = np.fft.rfftfreq(n, 1 / SR)
+    p = np.stack([np.abs(np.fft.rfft(mono[i:i + n] * np.hanning(n))) ** 2 for i in range(0, max(1, len(mono) - n), hop)]) + 1e-10
+    low, high = p[:, (f >= 100) & (f < 2500)], p[:, (f >= 3000) & (f < 9000)]
+    level = 10 * np.log10(low.sum(1))
+    notes = 10 * np.log10(np.sort(low, 1)[:, -12:].sum(1) / (np.median(low, 1) * low.shape[1])) > 11
+    over = 10 * np.log10(np.median(high, 1) * high.shape[1] / .69) - level  # the median ignores harmonics: only noise fills every bin
+    flat = np.median([np.log(b).mean(1) - np.log(b.mean(1)) for b in np.array_split(high, 8, 1)], 0) * 4.34 > -3.5  # a buzz or a cricket has lines in it, hiss has none
+    loud = level > np.percentile(level, 95) - 20
+    bad = notes & loud & flat & (over > -24)
+    if not bad.any():
+        return 0.0, 0.0
+    return 100 * bad.sum() / loud.sum(), float(np.argmax(np.convolve(bad, np.ones(24), "same")) * hop / SR)
+
+
 def check(path: Path, cues: Path | None, target: float, picture: Path | None) -> int:
     x = load(path)
     mono, secs = x.mean(1), len(x) / SR
@@ -563,7 +582,10 @@ def check(path: Path, cues: Path | None, target: float, picture: Path | None) ->
     kept = 20 * math.log10(np.sqrt(np.mean(phone ** 2)) / (np.sqrt(np.mean(x ** 2)) + 1e-12) + 1e-9)
     if kept < -9:
         bad.append(f"a phone speaker keeps {kept:.0f} dB of the energy: the weight lives where nobody will hear it")
-    report = {"seconds": round(secs, 2), **m, "phone_band_db": round(kept, 1)}
+    share, worst = hiss(mono) if len(mono) > 4096 else (0, 0)
+    report = {"seconds": round(secs, 2), **m, "phone_band_db": round(kept, 1), "hiss_over_notes_pct": round(share, 1)}
+    if share > 3.5:  # advice, not a failure: set on ten clips one person judged (complaints 4.6 and up, the clips preferred 2.5 and down); the s of a voice also counts
+        report["listen_for"] = f"hiss over the notes, worst near {worst:.1f}s: clean the recording, swap the take or lower its treble"
     if cues:
         sheet, off, n = json.loads(cues.read_text(encoding="utf-8")), [], 0
         hop = 120

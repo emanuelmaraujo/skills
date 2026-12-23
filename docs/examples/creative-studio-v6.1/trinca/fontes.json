@@ -1,13 +1,17 @@
 [
  {
-  "file": "r18-26-open-and-close-latches-on-wooden-case.flac",
-  "title": "R18-26-Open and Close Latches on Wooden Case",
-  "author": "see link",
-  "page": "https://archive.org/details/Red_Library_Machines_2",
+  "file": "bassoon-short/",
+  "title": "VSCO-2-CE: Woodwinds/Bassoon/stac",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VSCO-2-CE",
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
   "credit_required": false,
-  "mb": 5.7,
-  "sha256": "ecb835e045b6bae49f8bf2c7ef3c56f448745692b4c13910b1be3071b292efbf",
+  "mb": 2.5,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
   "seen": "2026-12-23"
  },
  {
@@ -18,6 +22,21 @@
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
   "credit_required": false,
   "mb": 11.4,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "handchimes/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Hand Chimes",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 21.9,
   "octave_shift_measured": [
    24,
    24,
@@ -41,13 +60,28 @@
   "seen": "2026-12-23"
  },
  {
-  "file": "cello/",
-  "title": "VSCO-2-CE: Strings/Cello Section/susvib",
+  "file": "marimba/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
   "author": "Versilian Studios and contributors",
-  "page": "https://github.com/sgossner/VSCO-2-CE",
+  "page": "https://github.com/sgossner/VCSL",
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
   "credit_required": false,
-  "mb": 65.5,
+  "mb": 21.0,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "vibraphone/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Vibraphone/Soft Mallets",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 42.1,
   "octave_shift_measured": [
    24,
    24,

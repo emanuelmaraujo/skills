@@ -1,93 +1,5 @@
 [
  {
-  "file": "foodgware-cu-ceramic-mug-ding-02.flac",
-  "title": "FOODGware-Blue Snowball Microphone, CU_Ceramic Mug Ding 02_Nicholas Judy_TDC",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 0.1,
-  "sha256": "bcc16695f33e29ae4409c38b1d95e712d633b6e047c118968e4c1f7a240959af",
-  "seen": "2026-12-23"
- },
- {
-  "file": "foodgware-cu-ceramic-mug-ding-03.flac",
-  "title": "FOODGware-Blue Snowball Microphone, CU_Ceramic Mug Ding 03_Nicholas Judy_TDC",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 0.0,
-  "sha256": "b6f7f5cd66d07ef66e1209d2e8ddc7bd55c52294128817943fb7409c60f8cf37",
-  "seen": "2026-12-23"
- },
- {
-  "file": "foodgware-cu-ceramic-mug-ding-04.flac",
-  "title": "FOODGware-Blue Snowball Microphone, CU_Ceramic Mug Ding 04_Nicholas Judy_TDC",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 0.1,
-  "sha256": "9d4c9716b0de5cefa7a8f19a637ca5cb096574697ed5b65c29412a555a5352bf",
-  "seen": "2026-12-23"
- },
- {
-  "file": "foodgware-cu-ceramic-mug-ding-05.flac",
-  "title": "FOODGware-Blue Snowball Microphone, CU_Ceramic Mug Ding 05_Nicholas Judy_TDC",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 0.1,
-  "sha256": "d9c04e19484d0493638e4e00021abbb7b12676a5b5ac613ebbe5665cf64c026c",
-  "seen": "2026-12-23"
- },
- {
-  "file": "cermhndl-cu-bowl-ceramic-pick-up-put-down-the-designer-s-cho.flac",
-  "title": "CERMHndl-Blue Snowball Microphone, CU_Bowl, Ceramic, Pick Up, Put Down_The Designer's Choice_GNRL2",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 2.9,
-  "sha256": "1a55e0f4c118dab86fe5f5de8fb6f8548dd7a341b34ac2926d17fd8e46aac8b5",
-  "seen": "2026-12-23"
- },
- {
-  "file": "ambrurl-birds-faint-room-tone-buzzing-light-breeze-through-t.flac",
-  "title": "AMBRurl_Birds, Faint Room Tone Buzzing, Light Breeze Through Trees_The Designer's Choice_GNRL1",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/Designers-Choice-Collection-Ambiences",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 5.8,
-  "sha256": "1fe80869881500558c4c522aa3568e3333d91ce528a8a8b3780172c61d1cf41c",
-  "seen": "2026-12-23"
- },
- {
-  "file": "foodingr-cu-cereal-pour-into-plastic-bowl.flac",
-  "title": "FOODIngr-Samsung Galaxy Smartphone, CU_Cereal, Pour Into Plastic Bowl_Nicholas Judy_TDC",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 0.6,
-  "sha256": "d1498a7ce1874f7471ac1a86ebaf1e8c86651d25c54deec69887b8f49310ed3e",
-  "seen": "2026-12-23"
- },
- {
-  "file": "woodimpt-cu-sticks-small-dropping.flac",
-  "title": "WOODImpt-CU_Sticks, Small, Dropping_Nicholas Judy_TDC",
-  "author": "Nicholas A. Judy",
-  "page": "https://archive.org/details/designers-choice-complete",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 0.0,
-  "sha256": "13fb6eadce8ff713c92af45046fae2cbd400c2ef49200846653369404d3ca153",
-  "seen": "2026-12-23"
- },
- {
   "file": "harp/",
   "title": "VCSL: Chordophones/Composite Chordophones/Concert Harp",
   "author": "Versilian Studios and contributors",
@@ -99,21 +11,6 @@
    12,
    12,
    12
-  ],
-  "seen": "2026-12-23"
- },
- {
-  "file": "cello/",
-  "title": "VSCO-2-CE: Strings/Cello Section/susvib",
-  "author": "Versilian Studios and contributors",
-  "page": "https://github.com/sgossner/VSCO-2-CE",
-  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit_required": false,
-  "mb": 65.5,
-  "octave_shift_measured": [
-   24,
-   24,
-   24
   ],
   "seen": "2026-12-23"
  }

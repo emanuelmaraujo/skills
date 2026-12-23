@@ -215,6 +215,23 @@ def true_pitch(x, pitch_class, sr=48000):
     return max(score, key=score.get)
 
 
+def cents(x, midi):
+    """How far a sample is from its note: real libraries are up to a third of a semitone out, which is heard as wrong next to a second instrument."""
+    import numpy as np
+    x = x.mean(1)
+    x = x[int(np.argmax(np.abs(x) > .3 * np.abs(x).max())) + 4800:][:48000]
+    if len(x) < 14400:
+        return 0.0
+    f0, m, f = 440 * 2 ** ((midi - 69) / 12), np.abs(np.fft.rfft(x * np.hanning(len(x)), 2 ** 19)), np.fft.rfftfreq(2 ** 19, 1 / 48000)
+    found = []
+    for h in (1, 2, 3):
+        k = (f > f0 * h * .965) & (f < f0 * h * 1.036)
+        j = int(np.argmax(m[k]))
+        found.append((m[k][j], 1200 * float(np.log2(f[k][j] / f0 / h))))
+    off = max(found)[1]
+    return round(off, 1) if abs(off) < 50 else 0.0
+
+
 def instrument(name, folder, low, high, layers, seconds):
     if name not in INSTRUMENTS:
         print("\n".join(f"{n:16s} {v[0]:10s} MIDI {v[2]}-{v[3]}" for n, v in INSTRUMENTS.items()))
@@ -270,7 +287,7 @@ def instrument(name, folder, low, high, layers, seconds):
             x[-tail:] *= np.linspace(1, 0, tail)[:, None]
             file = f"{k + shift}-{len([n for n in notes if n['midi'] == k + shift]) + 1}.flac"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-sample_fmt", "s16", str(out / file)], input=(x / peak * .9).astype("<f4").tobytes(), check=True)
-            notes.append({"file": file, "midi": k + shift, "level": round(peak, 4), "from": path})
+            notes.append({"file": file, "midi": k + shift, "cents": cents(x, k + shift), "level": round(peak, 4), "from": path})
     (out / "instrument.json").write_text(json.dumps({"name": name, "notes": notes}, indent=1), encoding="utf-8")
     note_down(folder, {"file": name + "/", "title": f"{repo}: {prefix.rstrip('/')}", "author": "Versilian Studios and contributors", "page": f"https://github.com/sgossner/{repo}",
                        "licence": "https://creativecommons.org/publicdomain/zero/1.0/", "credit_required": False, "mb": round(total / 1e6, 1), "octave_shift_measured": votes})

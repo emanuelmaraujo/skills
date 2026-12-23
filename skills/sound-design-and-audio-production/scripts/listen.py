@@ -8,12 +8,13 @@
 Uses the Antigravity command line (agy) on the person's own login. The audio is sent to that provider under neutral names.
 
 Calibrated on 12 known sounds, 6 recorded and 6 synthesised (2 rounds, small sample). `prove` passed 3 of 3. What to believe:
-  compare   the strong instrument: chose the recorded one in 11 of 12 answers. Given the same file twice it still called one "clearly" better, so one order proves nothing.
+  compare   a hint, not a verdict. Against one person on 5 blind pairs it agreed on 3; it chose "clearly", in both orders, a piece the person rejected for a strange noise, and one of two the person called equally bad.
+            It favours real recordings (11 of 12) and forgives their hiss. Given the same file twice it still called one "clearly" better.
   scenes    told a 20 s foley scene back almost event by event without a hint: if `hear` misses an event, an audience may too.
   origin    says "synthesised" too easily (11 of 12 syntheses, but also 6 of 12 recordings). "Recorded" from it is worth something, "synthesised" and the marks it gives are not.
   material  footsteps, harp, paper and voice yes; real mugs became a glockenspiel and real rain became waves when alone. Context fixes much of that.
   speech    may reach it as a transcript only (it said so once): use compare, never `hear`, to judge a voice.
-It sometimes refuses to hear and answers on the next try. One listener's opinion is not an approval: a person listens before release.
+It sometimes refuses to hear and answers on the next try. Its approval is never the reason to ship: clear the hiss warning of soundkit.py check, then a person listens.
 Exit 3 = no listener here: say that nobody listened.
 """
 import argparse

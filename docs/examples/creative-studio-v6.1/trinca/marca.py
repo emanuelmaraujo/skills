@@ -1,44 +1,62 @@
-"""Sonic mark of "Trinca" (fictitious maker of locks and latches): a real latch closes in three moves, and each move plucks a string.
+"""Sonic mark of "Trinca" (fictitious maker of locks). Three ideas to compare; every note is a clean recording or a pure synth, the bolt at the end included: no recording of a latch, those hissed.
 
-  python marca.py OUTDIR [media]     writes trinca.json (3 s), trinca-curta.json (1.5 s), trinca-noite.json (3.9 s)
-The idea that must survive every version: turn, turn, shut, on a plucked bass (C, D, down to F), then the spring of the latch answers high and light.
+  python marca.py OUTDIR [media]
+  encaixe   two voices walk towards each other and lock on the same note: the mark IS a lock closing. Sung: sol, mi, re, DO
+  batida    trin-ca, trin-ca, TRIN: a syncopated knock at a door that turns out to be a tune
+  segredo   the three tumblers are three low bassoon notes, pom pom pom, and the door answers in two high ones
 """
 import json
 import sys
 
 out = sys.argv[1]
-A = (sys.argv[2] if len(sys.argv) > 2 else "../lib").rstrip("/") + "/"
-LATCH = A + "sfx/r18-26-open-and-close-latches-on-wooden-case.flac"
+A = (sys.argv[2] if len(sys.argv) > 2 else "../../lib").rstrip("/") + "/"
+n = lambda t, inst, note, strength, gain, seconds, **k: {"t": round(t, 3), "bus": "notes", "instrument": A + inst, "note": note, "strength": strength, "gain": gain, "seconds": seconds, "release": k.pop("release", .5), "dist": k.pop("dist", .1), **k}
+tac = lambda t, gain=-12, f=520: {"t": round(t, 3), "bus": "wood", "voice": "struck", "body": "wood", "freq": f, "damp": .8, "strength": .5, "click": .1, "gain": gain, "dist": .1}
 
 
-def latch(t, take, gain, **k):
-    return {"t": t, "bus": "metal", "file": LATCH, "take": take, "gain": gain, "eq": [90, 11000], "dist": .06, **k}
+def encaixe(b=.27, up=0, soft=0.0, tail=1.9, start=.08):
+    """b: seconds a step. The two outer voices are a tenth apart, then a sixth, then a third, then one note."""
+    c, st = [], .62 - soft
+    for i, (hi, lo) in enumerate((("A5", "F#4"), ("F#5", "A4"), ("E5", "C#5"))):
+        t = start + i * b
+        c += [n(t, "vibraphone", hi, st, -3 - soft * 10, .9, pan=.45 - .15 * i), n(t, "marimba", lo, st + .05, -2 - soft * 10, .9, pan=-.45 + .15 * i)]
+    t = start + 3 * b + b * .5  # a held breath before it shuts
+    c += [n(t, "vibraphone", "D5", st + .15, 0 - soft * 8, tail), n(t, "marimba", "D5", st + .2, 0 - soft * 8, tail), n(t, "marimba", "D4", st + .2, -2 - soft * 8, tail),
+          n(t, "contrabass-pizz", "D2", .7 - soft, -2 - soft * 6, tail), n(t, "harp", "D3", .6 - soft, -5, tail), tac(t, -10 - soft * 8)]
+    return c
 
 
-def note(t, name, n, strength, gain, seconds, **k):
-    return {"t": t, "bus": "notes", "instrument": A + name, "note": n, "strength": strength, "gain": gain, "seconds": seconds, "release": k.pop("release", .9), "dist": k.pop("dist", .15), **k}
+def batida(s=.135, start=.08, tail=1.9, touch=0.0):
+    """touch: 0 by day, negative for the quiet version."""
+    c = []
+    for i, m, a in ((0, "A4", .6), (3, "A4", .55), (6, "B4", .65), (10, "F#4", .6), (12, "D5", .8)):
+        t, last = start + i * s, i == 12
+        c.append(n(t, "marimba", m, a + touch, 0, tail if last else .5, **({"sync": True} if last else {})))
+        c.append(tac(t, (-9 if last else -15) + touch * 20, 480))
+    for i, m in ((0, "D2"), (6, "G2"), (10, "A2"), (12, "D2")):
+        c.append(n(start + i * s, "contrabass-pizz", m, .7 + touch, -4, tail if i == 12 else .35))
+    c += [n(start + 12 * s, "vibraphone", ["F#4", "A4"], .5 + touch, -4, tail, pan=.25), n(start + 12 * s, "harp", ["D3", "A3", "D4"], .6 + touch, -5, tail, pan=-.25, strum=.02)]
+    for d, f, body, g in ((-.045, 1250, "metal", -13), (0, 610, "metal", -9), (.004, 210, "wood", -4)):   # cla-CLAC: the bolt goes home under the last note, short and dry
+        c.append({"t": round(start + 12 * s + d, 3), "bus": "wood", "voice": "struck", "body": body, "freq": f, "damp": .035 if body == "metal" else 1, "strength": .6, "click": .15, "gain": g + touch * 25, "dist": .05})
+    return c
 
 
-
-def shut(t, g=0.0):
-    """Tongue of the lock, its plate and a little of the wood it is screwed to."""
-    return [latch(t, 11, 5 + g, seconds=.8), latch(t + .012, 8, 2 + g, seconds=.25), latch(t, 35, -3 + g, seconds=.5, tune=-5, eq=[90, 3500])]
-
-
-def pluck(t, n, strength, gain, seconds):
-    """Double bass and harp an octave above it, one gesture: the harp gives the edge a phone can play."""
-    return [note(t, "contrabass-pizz", n, strength, gain, seconds, dist=.06), note(t, "harp", n[0] + str(int(n[1]) + 1), min(1, strength + .1), gain - 4, seconds, dist=.08)]
+def segredo(s=.24, start=.08, tail=1.5):
+    c = []
+    for i, m in enumerate(("G2", "D3", "E3")):
+        c += [n(start + i * s, "bassoon-short", m, .7, 0, .3, release=.1), n(start + i * s, "contrabass-pizz", m, .6, -5, .3)]
+    t = start + 3 * s + .2
+    c += [n(t, "vibraphone", "D5", .6, -3, .5, pan=.2), n(t + .16, "vibraphone", "G5", .65, -2, tail, pan=.25), n(t + .16, "handchimes", "G4", .5, -9, tail, pan=-.2), n(t + .16, "contrabass-pizz", "G2", .6, -4, tail), n(t + .16, "bassoon-short", "G2", .5, -5, .3, release=.1)]
+    return c
 
 
-SPRING = lambda t, gain=-5: latch(t, 12, gain, seconds=.12, tune=5)  # the spring settling: the signature after the signature
-SHEETS = {
-    "trinca": (3.0, .8, [latch(.1, 5, 3, seconds=.29), *pluck(.12, "C2", .5, -10, .4), latch(.6, 8, 4, seconds=.28), latch(.66, 12, 0, seconds=.2), *pluck(.62, "D2", .55, -9, .45), *shut(1.22), *pluck(1.25, "F1", .85, -1, 1.75),
-                         SPRING(1.62), note(1.63, "harp", "A4", .6, -3, 1.3, pan=.2), SPRING(1.77, -9), note(1.78, "harp", "C5", .5, -5, 1.2, pan=.25)]),
-    "trinca-curta": (1.5, .45, [latch(.04, 5, 3, seconds=.18), *pluck(.05, "C2", .5, -11, .18), latch(.24, 8, 4, seconds=.2), *pluck(.25, "D2", .55, -10, .24), *shut(.52), *pluck(.54, "F1", .85, -1, .95),
-                                SPRING(.76), note(.77, "harp", "A4", .6, -4, .7, pan=.2)]),
-    "trinca-noite": (3.9, 1.0, [latch(.15, 6, -4, seconds=.4, tune=-2), latch(.8, 9, -3, seconds=.45, tune=-2), *shut(1.7, -8), *pluck(1.71, "F1", .4, 1, 2), note(1.71, "cello", ["F2", "C3"], .3, -5, 2.1, fade_in=.35, dist=.35),
-                                SPRING(2.2, -12), note(2.21, "harp", "A4", .35, -3, 1.6), note(2.42, "harp", "C5", .3, -5, 1.4)]),
-}
-for name, (seconds, fade, cues) in SHEETS.items():
-    json.dump({"seconds": seconds, "target_lufs": -16, "ceiling": -1.5, "fade_out": fade, "space": {"room": [3.6, 4.2, 2.6], "walls": "wood"},
-               "buses": {"metal": {"gain": 3, "verb": -4}, "notes": {"verb": 3}}, "cues": sorted(cues, key=lambda c: c["t"])}, open(f"{out}/{name}.json", "w"), indent=1)
+def sheet(name, seconds, cues, fade=.9):
+    json.dump({"seconds": seconds, "target_lufs": -16, "ceiling": -1.5, "fade_out": fade, "clean": 18, "space": {"room": [4.5, 6, 3], "walls": "wood"},
+               "buses": {"notes": {"verb": 2, "eq": [None, 9000]}, "wood": {"verb": -3}}, "cues": sorted(cues, key=lambda c: c["t"])}, open(f"{out}/{name}.json", "w"), indent=1)
+
+
+sheet("encaixe", 3.0, encaixe())
+sheet("batida", 3.6, batida())
+sheet("batida-curta", 1.5, batida(.062, .04, .65), .35)              # the same tune at the end of a post
+sheet("batida-noite", 4.2, batida(.17, .1, 2.0, -.3), 1.2)           # an app at night: slower and softer, same notes
+sheet("segredo", 2.8, segredo())
