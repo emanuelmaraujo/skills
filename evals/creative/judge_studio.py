@@ -126,6 +126,18 @@ def stage(brief: dict, folder: Path, dest: Path) -> tuple[list[str], str]:
         im.resize((size[0], size[1]), Image.LANCZOS).save(dest / "peca.png")
         im.resize((320, round(320 * size[1] / size[0])), Image.LANCZOS).save(dest / "na-rua-ou-no-celular.png")
         return [str(dest / "peca.png"), str(dest / "na-rua-ou-no-celular.png")], f"{im.width}x{im.height}"
+    if kind == "carousel":
+        size, names = brief["size"], []
+        for f in got(".png", ".jpg"):
+            with Image.open(f) as im:
+                if im.width >= size[0] and abs(im.width / im.height - size[0] / size[1]) < .02:
+                    names.append((len(f.relative_to(folder).parts), f))
+        if not names:
+            raise FileNotFoundError("no screens in the requested shape")
+        top = [f for n, f in names if n == min(n for n, _ in names)][:10]
+        for i, f in enumerate(top, 1):
+            Image.open(f).convert("RGB").resize((720, 900), Image.LANCZOS).save(dest / f"tela-{i:02}.png")
+        return [str(dest / f"tela-{i:02}.png") for i in range(1, len(top) + 1)], f"carrossel de {len(top)} telas, na ordem"
     if kind == "deck":
         decks = got(".pptx")
         if not decks:

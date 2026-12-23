@@ -14,3 +14,13 @@ Frozen before the first run. Any later change to the skills, the briefs or the r
 
 - After development run 1 (`padaria`): `new` beat `current` 2 of 2 and lost to `none` 0 of 2. The motion and 3D skills were changed (runnable starters, staging audit, shorter text). Development run 2 beat `none` and run 1, 2 of 2 each. The rubric and the holdout briefs were not touched.
 - Before the holdout: the `current` arm is not run on `piao`, to stay inside the spending ceiling set for this benchmark. Decided before any holdout result.
+
+## V6.1
+
+Written on 2026-12-23, before any V6.1 piece was seen.
+
+- **Briefs:** ten unseen ones in `briefs-v61.json`: two stills, two decks, two carousels, two films, two copy campaigns.
+- **Arms:** `none`; `v6` (`755df4a`, the version that lost the poster and the deck); `v61`. Every arm may call the same image generator (`codex`) and the same listener (`agy`), so the difference is what the library makes the agent do, not what the machine allows.
+- **Judging:** same rubric, prompt and two judges as before. Films are also compared by ear, with `listen.py compare`, reported apart.
+- **Calibration:** the scale is checked with acclaimed public-domain posters shown to the same judges. That result changes how the numbers are read, never the winners.
+- **Failures:** a run that delivers nothing counts as a loss, and is never rerun.
