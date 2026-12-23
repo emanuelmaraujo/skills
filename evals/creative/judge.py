@@ -95,7 +95,10 @@ def ask(judge: str, prompt: str, images: list[str], ws: Path) -> str:
         order = "Read pedido.md in this folder and do exactly what it asks. Open every image it names. Read nothing outside this folder, run no command, change nothing. Reply with the JSON only."
         p = subprocess.run([shutil.which("agy"), "--model", model or "gemini-4-neon-high", "--mode", "auto", "--sandbox", "--output-format", "json", "-p", order],
                            cwd=ws, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
-        return json.loads(p.stdout[p.stdout.find("{"):])["response"]
+        d = json.loads(p.stdout[p.stdout.rfind('{"conversation_id"'):])
+        if d["status"] != "SUCCESS" or not d["response"].strip():  # a spent allowance must never read as an empty verdict
+            raise RuntimeError(f"agy: {d['status']} {d.get('error', '')}")
+        return d["response"]
     cmd = [ra.skills.find_codex(), "exec", "--json", "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral"]
     for i in images:
         cmd += ["-i", i]
