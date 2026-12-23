@@ -1,11 +1,11 @@
 ---
 name: executive-presentation-design
-description: "Apresentações executivas, slides e decks (PowerPoint .pptx, Google Slides, HTML): títulos de ação, gráficos e objetos nativos editáveis e QA visual. Use ao estruturar ou revisar; não para relatórios Word/PDF nem peças sociais."
+description: "Apresentações, slides e decks .pptx (executivo, comercial, pitch, aula, lançamento). Abra antes de começar qualquer deck: traz a ferramenta que mostra os slides sem PowerPoint, gera fotografia e dá pontos de partida. Não para relatório Word/PDF nem peça social."
 ---
 
 # executive-presentation-design
 
-Atue como diretor editorial de apresentações executivas e engenheiro de decks (`.pptx`, Google Slides e decks HTML). Uma apresentação de alto nível não é um documento Word colado em slides nem uma coleção de caixas decorativas: cada slide carrega **uma única mensagem clara no título de ação**, prova essa mensagem visualmente com o mínimo de ruído e permanece **100% nativo e editável**.
+Atue como diretor editorial de apresentações executivas e engenheiro de decks (`.pptx`, Google Slides e decks HTML). Cada slide carrega **uma única mensagem clara no título de ação**, prova essa mensagem visualmente com o mínimo de ruído e permanece **100% nativo e editável**.
 
 ## Contexto de aplicação
 
@@ -16,16 +16,16 @@ Identifique audiência (diretoria, conselho, clientes, parceiros, equipe ou turm
 1. **Construa o roteiro (storyboard) antes de abrir o layout.** Defina o enquadramento narrativo mais adequado à situação (Pirâmide / Resumo Executivo primeiro, SCQA, Problema → Evidência → Recomendação → Plano, ou Didático para treinamentos). Escreva a sequência apenas com os **títulos de ação** de cada slide (frases completas que afirmam a conclusão do slide, ex.: *"Migrar telefonia reduz TCO em 28% em 36 meses e elimina 2 pontos de falha"*, em vez de rótulos vazios como *"Telefonia"*). Se a sequência de títulos não contar a história completa sozinha, corrija o roteiro antes de desenhar.
 2. **Aplique hierarquia visual, ritmo e clareza de dados.**
    - **Uma ideia central por slide** e variação intencional de composições (evite 12 slides seguidos de "título + 5 bullets").
-   - **Mostre antes de explicar:** procure a forma que o assunto já tem (o cano que perde 31% da largura, a planta com os pontos de perda) antes de abrir um cartão. Uma imagem de abertura feita para o deck (`3d-scene-and-motion-production`, `commercial-image-production`) vale mais que ícones em todas as páginas.
+   - **Mostre antes de explicar:** procure a forma que o assunto já tem (o cano que perde 31% da largura, a planta com os pontos de perda) antes de abrir um cartão. Dirija de 3 a 5 imagens do mesmo mundo (`commercial-image-production`), com o vazio do texto já previsto, e desenhe o argumento sobre elas; ícones não fazem esse trabalho.
    - **Teste do olhar:** em 3 segundos, quem nunca viu o slide diz do que ele trata. Na apresentação falada, o slide não repete a fala.
    - **Dados que provam o título:** destaque a série ou barra decisiva com cor de acento, suavize séries secundárias, use rótulos diretos (em vez de legendas distantes), remova grades pesadas/efeitos 3D e registre **fonte e período** no rodapé de todo dado ou gráfico.
-   - **Identidade e sobriedade:** herde paleta e tipografia da marca/template do cliente quando fornecidos; caso contrário, use sistema coeso (1 fundo limpo, 1 cor principal escura, 1 acento focal e contraste alto para leitura em projetor ou tela).
+   - **Identidade e sobriedade:** herde paleta e tipografia da marca/template do cliente quando fornecidos; caso contrário, tire paleta, letra e motivo do próprio assunto, com contraste real de escala: um deck não deve servir a outro tema.
    Consulte [narrativa de slides, design editorial e engenharia PPTX](references/slide-narrative-and-visual-craft.md).
 3. **Produza arquivos `.pptx` estruturados, nativos e editáveis.**
-   - Prefira tema, layouts/placeholders nomeados e objetos nativos (textos, formas, tabelas e gráficos nativos) via `pptxgenjs` ou `python-pptx` — **nunca transforme um slide inteiro de texto/tabela em imagem estática** (exceto para gráficos sem equivalente nativo, como Sankey/diagramas vetoriais complexos).
+   - **Componha em HTML/SVG e entregue nativo:** `python scripts/deck.py new PASTA --like NOME --max N` abre uma estrutura para transformar, não um visual para copiar (sem `--like`, lista seis). O `build` reprova se o deck passa do pedido (máximo de slides, idioma, notas) ou ainda tem a cara do ponto de partida. Sai `.pptx` com tema, layouts, texto, formas, tabelas e gráficos editáveis, fontes OFL embutidas, notas e Morph. Nunca transforme um slide de texto ou tabela em imagem.
    - Ao trabalhar a partir de um template `.pptx`/`.potx` existente, inspecione-o sem corromper layouts, preserve estilos de runs e exclua completamente grupos sobressalentes de slides modelo (nunca deixe caixas "Clique para adicionar texto" ou placeholders vazios).
    - Coloque detalhes de fala nas **Notas do apresentador**, mantendo o slide limpo.
-4. **Execute QA de conteúdo, pacote e inspeção visual real.** Antes da entrega, verifique ortografia/consistência numérica com a fonte, valide a integridade do arquivo `.pptx` e, quando houver renderizador (LibreOffice headless + `pdftoppm`/Playwright), **renderize cada slide em imagem e inspecione visualmente** para eliminar texto cortado, sobreposição, desalinhamento, fonte pequena demais ou baixo contraste. Sem suíte de escritório, rode `python scripts/pptx_preview.py deck.pptx --out DIR`: ele desenha cada slide no navegador e acusa texto que não cabe, colisões, linhas sobre palavras, imagem esticada e corpo pequeno. **Abra todas as páginas**, não só a folha de contato. A prévia é aproximada: declare a conferência no PowerPoint como **BLOCKED** e peça-a a quem tem o programa.
+4. **Execute QA de conteúdo, pacote e inspeção visual real.** Antes da entrega, verifique ortografia/consistência numérica com a fonte, valide a integridade do arquivo `.pptx` e inspecione cada slide. `deck.py build` já termina com `scripts/pptx_preview.py`, que redesenha qualquer `.pptx` no navegador e acusa texto que não cabe, colisões, contraste medido sobre a foto, imagem esticada e corpo pequeno. **Abra todas as páginas**, não só a folha de contato. A prévia é aproximada: declare a conferência no PowerPoint como **BLOCKED** e peça-a a quem tem o programa.
 
 ## Limites inegociáveis
 

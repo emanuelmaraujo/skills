@@ -150,6 +150,56 @@ class Slides(unittest.TestCase):
         self.assertEqual(self.preview(good), [])
 
 
+class Deck(unittest.TestCase):
+    TOOL = "executive-presentation-design/scripts/deck.py"
+    HOME = S / "executive-presentation-design/assets/decks"
+
+    def test_a_deck_that_breaks_its_own_request_is_refused(self):
+        page = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>T</title><meta name="pedido" content="max=1; lang=pt-BR; notes=all"></head><body>
+        <section><h1 style="position:absolute;left:40px;top:40px;width:600px">O trem para as duas linhas</h1><aside>Fala um.</aside></section>
+        <section><h2 style="position:absolute;left:40px;top:40px;width:600px">E a rota nova passa por cima</h2></section></body></html>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "deck.html"
+            f.write_text(page, encoding="utf-8")
+            done = tool(self.TOOL, "build", f, "--no-look")
+            if "no usable browser" in done.stderr:
+                self.skipTest("no browser")
+            self.assertEqual(done.returncode, 1, done.stdout)
+            self.assertIn("2 slides, and the request allows at most 1", done.stderr)
+            self.assertIn("notes missing on slide 2", done.stderr)
+            self.assertFalse(f.with_suffix(".pptx").exists())
+            f.write_text(page.replace("max=1", "max=2").replace("cima</h2>", "cima</h2><aside>Fala dois.</aside>"), encoding="utf-8")
+            done = tool(self.TOOL, "build", f, "--no-look")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue(f.with_suffix(".pptx").exists())
+
+    def test_the_wrong_language_is_caught_from_the_words(self):
+        deck = load(S / self.TOOL)
+        said = lambda t: {"lang": "pt-BR", "slides": [{"items": [{"paras": [{"runs": [{"t": t}]}]}], "notes": "x"}]}
+        pt, en = "Duas linhas de ônibus não passam porque o trem para a rua e as crianças chegam mais tarde por uma razão só", "The bus is late because the train is at the crossing and we are asking you for a new route by the river"
+        self.assertEqual(deck.broken({"lang": "pt-BR"}, said(pt)), [])
+        self.assertIn("reads as en", " ".join(deck.broken({"lang": "pt-BR"}, said(en))))
+
+    def test_a_starter_is_a_structure_and_not_a_look(self):
+        deck = load(S / self.TOOL)
+        with tempfile.TemporaryDirectory() as tmp:
+            done = tool(self.TOOL, "new", Path(tmp) / "d", "--like", "escola", "--max", 5)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn("cut 2 before", done.stdout)
+            html = (Path(tmp) / "d/deck.html").read_text(encoding="utf-8")
+            self.assertEqual(deck.asked(html), {"max": "5", "lang": "pt-BR", "notes": "all", "from": "escola"})
+            kept = [x.split(":")[0] for x in deck.borrowed(html, Path(tmp) / "d", "escola")]
+            self.assertEqual(kept, ["pictures", "palette", "faces", "sentences", "composition"])
+            self.assertEqual(deck.borrowed('<section><h1 style="left:9px;top:9px;width:99px">Outra ideia</h1></section>', Path(tmp) / "d", "escola"), [])
+
+    def test_starters_keep_their_own_request_and_stay_light(self):
+        deck = load(S / self.TOOL)
+        for page in self.HOME.glob("*/deck.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertLessEqual(html.count("<section"), int(deck.asked(html)["max"]), page.parent.name)
+        self.assertLess(sum(f.stat().st_size for f in self.HOME.rglob("*") if f.is_file()), 3_000_000)
+
+
 class Router(unittest.TestCase):
     def test_creative_requests_reach_their_craft(self):
         import skills
