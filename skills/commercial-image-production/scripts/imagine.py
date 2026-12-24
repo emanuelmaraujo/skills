@@ -11,10 +11,13 @@ ai-generated in imagens.json next to it. Order: Antigravity (agy), then the loca
 --engine picks one. The local model (IMAGINE_LOCAL = folder with sd-cli, Z-Image-Turbo, Qwen3-4B and the VAE) costs nothing and sends nothing out,
 is good at plain photographs and takes no --ref. It gave a slanted view both times a straight overhead one was asked, and it evens out
 variety and cutaways: plan the layout for the picture it gives, or use another engine. References are sent to the provider: never a private asset without the person's yes, never a real
-person's face to alter. No key, no extra charge: it spends the subscription's allowance. Exit 3 = no generator, so choose another medium.
+person's face to alter. No key, no extra charge: it spends the subscription's allowance. The exception is --engine gemini: it spends money or credits
+on the person's own GEMINI_API_KEY, so it runs only when named, never as a fallback, never retries, and stops at IMAGINE_GEMINI_DAY requests a day
+(10 by default). It takes --ref and any ratio as --shape 9:16. Exit 3 = no generator, so choose another medium.
 Exit 4 = every allowance spent until the hour printed (it is shared with the person's own use): shoot what decides the piece first.
 """
 import argparse
+import base64
 import concurrent.futures as cf
 import contextlib
 import hashlib
@@ -27,6 +30,8 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
+import urllib.request
 import uuid
 from pathlib import Path
 
@@ -62,6 +67,67 @@ def engines() -> list[str]:
         if any(l.split()[0] == "image_generation" and l.split()[-1] == "true" for l in r.stdout.splitlines() if l.strip()):
             found.append("codex")
     return found
+
+
+def key() -> str:
+    """The person's own key, from the environment only. A key just saved on Windows is not in the programs already open, so look where it was saved."""
+    if os.environ.get("GEMINI_API_KEY"):
+        return os.environ["GEMINI_API_KEY"].strip()
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            return str(winreg.QueryValueEx(k, "GEMINI_API_KEY")[0]).strip()
+    except (ImportError, OSError):
+        return ""
+
+
+def book() -> bool:
+    """Count one paid request before it is sent. False = today's ceiling was reached."""
+    file = Path(os.environ.get("IMAGINE_GEMINI_LOG") or Path.home() / ".imagine-gemini.json")
+    with LOCK:
+        days = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+        today = time.strftime("%Y-%m-%d")
+        if days.get(today, 0) >= int(os.environ.get("IMAGINE_GEMINI_DAY", "10")):
+            return False
+        days[today] = days.get(today, 0) + 1
+        file.write_text(json.dumps(days), encoding="utf-8")
+    return True
+
+
+def gemini(job: dict, refs: list, tmp: Path) -> tuple[list, str]:
+    """One paid request to the Gemini API. No retry: a failed one may have been charged."""
+    kinds = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+    if any(r.suffix.lower() not in kinds for r in refs):
+        return [], "references must be PNG or JPEG"
+    shape = job.get("shape", "portrait")
+    body = {"model": os.environ.get("IMAGINE_GEMINI_MODEL", "gemini-nano-banana-3"),
+            "input": [{"type": "text", "text": job["prompt"]},
+                      *({"type": "image", "mime_type": kinds[r.suffix.lower()], "data": base64.b64encode(r.read_bytes()).decode()} for r in refs)],
+            "response_format": {"type": "image", "aspect_ratio": {"landscape": "16:9", "square": "1:1", "portrait": "3:4"}.get(shape, shape), "image_size": "2K"}}
+    ask_for = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", json.dumps(body).encode(),
+                                     {"x-goog-api-key": key(), "Content-Type": "application/json", "Api-Revision": "2026-05-20"})
+    if not book():
+        LIMIT["gemini"] = "tomorrow (own daily ceiling, IMAGINE_GEMINI_DAY)"
+        return [], "today's ceiling of paid requests was reached"
+    try:
+        with urllib.request.urlopen(ask_for, timeout=300) as answer:
+            data = json.load(answer)
+    except urllib.error.HTTPError as e:
+        return [], f"HTTP {e.code}: " + e.read().decode("utf-8", "replace")[:250]
+    except (OSError, ValueError) as e:
+        return [], f"no usable answer: {type(e).__name__}"
+    made = [c["data"] for s in data.get("steps", []) if s.get("type") == "model_output" for c in s.get("content", []) if c.get("type") == "image" and c.get("data")]
+    if not made:
+        return [], "the answer had no image"
+    raw = base64.b64decode(made[0])
+    (tmp / "out.png").write_bytes(raw)
+    if not raw.startswith(b"\x89PNG") and Path(job["out"]).suffix.lower() == ".png":
+        try:
+            from PIL import Image
+            Image.open(tmp / "out.png").save(tmp / "out.png", "PNG")
+        except (ImportError, OSError):
+            pass  # keep the picture that was paid for, whatever its format
+    return [tmp / "out.png"], ""
 
 
 def ask(engine: str, text: str, refs: list, tmp: Path) -> tuple[list, str]:
@@ -136,7 +202,7 @@ def attempt(engine: str, job: dict, refs: list, out: Path) -> bool:
     try:
         text = ASK.format(refs="".join(f"Attached image {i} is {r.name}.\n" for i, r in enumerate(refs, 1)), shape=job.get("shape", "portrait"), prompt=job["prompt"])
         try:
-            places, said = draw(job, refs, tmp) if engine == "local" else ask(engine, text, refs, tmp)
+            places, said = {"local": draw, "gemini": gemini}[engine](job, refs, tmp) if engine in ("local", "gemini") else ask(engine, text, refs, tmp)
         except subprocess.TimeoutExpired:
             places, said = [], "no answer in 10 minutes"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -146,7 +212,7 @@ def attempt(engine: str, job: dict, refs: list, out: Path) -> bool:
                 return True
             except OSError:
                 continue
-        if re.search(r"hit your usage limit|quota|RESOURCE_EXHAUSTED", said, re.I):
+        if engine not in LIMIT and re.search(r"hit your usage limit|quota|RESOURCE_EXHAUSTED", said, re.I):
             back = re.search(r"try again (?:at|in) [^\n.\"]*|reset after \w+", said)
             LIMIT[engine] = back.group(0) if back else "hour unknown"
         print(f"{engine} did not make {out.name}: {said.strip()[-300:]}", file=sys.stderr)
@@ -184,13 +250,21 @@ def main() -> int:
     b.add_argument("file", type=Path)
     for x in (s, b):
         x.add_argument("--parallel", type=int, default=3)
-        x.add_argument("--engine", choices=("agy", "local", "codex"))
+        x.add_argument("--engine", choices=("agy", "local", "codex", "gemini"))
     a = ap.parse_args()
-    have = [e for e in engines() if getattr(a, "engine", None) in (None, e)]
+    if getattr(a, "engine", None) == "gemini":
+        if not key():
+            print("NO KEY: GEMINI_API_KEY is not set on this machine. The person creates and saves it; never ask for it in the chat.")
+            return 3
+        have = ["gemini"]
+    else:
+        have = [e for e in engines() if getattr(a, "engine", None) in (None, e)]
     if not have:
         print("NO GENERATOR: no Antigravity, local model or Codex here. Use a photo, an open archive, 3D or drawing.")
         return 3
     if a.do == "check":
+        if key():
+            print("paid, only with --engine gemini: the person's Gemini key is saved")
         print("ok:", " then ".join(have), "(the allowance left cannot be seen from here)")
         return 0
     if a.do == "batch":

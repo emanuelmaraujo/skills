@@ -77,6 +77,30 @@ class Images(unittest.TestCase):
             finally:
                 del os.environ["IMAGINE_LOCAL"]
 
+    def test_the_paid_engine_runs_only_when_named_sends_the_reference_and_stops_at_its_ceiling(self):
+        import base64
+        import io
+        from unittest import mock
+        im = load(S / "commercial-image-production/scripts/imagine.py")
+        sent = []
+
+        def reply(request, timeout):
+            sent.append(request)
+            return io.BytesIO(json.dumps({"steps": [{"type": "model_output", "content": [{"type": "image", "data": base64.b64encode(b"\x89PNGx").decode()}]}]}).encode())
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"GEMINI_API_KEY": "segredo", "IMAGINE_GEMINI_DAY": "1", "IMAGINE_GEMINI_LOG": f"{d}/dias.json"}), \
+                mock.patch.object(im.urllib.request, "urlopen", reply):
+            self.assertNotIn("gemini", im.engines())
+            Path(d, "ref.png").write_bytes(b"foto")
+            job = {"out": f"{d}/a.png", "prompt": "mude a luz", "refs": [f"{d}/ref.png"], "shape": "9:16", "engines": ["gemini"]}
+            self.assertTrue(im.shoot(job))
+            body = json.loads(sent[0].data)
+            self.assertEqual(base64.b64decode(body["input"][1]["data"]), b"foto")
+            self.assertEqual(body["response_format"]["aspect_ratio"], "9:16")
+            self.assertFalse(im.shoot({**job, "out": f"{d}/b.png"}))
+            self.assertEqual(len(sent), 1)
+            self.assertIn("ceiling", im.LIMIT["gemini"])
+            self.assertNotIn("segredo", "".join(f.read_text(encoding="utf-8", errors="replace") for f in Path(d).iterdir()))
+
 
 class Still(unittest.TestCase):
     ARTE = "graphic-design-production/scripts/arte.py"
