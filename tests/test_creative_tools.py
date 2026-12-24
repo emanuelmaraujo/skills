@@ -166,12 +166,23 @@ class Repertoire(unittest.TestCase):
             self.assertTrue((self.HERE / "assets/repertorio" / r["imagem"]).is_file(), r["nome"])
             self.assertTrue(all(r[k] for k in ("para", "serve", "quadro", "fora", "como", "falha")), r["nome"])
 
-    def test_at_most_three_come_back_and_media_differ(self):
+    def test_two_contrasting_mechanisms_and_the_picture_comes_first(self):
         code, out, sheet = self.ask("desejo", "--gira", "0")
         self.assertEqual((code, sheet), (0, True))
-        media = [line.split("(")[1].split(")")[0] for line in out.splitlines() if line[:2] in ("1.", "2.", "3.", "4.")]
-        self.assertEqual((len(media), len(set(media))), (3, 3))
-        self.assertNotEqual(out.splitlines()[0], self.ask("desejo", "--gira", "1")[1].splitlines()[0])
+        media = [line.split("(")[1].split(")")[0] for line in out.splitlines() if line[:2] in ("1.", "2.", "3.")]
+        self.assertEqual((len(media), len(set(media))), (2, 2))
+        self.assertIn("abra esta imagem", out.splitlines()[0])
+        self.assertTrue(out.splitlines()[1].endswith("r.png"))
+        first = lambda text: next(line for line in text.splitlines() if line.startswith("1."))
+        self.assertNotEqual(first(out), first(self.ask("desejo", "--gira", "1")[1]))
+
+    def test_the_bench_tells_a_called_reference_from_a_seen_one(self):
+        bench = load("evals/creative/run_bench.py")
+        line = lambda name, **ask: json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": name, "input": ask}]}})
+        call = line("Bash", command="python x/arte.py repertorio desejo --saida ref/r.png")
+        self.assertEqual(bench.exposure(call), {"called": 1, "seen": 0})
+        self.assertEqual(bench.exposure(call + "\n" + line("Read", file_path="C:\\ws\\ref\\r.png")), {"called": 1, "seen": 1})
+        self.assertEqual(bench.exposure(call + "\n" + line("Read", file_path="entrega/01.png")), {"called": 1, "seen": 0})
 
     def test_an_unknown_purpose_lists_the_known_ones(self):
         code, out, sheet = self.ask("viral")

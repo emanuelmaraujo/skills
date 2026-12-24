@@ -43,12 +43,33 @@ PROBES = {
 }
 
 
+def exposure(raw: str) -> dict:
+    """A reference that was called, one whose picture was opened, and neither are three different things."""
+    called, seen, names = 0, 0, {"repertorio.png"}
+    for line in raw.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        for part in ((row.get("message") or {}).get("content") or []) if isinstance(row, dict) and row.get("type") == "assistant" else []:
+            if not isinstance(part, dict) or part.get("type") != "tool_use":
+                continue
+            ask = part.get("input") or {}
+            command = str(ask.get("command", ""))
+            if re.search(r"arte\.py\S*\s+repertorio", command) or "creative_memory.py recall" in command:
+                called += 1
+                names |= {Path(m).name for m in re.findall(r"--(?:saida|sheet)[ =]\"?([^\s\"]+)", command)}
+            elif part.get("name") == "Read" and re.split(r"[\\/]", str(ask.get("file_path", "")))[-1] in names:
+                seen += 1
+    return {"called": called, "seen": seen}
+
+
 def collect(raw: str, names: set[str]) -> dict:
     acts = ra.actions(raw)
     skills_ = [m.group(1).split(":")[-1] for m in list(ra.SKILL_TOOL.finditer(acts)) + list(ra.SKILL_READ.finditer(acts))]
     refs = [f"{m.group(1)}/{m.group(2)}" for m in ra.REF_READ.finditer(acts)]
     return {"skills": [s for s in dict.fromkeys(skills_) if s in names],
-            "references": sorted(set(refs)), "reference_reads": len(refs),
+            "references": sorted(set(refs)), "reference_reads": len(refs), "repertoire": exposure(raw),
             "probes": {k: bool(re.search(rx, acts)) for k, rx in PROBES.items()},
             "subagents": ra.delegations("claude", raw), **ra.usage("claude", raw)}
 

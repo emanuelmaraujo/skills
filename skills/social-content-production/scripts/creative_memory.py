@@ -210,7 +210,7 @@ def sheet(episodes, out):
         ImageDraw.Draw(page).text((16 + i * 376, 14), f"{e['verdict'].upper()}  {e['slug']}", fill="white")
     out.parent.mkdir(parents=True, exist_ok=True)
     page.save(out)
-    return str(out)
+    return str(out.resolve())
 
 
 def main(argv=None):
@@ -231,7 +231,7 @@ def main(argv=None):
             log = a.log or Path(os.environ.get("CREATIVE_MEMORY") or Path.home() / ".creative/episodes.jsonl")
             out = recall(load(log) if log.is_file() else [], a.purpose, a.format, a.brand)
             if a.sheet:
-                out["sheet"] = sheet(out["episodes"], a.sheet)
+                out = {"open_this_image_first": sheet(out["episodes"], a.sheet), **out}
             print(json.dumps(out, ensure_ascii=False, indent=1))
             return 0
         if not a.log:

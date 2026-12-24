@@ -2,7 +2,7 @@
 """Tira do caminho o que se refazia em toda peça parada: fontes, exportação e conferência.
 
   python arte.py nova editavel --telas 1 [--tamanho 1080x1350]     pasta com arte.html em branco e 16 cortes de fontes livres (OFL)
-  python arte.py repertorio desejo                                  três jeitos já provados de dizer isso com imagem, e a folha deles
+  python arte.py repertorio desejo                                  dois jeitos já executados, bem diferentes, e a imagem deles
   python arte.py ver editavel/arte.html --saida entrega [--nome cartaz] [--escala 2]
                                                                    PNG de cada .tela, folha.png a 360 px e os erros que dá para medir
 
@@ -107,27 +107,25 @@ def repertorio(a) -> int:
     from PIL import Image
     pasta = Path(__file__).resolve().parents[1] / "assets/repertorio"
     todos = json.loads((pasta / "repertorio.json").read_text(encoding="utf-8"))
-    # best voted first; ties rotate, or every project would open on the same example
-    serve = sorted((r for r in todos if a.para in r["para"]), key=lambda r: -(r["voto"] or 0))
+    serve = [r for r in todos if a.para in r["para"]]
     if not serve:
         print("para quê? " + ", ".join(sorted({p for r in todos for p in r["para"]})))
         return 1
-    a.gira = zlib.crc32(str(Path.cwd()).encode()) if a.gira is None else a.gira  # one project keeps its three, projects differ
+    # one project keeps its pair, projects differ; the second is the one that shares least with the first
+    a.gira = zlib.crc32(str(Path.cwd()).encode()) if a.gira is None else a.gira
     serve = serve[a.gira % len(serve):] + serve[:a.gira % len(serve)]
-    escolha = []
-    for so_meio_novo in (True, False):  # different media first, then whatever is left
-        for r in serve:
-            if len(escolha) < 3 and r not in escolha and not (so_meio_novo and any(r["meio"] == e["meio"] for e in escolha)):
-                escolha.append(r)
+    comum = lambda r: (r["meio"] == serve[0]["meio"], len(set(r["para"]) & set(serve[0]["para"])))
+    escolha = serve[:1] + sorted(serve[1:], key=comum)[:1]
     folha = Image.new("RGB", (len(escolha) * 376 + 16, 482), "#8a8a8a")
     for i, r in enumerate(escolha):
         with Image.open(pasta / r["imagem"]) as im:
             folha.paste(im.convert("RGB").resize((360, 450), Image.LANCZOS), (16 + i * 376, 16))
     a.saida.parent.mkdir(parents=True, exist_ok=True)
     folha.save(a.saida)
+    print(f"PRIMEIRO abra esta imagem com a ferramenta de leitura (o texto sozinho não mostra o acabamento):\n{a.saida.resolve()}\n")
     for i, r in enumerate(escolha, 1):
         print(f"{i}. {r['nome'].upper()} ({r['meio']}). Serve a: {r['serve']}.\n   No quadro: {r['quadro']}.\n   Fora dele: {r['fora']}.\n   Como: {r['como']}.\n   Estraga: {r['falha']}.")
-    print(f"{a.saida}: abra para ver o nível de acabamento. São marcas inventadas: leve o mecanismo, não a cena, a cor, a letra nem a frase. Se nenhum serve ao assunto, ignore.")
+    print("São marcas inventadas: leve o mecanismo, não a cena, a cor, a letra nem a frase. Se nenhuma serve ao assunto, ignore.")
     return 0
 
 
