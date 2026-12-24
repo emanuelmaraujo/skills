@@ -2,11 +2,12 @@
 """Tira do caminho o que se refazia em toda peça parada: fontes, exportação e conferência.
 
   python arte.py nova editavel --telas 1 [--tamanho 1080x1350]     pasta com arte.html em branco e 16 cortes de fontes livres (OFL)
+  python arte.py repertorio desejo                                  três jeitos já provados de dizer isso com imagem, e a folha deles
   python arte.py ver editavel/arte.html --saida entrega [--nome cartaz] [--escala 2]
                                                                    PNG de cada .tela, folha.png a 360 px e os erros que dá para medir
 
 `ver` escreve folha.png ao lado do arte.html. Aponta texto fora da tela, textos que se cruzam, letra que some no celular, imagem ou fonte que
-não abriu. Cruzamento ou sangria de propósito: data-ok no elemento. Não diz se a peça é boa. Sai 1 se há o que olhar. Precisa de Playwright e Pillow.
+não abriu, e os hábitos que fazem a peça parecer modelo pronto. De propósito ou por exigência da marca: data-ok no elemento. Não diz se a peça é boa. Sai 1 se há o que olhar. Precisa de Playwright e Pillow.
 """
 import argparse
 import shutil
@@ -25,6 +26,7 @@ CORTES = [("Bowlby One", "caroco/fonts/bowlby.woff", "cartaz popular, muito pesa
 MEDE = r"""
 (tela) => {
   const R = tela.getBoundingClientRect(), k = R.width / 360, achados = [], textos = [];
+  const molde = {rotulo: [], ponto: [], letra: [], palavras: 0};
   const nome = s => '"' + s.replace(/\s+/g, ' ').trim().slice(0, 40) + '"';
   const w = document.createTreeWalker(tela, NodeFilter.SHOW_TEXT);
   for (let t; (t = w.nextNode());) {
@@ -37,6 +39,12 @@ MEDE = r"""
     if (linhas.some(r => r.left < R.left - 1 || r.right > R.right + 1 || r.top < R.top - 1 || r.bottom > R.bottom + 1)) achados.push('texto fora da tela: ' + nome(t.textContent));
     if (corpo / k < 7) achados.push('some no celular (' + (corpo / k).toFixed(1) + ' px a 360): ' + nome(t.textContent));
     // the line box is taller than the letters: keep the middle, where ink is certain
+    const cor = s.webkitTextFillColor || s.color, letras = t.textContent.replace(/[^\p{L}]/gu, '');
+    const alta = letras.length > 5 && (s.textTransform === 'uppercase' || letras === letras.toUpperCase());
+    if (alta && corpo / k < 15 && (parseFloat(s.letterSpacing) || 0) > corpo * .05) molde.rotulo.push(nome(t.textContent));
+    if (/\s[·•|]\s/.test(t.textContent)) molde.ponto.push(nome(t.textContent));
+    molde.letra.push({corpo, cor, italico: s.fontStyle !== 'normal' || /it[aá]lic/i.test(s.fontFamily.split(',')[0]), fonte: s.fontFamily.split(',')[0], alt: Math.min(...linhas.map(r => r.top))});
+    molde.palavras += (t.textContent.match(/[\p{L}\d][\p{L}\d.,/-]*/gu) || []).length;
     textos.push({e, t: t.textContent, r: linhas.map(r => [r.left, r.top + r.height * .28, r.right, r.bottom - r.height * .28])});
   }
   for (let i = 0; i < textos.length; i++) for (let j = i + 1; j < textos.length; j++) {
@@ -44,6 +52,20 @@ MEDE = r"""
     if (a.r.some(p => b.r.some(q => Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 2 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 2))) achados.push('textos se cruzam: ' + nome(a.t) + ' e ' + nome(b.t));
   }
   for (const m of tela.querySelectorAll('img')) if (!m.naturalWidth) achados.push('imagem não abriu: ' + m.getAttribute('src'));
+  // habits every generated piece falls into; they are choices only when the brand or the subject asks for them
+  const maior = Math.max(0, ...molde.letra.map(l => l.corpo)), titulo = molde.letra.filter(l => l.corpo > maior * .8 && l.corpo / k > 16);
+  const habitos = [];
+  if (molde.rotulo.length) habitos.push('rótulo miúdo em caixa alta espaçada (' + molde.rotulo.slice(0, 3).join(', ') + ')');
+  if (titulo.length > 1 && titulo.length < 9 && (new Set(titulo.map(l => l.cor)).size > 1 || new Set(titulo.map(l => l.italico)).size > 1)) habitos.push('título com um pedaço em itálico ou em outra cor');
+  if (molde.ponto.length) habitos.push('dados ligados por ponto ou barra (' + molde.ponto[0] + ')');
+  const fios = [...tela.querySelectorAll('*')].filter(e => {
+    const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (e.closest('[data-ok]') || e.closest('svg') || r.width < R.width * .3) return false;
+    return (r.height > 0 && r.height / k <= 1.4) || ['Top', 'Bottom'].some(l => { const b = parseFloat(s['border' + l + 'Width']); return b > 0 && b / k <= 1.4 && s['border' + l + 'Style'] !== 'none' && !s['border' + l + 'Color'].endsWith(', 0)'); });
+  });
+  if (fios.length) habitos.push(fios.length + ' fio(s) separando blocos');
+  if (habitos.length) achados.push('cara de modelo pronto: ' + habitos.join('; ') + '. Troque por uma decisão do assunto, ou apague');
+  if (molde.palavras > 30) achados.push(molde.palavras + ' palavras no quadro. Se a peça é para fazer querer, passe para a legenda o que não muda a vontade; se é para explicar, ignore');
   return achados;
 }
 """
@@ -74,6 +96,34 @@ def nova(a) -> int:
 """, encoding="utf-8", newline="\n")
     print(f"{a.pasta / 'arte.html'}: {a.telas} tela(s) de {larg}x{alt}, em branco. Cada corte de fonte é uma família, sem font-weight:\n" + "\n".join(lista)
           + "\nFontes instaladas no computador também servem; copie o arquivo para fontes/.")
+    return 0
+
+
+def repertorio(a) -> int:
+    import json
+    from PIL import Image
+    pasta = Path(__file__).resolve().parents[1] / "assets/repertorio"
+    todos = json.loads((pasta / "repertorio.json").read_text(encoding="utf-8"))
+    # best voted first; the file order breaks ties, rotated so that two pieces of one campaign can start elsewhere
+    serve = sorted((r for r in todos if a.para in r["para"]), key=lambda r: -(r["voto"] or 0))
+    if not serve:
+        print("para quê? " + ", ".join(sorted({p for r in todos for p in r["para"]})))
+        return 1
+    serve = serve[a.gira % len(serve):] + serve[:a.gira % len(serve)]
+    escolha = []
+    for so_meio_novo in (True, False):  # different media first, then whatever is left
+        for r in serve:
+            if len(escolha) < 3 and r not in escolha and not (so_meio_novo and any(r["meio"] == e["meio"] for e in escolha)):
+                escolha.append(r)
+    folha = Image.new("RGB", (len(escolha) * 376 + 16, 482), "#8a8a8a")
+    for i, r in enumerate(escolha):
+        with Image.open(pasta / r["imagem"]) as im:
+            folha.paste(im.convert("RGB").resize((360, 450), Image.LANCZOS), (16 + i * 376, 16))
+    a.saida.parent.mkdir(parents=True, exist_ok=True)
+    folha.save(a.saida)
+    for i, r in enumerate(escolha, 1):
+        print(f"{i}. {r['nome'].upper()} ({r['meio']}). Serve a: {r['serve']}.\n   No quadro: {r['quadro']}.\n   Fora dele: {r['fora']}.\n   Como: {r['como']}.\n   Estraga: {r['falha']}.")
+    print(f"{a.saida}: abra para ver o nível de acabamento. São marcas inventadas: leve o mecanismo, não a cena, a cor nem a frase. Se nenhum serve ao assunto, ignore.")
     return 0
 
 
@@ -127,13 +177,17 @@ def main() -> int:
     n.add_argument("pasta", type=Path)
     n.add_argument("--telas", type=int, default=1)
     n.add_argument("--tamanho", default="1080x1350")
+    r = s.add_parser("repertorio")
+    r.add_argument("para", nargs="?", default="")
+    r.add_argument("--gira", type=int, default=0, help="começa em outro ponto da lista")
+    r.add_argument("--saida", type=Path, default=Path("repertorio.png"))
     v = s.add_parser("ver")
     v.add_argument("arte", type=Path)
     v.add_argument("--saida", type=Path, default=Path("entrega"))
     v.add_argument("--nome", default="")
     v.add_argument("--escala", type=float, default=1)
     a = ap.parse_args()
-    return {"nova": nova, "ver": ver}[a.faz](a)
+    return {"nova": nova, "repertorio": repertorio, "ver": ver}[a.faz](a)
 
 
 if __name__ == "__main__":

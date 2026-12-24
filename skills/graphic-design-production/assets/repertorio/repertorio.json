@@ -1,0 +1,173 @@
+[
+ {
+  "nome": "matéria",
+  "imagem": "02.jpg",
+  "meio": "foto macro",
+  "para": [
+   "desejo",
+   "marca"
+  ],
+  "serve": "produto caro ou bem-feito, quando a qualidade se vê de perto",
+  "quadro": "só a matéria, enorme, com uma luz rasante no escuro; frase pequena no vazio",
+  "fora": "embalagem, ingrediente decorativo, lista de atributos, selo",
+  "como": "macro 100 mm, uma fonte de luz estreita vinda do lado, fundo sem nada, dois terços do quadro vazios",
+  "falha": "luz de frente e chapada: a matéria perde relevo e vira banco de imagem",
+  "voto": null
+ },
+ {
+  "nome": "letra atrás do objeto",
+  "imagem": "01.jpg",
+  "meio": "tipo + recorte",
+  "para": [
+   "desejo",
+   "oferta",
+   "convite"
+  ],
+  "serve": "lançamento, verão, comida, produto de impulso",
+  "quadro": "uma palavra que é ordem ou sensação, gigante, cortada pela borda; o objeto passa na frente dela",
+  "fora": "fundo ilustrado, segunda frase grande, caixa de preço",
+  "como": "gere o objeto sobre fundo chapado de cor que ele não tem, `open_images.py key`, letra por baixo, sombra dura na mesma direção da foto",
+  "falha": "o objeto cobre a letra que decide a palavra: cada letra precisa de um pedaço reconhecível",
+  "voto": null
+ },
+ {
+  "nome": "um mundo de uma cor",
+  "imagem": "03.jpg",
+  "meio": "foto de estúdio",
+  "para": [
+   "marca",
+   "desejo",
+   "software"
+  ],
+  "serve": "marca calma, objeto simples, promessa de menos",
+  "quadro": "objeto, parede e base na mesma cor; o desenho vem da sombra; objeto pequeno, muito ar",
+  "fora": "segunda cor, enfeite, contorno em volta do texto",
+  "como": "peça tudo na mesma família de cor e um sol duro de lado; texto no tom mais claro ou mais escuro da própria foto",
+  "falha": "cor de acento em outra ponta: vira cenário de catálogo",
+  "voto": null
+ },
+ {
+  "nome": "pompa para o comum",
+  "imagem": "04.jpg",
+  "meio": "foto dirigida",
+  "para": [
+   "marca",
+   "ideia",
+   "convite",
+   "desejo"
+  ],
+  "serve": "negócio popular com orgulho, comida de rua, bairro",
+  "quadro": "a coisa simples tratada como joia, retrato oficial ou peça de museu; a frase fala a sério, na língua desse lugar",
+  "fora": "piada explicada, emoji, exclamação",
+  "como": "escolha a instituição (museu, brasão, exposição), copie dela a luz, a simetria e o jeito de legendar",
+  "falha": "debochar do assunto: a graça está em levar a sério",
+  "voto": null
+ },
+ {
+  "nome": "a exceção na repetição",
+  "imagem": "05.jpg",
+  "meio": "tipografia pura",
+  "para": [
+   "software",
+   "ideia",
+   "dado"
+  ],
+  "serve": "software, serviço, hábito; quando não há foto boa",
+  "quadro": "a mesma palavra ou forma dezenas de vezes, apagada; uma só diferente, no lugar que o olho acha depois",
+  "fora": "ícone, tela do sistema, lista de recursos",
+  "como": "monte a grade no layout; gerador de imagem não acerta contagem nem exceção",
+  "falha": "exceção no centro e em cor berrante: some o prazer de achar",
+  "voto": null
+ },
+ {
+  "nome": "a história feita do material",
+  "imagem": "06.jpg",
+  "meio": "foto de trabalho manual",
+  "para": [
+   "marca",
+   "convite",
+   "ideia"
+  ],
+  "serve": "ofício, oficina, comida, roupa, obra",
+  "quadro": "a cena inteira contada no material do assunto (linha, massa, madeira, papel), ocupando o quadro",
+  "fora": "foto do produto ao lado, moldura",
+  "como": "descreva a cena simples e o material com relevo, luz de lado, uma ferramenta esquecida no canto",
+  "falha": "efeito de bordado por filtro: sem ponto solto e relevo, parece falso",
+  "voto": null
+ },
+ {
+  "nome": "a interface como objeto",
+  "imagem": "07.jpg",
+  "meio": "foto + interface real",
+  "para": [
+   "software"
+  ],
+  "serve": "aplicativo e sistema",
+  "quadro": "um pedaço só da tela, grande e legível, dentro da hora da vida em que ele importa",
+  "fora": "celular na mão, três telas flutuando, menu, degradê roxo",
+  "como": "foto do momento, sem gente olhando tela; componente em HTML por cima, com dado crível do material; a frase diz o que muda para a pessoa",
+  "falha": "mostrar o painel inteiro reduzido: ninguém lê e ninguém deseja",
+  "voto": null
+ },
+ {
+  "nome": "o dado é o próprio objeto",
+  "imagem": "08.jpg",
+  "meio": "foto + corte no layout",
+  "para": [
+   "dado",
+   "ideia",
+   "software"
+  ],
+  "serve": "número que ninguém sente",
+  "quadro": "o objeto do assunto dividido na proporção do número; a frase fica em cima do pedaço",
+  "fora": "gráfico, porcentagem gigante, ícone de alerta",
+  "como": "uma foto de cima; duas cópias com `clip-path`, a parte perdida sem cor e deslocada; a proporção tem de bater com o dado",
+  "falha": "proporção no olho: se o dado é um terço, corte um terço",
+  "voto": null
+ },
+ {
+  "nome": "o preço vira a imagem",
+  "imagem": "09.jpg",
+  "meio": "tipo + recorte",
+  "para": [
+   "oferta"
+  ],
+  "serve": "oferta em que o preço é a notícia",
+  "quadro": "o número enorme, com um algarismo trocado pelo produto; embaixo, preço por extenso com unidade e condição",
+  "fora": "estrela de oferta, 'só hoje', preço antigo inventado",
+  "como": "produto redondo no zero, comprido no um; recorte com `key`; alinhe ao olho, um pouco maior que a letra",
+  "falha": "trocar algarismo que muda a leitura, ou esquecer de repetir o preço em texto",
+  "voto": null
+ },
+ {
+  "nome": "cena absurda, tom calmo",
+  "imagem": "10.jpg",
+  "meio": "ilustração",
+  "para": [
+   "ideia",
+   "marca"
+  ],
+  "serve": "opinião, autoridade, LinkedIn, capa de carrossel",
+  "quadro": "uma cena impossível de fotografar que já é o argumento; pouca cor, muito papel; frase curta que não a descreve",
+  "fora": "pessoa apontando, lâmpada, engrenagem, foguete",
+  "como": "guache ou nanquim, três cores, vista de cima, uma figura minúscula, exagere uma só medida",
+  "falha": "ilustração corporativa lisa, ou frase que repete o desenho",
+  "voto": null
+ },
+ {
+  "nome": "o lugar e a hora",
+  "imagem": "11.jpg",
+  "meio": "foto documental",
+  "para": [
+   "gente",
+   "marca",
+   "convite"
+  ],
+  "serve": "negócio com dono, bastidor, equipe, confiança",
+  "quadro": "mãos ou gesto no meio do trabalho, luz de verdade; no lugar do slogan, endereço, hora e nome",
+  "fora": "sorriso para a câmera, uniforme novo, logo no centro",
+  "como": "foto real da casa vence sempre; se gerada, diga que é ilustrativa e não invente nome nem endereço",
+  "falha": "legenda com adjetivo: 'feito com amor' apaga o que a hora dizia",
+  "voto": null
+ }
+]

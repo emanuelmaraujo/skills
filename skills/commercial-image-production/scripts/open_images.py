@@ -7,6 +7,8 @@
                         [--width 1080] [--cell 9] [--levels 5 95]
   python open_images.py cut in.jpg out.png --at 300,900 [--hole 690,525] [--drop "0,0 939,0 939,62 0,62"] [--rim 9]
                         cuts an engraving out as with scissors: a paper rim around the line, transparent outside
+  python open_images.py key in.png out.png
+                        lifts a photographed object off a flat, saturated backdrop, so type can pass behind it
 
 `cut` coordinates are pixels of the source. --at is a point inside the figure, --hole an enclosed gap to open, --drop a
 polygon to throw away (frame, ground, a head to replace). Lay flat colour under the line with mix-blend-mode: multiply.
@@ -155,6 +157,37 @@ def cut(src, dst, at, holes, drops, rim, levels):
     out.crop(out.getbbox()).save(dst)
 
 
+def key(src, dst, near, far):
+    """Remove a flat studio backdrop, so type can pass behind the object."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(src).convert("RGB")).astype(float)
+    h, w = a.shape[:2]
+    b = max(2, min(h, w) // 100)
+    edge = np.concatenate([a[:b].reshape(-1, 3), a[-b:].reshape(-1, 3), a[:, :b].reshape(-1, 3), a[:, -b:].reshape(-1, 3)])
+    back = np.median(edge, axis=0)
+    if np.percentile(np.abs(edge - back).max(axis=1), 90) > 40:
+        raise ValueError("the border is not one flat colour: ask for a flat, evenly lit backdrop in a colour the object does not have")
+    lo, mid, hi = (int(c) for c in back.argsort())
+    # green, blue or red backdrops have one strong channel; cyan, magenta and yellow ones have two
+    strong, weak = ([mid, hi], [lo]) if back[mid] - back[lo] > back[hi] - back[mid] else ([hi], [lo, mid])
+    span = back[strong].min() - back[weak].max()
+    if span < 60:
+        raise ValueError("the backdrop is grey or pale: use a saturated one, in a colour the object does not have")
+    # how much of the backdrop colour is left in each pixel, 1 on the backdrop itself
+    floor = a[..., weak].max(axis=2)
+    spill = np.clip((a[..., strong].min(axis=2) - floor) / span, 0, 1)
+    alpha = np.clip((far - spill) / (far - near), 0, 1)
+    extra = np.maximum(a[..., strong].min(axis=2) - floor, 0)
+    for c in strong:
+        a[..., c] -= extra
+    out = Image.fromarray(np.dstack([a, alpha * 255]).round().astype("uint8"), "RGBA")
+    box = Image.fromarray((alpha > .1).astype("uint8") * 255).getbbox()
+    if not box or (alpha > .9).mean() < .01:
+        raise ValueError("nothing was left: the object has the colour of the backdrop")
+    out.crop(box).save(dst)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -169,6 +202,8 @@ def main(argv=None):
     c = sub.add_parser("cut"); c.add_argument("src", type=Path); c.add_argument("dst", type=Path)
     c.add_argument("--at", required=True); c.add_argument("--hole", action="append", default=[]); c.add_argument("--drop", action="append", default=[])
     c.add_argument("--rim", type=int, default=9); c.add_argument("--levels", type=float, nargs=2, default=(70, 190))
+    k = sub.add_parser("key"); k.add_argument("src", type=Path); k.add_argument("dst", type=Path)
+    k.add_argument("--levels", type=float, nargs=2, default=(.12, .75))
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -182,6 +217,9 @@ def main(argv=None):
             print(get(a.id, a.out))
         elif a.cmd == "cut":
             cut(a.src, a.dst, a.at, a.hole, a.drop, a.rim, a.levels)
+            print(a.dst)
+        elif a.cmd == "key":
+            key(a.src, a.dst, *a.levels)
             print(a.dst)
         else:
             treat(a.src, a.dst, a.how, a.ink, a.paper, a.width, a.cell, a.levels)

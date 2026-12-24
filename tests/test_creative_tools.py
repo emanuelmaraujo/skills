@@ -126,5 +126,58 @@ class RewardCheck(unittest.TestCase):
         self.assertEqual(self.verdict("Já te pediram dinheiro por uma vaga? Conta nos comentários."), "PASS")
 
 
+class Cutout(unittest.TestCase):
+    def shot(self, d, back, thing=(200, 30, 20)):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (200, 200), back)
+        ImageDraw.Draw(im).ellipse((60, 60, 140, 140), fill=thing)
+        im.save(Path(d, "in.png"))
+        images.key(Path(d, "in.png"), Path(d, "out.png"), .12, .75)
+        return Image.open(Path(d, "out.png"))
+
+    def test_the_backdrop_goes_and_the_object_keeps_its_colour(self):
+        for back in ((0, 192, 64), (0, 48, 255), (10, 170, 220)):  # green, blue, and the cyan a generator gives for blue
+            with self.subTest(back=back), tempfile.TemporaryDirectory() as d:
+                out = self.shot(d, back)
+                self.assertLess(max(out.size), 90)
+                self.assertEqual(out.getpixel((out.width // 2, out.height // 2)), (200, 30, 20, 255))
+                self.assertEqual(out.getpixel((0, 0))[3], 0)
+
+    def test_a_backdrop_that_cannot_be_separated_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            for back, thing in (((200, 200, 200), (200, 30, 20)), ((0, 192, 64), (0, 192, 64))):
+                with self.assertRaises(ValueError):
+                    self.shot(d, back, thing)
+
+
+class Repertoire(unittest.TestCase):
+    HERE = ROOT / "skills/graphic-design-production"
+
+    def ask(self, *words):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(self.HERE / "scripts/arte.py"), "repertorio", *words, "--saida", str(Path(d, "r.png"))],
+                               capture_output=True, text=True, encoding="utf-8")
+            return r.returncode, r.stdout, Path(d, "r.png").is_file()
+
+    def test_every_record_has_its_executed_proof(self):
+        for r in json.loads((self.HERE / "assets/repertorio/repertorio.json").read_text(encoding="utf-8")):
+            self.assertTrue((self.HERE / "assets/repertorio" / r["imagem"]).is_file(), r["nome"])
+            self.assertTrue(all(r[k] for k in ("para", "serve", "quadro", "fora", "como", "falha")), r["nome"])
+
+    def test_at_most_three_come_back_and_media_differ(self):
+        code, out, sheet = self.ask("desejo")
+        self.assertEqual((code, sheet), (0, True))
+        media = [line.split("(")[1].split(")")[0] for line in out.splitlines() if line[:2] in ("1.", "2.", "3.", "4.")]
+        self.assertEqual((len(media), len(set(media))), (3, 3))
+        self.assertNotEqual(out.splitlines()[0], self.ask("desejo", "--gira", "1")[1].splitlines()[0])
+
+    def test_an_unknown_purpose_lists_the_known_ones(self):
+        code, out, sheet = self.ask("viral")
+        self.assertEqual((code, sheet), (1, False))
+        self.assertIn("desejo", out)
+
+
 if __name__ == "__main__":
     unittest.main()
