@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make or edit real images (photograph, painting, collage piece, texture, 3D-looking object) with the image model behind the person's own Codex or Antigravity login.
+"""Make or edit real images (photograph, painting, collage piece, texture, 3D-looking object) with the image model behind the person's own Antigravity or Codex login, or one on their own machine.
 
   python imagine.py check                                             is there a generator here?
   python imagine.py shot --out foto.png --prompt "..." [--ref a.png ...] [--n 3] [--shape portrait|landscape|square]
@@ -7,14 +7,18 @@
 
 Inside Codex or Antigravity use the native image tool instead; this file exists for agents that have none. --ref passes images to look at: a
 subject to keep, a light to match, a picture to edit (say which in the prompt). About one minute an image. Every file is logged as
-ai-generated in imagens.json next to it. Codex goes first; when its allowance is spent, Antigravity (agy) takes over. --engine picks one. References are sent to the provider: never a private asset without the person's yes, never a real
+ai-generated in imagens.json next to it. Order: Antigravity (agy), then the local model, then Codex; one that is spent or absent is skipped.
+--engine picks one. The local model (IMAGINE_LOCAL = folder with sd-cli, Z-Image-Turbo, Qwen3-4B and the VAE) costs nothing and sends nothing out,
+is good at plain photographs and takes no --ref. It gave a slanted view both times a straight overhead one was asked, and it evens out
+variety and cutaways: plan the layout for the picture it gives, or use another engine. References are sent to the provider: never a private asset without the person's yes, never a real
 person's face to alter. No key, no extra charge: it spends the subscription's allowance. Exit 3 = no generator, so choose another medium.
-Exit 4 = every allowance spent until the hour printed (it is shared with the person's own Codex use): shoot what decides the piece first.
+Exit 4 = every allowance spent until the hour printed (it is shared with the person's own use): shoot what decides the piece first.
 """
 import argparse
 import concurrent.futures as cf
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -25,6 +29,7 @@ import uuid
 from pathlib import Path
 
 LOCK = threading.Lock()
+GPU = threading.Lock()
 LIMIT = {}  # engine: when it comes back. A spent engine is not asked again in this run
 ASK = """Use your built-in image generation tool to make ONE image and save it in this folder as out.png. Do not draw it with code, do not look for other tools, do not improve the idea.
 {refs}Shape: {shape}.
@@ -37,13 +42,24 @@ def codex():
     return shutil.which("codex")
 
 
+def local() -> dict | None:
+    """The parts of the local model, or None. Nothing is ever downloaded from here."""
+    root = os.environ.get("IMAGINE_LOCAL")
+    if not root or not Path(root).is_dir():
+        return None
+    files = [p for p in Path(root).rglob("*") if p.is_file()]
+    want = {"cli": r"^sd-cli(\.exe)?$", "model": r"z[-_]image.*\.(gguf|safetensors)$", "llm": r"qwen3.*4b.*\.(gguf|safetensors)$", "vae": r"^ae\.safetensors$"}
+    got = {k: next((p for p in files if re.search(rx, p.name, re.I)), None) for k, rx in want.items()}
+    return got if all(got.values()) else None
+
+
 def engines() -> list[str]:
-    found = []
+    found = (["agy"] if shutil.which("agy") else []) + (["local"] if local() else [])
     if codex():
         r = subprocess.run([codex(), "features", "list"], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if any(l.split()[0] == "image_generation" and l.split()[-1] == "true" for l in r.stdout.splitlines() if l.strip()):
             found.append("codex")
-    return found + (["agy"] if shutil.which("agy") else [])
+    return found
 
 
 def ask(engine: str, text: str, refs: list, tmp: Path) -> tuple[list, str]:
@@ -75,6 +91,19 @@ def ask(engine: str, text: str, refs: list, tmp: Path) -> tuple[list, str]:
     return [tmp / "out.png"], said
 
 
+def draw(job: dict, refs: list, tmp: Path) -> tuple[list, str]:
+    """The local model: about 80 s an image on a 12 GB card, one at a time."""
+    if refs:
+        return [], "the local model takes no references"
+    has = local()
+    w, h = {"landscape": (1536, 1024), "square": (1248, 1248)}.get(job.get("shape", "portrait"), (1024, 1536))
+    with GPU:
+        p = subprocess.run([str(has["cli"]), "--diffusion-model", str(has["model"]), "--llm", str(has["llm"]), "--vae", str(has["vae"]), "-p", job["prompt"], "--cfg-scale", "1.0", "--steps", "8",
+                            "-W", str(w), "-H", str(h), "--offload-to-cpu", "--diffusion-fa", "--vae-tiling", "-s", "-1", "-o", str(tmp / "out.png")],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+    return [tmp / "out.png"], p.stdout + p.stderr
+
+
 def attempt(engine: str, job: dict, refs: list, out: Path) -> bool:
     # plain mkdir: since Python 3.12.4 tempfile makes owner-only folders on Windows, and what Codex's sandbox user writes there cannot be read back
     tmp = Path(tempfile.gettempdir()) / f"imagine-{uuid.uuid4().hex[:10]}"
@@ -82,7 +111,7 @@ def attempt(engine: str, job: dict, refs: list, out: Path) -> bool:
     try:
         text = ASK.format(refs="".join(f"Attached image {i} is {r.name}.\n" for i, r in enumerate(refs, 1)), shape=job.get("shape", "portrait"), prompt=job["prompt"])
         try:
-            places, said = ask(engine, text, refs, tmp)
+            places, said = draw(job, refs, tmp) if engine == "local" else ask(engine, text, refs, tmp)
         except subprocess.TimeoutExpired:
             places, said = [], "no answer in 10 minutes"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -130,11 +159,11 @@ def main() -> int:
     b.add_argument("file", type=Path)
     for x in (s, b):
         x.add_argument("--parallel", type=int, default=3)
-        x.add_argument("--engine", choices=("codex", "agy"))
+        x.add_argument("--engine", choices=("agy", "local", "codex"))
     a = ap.parse_args()
     have = [e for e in engines() if getattr(a, "engine", None) in (None, e)]
     if not have:
-        print("NO GENERATOR: neither Codex nor Antigravity is here. Use a photo, an open archive, 3D or drawing.")
+        print("NO GENERATOR: no Antigravity, local model or Codex here. Use a photo, an open archive, 3D or drawing.")
         return 3
     if a.do == "check":
         print("ok:", " then ".join(have), "(the allowance left cannot be seen from here)")

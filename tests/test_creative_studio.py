@@ -1,6 +1,7 @@
 """The production instruments do what their skills say: a cut list becomes a film, a cue lands on time, a bad slide is caught."""
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,30 @@ class Images(unittest.TestCase):
         im.ask = lambda *a: ([], "NO IMAGE RESOURCE_EXHAUSTED (code 429): Your quota will reset after 4h28m33s.")
         self.assertFalse(im.shoot({"out": "nada.png", "prompt": "x", "engines": ["agy"]}))
         self.assertIn("4h28m33s", im.LIMIT["agy"])
+
+    def test_the_local_engine_gets_the_bare_direction_and_leaves_references_to_the_others(self):
+        im = load(S / "commercial-image-production/scripts/imagine.py")
+        seen = []
+
+        def run(cmd, **_):
+            seen.append(cmd)
+            Path(cmd[cmd.index("-o") + 1]).write_bytes(b"png")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        with tempfile.TemporaryDirectory() as d:
+            for f in ("sd-cli.exe", "z-image-turbo-q8.gguf", "qwen3-4b-q6.gguf", "ae.safetensors"):
+                Path(d, f).write_bytes(b"x")
+            os.environ["IMAGINE_LOCAL"] = d
+            try:
+                self.assertEqual(im.engines()[-1 if not im.codex() else -2], "local")
+                im.subprocess = type("P", (), {"run": staticmethod(run), "TimeoutExpired": subprocess.TimeoutExpired, "DEVNULL": subprocess.DEVNULL})
+                self.assertTrue(im.shoot({"out": f"{d}/a.png", "prompt": "um barco", "shape": "landscape", "engines": ["local"]}))
+                self.assertEqual(seen[0][seen[0].index("-p") + 1], "um barco")
+                self.assertGreater(int(seen[0][seen[0].index("-W") + 1]), int(seen[0][seen[0].index("-H") + 1]))
+                Path(d, "ref.png").write_bytes(b"x")
+                self.assertFalse(im.shoot({"out": f"{d}/b.png", "prompt": "x", "refs": [f"{d}/ref.png"], "engines": ["local"]}))
+                self.assertEqual(len(seen), 1)
+            finally:
+                del os.environ["IMAGINE_LOCAL"]
 
 
 class Editing(unittest.TestCase):
