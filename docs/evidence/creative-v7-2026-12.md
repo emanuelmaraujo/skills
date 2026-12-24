@@ -54,3 +54,4 @@ Pre-registered in [the protocol](../../evals/creative/studio/PROTOCOL.md), "V7 r
 - **Rejected by the operator, 2026-12-24:** the existing sales deck and the flat vector burgers drawn in code for this study. The maker had judged those posts good; that judgement was wrong and is recorded as a defeat.
 - **Reading:** food built from simple shapes reads as an icon. `arte.py ver` passed the pieces without a warning, so the check says nothing about whether an illustration is good.
 - **Next:** the same scene in four directed illustration styles, chosen by the operator before any deck is rebuilt. No file of the brand was changed.
+- **Second real case, a creperie, same day:** two stories rejected. The first showed an invented crepe that did not look like the product; the second cropped a real photo so tightly that the idea was lost. The local image model takes no reference picture, which is the technical gap behind the first.
