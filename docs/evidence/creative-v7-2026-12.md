@@ -48,3 +48,9 @@ Not available: the operator's "Lex" report was not found on this machine.
 ## 5. Test
 
 Pre-registered in [the protocol](../../evals/creative/studio/PROTOCOL.md), "V7 round".
+
+## 6. Real case: a product brand for food businesses
+
+- **Rejected by the operator, 2026-12-24:** the existing sales deck and the flat vector burgers drawn in code for this study. The maker had judged those posts good; that judgement was wrong and is recorded as a defeat.
+- **Reading:** food built from simple shapes reads as an icon. `arte.py ver` passed the pieces without a warning, so the check says nothing about whether an illustration is good.
+- **Next:** the same scene in four directed illustration styles, chosen by the operator before any deck is rebuilt. No file of the brand was changed.
