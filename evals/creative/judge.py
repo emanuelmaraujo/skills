@@ -87,7 +87,7 @@ def ask(judge: str, prompt: str, images: list[str], ws: Path) -> str:
     kind, _, model = judge.partition(":")
     if kind == "claude":
         cmd = [shutil.which("claude"), "-p", prompt, "--model", model or "claude-opus-5-5", "--output-format", "json", "--max-turns", "30",
-               "--no-session-persistence", "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", "Read"]
+               "--no-session-persistence", "--setting-sources", "project,local", "--settings", '{"claudeMdExcludes": ["**/.claude/CLAUDE.md"]}', "--strict-mcp-config", "--allowedTools", "Read"]
         p = subprocess.run(cmd, cwd=ws, capture_output=True, text=True, encoding="utf-8", timeout=900)
         return json.loads(p.stdout)["result"]
     if kind == "agy":  # Antigravity is a shell for several families: always name the model. The long prompt goes in a file, the images are opened from the folder

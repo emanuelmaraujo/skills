@@ -50,7 +50,7 @@ def run(arm, checkout, over, case, prompt, want, rep, model):
         f.write_text(re.sub(r'(?m)^description:.*$', lambda _: "description: " + json.dumps(text, ensure_ascii=False), f.read_text(encoding="utf-8"), count=1), encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=ws, check=True)
     p = subprocess.Popen([shutil.which("claude"), "-p", prompt, "--model", model, "--output-format", "stream-json", "--verbose", "--max-turns", "14", "--no-session-persistence",
-                          "--permission-mode", "acceptEdits", "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", "Skill", "Read", "Glob", "Grep", "Write", "Bash(ls:*)", "Bash(cat:*)"],
+                          "--permission-mode", "acceptEdits", "--setting-sources", "project,local", "--settings", '{"claudeMdExcludes": ["**/.claude/CLAUDE.md"]}', "--strict-mcp-config", "--allowedTools", "Skill", "Read", "Glob", "Grep", "Write", "Bash(ls:*)", "Bash(cat:*)"],
                          cwd=ws, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
     opened, steps = None, 0
     for line in p.stdout:

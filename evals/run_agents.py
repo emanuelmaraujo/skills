@@ -71,6 +71,9 @@ def exec_timeout(task) -> int:
     return int(os.environ.get("EVAL_EXEC_TIMEOUT") or task.get("timeout") or EXEC_TIMEOUT)
 EVALS = Path(__file__).resolve().parent
 ROOT = EVALS.parent
+# --setting-sources does not stop the operator's own ~/.claude/CLAUDE.md from loading, and it may point at an installed library
+# (found 2026-12-24: "no skill" runs had read this library through it). The exclusion does.
+ISOLATED = ("--setting-sources", "project,local", "--settings", '{"claudeMdExcludes": ["**/.claude/CLAUDE.md"]}')
 CHROMIUM = os.environ.get("EVAL_CHROMIUM") or str(Path.home() / "AppData/Local/ms-playwright/chromium_headless_shell-1248"
                                                   "/chrome-headless-shell-win64/chrome-headless-shell.exe")
 REF_READ = re.compile(r"skills(?:\\\\|/|\\)+([a-z0-9-]+)(?:\\\\|/|\\)+references(?:\\\\|/|\\)+([A-Za-z0-9_.-]+\.md)")
@@ -154,7 +157,7 @@ def stage_selection(cwd: Path) -> tuple:
     dest = cwd / ".claude" / "skills"
     if not dest.exists():
         shutil.copytree(ROOT / "skills", dest, ignore=shutil.ignore_patterns("__pycache__"))
-    return ("--setting-sources", "project,local", "--strict-mcp-config")
+    return (*ISOLATED, "--strict-mcp-config")
 
 
 def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names: set[str],
@@ -200,6 +203,15 @@ def run_one(runner: str, case: dict, cwd: Path, out_dir: Path, label: str, names
         "correct": status in ("observed", "timeout") and (bool(expect & set(found)) if expect else not found),
         "wrong": sorted(set(found) - ok), **use, "log": log.name,
     }
+
+
+def leaked(raw: str, library: Path = ROOT) -> list[str]:
+    """Files of an installed library an isolated run asked for by absolute path: such a run is not a clean control.
+    `library` is any checkout; the main one is found through git, so a run from a worktree still sees it."""
+    common = skills.git("rev-parse", "--path-format=absolute", "--git-common-dir", cwd=library)
+    roots = {str(p).replace("\\", "/").lower() for p in (library, Path(common).parent if common else library)}
+    asked = re.sub(r"[\\/]+", "/", actions(raw)).lower()
+    return sorted({m for r in roots for m in re.findall(re.escape(r) + r"/(?:skills|scripts|docs)/[\w./-]*", asked)})
 
 
 def actions(raw: str) -> str:
@@ -428,7 +440,7 @@ def variant_args(task: dict, ws: Path, patched: bool = True) -> tuple:
             if (src / "SKILL.md").read_bytes() == before:
                 raise RuntimeError(f"variant patch {v['patch']} changed nothing")
         shutil.copytree(src, dest)
-    return ("--setting-sources", "project,local")
+    return ISOLATED
 
 
 def skill_args(task: dict, ws: Path, present: bool) -> tuple:
@@ -436,7 +448,7 @@ def skill_args(task: dict, ws: Path, present: bool) -> tuple:
     if present:
         shutil.copytree(ROOT / "skills" / task["skill"], ws / ".claude" / "skills" / task["skill"],
                         ignore=shutil.ignore_patterns("__pycache__"))
-    return ("--setting-sources", "project,local", "--strict-mcp-config")
+    return (*ISOLATED, "--strict-mcp-config")
 
 
 def scoped_tools(task: dict) -> tuple:
@@ -504,7 +516,7 @@ def run_task(runner: str, task: dict, work: Path, out_dir: Path, label: str, nam
     if model:
         extra = (*extra, "--model", model)
     if task.get("stage_library") and runner == "claude" and "--setting-sources" not in extra:
-        extra = (*extra, "--setting-sources", "project,local")
+        extra = (*extra, *ISOLATED)
     if STRICT_MCP and runner == "claude" and "--strict-mcp-config" not in extra:
         extra = (*extra, "--strict-mcp-config")
     cmd, env = command(runner, prompt, ws, write=True, agent=agent,

@@ -69,7 +69,7 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
     cmd, env = ra.command("claude", brief["prompt"], ws, write=True)
     cmd = [shutil.which("claude"), "-p", brief["prompt"], "--model", model, "--output-format", "stream-json", "--verbose",
            "--max-turns", "150", "--no-session-persistence", "--permission-mode", "acceptEdits",
-           "--setting-sources", "project,local", "--strict-mcp-config", *(["--max-budget-usd", str(budget)] if budget else []),
+           *ra.ISOLATED, "--strict-mcp-config", *(["--max-budget-usd", str(budget)] if budget else []),
            "--allowedTools", *([t for t in STUDIO_TOOLS if not (os.environ.get("BENCH_NO_IMAGE_MODEL") and ("(codex" in t or "(agy" in t))] if brief.get("kind") in ("film", "still", "carousel", "deck", "copy") else TOOLS)]
     out.mkdir(parents=True, exist_ok=True)
     log, t0, status = out / f"{tag}.jsonl", time.time(), "observed"
@@ -92,10 +92,11 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
            "seconds": round(time.time() - t0), "revision": ra.skills.git("rev-parse", "--short=10", "HEAD", cwd=checkout),
            "png": sorted(str(f.relative_to(dest)).replace("\\", "/") for f in dest.glob("entrega/**/*.png")),
            "delivered": {str(f.relative_to(dest)).replace("\\", "/"): f.stat().st_size for f in sorted(dest.glob("entrega/**/*")) if f.is_file()},
-           **collect(raw, names)}
+           "leaked": ra.leaked(raw), **collect(raw, names)}
     (out / f"{tag}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{tag:<22} {status} {rec['seconds']}s ${rec['cost_usd']} png {len(rec['png'])} "
-          f"skills {','.join(rec['skills']) or '-'} refs {len(rec['references'])} sub {','.join(rec['subagents']) or '-'}", flush=True)
+          f"skills {','.join(rec['skills']) or '-'} refs {len(rec['references'])} sub {','.join(rec['subagents']) or '-'}"
+          + (f" LEAKED {rec['leaked'][:3]}" if rec["leaked"] else ""), flush=True)
     return rec
 
 
