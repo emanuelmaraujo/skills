@@ -1,6 +1,6 @@
 ---
 name: 3d-scene-and-motion-production
-description: "3D scenes, product renders and cinematic 3D animation in Blender. Open before modelling: it brings a scene that already renders, materials, light and cameras. Not for GLB checks or browser 3D."
+description: "Product films, 3D scenes, product renders and cinematic 3D animation in Blender. Open before modelling: it brings a scene that already renders, materials, light and cameras. Not for GLB checks or browser 3D."
 ---
 
 # 3d-scene-and-motion-production
@@ -41,5 +41,5 @@ Scene script or `.blend`, final frames or film, render settings and measured tim
 
 ## Activation boundary
 
-- **Use for:** "render this product", "cinematic 3D opening", "animate beans falling", "a realistic scene in Blender".
+- **Use for:** "render this product", "a product film of our jug", "cinematic 3D opening", "animate beans falling", "a realistic scene in Blender".
 - **Not for:** GLB budgets (`3d-asset-preflight`), interactive 3D pages (`web-3d-experience-builder`), 2D animation (`code-driven-motion-storytelling`), AI-generated photos (`commercial-image-production`).

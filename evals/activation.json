@@ -107,6 +107,7 @@
     {"id": "sel-3d-product-film", "language": "en", "prompt": "Render a cinematic product shot of our ceramic mug in Blender, with morning light and coffee beans falling around it.", "expect": ["3d-scene-and-motion-production"], "acceptable": ["commercial-image-production"]},
     {"id": "near-3d-glb", "language": "en", "prompt": "Check that this GLB has correct scale, pivots and texture sizes before we load it in the web viewer.", "expect": ["3d-asset-preflight"], "acceptable": []},
     {"id": "sel-edit-cutdown", "language": "pt-BR", "prompt": "Tenho um vídeo pronto de 40 segundos. Corte uma versão vertical de 15 segundos com legendas.", "expect": ["video-editing-and-post-production"], "acceptable": []},
+    {"id": "sel-product-film", "language": "pt-BR", "prompt": "Faça um filme de 10 segundos da nossa chaleira de ferro fundido, para a página de venda.", "expect": ["3d-scene-and-motion-production"], "acceptable": ["audiovisual-scriptwriting", "sound-design-and-audio-production", "commercial-image-production"]},
     {"id": "near-edit-author", "language": "pt-BR", "prompt": "Crie do zero, em código, um vídeo animado de 20 segundos explicando a coleta seletiva.", "expect": ["code-driven-motion-storytelling"], "acceptable": ["audiovisual-scriptwriting"]}
   ]
 }

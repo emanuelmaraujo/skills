@@ -1,11 +1,15 @@
 ---
 name: code-driven-motion-storytelling
-description: "Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes de desenhar o primeiro quadro: traz um filme que já roda, com som e render. Não para logo (logo-animation), interface web nem vídeo gravado."
+description: "Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes de desenhar o primeiro quadro: traz um filme que já roda, com som e render. Não para filme de produto real, que pede luz e matéria (3d-scene-and-motion-production), logo (logo-animation), interface web nem vídeo gravado."
 ---
 
 # code-driven-motion-storytelling
 
 Act as a motion director. A film is a thing that wants, meets something, and is different at the end. Text that enters over pictures that illustrate it is a slide deck, however smooth.
+
+## Medium before tools
+
+Ask what the viewer must believe. When the thing itself sells (clay, metal, food, fabric, a place), it needs real light and material: use `3d-scene-and-motion-production`, or photographs, and leave this kit. This kit draws; it wins when the idea is a character, a letter, a diagram or a graphic world. Then keep the action inside what you can finish well: a hand or a face that reads as a mistake costs more than the gesture gives, so show its effect instead.
 
 ## Start here
 
@@ -14,7 +18,7 @@ python scripts/film.py new  work/film --size 1080x1920 --seconds 10
 python scripts/film.py make work/film --draft
 ```
 
-This gives a running film in grey: camera, depth, cause and effect, a title, and sound that follows the events. Redraw it. Do not rebuild a renderer, a camera or a mixer in another library: the time goes into the story and the drawing, and `make` audits what frames hide, such as a title crossing a sign during a camera move. Use another engine only when the project already has one or the gesture needs it ([production workflow](references/production-workflow.md), [vertical video engines](references/vertical-video-engines.md)).
+This gives a running film in grey: camera, depth, cause and effect, a title, and sound that follows the events. Redraw it: the time goes into the story and the drawing, not into another camera or mixer, and `make` audits what frames hide, such as a title crossing a sign during a camera move. Use another engine only when the project already has one or the gesture needs it ([production workflow](references/production-workflow.md), [vertical video engines](references/vertical-video-engines.md)).
 
 ## Procedure
 
@@ -30,6 +34,6 @@ This gives a running film in grey: camera, depth, cause and effect, a title, and
 Deliver the runnable source (or storyboard/treatment for concept-only requests), exported media file with verified codec/timing/audio specs, a labeled keyframe contact sheet, rights/attribution notes, and a concise director's review note (what was checked visually, what was measured, and any remaining limitations such as synthesized audio measured rather than auditioned). Never imply video rendering from an interactive browser demo alone. For formal project delivery rules, apply the [shared execution and delivery guide](references/quality-gates.md).
 
 ## Activation boundary and worked pattern
-- **Use for:** animated Stories/Reels, product films, kinetic typography spots, timed SVG/Canvas/3D explainers, programmatic video production.
-- **Do not use for:** ordinary UI hover/toggle transitions (`web-motion-engineer`), rendered 3D (`3d-scene-and-motion-production`), cutting existing footage (`video-editing-and-post-production`).
+- **Use for:** animated Stories/Reels, kinetic typography spots, timed SVG/Canvas explainers, programmatic video production.
+- **Do not use for:** ordinary UI hover/toggle transitions (`web-motion-engineer`), product films and rendered 3D (`3d-scene-and-motion-production`), cutting existing footage (`video-editing-and-post-production`).
 - Load [worked scenario](references/worked-scenario.md) only when a worked technical example is needed.
