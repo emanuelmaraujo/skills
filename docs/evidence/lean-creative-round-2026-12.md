@@ -31,6 +31,20 @@ Other runs (among them afiador and tacho) called the library's discovery command
 | Clarity, 3 briefs | 164 s, US$ 0.72 | not run | 393 s, US$ 1.65 |
 | Film, 1 brief | 2248 s, US$ 5.04 | not run | 2897 s, US$ 4.85 |
 
+## Shared guide ablation, outside the creative skills
+
+Seven tasks with hidden checks over six skills, two runs each, same model on both sides and run at the same time. The copies differ only in `references/quality-gates.md` and its link.
+
+| | Criteria passed | Mean time | Mean cost | Mean tokens |
+|---|---|---|---|---|
+| With the guide | 167 of 180 | 128 s | US$ 0.55 | 319k |
+| Without it | 166 of 180 | 131 s | US$ 0.54 | 293k |
+
+- The guide was read in at least 10 of the 14 runs that had it, unlike the creative runs (1 of 38).
+- Removing it saved no time and about 3% of the cost, so it is not what makes these skills slow.
+- Failed criteria about invented or guessed data (money, competency ids, owners, matching a person by name): 3 with the guide, 5 without. The guide has an explicit rule against inventing. This grouping was made after seeing the results and the difference may be chance.
+- Decision: keep the guide in the skills outside the creative group. Two runs per task cannot show equivalence, only a large loss, and none appeared.
+
 ## What changed because of it
 
 - The reason the operator gave for the lean defeats was clarity: the subject was not obvious (relojoeiro) and the prettiest carousel explained worse (adubo). The poster and carousel bodies now put what it is and what the reader gains ahead of wit.
