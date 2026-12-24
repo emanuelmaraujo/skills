@@ -129,6 +129,20 @@
         1080,
         1350
       ]
+    },
+    {
+      "id": "marmita",
+      "split": "holdout",
+      "fixture": "marmita",
+      "kind": "copy",
+      "prompt": "Escreva a campanha da Marmita da Neide com as peças pedidas em fatos.md. Salve só os textos finais em entrega/campanha.md."
+    },
+    {
+      "id": "danca",
+      "split": "holdout",
+      "fixture": "danca",
+      "kind": "copy",
+      "prompt": "Escreva a campanha do Baile-Aula do Clube Operário com as peças pedidas em fatos.md. Salve só os textos finais em entrega/campanha.md."
     }
   ]
 }
