@@ -10,6 +10,8 @@ One operator voted blind on pieces made from briefs the skills had not seen. One
 | Product film with the corrected 3D route (`F`) against no skill | 1 | `F` (tacho) |
 
 | Copy: the current `commercial-copywriting` against a lean version and no skill | 1 | the current one (sorvete), with the remark that none was fully good |
+| Fewer steps (`H`, the bodies now in `skills/` with `arte.py`) against a clean no skill | 3 | `H` 3 (costura, mutirao, cisco) |
+| Copy: the current skill, a longer "desire first" version (`K`) and no skill | 2 | the current one 2 (marmita, danca), `K` 0 and dropped; on marmita the operator preferred the WhatsApp message and caption of no skill |
 
 ## Correction: some "no skill" runs were not clean
 
@@ -29,6 +31,7 @@ Other runs (among them afiador and tacho) called the library's discovery command
 |---|---|---|---|
 | Lean, 4 briefs | 172 s, US$ 0.75 | 488 s, US$ 2.14 | 333 s, US$ 1.57 |
 | Clarity, 3 briefs | 164 s, US$ 0.72 | not run | 393 s, US$ 1.65 |
+| Fewer steps, 3 briefs | 196 s, US$ 0.66 | not run | 256 s, US$ 1.14 |
 | Film, 1 brief | 2248 s, US$ 5.04 | not run | 2897 s, US$ 4.85 |
 
 ## Shared guide ablation, outside the creative skills
@@ -55,6 +58,6 @@ Seven tasks with hidden checks over six skills, two runs each, same model on bot
 
 - `G` was the only arm allowed an image model, and it delivered a generated photograph in one piece (sementes). That win does not separate the rule from the photograph, and the label on the picture weakened the blinding.
 - The lean deck was slower than V6.1 on its brief (454 s against 323 s).
-- The skills still cost about twice the time and money of no skill.
+- In the latest round the skills took 1.3 times the time and 1.7 times the money of no skill, down from 2.4 and 2.3 on other briefs. The no-skill runs of that round had the operator's own instructions excluded and the `H` runs did not, and the briefs differ, so the ratios are not strictly comparable.
 - Decks were checked in the library's own preview. PowerPoint: BLOCKED, not installed here.
 - Codex and Antigravity: SKIP in the lean rounds, at the operator's request.
