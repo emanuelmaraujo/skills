@@ -1,6 +1,6 @@
 ---
 name: code-driven-motion-storytelling
-description: "Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes de desenhar o primeiro quadro: traz um filme que já roda, com som e render. Não para filme de produto real, que pede luz e matéria (3d-scene-and-motion-production), logo (logo-animation), interface web nem vídeo gravado."
+description: "Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes do primeiro quadro: traz um filme pronto para rodar, com som. Não para filme de produto real (3d-scene-and-motion-production), logo, interface web nem vídeo gravado."
 ---
 
 # code-driven-motion-storytelling

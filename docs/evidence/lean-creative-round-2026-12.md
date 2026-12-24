@@ -1,0 +1,32 @@
+# Lean creative skills: blind votes, December 2026
+
+One operator voted blind on pieces made from briefs the skills had not seen. One run per arm and brief, so every line is an observation, not a rate. A model judge agreed with the operator in 2 of 6 decided comparisons and is not used as proof here.
+
+| Round | Briefs | Winner |
+|---|---|---|
+| Frozen V6.1 against V6 and no skill | 8 | V6.1 4 (cinema, moqueca, pitch, mangue), no skill 3 (sangue, feira, moringa), nobody 1 (cisterna), V6 0 |
+| Lean (`E`) against V6.1 and no skill, no image model | 4 | lean 2 (biblioteca, onibus), no skill 2 (relojoeiro, adubo), V6.1 0 |
+| Lean with clarity first (`G`) against no skill | 3 | `G` 2 (sementes, passe), no skill 1 (afiador) |
+| Product film with the corrected 3D route (`F`) against no skill | 1 | `F` (tacho) |
+
+## Time and estimated cost, mean per piece
+
+| Round | No skill | V6.1 | Lean |
+|---|---|---|---|
+| Lean, 4 briefs | 172 s, US$ 0.75 | 488 s, US$ 2.14 | 333 s, US$ 1.57 |
+| Clarity, 3 briefs | 164 s, US$ 0.72 | not run | 393 s, US$ 1.65 |
+| Film, 1 brief | 2248 s, US$ 5.04 | not run | 2897 s, US$ 4.85 |
+
+## What changed because of it
+
+- The reason the operator gave for the lean defeats was clarity: the subject was not obvious (relojoeiro) and the prettiest carousel explained worse (adubo). The poster and carousel bodies now put what it is and what the reader gains ahead of wit.
+- Bodies of `graphic-design-production`, `social-content-production`, `executive-presentation-design` and `commercial-image-production` were replaced by the lean ones: mandatory routes, gates, release records and a second reviewer left the default flow; one blind reading by a fresh agent stayed.
+- Added on top of the arm that was voted on, and therefore not tested: brand and rights, missing or conflicting facts, permission to publish, existing slide templates, and optional links to references the arm did not carry.
+
+## Limits
+
+- `G` was the only arm allowed an image model, and it delivered a generated photograph in one piece (sementes). That win does not separate the rule from the photograph, and the label on the picture weakened the blinding.
+- The lean deck was slower than V6.1 on its brief (454 s against 323 s).
+- The skills still cost about twice the time and money of no skill.
+- Decks were checked in the library's own preview. PowerPoint: BLOCKED, not installed here.
+- Codex and Antigravity: SKIP in the lean rounds, at the operator's request.
