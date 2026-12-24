@@ -143,6 +143,20 @@
       "fixture": "danca",
       "kind": "copy",
       "prompt": "Escreva a campanha do Baile-Aula do Clube Operário com as peças pedidas em fatos.md. Salve só os textos finais em entrega/campanha.md."
+    },
+    {
+      "id": "violao",
+      "split": "holdout",
+      "fixture": "violao",
+      "kind": "copy",
+      "prompt": "Escreva a campanha de Aulas de Violão do Mestre Anselmo com as peças pedidas em fatos.md. Salve só os textos finais em entrega/campanha.md."
+    },
+    {
+      "id": "bicicleta",
+      "split": "holdout",
+      "fixture": "bicicleta",
+      "kind": "copy",
+      "prompt": "Escreva a campanha da Oficina Roda Solta com as peças pedidas em fatos.md. Salve só os textos finais em entrega/campanha.md."
     }
   ]
 }
