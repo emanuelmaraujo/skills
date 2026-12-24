@@ -37,6 +37,12 @@ One JSON object per line: `date`, `slug` (the same for one piece in two channels
 
 A warning is a question, not a veto: answer it with a reason or change the piece.
 
+## What the person chose or refused
+
+`creative_memory.py recall --purpose desejo --format story [--brand X] [--sheet out.jpg]` brings back up to four judged pieces of similar work, chosen and refused, with a contact sheet to look at. It reads a project log when given one, otherwise the person's private file (`$CREATIVE_MEMORY` or `~/.creative/episodes.jsonl`). An episode of one brand is shown only to that brand.
+
+After a person judges a piece, add one line: `slug`, `date`, `verdict` (`publish`: would really use it; `chosen`: best of a comparison, which is less; `rejected`), `purpose`, `format`, `medium`, `scope` (`person` or `brand`), `brand`, `image`, `words` (literal, never paraphrased) and `reading` (your interpretation, marked as such). A machine's opinion is never an episode.
+
 ## What may be learned
 
 Keep three kinds of notes apart: **facts** (the person said so), **observations** (it happened, with n) and **hypotheses** (worth testing next). An observation becomes a rule only after it repeats on purpose. A preference approved for one piece is not a preference for all. Do not store private data about readers.

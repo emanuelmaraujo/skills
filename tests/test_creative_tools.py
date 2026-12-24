@@ -179,5 +179,32 @@ class Repertoire(unittest.TestCase):
         self.assertIn("desejo", out)
 
 
+class Recall(unittest.TestCase):
+    ROWS = [
+        {"slug": "a", "verdict": "rejected", "purpose": "desejo", "format": "story", "scope": "brand", "brand": "Um", "words": "nada a ver", "reading": "recorte apertado"},
+        {"slug": "b", "verdict": "chosen", "purpose": "desejo", "format": "cartaz", "scope": "person", "words": ""},
+        {"slug": "c", "verdict": "publish", "purpose": "dado", "format": "deck", "scope": "person", "words": "muito bom"},
+        {"slug": "d", "verdict": "rejected", "purpose": "desejo", "format": "cartaz", "scope": "person", "words": "não deixa claro"},
+        {"slug": "e", "purpose": "desejo", "format": "cartaz"}]
+
+    def test_one_brand_never_reaches_another(self):
+        slugs = lambda **k: [e["slug"] for e in memory.recall(self.ROWS, **k)["episodes"]]
+        self.assertNotIn("a", slugs(purpose="desejo", form="story"))
+        self.assertNotIn("a", slugs(purpose="desejo", form="story", brand="Dois"))
+        self.assertEqual(slugs(purpose="desejo", form="story", brand="um")[0], "a")
+
+    def test_it_returns_relevant_episodes_of_both_kinds_and_only_judged_ones(self):
+        out = memory.recall(self.ROWS, purpose="desejo", form="cartaz")
+        self.assertEqual({e["slug"] for e in out["episodes"]}, {"b", "d"})
+        self.assertEqual({e["verdict"] for e in out["episodes"]}, {"chosen", "rejected"})
+
+    def test_words_and_reading_stay_apart_and_nothing_becomes_a_rule(self):
+        out = memory.recall(self.ROWS, purpose="desejo", form="story", brand="Um")
+        self.assertEqual((out["episodes"][0]["words"], out["episodes"][0]["reading"]), ("nada a ver", "recorte apertado"))
+        self.assertIn("not a rule", out["note"])
+
+    def test_no_match_says_so_instead_of_filling(self):
+        self.assertEqual(memory.recall(self.ROWS, purpose="gente", form="reels")["episodes"], [])
+
 if __name__ == "__main__":
     unittest.main()
