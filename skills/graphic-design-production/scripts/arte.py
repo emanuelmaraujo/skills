@@ -12,6 +12,7 @@ não abriu, e os hábitos que fazem a peça parecer modelo pronto. De propósito
 import argparse
 import shutil
 import sys
+import zlib
 from pathlib import Path
 
 FONTES = Path(__file__).resolve().parents[2] / "executive-presentation-design/assets/decks"
@@ -21,7 +22,7 @@ CORTES = [("Bowlby One", "caroco/fonts/bowlby.woff", "cartaz popular, muito pesa
           ("Hanken Forte", "caroco/fonts/forte.woff", "grotesca neutra, negrito"), ("Hanken", "caroco/fonts/texto.woff", "grotesca neutra, texto"),
           ("Familjen Forte", "anil/fonts/bordado.woff", "grotesca com sotaque, negrito"), ("Familjen", "anil/fonts/texto.woff", "grotesca com sotaque, texto"),
           ("Atkinson Forte", "rios/fonts/forte.woff", "muito legível, negrito, zero cortado"), ("Atkinson", "rios/fonts/texto.woff", "muito legível, texto"),
-          ("Instrument", "gomo/fonts/texto.woff", "grotesca seca, texto"), ("Newsreader Fina", "noite/fonts/noite.woff", "serifa fina, para título grande"),
+          ("Instrument", "gomo/fonts/texto.woff", "grotesca seca, texto"), ("Newsreader Fina", "noite/fonts/noite.woff", "serifa fina de revista; a escolha automática para assunto escuro e caro, então só com motivo"),
           ("Newsreader", "noite/fonts/texto.woff", "serifa de leitura"), ("Newsreader Itálica", "noite/fonts/voz.woff", "itálico fino, para fala")]
 MEDE = r"""
 (tela) => {
@@ -104,11 +105,12 @@ def repertorio(a) -> int:
     from PIL import Image
     pasta = Path(__file__).resolve().parents[1] / "assets/repertorio"
     todos = json.loads((pasta / "repertorio.json").read_text(encoding="utf-8"))
-    # best voted first; the file order breaks ties, rotated so that two pieces of one campaign can start elsewhere
+    # best voted first; ties rotate, or every project would open on the same example
     serve = sorted((r for r in todos if a.para in r["para"]), key=lambda r: -(r["voto"] or 0))
     if not serve:
         print("para quê? " + ", ".join(sorted({p for r in todos for p in r["para"]})))
         return 1
+    a.gira = zlib.crc32(str(Path.cwd()).encode()) if a.gira is None else a.gira  # one project keeps its three, projects differ
     serve = serve[a.gira % len(serve):] + serve[:a.gira % len(serve)]
     escolha = []
     for so_meio_novo in (True, False):  # different media first, then whatever is left
@@ -123,7 +125,7 @@ def repertorio(a) -> int:
     folha.save(a.saida)
     for i, r in enumerate(escolha, 1):
         print(f"{i}. {r['nome'].upper()} ({r['meio']}). Serve a: {r['serve']}.\n   No quadro: {r['quadro']}.\n   Fora dele: {r['fora']}.\n   Como: {r['como']}.\n   Estraga: {r['falha']}.")
-    print(f"{a.saida}: abra para ver o nível de acabamento. São marcas inventadas: leve o mecanismo, não a cena, a cor nem a frase. Se nenhum serve ao assunto, ignore.")
+    print(f"{a.saida}: abra para ver o nível de acabamento. São marcas inventadas: leve o mecanismo, não a cena, a cor, a letra nem a frase. Se nenhum serve ao assunto, ignore.")
     return 0
 
 
@@ -179,7 +181,7 @@ def main() -> int:
     n.add_argument("--tamanho", default="1080x1350")
     r = s.add_parser("repertorio")
     r.add_argument("para", nargs="?", default="")
-    r.add_argument("--gira", type=int, default=0, help="começa em outro ponto da lista")
+    r.add_argument("--gira", type=int, default=None, help="começa em outro ponto da lista; sem ele, cada pasta de trabalho começa num ponto próprio")
     r.add_argument("--saida", type=Path, default=Path("repertorio.png"))
     v = s.add_parser("ver")
     v.add_argument("arte", type=Path)

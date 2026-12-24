@@ -167,7 +167,7 @@ class Repertoire(unittest.TestCase):
             self.assertTrue(all(r[k] for k in ("para", "serve", "quadro", "fora", "como", "falha")), r["nome"])
 
     def test_at_most_three_come_back_and_media_differ(self):
-        code, out, sheet = self.ask("desejo")
+        code, out, sheet = self.ask("desejo", "--gira", "0")
         self.assertEqual((code, sheet), (0, True))
         media = [line.split("(")[1].split(")")[0] for line in out.splitlines() if line[:2] in ("1.", "2.", "3.", "4.")]
         self.assertEqual((len(media), len(set(media))), (3, 3))
