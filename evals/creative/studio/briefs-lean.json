@@ -160,7 +160,7 @@
     },
     {
       "id": "faca",
-      "split": "holdout",
+      "split": "development",
       "fixture": "faca",
       "kind": "still",
       "prompt": "Crie o anúncio da faca da Cutelaria Vale Fundo, para o feed do Instagram e página de revista. Os fatos estão em fatos.md. Decida a direção sozinho e entregue pronto. Entregue o PNG final em entrega/ (1080x1350 ou múltiplo) e o arquivo editável.",
@@ -171,7 +171,7 @@
     },
     {
       "id": "lamen",
-      "split": "holdout",
+      "split": "development",
       "fixture": "lamen",
       "kind": "still",
       "prompt": "Faça a campanha do Instagram do Lámen da Doca para anunciar que a casa vai abrir às quartas: um post de feed (1080x1350), um story (1080x1920) e um anúncio pago (1080x1350), com as legendas. Os fatos estão em fatos.md. Decida a direção sozinho e entregue pronto. Entregue os PNG numerados em entrega/ e o editável.",

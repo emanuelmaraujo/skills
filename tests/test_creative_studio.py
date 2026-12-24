@@ -344,6 +344,26 @@ class Router(unittest.TestCase):
             self.assertEqual((r["workflow"], r["surface_mode"]), ("creative-production", surface), prompt)
             self.assertEqual(r["candidates"][0]["skill"], lead, prompt)
 
+    def test_everyday_words_for_a_story_an_ad_and_a_logo(self):
+        import skills
+        for prompt, lead in (
+            ("Crie um story para uma creperie", "social-content-production"),
+            ("Faça 3 stories de lançamento", "social-content-production"),
+            ("Quero um reel mostrando a cozinha", "social-content-production"),
+            ("crie um anúncio", "graphic-design-production"),
+            ("Faça um anúncio para o Instagram da padaria", "social-content-production"),
+            ("escreva o texto do anúncio", "commercial-copywriting"),
+            ("Faça um anúncio em vídeo", "audiovisual-scriptwriting"),
+            ("faça um logo", "logo-design"),
+            ("Redesenhe o logotipo da oficina", "logo-design"),
+            ("anime o logo", "logo-animation")):
+            self.assertEqual(skills.discover(prompt)["candidates"][0]["skill"], lead, prompt)
+        for prompt in ("Write a user story for login", "Escreva a user story do login", "analise as métricas dos anúncios",
+                       "Faça um relatório com o logo da empresa"):
+            found = skills.discover(prompt)
+            self.assertNotEqual(found["workflow"], "creative-production", prompt)
+            self.assertNotIn("logo-design", [c["skill"] for c in found["candidates"]][:1], prompt)
+
     def test_creative_descriptions_say_when_to_open_and_what_they_bring(self):
         import skills
         for text in ("Cartaz. Abra antes de desenhar: traz gerador de imagem.", "3D scenes. Open before modelling: it brings a scene."):

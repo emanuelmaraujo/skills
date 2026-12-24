@@ -95,7 +95,7 @@
       "review_required": false
     },
     "standard": {
-      "description": "One new piece in one medium.",
+      "description": "One new piece in one medium, including a carousel or an ordinary deck: the maker's own look is enough.",
       "required_stages": [
         "idea-and-words",
         "produce",
@@ -104,7 +104,7 @@
       "review_required": false
     },
     "product": {
-      "description": "A film with sound, a deck to be presented, a series, or anything that will be paid to appear.",
+      "description": "A film with sound, a deck that decides a large sale or investment, a series, or anything that will be paid to appear.",
       "required_stages": [
         "idea-and-words",
         "rough",

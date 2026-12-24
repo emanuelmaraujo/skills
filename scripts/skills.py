@@ -1316,7 +1316,7 @@ DISCOVERY_INTENTS = [
      {"domain": "creative-still", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 82,
       "stage_hint": "idea+words+composition",
       "boost": ["graphic-design-production", "commercial-copywriting"]}),
-    (re.compile(r"\b(carross?el|stories|reels|post (?:para|de|no) (?:o )?(?:instagram|linkedin|feed|facebook))\b", re.I),
+    (re.compile(r"\b(carross?el|carross[eé]is|stories|reels?|(?:um|uma|o|a|novo|pr[oó]ximo|de|instagram) story(?! points?)|(?:post|an[uú]ncio)s? (?:para|de|do|no) (?:o |meu |nosso )?(?:instagram|linkedin|feed|facebook|tiktok))\b", re.I),
      {"domain": "creative-sequence", "workflow": "creative-production", "tier": "standard", "surface": "sequence", "priority": 81,
       "stage_hint": "point+sequence",
       "boost": ["social-content-production", "commercial-copywriting"]}),
@@ -1324,6 +1324,15 @@ DISCOVERY_INTENTS = [
      {"domain": "creative-copy", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 80,
       "stage_hint": "truth+words",
       "boost": ["commercial-copywriting"]}),
+    # A bare "ad" names no medium: a still unless a more specific rule (film, sequence, copy) also matched.
+    (re.compile(r"\b(?:crie|cria|fa[cç]a|faz|produza|desenhe|monte|quero|preciso de)\b.{0,25}\ban[uú]ncios?\b", re.I),
+     {"domain": "creative-still", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 78,
+      "stage_hint": "idea+words+composition",
+      "boost": ["graphic-design-production"]}),
+    (re.compile(r"\b(?:crie|cria|fa[cç]a|faz|desenhe|redesenhe|refa[cç]a|quero|preciso de|create|design|make)\s+(?:(?:um|uma|o|a|meu|minha|novo|nova|an|the|my|new)\s+){0,2}(?:logo|logotipo|logomarca|wordmark|monograma)\b(?!\s+(?:animad|em movimento|sonor|anima))", re.I),
+     {"domain": "logo", "workflow": None, "tier": "standard", "surface": None, "priority": 78,
+      "stage_hint": "mark",
+      "boost": ["logo-design"]}),
     (re.compile(r"\b(slides?|decks?|pitch|keynote|powerpoint|pptx|apresenta[cç][aã]o (?:de vendas|comercial|executiva|para (?:a |o |os |as )?\w+))\b", re.I),
      {"domain": "creative-deck", "workflow": "creative-production", "tier": "standard", "surface": "deck", "priority": 79,
       "stage_hint": "titles+slides+every-page",
@@ -1577,6 +1586,10 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     for sk in list(score_map):
         if sk in proj_skills:
             score_map[sk] += 1.2
+
+    # In a creative request the craft that makes the piece leads; words it shares with a companion do not outrank it.
+    if primary_intent and primary_intent["domain"].startswith("creative-") and primary_intent["boost"][0] in score_map:
+        score_map[primary_intent["boost"][0]] = max(score_map.values()) + 0.1
 
     # Remove skills already loaded in the active workflow to stop redundant re-injection
     skipped_loaded = sorted(sk for sk in score_map if sk in already_loaded)

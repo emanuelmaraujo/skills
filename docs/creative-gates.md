@@ -7,11 +7,11 @@ How a visual piece goes from brief to release. The gates exist to protect the id
 | Level | When | What is required |
 | --- | --- | --- |
 | **quick** | An adjustment, a variant of an approved piece, a filled template | Gates 3 and 5: measure, look, release |
-| **single** | One new still that is easy to replace: a poster, a post, a banner | Gates 1 to 3, then one measurement (`level` `quick` in `gate.json`) and your own look at full size and at phone width. No reviewer, no review file, no second round |
+| **single** | One new piece that is easy to replace: a poster, a post, a carousel, an ordinary deck | Gate 1, one scene chosen among several written in a line each (the routes of Gate 2 are for the levels below), Gate 3, then one measurement (`level` `quick` in `gate.json`) and your own look at full size and at phone width. No reviewer, no review file, no second round |
 | **standard** | A series, a campaign, or a piece the person will print or pay to show | All gates, at least 3 routes thumbnailed as opening frames, one review by someone other than the maker |
 | **high** | Launch, paid campaign, identity, anything hard to take back | All gates, at least 3 rendered routes, independent review mandatory |
 
-The time belongs to the composition. In one blind comparison, the poster with the longest review trail lost to a plain one made in a third of the time: it had more ideas, each one smaller. At `single`, put the best two routes side by side at full size instead, keep one device that carries the idea, and cut whatever says the same thing twice.
+The time belongs to the composition. In one blind comparison, the poster with the longest review trail lost to a plain one made in a third of the time: it had more ideas, each one smaller. At `single`, keep one device that carries the idea, and cut whatever says the same thing twice.
 
 Decide alone what can be decided: format details, layout, type, color inside the brand, which route wins. Ask the person only when the strategy is undefined, a required fact or asset is missing, instructions contradict each other, or the step is external or irreversible (publish, send, pay, upload a private asset). One open fact does not stop the rest: finish everything that does not depend on it, hold only that value, and ask once, with both sources quoted. Never print a disputed value as if it were settled.
 
@@ -25,7 +25,7 @@ Working fast and cheap, before any final layout:
 
 0. Gather material before any layout: the project's own photographs, screens and objects, an openly licensed archive (`open_images.py` in `commercial-image-production`), a number with a shape. Open two or three and look at them. Routes invented from words alone come back as boxes, bubbles and big type.
 1. Write the obvious version: the headline, image and layout anyone would produce from this brief. That is the route to beat, so note what it does well: usually it keeps the question people really ask and the object they know. An idea that loses either has to earn it.
-2. Open at least three routes that differ in **mechanism** (what the image does), not in color or font. Use the [visual thesis repertoire](visual-thesis.md).
+2. From `standard` up, open at least three routes that differ in **mechanism** (what the image does), not in color or font. Use the [visual thesis repertoire](visual-thesis.md).
 3. Thumbnail them small, on one sheet (one SVG or HTML page), with the same care for each: the real words, the real object, the cover plus the strongest later frame. Gray boxes with labels are not a route, and three weak sketches around a favorite are one route. Only the chosen sequence gets every frame thumbnailed: this is where a deck disguised as a carousel, or a missing explanation, shows up. If the reader's first question has no frame that answers it, add that frame before polishing any other.
 4. Make the routes differ in medium as well as layout (photograph, collage, archive engraving, real screen, lettering, drawn object), and write each before looking at the others. At least one must leave the medium you reached for first (flat vector shapes, boxes, big type) and one start from inside the material: a word hidden in the name, the shape of a number, the object the product is named after.
 5. Choose by looking, after asking which route someone would describe to a friend. If the winner is the one you had before sketching, name what the others had that it lacks, and take it.

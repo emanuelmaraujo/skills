@@ -84,6 +84,8 @@ def nova(a) -> int:
             shutil.copyfile(FONTES / origem, a.pasta / "fontes" / arq)
             faces.append(f'@font-face{{font-family:"{nome}";src:url(fontes/{arq})}}')
             lista.append(f"  {nome}: {uso}")
+    if len(faces) < len(CORTES):
+        print(f"aviso: {len(CORTES) - len(faces)} de {len(CORTES)} fontes ausentes; elas vêm com a skill executive-presentation-design. Use fontes instaladas ou instale essa skill.", file=sys.stderr)
     if faces:
         shutil.copyfile(FONTES / "OFL.txt", a.pasta / "fontes/OFL.txt")
     telas = "\n".join(f'<section class="tela" id="t{i}">\n</section>' for i in range(1, a.telas + 1))
