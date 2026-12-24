@@ -69,7 +69,7 @@ def run(brief: dict, arm: str, checkout: Path, rep: int, fixtures: Path, out: Pa
     cmd = [shutil.which("claude"), "-p", brief["prompt"], "--model", model, "--output-format", "stream-json", "--verbose",
            "--max-turns", "150", "--no-session-persistence", "--permission-mode", "acceptEdits",
            "--setting-sources", "project,local", "--strict-mcp-config", *(["--max-budget-usd", str(budget)] if budget else []),
-           "--allowedTools", *(STUDIO_TOOLS if brief.get("kind") in ("film", "still", "carousel", "deck", "copy") else TOOLS)]
+           "--allowedTools", *([t for t in STUDIO_TOOLS if not (os.environ.get("BENCH_NO_IMAGE_MODEL") and ("(codex" in t or "(agy" in t))] if brief.get("kind") in ("film", "still", "carousel", "deck", "copy") else TOOLS)]
     out.mkdir(parents=True, exist_ok=True)
     log, t0, status = out / f"{tag}.jsonl", time.time(), "observed"
     with open(log, "w", encoding="utf-8") as fh:
