@@ -65,3 +65,8 @@ Written on 2026-12-24, before any piece of this round was seen.
 - **Briefs:** `ouvido` (written before, no piece of it seen), and two new ones, `queijo` (premium product) and `salao` (software launch, three pieces).
 - **Arms, one run each:** `A` no skills; `H` last round's winner; `W` new bodies and the check, no bank; `V` is `W` plus the bank.
 - **Reading:** as above. The bank stays only if `V` beats `W`. The signature is also counted in every piece; removing it is a means, and the operator's vote decides whether the piece got better.
+
+## Phase 2: where the sameness comes from
+
+- **Text-only probe, 2026-12-24:** four new briefs, three instructions, four fresh runs each, 48 ideas. The maker of the test grouped them by main scene with the labels hidden and saved the grouping before opening the key. Distinct scenes out of 16: no instruction 7, our current scene step 5, ten ideas then ten bolder ones starting from one ordinary person 13. Our own step narrowed the ideas. One reader did the grouping, quality was not judged, and on one brief the new instruction still repeated a scene four times.
+- **Registered before any piece:** three unseen briefs (`conta`, `cesta`, `gota`), one run each: `A` no skills, `N0` the current library, `I` the same with only the scene step of `graphic-design-production` rewritten. The operator picks, blind, the best or none, and says whether they would publish it. `I` enters if it wins at least two of three against `N0`, or if `N0` wins none and at least one `I` piece is called publishable. Different but worse means out. The log must show the skill was opened, or the run does not count for its arm.
