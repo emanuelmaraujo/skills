@@ -78,6 +78,36 @@ class Images(unittest.TestCase):
                 del os.environ["IMAGINE_LOCAL"]
 
 
+class Still(unittest.TestCase):
+    ARTE = "graphic-design-production/scripts/arte.py"
+
+    def test_a_new_piece_exports_at_size_and_real_defects_are_named_but_intended_ones_are_not(self):
+        with tempfile.TemporaryDirectory() as d:
+            made = tool(self.ARTE, "nova", f"{d}/e", "--telas", 2)
+            self.assertEqual(made.returncode, 0, made.stderr)
+            page = Path(d, "e/arte.html")
+            blank = page.read_text(encoding="utf-8")
+            self.assertEqual(blank.count("@font-face"), 16)
+
+            def see(one, two=""):
+                page.write_text(blank.replace('id="t1">', 'id="t1">' + one).replace('id="t2">', 'id="t2">' + two), encoding="utf-8")
+                return tool(self.ARTE, "ver", page, "--saida", f"{d}/s", "--escala", 2)
+            good = see('<h1 style="font:90px/1 Bowlby One;padding:60px">Pão às 8h<br>todo dia</h1><p style="font:40px Overpass;padding:60px">Rua 1</p>')
+            if "nenhum navegador" in good.stderr:
+                self.skipTest("no browser")
+            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+            from PIL import Image
+            with Image.open(f"{d}/s/02.png") as im:
+                self.assertEqual(im.size, (2160, 2700))
+            self.assertTrue(Path(d, "e/folha.png").is_file())
+            over = '<p style="position:absolute;top:100px;left:60px;font:80px Overpass"{}>Um</p><p style="position:absolute;top:110px;left:70px;font:80px Overpass">Dois</p>'
+            bad = see(over.format("") + '<img src="nada.png">', '<p style="font:16px Overpass">miudinho</p><p style="position:absolute;left:1000px;font:60px Overpass">cortado</p>')
+            self.assertEqual(bad.returncode, 1)
+            for said in ("tela 1: textos se cruzam", "tela 1: imagem não abriu: nada.png", "tela 2: some no celular", 'tela 2: texto fora da tela: "cortado"'):
+                self.assertIn(said, bad.stdout)
+            self.assertEqual(see(over.format(" data-ok")).returncode, 0)
+
+
 class Editing(unittest.TestCase):
     EDIT = "video-editing-and-post-production/scripts/edit.py"
 
