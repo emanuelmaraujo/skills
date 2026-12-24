@@ -54,3 +54,13 @@ Written on 2026-12-24, before any piece of this round was seen.
 - **Briefs:** three unseen: `faca` (premium product ad), `lamen` (three-piece campaign), `ouvido` (personal-brand carousel).
 - **Arms, one run each, same model and machine:** `A` no skills; `H` the bodies that won the last round; `M` new bodies and the cutout command, no bank; `T` is `M` plus the bank; `X` an external skill, Anthropic's `frontend-design`, plus our image tool, because it brings none. `A` has no image tool: that gap is part of what a library gives.
 - **Reading:** the operator picks, blind, the piece they would publish, or none. A separate question puts the winner beside real professional work of the same kind. A Gemini model through Antigravity critiques every piece without knowing the arm; its opinion is reported, never counted as a vote. The bank stays only if `T` beats `M`; copying one of the bank's scenes counts against it.
+- **Stopped early, 2026-12-24:** after all five arms of `faca` and `A` and `H` of `lamen`. Every piece, whatever the arm, had the same look: a spaced capital label on top, a title with an italic or coloured half, a paragraph of specifications, a row of data over a hairline. The external skill forbids most of that in words and produced it too; the same signature was then found in the three pieces that won the previous round. Instructions did not beat the habit, so a vote between these pieces would have measured nothing. No winner is declared; `faca` and `lamen` become development material.
+
+## V7, second round: the habit is measured
+
+Written on 2026-12-24, before any piece of this round was seen.
+
+- **Change:** `arte.py ver` now reports the signature as a finding (label, split title, dotted data, hairlines) and counts the words in the frame. The bodies say that the warning asks for another composition, not for a change of case or colour.
+- **Briefs:** `ouvido` (written before, no piece of it seen), and two new ones, `queijo` (premium product) and `salao` (software launch, three pieces).
+- **Arms, one run each:** `A` no skills; `H` last round's winner; `W` new bodies and the check, no bank; `V` is `W` plus the bank.
+- **Reading:** as above. The bank stays only if `V` beats `W`. The signature is also counted in every piece; removing it is a means, and the operator's vote decides whether the piece got better.
