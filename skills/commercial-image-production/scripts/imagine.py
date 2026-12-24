@@ -16,6 +16,7 @@ Exit 4 = every allowance spent until the hour printed (it is shared with the per
 """
 import argparse
 import concurrent.futures as cf
+import contextlib
 import hashlib
 import json
 import os
@@ -25,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -91,13 +93,36 @@ def ask(engine: str, text: str, refs: list, tmp: Path) -> tuple[list, str]:
     return [tmp / "out.png"], said
 
 
+@contextlib.contextmanager
+def card():
+    """One image at a time on the graphics card, across processes too. A lock left by a dead run expires."""
+    held = Path(tempfile.gettempdir()) / "imagine-gpu.lock"
+    with GPU:
+        while True:
+            try:
+                os.close(os.open(held, os.O_CREAT | os.O_EXCL))
+                break
+            except OSError:
+                try:
+                    if time.time() - held.stat().st_mtime > 960:
+                        held.unlink()
+                        continue
+                except OSError:
+                    pass
+                time.sleep(2)
+        try:
+            yield
+        finally:
+            held.unlink(missing_ok=True)
+
+
 def draw(job: dict, refs: list, tmp: Path) -> tuple[list, str]:
     """The local model: about 80 s an image on a 12 GB card, one at a time."""
     if refs:
         return [], "the local model takes no references"
     has = local()
     w, h = {"landscape": (1536, 1024), "square": (1248, 1248)}.get(job.get("shape", "portrait"), (1024, 1536))
-    with GPU:
+    with card():
         p = subprocess.run([str(has["cli"]), "--diffusion-model", str(has["model"]), "--llm", str(has["llm"]), "--vae", str(has["vae"]), "-p", job["prompt"], "--cfg-scale", "1.0", "--steps", "8",
                             "-W", str(w), "-H", str(h), "--offload-to-cpu", "--diffusion-fa", "--vae-tiling", "-s", "-1", "-o", str(tmp / "out.png")],
                            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
