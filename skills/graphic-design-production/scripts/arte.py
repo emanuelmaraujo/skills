@@ -7,7 +7,7 @@
                                                                    PNG de cada .tela, folha.png a 360 px e os erros que dá para medir
 
 `ver` escreve folha.png ao lado do arte.html. Aponta texto fora da tela, textos que se cruzam, letra que some no celular, imagem ou fonte que
-não abriu, e os hábitos que fazem a peça parecer modelo pronto. De propósito ou por exigência da marca: data-ok no elemento. Não diz se a peça é boa. Sai 1 se há o que olhar. Precisa de Playwright e Pillow.
+não abriu. Linha com "?" é pergunta de gosto (hábito de modelo pronto, texto demais), não defeito. De propósito ou por exigência da marca: data-ok no elemento. Não diz se a peça é boa. Sai 1 só se há defeito. Precisa de Playwright e Pillow.
 """
 import argparse
 import shutil
@@ -65,8 +65,8 @@ MEDE = r"""
     return (r.height > 0 && r.height / k <= 1.4) || ['Top', 'Bottom'].some(l => { const b = parseFloat(s['border' + l + 'Width']); return b > 0 && b / k <= 1.4 && s['border' + l + 'Style'] !== 'none' && !s['border' + l + 'Color'].endsWith(', 0)'); });
   });
   if (fios.length) habitos.push(fios.length + ' fio(s) separando blocos');
-  if (habitos.length) achados.push('cara de modelo pronto: ' + habitos.join('; ') + '. Troque por uma decisão do assunto, ou apague');
-  if (molde.palavras > 30) achados.push(molde.palavras + ' palavras no quadro. Se a peça é para fazer querer, passe para a legenda o que não muda a vontade; se é para explicar, ignore');
+  if (habitos.length) achados.push('? cara de modelo pronto: ' + habitos.join('; ') + '. Serve ao assunto? Fica. Está ali por costume? Troque');
+  if (molde.palavras > 30) achados.push('? ' + molde.palavras + ' palavras no quadro. Se a peça é para fazer querer, passe para a legenda o que não muda a vontade; se é para explicar, ignore');
   return achados;
 }
 """
@@ -169,7 +169,7 @@ def ver(a) -> int:
         folha.paste(m, (16 + i % col * 376, 16 + i // col * (alt + 16)))
     folha.save(a.arte.parent / "folha.png")
     print("\n".join([*(str(f) for f in feitos), f"{a.arte.parent / 'folha.png'} (tamanho de celular)", *achados]))
-    return 1 if achados else 0
+    return 1 if any(": ? " not in x for x in achados) else 0  # a habit is a question of taste; only a defect fails
 
 
 def main() -> int:

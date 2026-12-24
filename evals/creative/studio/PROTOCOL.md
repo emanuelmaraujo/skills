@@ -65,6 +65,8 @@ Written on 2026-12-24, before any piece of this round was seen.
 - **Briefs:** `ouvido` (written before, no piece of it seen), and two new ones, `queijo` (premium product) and `salao` (software launch, three pieces).
 - **Arms, one run each:** `A` no skills; `H` last round's winner; `W` new bodies and the check, no bank; `V` is `W` plus the bank.
 - **Reading:** as above. The bank stays only if `V` beats `W`. The signature is also counted in every piece; removing it is a means, and the operator's vote decides whether the piece got better.
+- **Votes, 2026-12-24, blind:** `ouvido` W ("B, C and D are good", the title of the chosen one weak), `queijo` H, `salao` W. W 2, H 1, V 0, no skills 0. **The bank leaves the bodies**, by the rule above; it stays as an optional command until a round where its picture is really seen. Means of the three briefs: no skills 240 s / $0.99, H 316 / 1.20, W 345 / 1.18, V 465 / 1.43.
+- **What the check is worth:** the chosen `queijo` carries every habit the check complains about (spaced labels, split title, a row of data between hairlines). The signs are not what makes a piece lose, so `arte.py ver` now asks about them instead of failing the piece.
 
 ## Phase 2: where the sameness comes from
 

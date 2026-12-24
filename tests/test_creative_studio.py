@@ -132,6 +132,8 @@ class Still(unittest.TestCase):
             self.assertEqual(see(over.format(" data-ok")).returncode, 0)
             label = '<p{} style="font:30px Overpass;letter-spacing:.2em;text-transform:uppercase;padding:60px">encomendas abertas</p>'
             title = '<h1 style="font:90px/1 Newsreader;padding:60px">Ela escurece.<br><span style="color:#c60">E fica sua.</span></h1>'
+            taste = see(label.format(""))
+            self.assertEqual((taste.returncode, "? cara de modelo pronto" in taste.stdout), (0, True))
             habit = see(label.format("") + title + '<div style="border-top:2px solid #000;margin:60px"></div><p style="font:40px Overpass">R$ 10 · 40 dias</p>').stdout
             for said in ("rótulo miúdo", "título com um pedaço", "ligados por ponto", "1 fio(s)"):
                 self.assertIn(said, habit)
