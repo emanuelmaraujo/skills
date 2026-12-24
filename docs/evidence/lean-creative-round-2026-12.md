@@ -9,6 +9,20 @@ One operator voted blind on pieces made from briefs the skills had not seen. One
 | Lean with clarity first (`G`) against no skill | 3 | `G` 2 (sementes, passe), no skill 1 (afiador) |
 | Product film with the corrected 3D route (`F`) against no skill | 1 | `F` (tacho) |
 
+| Copy: the current `commercial-copywriting` against a lean version and no skill | 1 | the current one (sorvete), with the remark that none was fully good |
+
+## Correction: some "no skill" runs were not clean
+
+Found on 2026-12-24. The runners passed `--setting-sources project,local`, which does not keep the operator's own `~/.claude/CLAUDE.md` out, and that file points at the installed library. The logs show which no-skill runs opened a skill file there:
+
+| Round | Runs that read a skill | Effect on the vote |
+|---|---|---|
+| V6.1 | cisterna, feira, moqueca, mangue | feira: "no skill" won after reading the carousel skill, so that defeat does not count as one against no skill. The skill arm won moqueca and mangue, and nobody won cisterna |
+| Lean | onibus | the skill arm won anyway |
+| Clarity | passe | the skill arm won anyway |
+
+Other runs (among them afiador and tacho) called the library's discovery command or mentioned its path without opening a skill. The instructions were in the context of every arm, so the times below carry them too. The runners now exclude that file and `run_bench.py` prints `LEAKED` when a run asks for library files by absolute path.
+
 ## Time and estimated cost, mean per piece
 
 | Round | No skill | V6.1 | Lean |
