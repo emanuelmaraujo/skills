@@ -1,6 +1,6 @@
 ---
 name: executive-presentation-design
-description: "Apresentações, slides e decks .pptx (executivo, comercial, pitch, aula, lançamento). Abra antes de começar qualquer deck: traz a ferramenta que mostra os slides sem PowerPoint, gera fotografia e dá pontos de partida. Não para relatório Word/PDF nem peça social."
+description: "Apresentações, slides e decks .pptx (executivo, comercial, pitch, aula). Abra antes de começar um deck: traz a ferramenta que monta e mostra os slides. Não para relatório Word/PDF nem peça social."
 ---
 
 # executive-presentation-design
