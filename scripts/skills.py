@@ -1267,7 +1267,7 @@ HIGH_IMPACT_RE = re.compile(
     re.I,
 )
 
-WEB_WORDS_RE = re.compile(r"\b(site|website|web|p[aá]gina|page|landing|navegador|browser|webgl|scroll\w*|app|portf[oó]lio)\b", re.I)
+WEB_WORDS_RE = re.compile(r"\b(site|website|web|p[aá]gina|page|landing|navegador|browser|webgl|three\.?js|r3f|scroll\w*|app|portf[oó]lio)\b", re.I)
 
 # Multi-domain intent rules with priority & optional stage hints for multidisciplinary composition.
 DISCOVERY_INTENTS = [
@@ -1512,6 +1512,15 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     """
     lib = library_skills(include_hash=False)
     matched_intents = [(rx, meta) for rx, meta in DISCOVERY_INTENTS if rx.search(prompt)]
+    # Technical uses of marketing vocabulary should not start a production workflow.
+    exclusions = {
+        "creative-sequence": r"\b(?:user stories|storybook)\b",
+        "creative-copy": r"\bcopy (?:the |a |this |my )?(?:config(?:uration)?|files?|folder|directory|path|repo|command)\b",
+        "creative-still": r"\b(?:cookie[s -]*(?:consent )?banner|banner de cookies?|banner component)\b",
+        "creative-film-2d": r"\b(?:css|keyframes|video player|player de v[ií]deo)\b",
+    }
+    matched_intents = [(rx, m) for rx, m in matched_intents
+                       if m["domain"] not in exclusions or not re.search(exclusions[m["domain"]], prompt, re.I)]
     # A film or a render that mentions 3D or storytelling is not a website unless the request says so.
     if any(m["domain"].startswith("creative-") for _, m in matched_intents) and not WEB_WORDS_RE.search(prompt):
         matched_intents = [(rx, m) for rx, m in matched_intents if m["domain"] != "web-experience"]

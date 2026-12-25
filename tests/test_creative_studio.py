@@ -362,6 +362,15 @@ class Deck(unittest.TestCase):
 
 
 class Router(unittest.TestCase):
+    def test_technical_homonyms_are_not_campaigns(self):
+        import skills
+        for prompt in ("write user stories", "copy the config file", "fix the cookie banner component",
+                       "make the animation in the CSS 200ms faster", "preciso de ajuda com o player de vídeo"):
+            self.assertNotEqual(skills.discover(prompt)["workflow"], "creative-production", prompt)
+        for prompt in ("cena 3D interativa em three.js", "cena 3D interativa em R3F"):
+            self.assertEqual(skills.discover(prompt)["workflow"], "web-product", prompt)
+
+
     def test_creative_requests_reach_their_craft(self):
         import skills
         for prompt, surface, lead in (
