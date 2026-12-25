@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install pinned validation and creative test dependencies (no model API)
-        run: python3 -m pip install --disable-pip-version-check --no-input 'PyYAML==6.0.3' 'Pillow==12.2.0' 'numpy==2.2.6' 'playwright==1.55.0' 'python-pptx==1.0.2'
+        run: python3 -m pip install --disable-pip-version-check --no-input --only-binary=:all: 'PyYAML==6.0.3' 'Pillow==12.2.0' 'numpy==2.4.4' 'playwright==1.59.0' 'python-pptx==1.0.2'
       - name: Install Chromium for render tests
         run: python3 -m playwright install chromium --only-shell
       - name: Check Python syntax
