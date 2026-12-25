@@ -198,6 +198,38 @@ class Recall(unittest.TestCase):
         {"slug": "d", "verdict": "rejected", "purpose": "desejo", "format": "cartaz", "scope": "person", "words": "não deixa claro"},
         {"slug": "e", "purpose": "desejo", "format": "cartaz"}]
 
+    def test_brand_requires_identity_even_for_person_scope(self):
+        rows = [dict(self.ROWS[0], brand=b, scope=sc) for b, sc in
+                [("", "brand"), ("A+B", "person"), ("A B", "brand"), ("", "unknown")]]
+        for brand in (None, "A-B"):
+            self.assertEqual(memory.recall(rows, "desejo", "story", brand)["episodes"], [])
+        self.assertEqual(len(memory.recall(rows, brand=" a+b ")["episodes"]), 1)
+
+    def test_publish_survives_many_newer_comparison_winners(self):
+        rows = [dict(self.ROWS[1], slug=str(i), date="2026-12-20") for i in range(5)]
+        rows.extend([dict(self.ROWS[1], slug="use", verdict="publish"), self.ROWS[3]])
+        result = memory.recall(rows, "desejo", "cartaz")["episodes"]
+        self.assertEqual(len(result), 4)
+        self.assertEqual(result[0]["slug"], "use")
+        self.assertIn("d", [r["slug"] for r in result])
+
+    def test_cli_keeps_the_subject_of_a_vote_and_ignores_old_sheet(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "votes.jsonl"
+            sheet = Path(tmp) / "old.jpg"
+            sheet.write_bytes(b"other brand")
+            log.write_text(json.dumps(dict(self.ROWS[0], judged="crop")), encoding="utf8")
+            out = json.loads(subprocess.check_output([
+                sys.executable, memory.__file__, "recall", str(log), "--brand", "Um",
+                "--sheet", str(sheet)]))
+            self.assertEqual(out["episodes"][0]["judged"], "crop")
+            self.assertIsNone(out["open_this_image_first"])
+
+    def test_missing_format_is_no_signal(self):
+        self.assertEqual(memory.recall([dict(self.ROWS[1], format=None)], purpose="gente")["episodes"], [])
+
     def test_one_brand_never_reaches_another(self):
         slugs = lambda **k: [e["slug"] for e in memory.recall(self.ROWS, **k)["episodes"]]
         self.assertNotIn("a", slugs(purpose="desejo", form="story"))

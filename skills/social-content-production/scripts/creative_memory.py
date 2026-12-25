@@ -10,7 +10,7 @@
 One JSON object per line: date, slug, channel, format, hook, structure [..], motifs [..], medium, cta,
 series (when repetition is intended), metrics {reach, views, saves, shares, comments, follows}.
 For recall, a judged piece also has: verdict (publish: would use it; chosen: best of a comparison; rejected),
-purpose, words (what the person said, literal), reading (what we make of it), scope (person or brand), brand, image.
+purpose, judged (optional: what was assessed), words (what the person said, literal), reading (what we make of it), scope (person or brand), brand, image.
 Without a path, recall reads $CREATIVE_MEMORY or ~/.creative/episodes.jsonl: private, never inside a library.
 Warnings are questions for the maker, never a veto. Exit codes: 0 read, 2 the log could not be used.
 """
@@ -177,20 +177,31 @@ VERDICTS = ("publish", "chosen", "rejected")
 
 def recall(rows, purpose=None, form=None, brand=None, limit=4):
     """Judged pieces like this one, both kinds. A brand's episodes are shown only to that brand."""
+    def identity(value):
+        return unicodedata.normalize("NFC", str(value or "").strip().casefold())
+
+    target = identity(brand)
     found = []
     for row in rows:
-        own = norm(row.get("brand"))
-        if row.get("verdict") not in VERDICTS or (row.get("scope") != "person" and own != norm(brand)):
+        if row.get("verdict") not in VERDICTS:
             continue
-        near = 2 * (norm(purpose) in map(norm, as_list(row.get("purpose")))) + (norm(form) == norm(row.get("format")))
-        if near or (brand and own == norm(brand)):
-            found.append((near + 2 * bool(brand and own == norm(brand)), bool(row.get("words")), str(row.get("date", "")), row))
-    found.sort(key=lambda f: f[:3], reverse=True)
-    kinds = [[f[3] for f in found if (f[3]["verdict"] == "rejected") == no] for no in (False, True)]
+        own = identity(row.get("brand"))
+        same = bool(own and own == target)
+        # A named brand always restricts access, even on a mislabeled personal vote.
+        if not same and (own or row.get("scope") != "person"):
+            continue
+        intent = bool(norm(purpose) and norm(purpose) in map(norm, as_list(row.get("purpose"))))
+        medium = bool(norm(form) and norm(form) == norm(row.get("format")))
+        score = 2 * same + 2 * intent + medium
+        if score:
+            found.append((score, row["verdict"] == "publish", bool(row.get("words")),
+                          str(row.get("date", "")), row))
+    found.sort(key=lambda f: f[:-1], reverse=True)
+    kinds = [[f[-1] for f in found if (f[-1]["verdict"] == "rejected") == no] for no in (False, True)]
     half = limit // 2
     pick = kinds[0][:max(half, limit - len(kinds[1]))] + kinds[1][:max(half, limit - len(kinds[0]))]
-    order = [f[3] for f in found]
-    keys = ("slug", "verdict", "format", "medium", "brand", "words", "reading", "image")
+    order = [f[-1] for f in found]
+    keys = ("slug", "verdict", "judged", "format", "medium", "brand", "words", "reading", "image")
     return {"episodes": [{k: r[k] for k in keys if r.get(k)} for r in sorted(pick, key=order.index)],
             "note": "Single episodes, not a rule: the subject decides. 'words' is the person; 'reading' is our guess. "
                     "'chosen' only beat the others in that round."}

@@ -124,20 +124,33 @@ def events(a) -> int:
     return 0
 
 
-def render(a) -> int:
+def render(a, *, staged_info=None) -> int:
     ff = need("ffmpeg")
-    s = Stage(a.scene, a.scale)
-    info = s.info
-    s.still(0, Path(tempfile.gettempdir()) / "film_probe.png")
-    s.close()
-    fps = a.fps or info["fps"]
-    first, last = round((a.start or 0) * fps), round((a.end or info["seconds"]) * fps)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="film_") as d:
-        frames = list(range(first, last))
-        n = max(1, min(a.workers, len(frames)))
-        with ProcessPoolExecutor(n) as pool:  # interleaved, so heavy passages are shared
-            done = sum(pool.map(_worker, [(str(a.scene), a.scale, fps, frames[k::n], first, d) for k in range(n)]))
+        # make() already inspected the project. The standalone CLI needs its
+        # own metadata, but the same page can draw a single-worker export.
+        stage = Stage(a.scene, a.scale) if staged_info is None else None
+        try:
+            info = stage.info if stage is not None else staged_info
+            fps = a.fps or info["fps"]
+            first, last = round((a.start or 0) * fps), round((a.end or info["seconds"]) * fps)
+            frames = list(range(first, last))
+            if not frames:
+                raise ValueError("empty frame interval")
+            n = max(1, min(a.workers, len(frames)))
+            if n == 1:
+                if stage is None:
+                    stage = Stage(a.scene, a.scale)
+                for f in frames:
+                    stage.still(f / fps, Path(d) / f"f_{f - first:05d}.png")
+                done = len(frames)
+        finally:
+            if stage is not None:
+                stage.close()
+        if n > 1:
+            with ProcessPoolExecutor(n) as pool:  # interleave heavy passages
+                done = sum(pool.map(_worker, [(str(a.scene), a.scale, fps, frames[k::n], first, d) for k in range(n)]))
         cmd = [ff, "-v", "error", "-y", "-framerate", str(fps), "-i", f"{d}/f_%05d.png"]
         if a.audio:
             cmd += ["-ss", str(first / fps), "-i", str(a.audio)]
@@ -264,9 +277,9 @@ def make(a) -> int:
     elif not kit.exists():
         notes.append("sound-design-and-audio-production is not installed beside this skill: the film is silent")
     ns = argparse.Namespace(scene=scene, out=out, audio=mix, fps=None, start=None, end=None, scale=.5 if a.draft else 1, workers=a.workers, crf=26 if a.draft else 16, mbps=a.mbps)
-    render(ns)
+    render(ns, staged_info=info)
     sheet = out.with_name(out.stem + "-frames.png")
-    strip(argparse.Namespace(film=out, out=sheet, start=None, end=None, count=24, cols=8 if info["height"] > info["width"] else 6, width=220 if info["height"] > info["width"] else 320))
+    strip(argparse.Namespace(film=out, events=happened, out=sheet, start=None, end=None, count=24, cols=8 if info["height"] > info["width"] else 6, width=220 if info["height"] > info["width"] else 320))
     if "GREYBOX = true" in scene.read_text(encoding="utf-8"):
         notes.append("still the greybox: judge the timing, then redraw it")
     print(json.dumps({"staging": notes or "words are clear of each other, of what you marked and of the edges"}, indent=1, ensure_ascii=False))
@@ -275,10 +288,31 @@ def make(a) -> int:
     return 0
 
 
+def sample_indices(total, fps, count, events=()):
+    """Keep a timeline overview and catch brief action on its first visible frame."""
+    n = min(count, total)
+    def spaced(size, limit):
+        return [round(i * (size - 1) / max(1, limit - 1)) for i in range(limit)]
+    uniform = spaced(total, n)
+    if not events or n < 3:
+        return uniform
+    chosen = set(spaced(total, (n + 1) // 2))
+    hits = sorted({math.ceil(e["t"] * fps - 1e-8) for e in events
+                   if isinstance(e.get("t"), (int, float)) and 0 <= e["t"] <= (total - 1) / fps} - chosen)
+    if not hits:
+        return uniform
+    chosen.update(hits[i] for i in spaced(len(hits), min(len(hits), n - len(chosen))))
+    while len(chosen) < n:
+        seq = sorted(chosen)
+        left, right = max(zip(seq, seq[1:]), key=lambda pair: pair[1] - pair[0])
+        chosen.add((left + right) // 2)
+    return sorted(chosen)
+
+
 def strip(a) -> int:
     from PIL import Image, ImageDraw
     frames, fps, _ = grab(a.film, a.width, "", a.start, a.end)
-    pick = [round(i * (len(frames) - 1) / max(1, a.count - 1)) for i in range(min(a.count, len(frames)))]
+    pick = sample_indices(len(frames), fps, a.count, getattr(a, "events", ()))
     cols = min(len(pick), a.cols)
     h, w = frames.shape[1:3]
     sheet = Image.new("RGB", (cols * (w + 6), math.ceil(len(pick) / cols) * (h + 22)), (24, 24, 24))

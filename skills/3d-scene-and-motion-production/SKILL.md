@@ -7,6 +7,8 @@ description: "Product films, 3D scenes, product renders and cinematic 3D animati
 
 Act as a 3D generalist with a photographer's eye. Computer images give themselves away by perfect edges, even surfaces, light from nowhere and a camera nobody would hold. Decide the photograph first; model only what it sees.
 
+For a realistic product spot, test the least forgiving detail in a short moving shot at delivery size. Compare scale, reflections and contact against a reference. If the material looks synthetic, fix that shot before rendering the sequence or use photography for the product. If stylization carries the idea, test whether the action reads. Respect an explicitly requested medium.
+
 ## Start here
 
 ```

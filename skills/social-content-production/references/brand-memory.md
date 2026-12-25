@@ -43,6 +43,10 @@ A warning is a question, not a veto: answer it with a reason or change the piece
 
 After a person judges a piece, add one line: `slug`, `date`, `verdict` (`publish`: would really use it; `chosen`: best of a comparison, which is less; `rejected`), `purpose`, `format`, `medium`, `scope` (`person` or `brand`), `brand`, `image`, `words` (literal, never paraphrased) and `reading` (your interpretation, marked as such). A machine's opinion is never an episode.
 
+Use a consistent brand identifier, including punctuation and accents. Only unbranded entries explicitly marked `person` travel between projects. At equal relevance, willingness to publish takes priority over winning a comparison. Keep refusals visible too.
+
+Use the optional `judged` field for the specific object assessed, e.g. `product photo` or `final story`. A yes to a product photo says nothing yet about the finished story. If the person rejected the crop, try a different frame before replacing the product. If they rejected the likeness, go back to the reference. For a film, distinguish a weak scene from a good scene cut before the reaction lands.
+
 ## What may be learned
 
 Keep three kinds of notes apart: **facts** (the person said so), **observations** (it happened, with n) and **hypotheses** (worth testing next). An observation becomes a rule only after it repeats on purpose. A preference approved for one piece is not a preference for all. Do not store private data about readers.

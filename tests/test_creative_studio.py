@@ -182,6 +182,17 @@ class Editing(unittest.TestCase):
 
 @unittest.skipUnless(HAS_FFMPEG and has("numpy", "playwright", "PIL"), "needs ffmpeg, numpy, Playwright and Pillow")
 class Film(unittest.TestCase):
+    def test_strip_preserves_overview_and_brief_contacts(self):
+        sample = load(S / self.KIT).sample_indices
+        self.assertEqual(sample(3, 24, 24), [0, 1, 2])
+        self.assertEqual(sample(13, 24, 4), [0, 4, 8, 12])
+        hits = [{"t": t} for t in (6.02, 6.02, 12.95, 14, -1, 99)]
+        picks = sample(370, 24, 24, hits)
+        self.assertEqual(len(set(picks)), 24)
+        self.assertTrue({0, 145, 311, 336, 369} <= set(picks))
+        self.assertEqual(len(sample(370, 24, 5, hits)), 5)
+
+
     KIT = "code-driven-motion-storytelling/scripts/film.py"
 
     def test_the_starter_is_a_film_with_sound_and_the_audit_sees_words_crossing_a_sign(self):
@@ -203,6 +214,25 @@ class Film(unittest.TestCase):
             self.assertEqual([e["kind"] for e in happened], ["bump", "leap", "land", "words"])
             self.assertTrue(any("crosses hero" in n for n in notes), notes)
 
+
+    def test_render_slice_is_frame_exact_with_one_or_two_workers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "short"
+            self.assertEqual(tool(self.KIT, "new", project, "--size", "360x640", "--seconds", "3").returncode, 0)
+            frames = []
+            for workers in (1, 2):
+                out = project / f"{workers}.mp4"
+                result = tool(self.KIT, "render", project / "scene.html", "--from", ".5",
+                              "--to", "1", "--fps", "12", "--scale", ".5", "--workers", workers, "--out", out)
+                if "no usable Chromium" in result.stderr:
+                    self.skipTest("no browser")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["frames"], 6)
+                rgb = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(out),
+                                               "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+                self.assertEqual(len(rgb), 6 * 180 * 320 * 3)
+                frames.append(rgb)
+            self.assertEqual(frames[0], frames[1])
 
     def test_a_still_has_the_size_the_scale_asks_for_and_the_browsers_own_pixels(self):
         import io

@@ -55,6 +55,11 @@ Teste curto de cada caminho (n=1; Slidev não foi testado):
 
 - Zero sobreposição entre texto, formas, gráficos e rodapé.
 - Nenhum texto vazando da caixa ou truncado na borda.
+- Exporte o fechamento e os slides vizinhos no tamanho final. Compare as miniaturas lado a lado e recorte as bordas em escala real. Se um elemento exclusivo do fechamento aparecer em outro slide, confira o mestre e a camada compartilhada. Depois de corrigir, exporte a sequência inteira novamente.
 - Margens consistentes e alinhamento óptico entre slides consecutivos.
 - Corpo de texto legível: 18 pt ou mais ao vivo, 13–14 pt em leitura, 12 pt em fonte e rodapé.
 - Nenhuma caixa vazia de template, nenhum placeholder esquecido e contraste suficiente em fundos claros e escuros.
+
+## Quando o cliente compra uma mudança no ambiente
+
+Mostre onde a proposta entra na rotina do comprador. Uma foto ampla pode tornar o resultado desejável. Um detalhe da execução pode responder quem fará o trabalho. Teste a abertura sem o título e pergunte qual serviço a imagem sugere. Se a sala chama atenção e o serviço passa despercebido, mude o enquadramento ou explicite o benefício na chamada. Identifique simulações como tais.

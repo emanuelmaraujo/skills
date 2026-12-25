@@ -13,6 +13,8 @@ Descubra: duração e formato, onde será visto (com ou sem som), o que a pessoa
 
 ## Procedimento
 
+**Escolha a técnica pela cena.** Se o público precisa entender o efeito de um produto, experimente uma ação que mude quando ele entra em cena. Uma tentativa frustrada seguida de outra pode mostrar a resistência de uma tela. Se o apelo depende da aparência do produto, planeje a prova de material antes de fechar o roteiro. Reserve espaço para combinar técnicas quando isso ajudar.
+
 1. **Decida o final.** Escreva a última imagem e o que ela resolve. Depois a primeira, que deve conter o problema sem explicá-lo. O meio é o caminho mais curto e menos previsível entre as duas.
 2. **Faça a premissa em uma frase com verbo de ação:** alguém quer algo, um obstáculo, uma virada que muda o sentido do começo. Jogue fora as primeiras premissas que vierem e desenvolva três que se movam de modos diferentes. Num filme de produto, traduza o verbo do produto em algo físico que se vê (emprestar é carregar algo leve no bolso).
 3. **Dê ofício à voz.** Escolha um: nenhuma, contraponto (diz o que a imagem não mostra), personagem, ou informação que não cabe em cena. Se ao tirar a narração nada se perde, tire a narração. Nunca repita na tela a frase que está sendo dita: marque só a palavra ou o número que precisa ficar.
