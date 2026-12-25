@@ -32,7 +32,7 @@ class VariantIsolation(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as ws:
                     subprocess.run(["git", "init", "-q"], cwd=ws, check=True)
                     args = run_agents.variant_args(task, Path(ws), patched)
-                    self.assertEqual(args, ("--setting-sources", "project,local"))
+                    self.assertEqual(args, run_agents.ISOLATED)
                     text = (Path(ws) / ".claude/skills" / SKILL / "SKILL.md").read_text(encoding="utf-8")
                     self.assertEqual(text != canonical, patched)
 

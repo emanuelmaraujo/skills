@@ -1,0 +1,63 @@
+{
+ "fontes": {
+  "licenca": "SIL OFL 1.1",
+  "origem": "github.com/google/fonts (ofl/)",
+  "onde": "baixe os arquivos para docs/examples/creative-studio-v6.1/fonts-grafico/ com estes nomes",
+  "arquivos": [
+   "Anybody-VF.ttf",
+   "Archivo-VF.ttf",
+   "BagelFatOne-Regular.ttf",
+   "CaveatBrush-Regular.ttf",
+   "FamiljenGrotesk-VF.ttf",
+   "Fraunces-VF.ttf",
+   "Gloock-Regular.ttf",
+   "HankenGrotesk-VF.ttf",
+   "InstrumentSans-VF.ttf",
+   "LondrinaSolid-Black.ttf",
+   "Newsreader-Italic-VF.ttf",
+   "Newsreader-VF.ttf",
+   "SchibstedGrotesk-VF.ttf",
+   "Spectral-SemiBold.ttf",
+   "YoungSerif-Regular.ttf",
+   "ZillaSlab-Bold.ttf",
+   "ZillaSlab-Medium.ttf"
+  ]
+ },
+ "imagens": {
+  "ai-generated": [
+   "vento-1",
+   "no-limpo (no-1 com lascas retocadas sob o texto)",
+   "livro-2",
+   "pe-1",
+   "pe-mulher (recorte de pe-1)",
+   "tem-2",
+   "sino-2",
+   "pao-capa-1 (Codex)",
+   "pao-fim-1 (Antigravity)",
+   "pao-miolo e pao-recorte (ampliação e recorte de pao-capa-1)"
+  ],
+  "render proprio": [
+   "piano",
+   "chuva",
+   "onca-127..129"
+  ],
+  "CC0 The Met": [
+   {
+    "id": "met:391212",
+    "obra": "Albrecht Dürer, Peasant Couple Dancing, 1514",
+    "uso": [
+     "cartaz-bloco",
+     "carrossel-durer"
+    ]
+   },
+   {
+    "id": "met:735303",
+    "obra": "José Guadalupe Posada, A rooster, ca. 1904",
+    "uso": [
+     "cartaz-bloco"
+    ]
+   }
+  ]
+ },
+ "marcas_e_eventos": "todos ficticios"
+}

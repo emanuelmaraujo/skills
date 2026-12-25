@@ -17,7 +17,7 @@ A ferramenta serve à intenção artística, à fidelidade exigida e à necessid
 
 1. `visual_gate.py doctor --font "Família"` (skill `visual-delivery-qa`) tenta de verdade cada Chromium, Chrome e Edge da máquina e devolve o `launch_with` do que funciona. Um navegador padrão quebrado não é motivo para trocar de meio.
 2. Fonte ausente: use o arquivo da marca ou da família OFL ao lado do mestre com `@font-face`. Sem arquivo e sem rede, escolha outra família **e diga qual**; não deixe o navegador escolher.
-3. Geração de imagem indisponível, paga ou não autorizada: redesenhe a rota para desenho autoral, tipografia, dado ou foto existente. Não simule foto com degradê.
+3. Imagem: rode `imagine.py check` (skill `commercial-image-production`) antes de supor que não há gerador. Sem cota ou sem autorização, vá de desenho autoral, gravura recortada (`open_images.py cut`), tipografia ou dado. Não simule foto com degradê.
 4. Sem navegador nenhum: SVG com PyMuPDF ou Pillow só para composições que esses meios fazem bem; a medição de fontes e colisões fica **não realizada** e isso vai na entrega.
 
 ## Decisões técnicas por formato

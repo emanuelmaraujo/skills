@@ -1,0 +1,222 @@
+{
+ "fonte": {
+  "nome": "Anybody",
+  "origem": "google/fonts ofl/anybody",
+  "licenca": "SIL OFL 1.1"
+ },
+ "imagens": "geradas nesta rodada com imagine.py",
+ "sons": [
+  {
+   "file": "r17-41-wooden-chair.flac",
+   "title": "R17-41-Wooden Chair",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Creaks",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.7,
+   "sha256": "9317c3a1b0f1ca0ac3cb3846327b281fd8886ae73877af144c154cf4a382dd43",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "wingbird-mcu-pigeon-flap-away-simulated.flac",
+   "title": "WINGBird-Blue Snowball Microphone, MCU_Pigeon, Flap Away, Simulated_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.2,
+   "sha256": "08ccb1555f859794dbfad447e483333cc5607cf790aa4d1ef3dd3fdc3016ad7f",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-tambourine-hits-x5.flac",
+   "title": "MUSCPerc-Blue Snowball Microphone, CU_Tambourine Hits, X5_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.3,
+   "sha256": "296ecf0b9ee69f0ec143d968bda2dd0d6d4ff35c75822cf8bca020159387b50e",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-egg-shakers-shaking.flac",
+   "title": "MUSCPerc-Blue Snowball Microphone, CU_Egg Shakers, Shaking_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.2,
+   "sha256": "b0c6a0e2ef037da35fd8012e3f127bffd60c112b33b8c2cf0342b365a67aa4a7",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-bongo-small-hit.flac",
+   "title": "MUSCPerc-Blue Snowball Microphone, CU_Bongo, Small, Hit_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.0,
+   "sha256": "fdb159db3962c535c9b68ed8483351b547751fda1b8d1418d4b93cc3f1551a57",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "marimba/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 21.0,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "contrabass-pizz/",
+   "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 11.4,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "clarinet-short/",
+   "title": "VSCO-2-CE: Woodwinds/Clarinet/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "bassoon-short/",
+   "title": "VSCO-2-CE: Woodwinds/Bassoon/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.5,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "harp/",
+   "title": "VCSL: Chordophones/Composite Chordophones/Concert Harp",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 66.7,
+   "octave_shift_measured": [
+    12,
+    12,
+    12
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "vibraphone/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Vibraphone/Soft Mallets",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 42.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r10-16-high-heels-on-wooden-floor.flac",
+   "title": "R10-16-High Heels on Wooden Floor",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Footsteps_1",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.2,
+   "sha256": "129d7edb8f91ccca9324aaab27c30642bd0cf1667887cb7311846c2521014dc7",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r28-55-thumps-on-large-hollow-wooden-surface.flac",
+   "title": "R28-55-Thumps on Large Hollow Wooden Surface",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Impacts",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.2,
+   "sha256": "5b685dc096f1d0d4a0f1dae932c4fee41a8b039b0f4f8c3248056f3464bf1271",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-bass-drum-bang-hit.flac",
+   "title": "MUSCPerc-Samsung Galaxy Smartphone, CU_Bass Drum, Bang, Hit_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 6.4,
+   "sha256": "bf8aa01025a86c8eb830d03ddf375a6a26376bec418dcea676d4f5b94e3b8d0d",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "ambpubl-crowd-walla-at-outdoor-farmers-market.flac",
+   "title": "AMBPubl_Crowd walla at outdoor farmers? market_CS_USC",
+   "author": "see link",
+   "page": "https://archive.org/details/SSE_Library_AMBIENCE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 6.9,
+   "sha256": "5c1b6974f0ea923fe6661d760dd485f79ed11f173b52b094395cd25e604c30a6",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "musctnprc-cu-triangle-ring.flac",
+   "title": "MUSCTnprc-Blue Snowball Microphone, CU_Triangle Ring_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.1,
+   "sha256": "b9db3df5691578d37919661731d30af431b06bb17cb31024d262e92c4582025e",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "musctnprc-cu-triangle-ring-muted.flac",
+   "title": "MUSCTnprc-Blue Snowball Microphone, CU_Triangle Ring, Muted_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.0,
+   "sha256": "a64c065659c3077582f3a96ec26ce8a70d883458eac285ef291145ad91191f74",
+   "seen": "2026-12-23"
+  }
+ ],
+ "render": "python skills/code-driven-motion-storytelling/scripts/film.py render scene.html --out filme.mp4 --audio mix.wav"
+}

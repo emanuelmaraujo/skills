@@ -1,39 +1,28 @@
 ---
 name: executive-presentation-design
-description: "Apresentações executivas, slides e decks (PowerPoint .pptx, Google Slides, HTML): títulos de ação, gráficos e objetos nativos editáveis e QA visual. Use ao estruturar ou revisar; não para relatórios Word/PDF nem peças sociais."
+description: "Apresentações, slides e decks .pptx (executivo, comercial, pitch, aula). Abra antes de começar um deck: traz a ferramenta que monta e mostra os slides. Não para relatório Word/PDF nem peça social."
 ---
 
 # executive-presentation-design
 
-Atue como diretor editorial de apresentações executivas e engenheiro de decks (`.pptx`, Google Slides e decks HTML). Uma apresentação de alto nível não é um documento Word colado em slides nem uma coleção de caixas decorativas: cada slide carrega **uma única mensagem clara no título de ação**, prova essa mensagem visualmente com o mínimo de ruído e permanece **100% nativo e editável**.
+Um deck vence quando os títulos sozinhos contam a história e cada slide **mostra** a sua prova. Slide de tabela atrás de slide de tabela é documento: ao vivo, uma coisa por slide; o detalhe vai para as notas ou para a versão de leitura.
 
-## Contexto de aplicação
+**Antes de criar, veja o gosto de quem pediu.** `python ../social-content-production/scripts/creative_memory.py recall --purpose desejo --format deck --brand "Marca" --sheet memoria.jpg` traz peças parecidas que a pessoa aprovou e recusou (`--purpose`: desejo, oferta, convite, ideia, marca ou software). Abra somente a imagem indicada por `open_this_image_first` nesta resposta. Confira o que foi avaliado (`judged`): aprovar a foto não aprova a peça. Use a razão da recusa sem copiar a vencedora. Sem resultado, siga.
 
-Identifique audiência (diretoria, conselho, clientes, parceiros, equipe ou turma de treinamento), decisão ou efeito desejado, modo de uso (**apresentação falada ao vivo** vs. **deck de leitura assíncrona / pre-read** — a densidade muda radicalmente!), identidade visual ou template corporativo existente, fontes de dados e formato de entrega (`.pptx`, Google Slides ou HTML).
+1. **Quem decide muda o argumento, não o número de slides.** Só o que os fatos sustentam; o que falta vira pergunta ao apresentador, nunca número inventado.
+   - *Dono de negócio pequeno:* uma cena da rotina dele, as opções de verdade (inclusive continuar como está), a conta com os números dele, dois ou três recursos funcionando, preço, como sair e um passo com data.
+   - *Grupo de empresa maior:* o problema que as áreas dividem, o custo de não mudar com a premissa à vista, critérios de escolha e onde a alternativa ganha, risco e integração, piloto com condição de seguir ou parar, e uma página que quem defende a ideia possa encaminhar.
+   - *Investidor* é outro deck: não venda produto com ele.
+   A objeção mais forte aparece no deck antes que alguém a diga.
+2. **Títulos.** Frases que afirmam a conclusão, na ordem em que convencem. Respeite máximo de slides, idioma e notas pedidos.
+3. **Um mundo visual do assunto**, não um template: paleta, letra e um motivo tirados dele. Três a cinco imagens do mesmo lugar, com o vão do texto previsto. `python ../commercial-image-production/scripts/imagine.py shot --out img/x.png --shape landscape --prompt "..."` gera foto ou ilustração (1 a 2 min: peça em segundo plano e adiante o layout). `open_images.py`, na mesma pasta, busca acervo livre com licença. Dado vira gráfico nativo com a série decisiva em destaque e fonte no rodapé.
+4. **Construa** com `python scripts/deck.py --help`: compõe em HTML e entrega `.pptx` nativo, editável, com notas. `new PASTA` lista estruturas para desmontar, se ajudarem.
+5. **Olhe** todos os slides que o `build` desenha. Corrija no máximo três coisas além do que ele reprovar. Quem fez a peça já não vê o erro dela. Se houver imagem gerada ou cena desenhada, e você puder abrir um subagente, peça uma leitura às cegas, uma vez só, com este texto e o caminho do arquivo: "Abra só estas imagens, sem ler mais nada. Escreva o que acontece em cada uma: cada objeto importante, onde está, para onde aponta, no que toca, se funcionaria de verdade; depois, o que a peça quer que se entenda e se faça. Só então leia o pedido e os fatos em [caminho] e compare. Dê no máximo três correções, a mais grave primeiro: o defeito que se vê, onde, a menor mudança que o cura. Se nada for grave, diga isso." Defeito grave se conserta na peça (gere só aquela imagem de novo, mude só aquele trecho); não se justifica nem se manda a outro parecer. Diga que falta conferir no PowerPoint.
 
-## Procedimento
+Se uma ilustração se repete, veja os slides exportados lado a lado. Siga a silhueta da base ao topo em cada fundo. Confira onde ela encosta, o que cobre e se alguma parte desaparece. Ao corrigir, reveja a sequência inteira.
 
-1. **Construa o roteiro (storyboard) antes de abrir o layout.** Defina o enquadramento narrativo mais adequado à situação (Pirâmide / Resumo Executivo primeiro, SCQA, Problema → Evidência → Recomendação → Plano, ou Didático para treinamentos). Escreva a sequência apenas com os **títulos de ação** de cada slide (frases completas que afirmam a conclusão do slide, ex.: *"Migrar telefonia reduz TCO em 28% em 36 meses e elimina 2 pontos de falha"*, em vez de rótulos vazios como *"Telefonia"*). Se a sequência de títulos não contar a história completa sozinha, corrija o roteiro antes de desenhar.
-2. **Aplique hierarquia visual, ritmo e clareza de dados.**
-   - **Uma ideia central por slide** e variação intencional de composições (evite 12 slides seguidos de "título + 5 bullets").
-   - **Dados que provam o título:** destaque a série ou barra decisiva com cor de acento, suavize séries secundárias, use rótulos diretos (em vez de legendas distantes), remova grades pesadas/efeitos 3D e registre **fonte e período** no rodapé de todo dado ou gráfico.
-   - **Identidade e sobriedade:** herde paleta e tipografia da marca/template do cliente quando fornecidos; caso contrário, use sistema coeso (1 fundo limpo, 1 cor principal escura, 1 acento focal e contraste alto para leitura em projetor ou tela).
-   Consulte [narrativa de slides, design editorial e engenharia PPTX](references/slide-narrative-and-visual-craft.md).
-3. **Produza arquivos `.pptx` estruturados, nativos e editáveis.**
-   - Prefira tema, layouts/placeholders nomeados e objetos nativos (textos, formas, tabelas e gráficos nativos) via `pptxgenjs` ou `python-pptx` — **nunca transforme um slide inteiro de texto/tabela em imagem estática** (exceto para gráficos sem equivalente nativo, como Sankey/diagramas vetoriais complexos).
-   - Ao trabalhar a partir de um template `.pptx`/`.potx` existente, inspecione-o sem corromper layouts, preserve estilos de runs e exclua completamente grupos sobressalentes de slides modelo (nunca deixe caixas "Clique para adicionar texto" ou placeholders vazios).
-   - Coloque detalhes de fala nas **Notas do apresentador**, mantendo o slide limpo.
-4. **Execute QA de conteúdo, pacote e inspeção visual real.** Antes da entrega, verifique ortografia/consistência numérica com a fonte, valide a integridade do arquivo `.pptx` e, quando houver renderizador (LibreOffice headless + `pdftoppm`/Playwright), **renderize cada slide em imagem e inspecione visualmente** para eliminar texto cortado, sobreposição, desalinhamento, fonte pequena demais ou baixo contraste. Se não houver renderizador no ambiente, marque a inspeção visual como **BLOCKED** e reporte os checks estruturais executados.
+Na exportação, leia o último slide em tamanho de apresentação. Confira preço, prazo e próximo passo sobre o fundo local de cada faixa. Mantenha número e unidade juntos. Se a cor do painel mudou, confira também as legendas que herdaram a cor anterior.
 
-## Limites inegociáveis
+## Entrega
 
-- **Integridade de fontes e licenças:** cada número ou afirmação factual precisa de origem rastreável; nunca copie fontes, ícones ou imagens proprietárias sem licença ou autorização.
-- **Acessibilidade e legibilidade:** garanta ordem lógica de leitura, contraste adequado, texto alternativo em imagens relevantes e tamanho mínimo legível (nunca encolha texto para 7 pt para "caber tudo no slide" — corte ou divida o slide).
-
-## Deliverables
-
-Entregue o roteiro de títulos de ação, o deck final (`.pptx`, HTML ou especificação para Google Slides) com notas do apresentador e fontes registradas, e o relatório de QA (conteúdo, estrutura e inspeção visual, ou BLOCKED com motivo). Para protocolo operacional de entrega, aplique o [guia compartilhado de execução e entrega](references/quality-gates.md).
-
-## Fronteira de ativação
-- **Use para:** criar, reestruturar ou auditar apresentações executivas, comerciais, de diretoria, defesa de investimentos e treinamentos (`.pptx`, Google Slides, decks HTML).
-- **Não use para:** redigir relatórios/pareceres em Word/PDF (`corporate-document-production`), criar cartazes/banners/carrosséis sociais (`graphic-design-production` / `social-content-production`) ou escrever e-mails/memorandos puros (`executive-communication`).
+Marca aprovada, produto real e direitos de uso não mudam. Só entra o que está na fonte: preço, data, condição e nome, literais. Nada inventado. Se falta um dado ou duas fontes se contradizem, produza o resto com esse valor marcado como pendente e pergunte uma vez. Cena gerada que pareça registro real é identificada. Texto e tabela nunca viram imagem; nada abaixo de 12 pt. Em template existente, preserve os layouts e apague os espaços de exemplo que sobrarem. Para estrutura da narrativa e detalhes do arquivo, [guia de slides](references/slide-narrative-and-visual-craft.md), só se precisar.

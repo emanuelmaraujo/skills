@@ -6,16 +6,31 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Install pinned YAML parser (no model API)
-        run: python3 -m pip install --disable-pip-version-check --no-input 'PyYAML==6.0.3'
+      - name: Install pinned validation and creative test dependencies (no model API)
+        run: >-
+          python3 -m pip install --disable-pip-version-check --no-input --only-binary=:all: 'PyYAML==6.0.3' 'Pillow==12.2.0' 'numpy==2.4.4' 'playwright==1.59.0' 'python-pptx==1.0.2'
+      - name: Install Chromium for render tests
+        run: python3 -m playwright install chromium --only-shell
       - name: Check Python syntax
         run: python3 -m py_compile scripts/*.py tests/*.py evals/*.py evals/checks/*.py
       - name: Exercise offline validator fixtures
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
+        run: |
+          # Isolate module globals and overlap the two expensive render suites.
+          python3 -m unittest discover -v -s tests -p 'test_visual_gate.py' >visual-tests.log 2>&1 &
+          visual_pid=$!
+          status=0
+          for suite in tests/test_*.py; do
+            if [ "$suite" != tests/test_visual_gate.py ]; then
+              python3 -m unittest discover -v -s tests -p "${suite##*/}" || status=1
+            fi
+          done
+          wait "$visual_pid" || status=1
+          cat visual-tests.log
+          exit "$status"
       - name: Validate recorded evaluation case contracts
         run: python3 scripts/check_skill_evals.py
       - name: Validate all skill packages

@@ -1,0 +1,145 @@
+{
+ "fonte": {
+  "nome": "Familjen Grotesk",
+  "origem": "google/fonts ofl/familjengrotesk",
+  "licenca": "SIL OFL 1.1"
+ },
+ "imagens": "nenhuma: desenho em código",
+ "sons": [
+  {
+   "file": "r17-41-wooden-chair.flac",
+   "title": "R17-41-Wooden Chair",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Creaks",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.7,
+   "sha256": "9317c3a1b0f1ca0ac3cb3846327b281fd8886ae73877af144c154cf4a382dd43",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "objbook-book-page-turn-03.flac",
+   "title": "OBJBook-Blue Snowball Microphone_Book, Page, Turn 03_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.1,
+   "sha256": "0d7c346081a0fcc6d9a9c4de604c12cba3c9e0d8dd80a491a1c74e89c0fc0fce",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "objbook-book-page-turn-05.flac",
+   "title": "OBJBook-Blue Snowball Microphone_Book, Page, Turn 05_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.1,
+   "sha256": "589ad31241f4ec84c16298d135dd38d85dc12908336d67aeeb47ea3218663013",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "marimba/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 21.0,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "contrabass-pizz/",
+   "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 11.4,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "clarinet-short/",
+   "title": "VSCO-2-CE: Woodwinds/Clarinet/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "bassoon-short/",
+   "title": "VSCO-2-CE: Woodwinds/Bassoon/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.5,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "harp/",
+   "title": "VCSL: Chordophones/Composite Chordophones/Concert Harp",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 66.7,
+   "octave_shift_measured": [
+    12,
+    12,
+    12
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "vibraphone/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Vibraphone/Soft Mallets",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 42.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r02-29-airplane-with-loud-hum.flac",
+   "title": "R02-29-Airplane with Loud Hum",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Aircraft_Misc",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.8,
+   "sha256": "65750f25875e452c2351a1ee7aaa291db8d3967452ebab634d1904697d63854d",
+   "seen": "2026-12-23"
+  }
+ ],
+ "render": "python skills/code-driven-motion-storytelling/scripts/film.py render scene.html --out filme.mp4 --audio mix.wav"
+}

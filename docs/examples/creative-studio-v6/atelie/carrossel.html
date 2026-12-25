@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>ateliê</title><style>@font-face{font-family:GB;src:url(../fonts/Gabarito.ttf);font-weight:400 900}body{margin:0}canvas{display:block;width:5400px;height:1350px}span{font:800 9px GB;position:absolute;opacity:0}</style>
+<canvas id="c" width="10800" height="2700"></canvas><span>a</span><script src="ink.js"></script><script>
+/* Five cards cut from one drawing: the measuring tape never stops at the edge, so the next card is always already in the hand. */
+const BG='#dfe6ec',PINK='#f4b9c4',YEL='#ffcf33',INK='#1d2450',DEN='#3f63b8',DEN2='#2a4390',RUST='#e2603a',W='#fbf7ee',TEAL='#1c7f86';
+const g=c.getContext('2d');let I;const F=(p,...a)=>I.fill(p,...a),C=(...a)=>I.curve(...a),S=(...a)=>I.stroke(...a);
+const T=(s,x,y,size,o={})=>{g.font=`${o.w||800} ${size}px GB`;g.fillStyle=o.c||INK;g.letterSpacing=(o.ls??-size*.022)+'px';s.split('\n').forEach((l,i)=>g.fillText(l,x,y+i*size*(o.lh||1.0)))};
+const dash=(p,col,w=5,d=[17,13])=>{g.save();g.setLineDash(d);S(p,col,w);g.restore()};
+/* the tape: a smooth line through points, drawn as a ribbon with a centimetre scale that keeps counting */
+const pts=[[-60,1296],[260,1300],[620,1296],[880,1262],[1080,1120],[1230,860],[1400,742],[1620,716],[1840,742],[2010,860],[2130,1010],[2230,930],[2350,806],[2520,800],[2740,852],[2960,900],[3090,1010],[3165,1130],[3280,1170],[3370,1010],[3420,862],[3560,790],[3780,768],[4000,790],[4150,866],[4220,1010],[4330,1150],[4460,1226],[4700,1250],[4960,1256],[5190,1246]];
+const spline=()=>{const o=[];for(let i=0;i<pts.length-1;i++){const [a,b,d,e]=[pts[Math.max(0,i-1)],pts[i],pts[i+1],pts[Math.min(pts.length-1,i+2)]];for(let k=0;k<60;k++){const f=k/60;o.push([0,1].map(j=>.5*(2*b[j]+(d[j]-a[j])*f+(2*a[j]-5*b[j]+4*d[j]-e[j])*f*f+(3*b[j]-a[j]-3*d[j]+e[j])*f**3)))}}
+  const out=[];let left=0;for(let i=1;i<o.length;i++){const dx=o[i][0]-o[i-1][0],dy=o[i][1]-o[i-1][1],L=Math.hypot(dx,dy);while(left<=L){out.push([o[i-1][0]+dx*left/L,o[i-1][1]+dy*left/L,Math.atan2(dy,dx)]);left+=6}left-=L}return out};
+const tape=(from,to)=>{const P=spline(),w=34,side=s=>P.map(p=>[p[0]-Math.sin(p[2])*w*s,p[1]+Math.cos(p[2])*w*s]);const cut=P.filter(p=>p[0]>=from&&p[0]<=to);if(!cut.length)return;g.save();
+  const poly=(s0,s1,dy=0)=>'M'+[...cut.map(p=>[p[0]-Math.sin(p[2])*s0,p[1]+Math.cos(p[2])*s0+dy]),...cut.slice().reverse().map(p=>[p[0]-Math.sin(p[2])*s1,p[1]+Math.cos(p[2])*s1+dy])].map(p=>p.join(' ')).join('L')+'Z';
+  g.globalAlpha=.22;F(poly(-w,w,15),INK);g.globalAlpha=1;F(poly(-w,w),YEL);F(poly(w-9,w),'#f0a71e');
+  P.forEach((p,i)=>{if(p[0]<from||p[0]>to||i%2)return;const n=i/2,cm=n%10===0,h=cm?30:n%5===0?21:13;g.save();g.translate(p[0],p[1]);g.rotate(p[2]);S(`M0 ${-w+1}V${-w+h}`,INK,cm?3.4:2);if(cm){g.font='700 25px GB';g.letterSpacing='0px';g.textAlign='center';g.fillStyle=INK;g.fillText(n/10,0,24);g.textAlign='left'}g.restore()});g.restore()};
+const shoe=(x,y,f=1)=>{g.save();g.translate(x,y);g.scale(f,1);F(C([[-66,-70],[10,-74],[34,-36],[120,-14],[158,14],[152,40],[-70,40]],true,.8),RUST,[INK,-70,0,0,120,150,.6]);F(I.rect(-74,34,236,18),W);for(let k=0;k<3;k++)S(`M${22+k*24} ${-44+k*11}l20 -14`,W,6);g.restore()};
+const pin=(x,y,a,col=RUST)=>{g.save();g.translate(x,y);g.rotate(a);S('M0 0V-74',INK,4);F(I.oval(0,-82,13),col,[INK,14,-82,Math.PI,18,30,.5]);g.restore()};
+const draw=()=>{g.setTransform(2,0,0,2,0,0);I=Ink(g);g.textBaseline='alphabetic';
+  [BG,PINK,'#f3e3c3','#bfd9d3',INK].forEach((b,i)=>F(I.rect(i*1080,0,1080,1350),b));
+  /* 1 trousers that end on the floor, seen from the knee down */
+  F(I.rect(0,1190,1080,160),'#c5d0da');shoe(300,1226);shoe(690,1226);
+  const leg=(x)=>{F(C([[x-128,560],[x+122,560],[x+128,800],[x+140,1010],[x+168,1105],[x+150,1168],[x+178,1215],[x+60,1238],[x-60,1226],[x-150,1240],[x-168,1190],[x-138,1150],[x-160,1096],[x-132,1010],[x-126,800]],true,.72),DEN,[DEN2,x-170,900,0,190,760,1],[DEN2,x,1250,-Math.PI/2,200,360,.9]);for(const [a,b] of [[1100,1132],[1160,1184],[1040,1056]])S(C([[x-120,a],[x-20,b],[x+110,a-6]],false),DEN2,8);dash(C([[x+88,570],[x+92,800],[x+102,1010]],false),YEL,4,[13,10])};
+  g.save();g.beginPath();g.rect(0,620,1080,760);g.clip();leg(290);leg(690);g.restore();
+  T('Não é você.\nÉ a bainha.',72,206,150);T('O que dá para ajustar na roupa\nque você já tem, e o que não\nvale a pena.',76,448,43,{w:500,ls:0,lh:1.24});
+  /* 2 waist */
+  const wx=1080;F(C([[wx+190,690],[wx+880,690],[wx+930,900],[wx+985,1420],[wx+590,1420],[wx+540,1090],[wx+490,1420],[wx+95,1420],[wx+140,900]],true,.3),DEN,[DEN2,wx+90,1000,0,330,900,1],[DEN2,wx+990,1100,Math.PI,250,900,.7]);
+  F(C([[wx+186,650],[wx+884,650],[wx+898,752],[wx+172,752]],true,.12),DEN2);for(const x of [250,430,650,800])F(I.rect(wx+x,636,30,132),DEN,[INK,wx+x+30,700,Math.PI,30,132,.5]);S(`M${wx+540} 754V1010Q${wx+538} 1070 ${wx+470} 1080`,INK,5);dash(C([[wx+604,756],[wx+604,980],[wx+552,1080]],false),YEL,4,[13,10]);F(I.oval(wx+540,700,22),YEL,[RUST,wx+520,700,0,30,50]);
+  for(const s of [-1,1])S(C([[wx+540+s*300,760],[wx+540+s*262,850],[wx+540+s*330,930]],false),INK,5);
+  T('Cintura larga\nentra.',wx+72,196,132);T('Uns 5 cm saem sem mexer nos\nbolsos de trás. Mais que isso,\neles começam a se encontrar.',wx+76,440,43,{w:500,ls:0,lh:1.24});
+  /* 3 sleeve */
+  const sx=2160;g.save();g.translate(0,130);F(C([[sx-60,560],[sx+300,610],[sx+640,690],[sx+800,742],[sx+770,960],[sx+560,940],[sx+260,905],[sx-60,900]],true,.6),TEAL,[INK,sx+300,960,-Math.PI/2,260,1000,.9]);
+  F(C([[sx+764,734],[sx+862,752],[sx+832,986],[sx+732,964]],true,.25),W,[TEAL,sx+800,990,-Math.PI/2,90,160,.7]);
+  {const h=[[sx+838,768],[sx+900,770],[sx+968,800],[sx+1012,850],[sx+1016,918],[sx+978,966],[sx+910,976],[sx+846,950],[sx+822,930]];F(C(h,true,.8),'#c98a63',[RUST,sx+900,1000,-1.6,130,260,.8]);S(C([[sx+1008,866],[sx+968,872],[sx+940,890]],false),'#8e4f35',5);S(C([[sx+1006,908],[sx+966,908],[sx+938,922]],false),'#8e4f35',5);S(C([[sx+984,948],[sx+954,942],[sx+930,950]],false),'#8e4f35',5);F(C([[sx+850,800],[sx+906,812],[sx+950,850],[sx+938,880],[sx+902,866],[sx+850,850]],true,.8),'#d99a72')}
+  for(let k=0;k<3;k++){F(I.oval(sx+700-k*64,908-k*9,21),YEL,[RUST,sx+680-k*64,908,0,30,50]);F(I.oval(sx+694-k*64,905-k*9,3.5),INK);F(I.oval(sx+706-k*64,911-k*9,3.5),INK)}dash(`M${sx+650} 700L${sx+604} 938`,W,6);
+  g.restore();T('Manga comprida\nsobe.',sx+72,196,132);T('Se os botões do punho abrem\nde verdade, avise antes:\na casa não muda de lugar.',sx+76,440,43,{w:500,ls:0,lh:1.24});
+  /* 4 shoulder */
+  const ox=3240;F(C([[ox+330,700],[ox+470,664],[ox+610,664],[ox+760,704],[ox+930,762],[ox+1010,850],[ox+1050,1420],[ox+30,1420],[ox+74,850],[ox+150,764]],true,.55),RUST,['#8e2c2c',ox+20,1100,0,330,900,1],['#8e2c2c',ox+540,1440,-Math.PI/2,300,1100,.8]);
+  F(C([[ox+450,664],[ox+630,664],[ox+552,990]],true,.05),W);F(C([[ox+446,650],[ox+556,1000],[ox+452,900],[ox+470,850],[ox+396,822],[ox+400,690]],true,.12),'#b8412f');F(C([[ox+634,650],[ox+548,1000],[ox+650,900],[ox+630,850],[ox+706,822],[ox+690,690]],true,.12),'#b8412f');
+  F(C([[ox+478,640],[ox+602,640],[ox+606,682],[ox+540,740],[ox+474,682]],true,.4),'#c98a63');dash(C([[ox+214,758],[ox+250,900],[ox+222,1100]],false),W,6);dash(C([[ox+866,758],[ox+830,900],[ox+858,1100]],false),W,6);F(I.oval(ox+552,1110,20),INK);F(I.oval(ox+552,1230,20),INK);
+  T('Ombro caído:\npense duas vezes.',ox+72,190,112);T('É desmontar a peça inteira.\nNum casaco bom, compensa.\nNuma camisa barata, não.',ox+76,412,43,{w:500,ls:0,lh:1.24});
+  /* 5 the pair of shoes on the counter */
+  const ex=4320;F(I.rect(ex,1192,1080,158),DEN,[DEN2,ex+540,1350,-Math.PI/2,170,1080,1]);
+  T('Traga o sapato\nque vai usar.',ex+72,196,140,{c:W});T('Barra marcada com o sapato\nerrado é barra feita duas vezes.',ex+76,458,43,{w:500,ls:0,lh:1.24,c:'#c9d3f2'});
+  T('Ateliê Dona Nair',ex+76,670,62,{c:YEL});T('Rua da Lã, 48. De terça a sábado.',ex+76,728,40,{w:500,ls:0,c:W});
+  g.save();g.translate(ex+560,1192);g.scale(2.0,2.0);shoe(40,-52);shoe(-30,-52);g.restore();
+  tape(-80,5180);F(I.rect(5172,1212,26,70),'#c9ced8',[INK,5198,1247,Math.PI,26,70,.6]);
+  /* what passes in front of the tape: pins, so it is holding something */
+  pin(1080+232,800,-.5);pin(1080+850,800,.45,TEAL);pin(sx+200,826,-.35);pin(sx+790,892,.3,TEAL);pin(ox+190,880,-.4,TEAL);pin(ox+905,880,.4,W);
+  I.paper(.09)};
+window.film={width:5400,height:1350,seconds:1,ready:Promise.all([document.fonts.load('800 40px GB'),document.fonts.load('500 40px GB')]).then(draw),seek(){}};
+</script>

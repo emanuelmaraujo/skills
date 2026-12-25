@@ -1,0 +1,92 @@
+[
+ {
+  "file": "bassoon-short/",
+  "title": "VSCO-2-CE: Woodwinds/Bassoon/stac",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VSCO-2-CE",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 2.5,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "contrabass-pizz/",
+  "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VSCO-2-CE",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 11.4,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "handchimes/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Hand Chimes",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 21.9,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "harp/",
+  "title": "VCSL: Chordophones/Composite Chordophones/Concert Harp",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 66.7,
+  "octave_shift_measured": [
+   12,
+   12,
+   12
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "marimba/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 21.0,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "vibraphone/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Vibraphone/Soft Mallets",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 42.1,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ }
+]

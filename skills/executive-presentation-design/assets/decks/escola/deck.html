@@ -1,0 +1,104 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="pedido" content="max=7; lang=pt-BR; notes=all"><title>Ônibus escolar: teste de novas rotas</title>
+<style>
+@font-face{font-family:"Overpass Placa";src:url(fonts/placa.woff)}
+@font-face{font-family:"Overpass";src:url(fonts/texto.woff)}
+@font-face{font-family:"Overpass Forte";src:url(fonts/forte.woff)}
+:root{--dk1:#15181C;--lt1:#FFFFFF;--dk2:#4A5259;--lt2:#D5DBE0;--accent1:#F7B500;--accent2:#D3201F;--accent3:#0B2A4A;--major:"Overpass Placa";--minor:"Overpass"}
+section{background:var(--lt1);color:var(--dk1);font:20px/1.3 Overpass}
+section *{position:absolute;margin:0;box-sizing:border-box}
+span,b,br,script{position:static!important}
+h1,h2{font:400 44px/1 "Overpass Placa";letter-spacing:-.8px}
+b{font-family:"Overpass Forte";font-weight:400}
+img{object-fit:cover}
+.fundo{left:0;top:0;width:960px;height:540px}
+.num{font-family:"Overpass Placa";letter-spacing:-5px;line-height:.8}
+.fonte{font-size:12px;color:var(--dk2)}
+</style></head><body>
+
+<section data-layout="Foto inteira" style="background:#C9CFD8">
+  <img class="fundo" src="img/e1.webp" alt="Ônibus escolar amarelo parado na passagem de nível enquanto passa um trem de carga, ao amanhecer">
+  <h1 style="left:48px;top:40px;width:720px;font-size:62px;line-height:.98;letter-spacing:-2px">Às 6h50 passa o trem.<br>Duas linhas esperam.</h1>
+  <p style="left:50px;top:182px;width:430px;font-size:21px;line-height:1.3">Decisão de hoje: autorizar o teste de novas rotas em <b>duas escolas, de 3 a 28 de agosto</b>.</p>
+  <aside>Bom dia. Vou direto ao pedido: quero sair daqui com a autorização de vocês para testar duas rotas novas, em duas escolas, durante quatro semanas de agosto.
+  A história cabe nesta foto. É cedo, está escuro, o ônibus está no horário. E aí vem o trem.</aside>
+</section>
+
+<section data-layout="Campo de alunos">
+  <svg id="campo" style="left:0;top:0;width:960px;height:540px" viewBox="0 0 960 540" aria-label="1.240 pontos, um por aluno; 412 em vermelho"></svg>
+  <h2 style="left:48px;top:44px;width:570px">Um em cada três alunos<br>de ônibus se atrasa pelo<br>menos uma vez por semana</h2>
+  <p class="num" style="left:636px;top:42px;width:290px;font-size:140px;color:var(--accent2)">412</p>
+  <p style="left:642px;top:158px;width:280px;font-size:17px;line-height:1.2">de 1.240 alunos transportados</p>
+  <p class="fonte" style="left:48px;top:508px;width:600px">Cada ponto é um aluno. Fonte: Coordenação de Transporte (dados fictícios).</p>
+  <aside>Cada ponto aqui é uma criança que depende do ônibus. São mil duzentos e quarenta.
+  As vermelhas chegam atrasadas pelo menos uma vez por semana. Quatrocentas e doze. É perder a primeira aula, é entrar na sala com todo mundo olhando.
+  A boa notícia é que esse problema não está espalhado.</aside>
+</section>
+<script>
+{const p=[[],[]];let n=0;for(let c=0;c<62;c++)for(let r=0;r<20;r++){const x=52+c*13.95,y=236+r*13.2,q=4.3;p[n++<412?0:1].push(`M${x-q} ${y}A${q} ${q} 0 0 1 ${x+q} ${y}A${q} ${q} 0 0 1 ${x-q} ${y}Z`)}
+document.querySelector('#campo').innerHTML=`<path data-name="Alunos que se atrasam: 412" fill="#D3201F" d="${p[0].join('')}"/><path data-name="Demais alunos: 828" fill="#D5DBE0" d="${p[1].join('')}"/>`}
+</script>
+
+<section data-layout="Placa e gráfico">
+  <div style="left:0;top:0;width:344px;height:540px;background:var(--accent1)"></div>
+  <p class="num" style="left:40px;top:52px;width:300px;font-size:168px;letter-spacing:-9px">71<span style="font-size:84px;letter-spacing:0">%</span></p>
+  <p style="left:46px;top:206px;width:262px;font-size:22px;line-height:1.25">dos atrasos vêm de duas linhas, a <b>L4</b> e a <b>L6</b></p>
+  <p style="left:46px;top:452px;width:262px;font-size:16px;line-height:1.3">Juntas, elas levam 298 alunos.</p>
+  <h2 style="left:384px;top:44px;width:540px;font-size:34px;line-height:1.05">L4 e L6 atrasam 22 e 19 minutos. As outras seis linhas, de 4 a 7.</h2>
+  <figure data-chart aria-label="Atraso médio por linha em minutos: L4 22, L6 19, L5 7, L2 6, L8 6, L3 5, L7 5, L1 4" style="left:376px;top:134px;width:556px;height:366px"><script type="application/json">
+  {"type":"bar","cats":["L4","L6","L5","L2","L8","L3","L7","L1"],"series":[{"name":"Atraso médio (min)","values":[22,19,7,6,6,5,5,4],"color":"lt2","points":{"0":"accent1","1":"accent1"},"labels":true,"label_size":20,"label_font":"Overpass Placa"}],"gap":28,"size":18,"max":24}</script></figure>
+  <p class="fonte" style="left:384px;top:508px;width:540px">Atraso médio por linha, em minutos. Fonte: Coordenação de Transporte (dados fictícios).</p>
+  <aside>Olhem as duas barras amarelas. L4, vinte e dois minutos de atraso em média. L6, dezenove. A terceira pior é a L5, com sete.
+  Ou seja: seis linhas funcionam. Duas respondem por setenta e um por cento do problema. Então a pergunta deixa de ser "por que a rede atrasa" e vira "o que essas duas têm em comum".</aside>
+</section>
+
+<section data-layout="Vista aérea">
+  <img class="fundo" data-morph="mapa" src="img/e2.webp" alt="Vista aérea ilustrativa: a rua principal cruza a ferrovia, onde há um trem parado, e uma segunda rua passa por cima dos trilhos">
+  <svg class="fundo" viewBox="0 0 960 540"><path data-morph="hoje" d="M-12 320H458" fill="none" stroke="#D3201F" stroke-width="15"/><path data-morph="trava" d="M462 282V358" stroke="#D3201F" stroke-width="15" fill="none"/></svg>
+  <div style="left:0;top:392px;width:960px;height:148px;background:var(--lt1)"></div>
+  <h2 style="left:48px;top:414px;width:560px;font-size:36px">L4 e L6 chegam à passagem de nível junto com o trem de carga</h2>
+  <p class="num" data-morph="n" style="left:640px;top:416px;width:164px;font-size:104px;color:var(--accent2)">14</p>
+  <p style="left:768px;top:414px;width:160px;font-size:17px;line-height:1.25">minutos de trânsito parado, em média, a partir das 6h50</p>
+  <p class="fonte" style="left:48px;top:512px;width:560px">Imagem ilustrativa, sem escala. Não é o mapa real das linhas.</p>
+  <aside>É isto. As duas cruzam a ferrovia, e cruzam às seis e cinquenta. Nessa hora o trem de carga fecha a passagem por catorze minutos, em média.
+  O motorista não está atrasado. O ônibus não está quebrado. Ele está parado aqui, esperando o vagão passar. Só essa espera já é maior que o atraso de qualquer outra linha.</aside>
+</section>
+
+<section data-layout="Vista aérea" data-transition="morph">
+  <img class="fundo" data-morph="mapa" src="img/e2.webp" alt="A mesma vista aérea, com o caminho novo por cima da ferrovia">
+  <svg class="fundo" viewBox="0 0 960 540"><path data-morph="hoje" d="M-12 320H458" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-dasharray="14 9"/><path data-name="Caminho novo" d="M-12 320H92C138 318 148 272 160 216C172 152 214 101 285 73C340 53 420 51 480 51C560 49 640 62 692 96C745 134 756 190 773 240C788 292 812 319 866 320H972" fill="none" stroke="#F7B500" stroke-width="16" stroke-linejoin="round"/></svg>
+  <div style="left:0;top:392px;width:960px;height:148px;background:var(--lt1)"></div>
+  <h2 style="left:48px;top:414px;width:560px;font-size:36px">Saindo antes e por outro caminho, o ônibus não espera o trem</h2>
+  <p class="num" data-morph="n" style="left:640px;top:416px;width:164px;font-size:104px">12</p>
+  <p style="left:768px;top:414px;width:160px;font-size:17px;line-height:1.25">minutos mais cedo, com 3,1 km a mais por dia</p>
+  <p class="fonte" style="left:48px;top:512px;width:560px">Imagem ilustrativa, sem escala. Não é o mapa real das linhas.</p>
+  <aside>A proposta mexe em duas coisas: o horário e o caminho. As linhas saem doze minutos antes e deixam de cruzar os trilhos naquele ponto.
+  Reparem no que não muda: é a mesma frota, são os mesmos motoristas. São três quilômetros e cem metros a mais por dia.</aside>
+</section>
+
+<section data-layout="Foto inteira" style="background:#0C1730">
+  <img class="fundo" src="img/e3.webp" alt="Criança de costas, sentada na cama antes do amanhecer, amarrando o tênis">
+  <h2 style="left:48px;top:44px;width:470px;font-size:54px;line-height:.98;letter-spacing:-1.4px;color:#fff">O custo de verdade é acordar 12 minutos antes</h2>
+  <p style="left:50px;top:220px;width:350px;font-size:19px;line-height:1.35;color:#fff">Vale para os alunos da <b>L4</b>. As famílias precisam saber antes de 3 de agosto.</p>
+  <svg class="fundo" viewBox="0 0 960 540"><path data-name="Divisória" d="M50 336H400" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
+  <p class="num" style="left:46px;top:362px;width:360px;font-size:76px;letter-spacing:-3px;color:#fff">R$ 380</p>
+  <p style="left:50px;top:434px;width:350px;font-size:19px;line-height:1.35;color:#fff">é a estimativa de combustível no mês. Sem ônibus, motorista ou contrato novo.</p>
+  <aside>Em dinheiro, o teste custa perto de trezentos e oitenta reais, no mês inteiro. É combustível, por causa daqueles três quilômetros. Não tem ônibus novo, não tem motorista novo, não tem contrato.
+  Agora, a parte que não aparece na conta. As crianças da L4 vão acordar doze minutos mais cedo. Para quem já levanta no escuro, isso pesa.
+  Eu prefiro dizer isso aqui, na frente de vocês, do que ouvir depois de uma mãe no portão. Se o teste for aprovado, a primeira coisa que fazemos é avisar as famílias.</aside>
+</section>
+
+<section data-layout="Pedido">
+  <img style="left:0;top:0;width:960px;height:318px;object-position:50% 38%" data-ph="pic" src="img/e4.webp" alt="Alunos entrando na escola ao lado do ônibus escolar, com sol da manhã">
+  <h2 style="left:48px;top:342px;width:420px;font-size:46px">Podemos começar em 3 de agosto?</h2>
+  <p style="left:48px;top:452px;width:380px;font-size:18px">Teste em duas escolas, até 28 de agosto.<br>Contato: Coordenação de Transporte</p>
+  <p class="num" style="left:516px;top:350px;width:120px;font-size:76px;letter-spacing:-3px;color:var(--dk2)">22</p>
+  <p class="num" style="left:516px;top:430px;width:120px;font-size:76px;letter-spacing:-3px;color:var(--dk2)">19</p>
+  <svg style="left:620px;top:350px;width:120px;height:150px" viewBox="0 0 120 150"><path data-name="L4" d="M4 28C50 28 60 70 100 70" fill="none" stroke="#F7B500" stroke-width="9"/><path data-name="L6" d="M4 108C50 108 60 70 100 70" fill="none" stroke="#F7B500" stroke-width="9"/></svg>
+  <p class="num" style="left:738px;top:366px;width:190px;font-size:118px">&lt;6</p>
+  <p style="left:516px;top:494px;width:200px;font-size:15px">minutos hoje, L4 e L6</p>
+  <p style="left:744px;top:478px;width:190px;font-size:15px;line-height:1.3">minutos de atraso médio nas duas define o sucesso</p>
+  <aside>Então o pedido é este: autorizar o teste, em duas escolas, de três a vinte e oito de agosto.
+  E a régua fica combinada desde já. Hoje são vinte e dois e dezenove minutos. Se as duas linhas ficarem abaixo de seis, funcionou, e eu volto para falar das próximas. Se não ficarem, eu volto do mesmo jeito e conto o que aprendemos.
+  Podemos começar no dia três?</aside>
+</section>
+</body></html>

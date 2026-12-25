@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Bloco Durmo Cedo</title><style>
+@font-face{font-family:L;src:url(../fonts-grafico/LondrinaSolid-Black.ttf);font-weight:900}
+*{margin:0}body{position:relative;width:1200px;height:1600px;overflow:hidden;background:#5fc4e8}
+img,svg,p{position:absolute}.s{filter:drop-shadow(3px 5px 0 rgba(20,30,60,.28))}
+p{font:900 47px/1.02 L;color:#1c1426}</style>
+<svg width="1200" height="1600"><polygon points="905,-20 1230,-30 1240,330 1130,372 985,318 902,205" fill="#ffc400"/><polygon points="-20,1190 420,1168 1230,1205 1230,1620 -20,1620" fill="#ff8cb2"/></svg>
+<svg class="s" width="1200" height="1600" font-family="L" font-weight="900" fill="#1c1426"><g id="t"></g></svg>
+<img class="s" src="bloco-par.webp" style="left:104px;top:196px;width:790px">
+<img class="s" src="bloco-galo.webp" style="left:360px;top:22px;width:345px;transform:rotate(-5deg)">
+<p style="left:914px;top:640px;width:250px;font-size:43px">O bloco concentra às&nbsp;7 da manhã e&nbsp;dispersa às&nbsp;9.</p>
+<p style="left:64px;top:1528px;width:1100px;font-size:38px;white-space:nowrap">Sábado de Carnaval, no coreto da Praça da Matriz. Traga caneca, tem café.</p>
+<script>
+// letras cortadas uma a uma: cada qual com seu pedaço de papel, ângulo e altura
+let r=(n=>()=>(n=n*16807%2147483647)/2147483647)(41),g=document.getElementById('t'),N='http://www.w3.org/2000/svg';
+document.fonts.load('900 300px L').then(()=>{let c=document.createElement('canvas').getContext('2d');c.font='900 226px L';let x=60;
+for(const h of 'DURMO CEDO'){if(h==' '){x+=30;continue}let w=c.measureText(h).width,y=1474+(r()-.5)*26,a=(r()-.5)*9;
+ let q=(e,f)=>`${e+(r()-.5)*12},${f+(r()-.5)*12}`,G=document.createElementNS(N,'g');G.setAttribute('transform',`rotate(${a} ${x+w/2} ${y-95})`);
+ G.innerHTML=`<polygon points="${q(x-3,y-181)} ${q(x+w+3,y-181)} ${q(x+w+3,y+14)} ${q(x-3,y+14)}" fill="${['#faf7ee','#ffc400','#ee3e34','#faf7ee','#008c5c'][r()*5|0]}"/><text x="${x}" y="${y}" font-size="226">${h}</text>`;g.append(G);x+=w+8}
+document.title+=' '+Math.round(x)})</script></html>

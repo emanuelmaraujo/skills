@@ -37,3 +37,23 @@ Pergunte em cada tela: o que aqui o leitor **vê acontecer**? Um valor pode ocup
 ## Guardar, enviar, responder
 
 São consequências diferentes: guarda-se o que será útil depois (regra, tabela enxuta, checklist real); envia-se o que fala de alguém conhecido; responde-se a uma pergunta que o leitor sabe responder. Escolha **uma** e construa o fecho para ela. Não prometa alcance nem cite taxa de engajamento sem dado medido da própria conta.
+
+## Quando a metáfora perde o leitor
+
+Leia as telas sem o texto de defesa da criação. O que aconteceu entre uma e outra? Se a paisagem muda, mas o leitor continua no mesmo ponto, troque uma imagem por um gesto ou detalhe que explique por que alguém se importa. Experimente contar a mesma história em voz alta sem a metáfora. Se o convite só fizer sentido nessa versão, leve a conexão para a peça.
+
+## Prova no tamanho de leitura
+
+Reduza uma tela de 1080 px para 360 px. Leia a frase que liga o exemplo à ação, inclusive as palavras em destaque. Uma linha de 40 px na arte vira cerca de 13 px no celular. Se a cor de destaque só funciona no título grande, use uma variante mais escura no texto sobre fundo claro ou mais clara no fundo escuro. Confira o contraste local depois de aplicar a opacidade. Para texto pequeno, mire pelo menos 4,5:1. Preserve as cores dos elementos decorativos.
+
+Quando a arte traduz uma fração em ícones, conte os marcados e o total na imagem exportada. Se o dado é sobre mensagens, evite trocar a unidade por clientes ou pedidos.
+
+## Quando o produto pede uma apresentação mais sofisticada
+
+Dê ao leitor um detalhe que ele possa reconhecer na imagem e explique por que importa na experiência. Em gastronomia, acompanhe um traço do ingrediente do preparo ao prato. Retire adjetivos de prestígio e veja se o valor ainda aparece. Separe sugestão de preparo do que está incluído na venda. Não invente origem, processo ou ingredientes para enriquecer a descrição.
+
+Antes de publicar, confira cada preço junto com a unidade, a quantidade e as condições no pedido original. Se o passeio custa R$ 55 e o pedido omite a unidade, escreva R$ 55. Acrescentar “por pessoa” muda a oferta. Se a unidade for essencial para comprar, sinalize a dúvida ao responsável.
+
+## Sequência fotográfica
+
+Cubra as legendas e percorra as fotos. O leitor consegue ver o que mudou? Em uma campanha de serviço, experimente mostrar o objeto no ambiente, o detalhe que pede cuidado, a intervenção e o uso recuperado. Se duas fotos contam o mesmo momento, troque uma pelo elo ausente. Confira se o produto continua reconhecível de uma tela para outra.

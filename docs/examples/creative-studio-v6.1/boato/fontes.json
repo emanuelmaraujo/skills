@@ -1,0 +1,32 @@
+[
+ {
+  "file": "contrabass-pizz/",
+  "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VSCO-2-CE",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 11.4,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ },
+ {
+  "file": "marimba/",
+  "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
+  "author": "Versilian Studios and contributors",
+  "page": "https://github.com/sgossner/VCSL",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit_required": false,
+  "mb": 21.0,
+  "octave_shift_measured": [
+   24,
+   24,
+   24
+  ],
+  "seen": "2026-12-23"
+ }
+]

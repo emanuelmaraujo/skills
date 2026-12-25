@@ -1,0 +1,13 @@
+{
+  "about": "Sound per event. 'on' plays its cues when the scene says that event happens (offset in 'late'); 'beds' run under it. soundkit.py voices lists the sources; a recording ('file') beats any of them.",
+  "target_lufs": -15, "ceiling": -1.5, "fade_out": 0.4,
+  "space": {"size": 0.4, "seconds": 1.0},
+  "buses": {"hits": {"gain": 0}, "place": {"gain": 0}},
+  "beds": [{"t": 0, "bus": "place", "voice": "room", "seconds": "all", "gain": -34}],
+  "on": {
+    "bump": [{"bus": "hits", "voice": "thud", "freq": 110, "seconds": 0.2, "gain": -6, "sync": true}, {"bus": "hits", "voice": "struck", "freq": 380, "body": "wood", "strength": 0.6, "gain": -12}],
+    "leap": [{"bus": "hits", "voice": "air", "seconds": 0.35, "lo": 400, "hi": 2600, "gain": -20, "late": 0.12}],
+    "land": [{"bus": "hits", "voice": "thud", "freq": 82, "seconds": 0.3, "gain": -3, "sync": true}],
+    "words": [{"bus": "hits", "voice": "struck", "freq": 440, "body": "marimba", "strength": 0.4, "gain": -10}]
+  }
+}

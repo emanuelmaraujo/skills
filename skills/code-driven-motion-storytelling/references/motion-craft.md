@@ -47,3 +47,7 @@ Never declare success with an automated pass or a generic score out of 10. Extra
    - **P1:** dead stretch > 2.5 s with no narrative purpose, graphic colliding with typography, mechanical/awkward reveal crop, weak opening hook.
    - **P2:** kerning, subtle margin balance, fine polish.
 3. Fix every P0 and high-impact P1. If a film feels busy, **cut one-third of the motion** and keep only the moves that guide the eye.
+
+## Testing a visual reveal
+
+When the payoff is a transformation, watch once with the explanatory line hidden. Can a viewer name both the starting object and what it became? If the line gives away the reveal, try delaying it until the silhouette reads. For a chase, use the same test on the goal and the moment of contact. Compare comprehension before changing the whole scene.

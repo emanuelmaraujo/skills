@@ -30,13 +30,13 @@
       "id": "motion-media",
       "language": "en",
       "title": "Motion, vídeo e 3D",
-      "skills": ["code-driven-motion-storytelling", "video-delivery-qa", "3d-asset-preflight"]
+      "skills": ["code-driven-motion-storytelling", "3d-scene-and-motion-production", "sound-design-and-audio-production", "video-editing-and-post-production", "video-delivery-qa", "3d-asset-preflight"]
     },
     {
       "id": "social-growth",
       "language": "pt-BR",
       "title": "Conteúdo, campanhas e crescimento",
-      "skills": ["social-campaign-planning", "social-content-production", "launch-and-adoption-planning", "growth-experiment-designer", "marketing-analytics-engineer"]
+      "skills": ["commercial-copywriting", "audiovisual-scriptwriting", "social-campaign-planning", "social-content-production", "launch-and-adoption-planning", "growth-experiment-designer", "marketing-analytics-engineer"]
     },
     {
       "id": "seo",

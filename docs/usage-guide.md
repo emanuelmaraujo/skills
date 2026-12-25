@@ -1,13 +1,13 @@
 # Guia de uso da biblioteca
 
-Este guia é prático: reúne as **91 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **21 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
+Este guia é prático: reúne as **96 skills** (em 16 grupos, catálogo completo no [README.md](../README.md)), os **21 agentes** e os **12 perfis de instalação**. Os detalhes de cada skill estão no `SKILL.md` dela; a maturidade e as limitações de cada agente estão em [agents/README.md](../agents/README.md). Para a operação detalhada dos 8 agentes de investigação cibernética e pentest autorizado, veja o [guia prático de investigação cibernética](cyber-investigation-playbook.md).
 
 ## 1. Instalar e conferir
 
 ```
 cd D:\Dev\skills
 git pull
-python scripts/skills.py install          # instala todas as 91 skills (Claude Code, Codex, Gemini CLI e Antigravity)
+python scripts/skills.py install          # instala todas as 96 skills (Claude Code, Codex, Gemini CLI e Antigravity)
 python scripts/agents.py install          # instala todos os 21 agentes (~/.claude/agents, ~/.codex/agents, ~/.gemini/config/agents)
 python scripts/skills.py doctor           # confere instalação, integridade e links (sem chamada ao modelo)
 python scripts/agents.py status
@@ -20,12 +20,12 @@ python scripts/agents.py status
 
 ## 2. Skills, perfis e diferenças entre roteamento, descoberta e eficácia
 
-A biblioteca cobre **91 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
+A biblioteca cobre **96 skills** distribuídas em **12 perfis** (`library.json`, incluindo `core` e `cyber-investigation`):
 
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | 6 skills transversais | 6 | Núcleo mantido por `focus` em todo projeto |
-| `all` | todos os 16 grupos | 91 | Biblioteca inteira |
+| `all` | todos os 16 grupos | 96 | Biblioteca inteira |
 | `web` | `web-build`, `web-quality`, `seo` | 17 | Produto web do conceito à verificação |
 | `creative` | `brand-visual`, `motion-media`, `social-growth` | 17 | Marca, peças, motion e campanhas |
 | `engineering` | `engineering`, `appsec`, `ai` | 18 | Backend, APIs, SaaS e segurança de aplicação |
@@ -113,6 +113,7 @@ As skills e os agentes se combinam naturalmente pela tarefa (sem orquestrador r�
 - **Liderança e conversas sensíveis:** `team-leadership-management` + `executive-communication` + `negotiation-decision-support` (e `leadership-coach` para ensaiar a conversa).
 - **Contratação e renovação de fornecedores:** `market-competitive-research` + `vendor-contract-management` + `third-party-security-assessment` + `business-case-investment`.
 - **Coordenação semanal e comitês:** `professional-productivity-management` + `executive-communication` (e `chief-of-staff` para consolidar múltiplas notas/atas sem agir em sistemas externos).
+- **Peças criativas (cartaz, carrossel, filme 2D ou 3D, corte de vídeo, deck, campanha de texto):** peça em linguagem natural, dizendo o que é, para quem e quais são os fatos. O fluxo `creative-production` escolhe a linguagem e as skills: `commercial-copywriting` e `audiovisual-scriptwriting` para palavras e história; `graphic-design-production`, `code-driven-motion-storytelling` e `3d-scene-and-motion-production` para produzir; `sound-design-and-audio-production` e `video-editing-and-post-production` para som e montagem. Um ajuste pequeno não passa por ele. Exemplos em [examples/creative-studio-v6](examples/creative-studio-v6/), referências em [creative-reference-library.md](creative-reference-library.md).
 - **Concursos, certificações e estudos:** `exam-preparation` + `adaptive-learning-tutor` + `instructional-design` + `professional-productivity-management` (e `research-intelligence` com `academic-evidence-research` para validar normas e literatura primária). Veja o passo a passo completo em [study-and-exam-workflow.md](study-and-exam-workflow.md).
 
 ## 4. Como pedir em cada plataforma

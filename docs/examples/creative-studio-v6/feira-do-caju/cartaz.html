@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><title>feira do caju</title><style>@font-face{font-family:BG;src:url(../fonts/BricolageGrotesque.ttf);font-weight:200 800;font-stretch:75% 100%}body{margin:0}canvas{display:block;width:1080px;height:1350px}span{font:800 9px BG;font-stretch:75%;position:absolute;opacity:0}</style>
+<canvas id="c" width="2160" height="2700"></canvas><span>a</span><script src="ink.js"></script><script>
+/* The nut that hangs from the fruit is the C of CAJU. Everything else crowds around it, as a market does. Four inks on cream. */
+const CREAM='#fff0d6',RED='#ee3f2c',YEL='#ffc02e',GREEN='#0a7a5c',INK='#251a3f',PINK='#ff9d9a';
+const g=c.getContext('2d');let I;
+const leaf=(I,x,y,L,a,col,dark,vein,k=.36)=>{const g2=I.g;g2.save();g2.translate(x,y);g2.rotate(a);const w=L*k;
+  I.fill(I.curve([[0,0],[L*.22,-w*.42],[L*.62,-w*.92],[L*.93,-w*.6],[L,0],[L*.93,w*.6],[L*.62,w*.92],[L*.22,w*.42]]),col,[dark,0,w*.5,-Math.PI/2,w*1.3,L*2.1,.9]);
+  const lf=I.path(I.curve([[0,0],[L*.22,-w*.42],[L*.62,-w*.92],[L*.93,-w*.6],[L,0],[L*.93,w*.6],[L*.62,w*.92],[L*.22,w*.42]]));g2.clip(lf);I.stroke(`M0 0L${L*.94} 0`,vein,5);for(let i=1;i<8;i++){const q=L*i/8.6,h=w*(i<2?.38:i>6?.55:.78);I.stroke(I.curve([[q,0],[q+L*.05,-h*.55],[q+L*.11,-h]],false),vein,2.6);I.stroke(I.curve([[q,0],[q+L*.05,h*.55],[q+L*.11,h]],false),vein,2.6)}g2.restore()};
+const caju=(I,x,y,s,a,{col=RED,to=YEL,nut=INK,face=0}={})=>{const g2=I.g;g2.save();g2.translate(x,y);g2.rotate(a);g2.scale(s,s);
+  I.stroke(I.curve([[0,-214],[8,-262],[-10,-300]],false),INK,17);
+  if(!face)I.fill(I.curve([[-10,176],[-78,196],[-104,262],[-70,322],[-4,338],[52,316],[46,286],[2,288],[-34,262],[-22,226],[22,214],[34,184]]),nut);
+  const b=I.path(I.curve([[0,-218],[-74,-204],[-112,-120],[-142,20],[-138,138],[-70,204],[10,212],[96,196],[146,122],[138,6],[108,-124],[70,-204]]));
+  I.fill(b,to,[col,-190,-60,.12,330,560,1],[col,0,250,-Math.PI/2,250,420,1]);
+  g2.save();g2.clip(b);for(let i=0;i<46;i++){const u=I.hash(i,4),v=I.hash(i,9);I.fill(I.oval(-120+250*u,-170+350*v,2.4+2.6*I.hash(i,2)),v>.5?CREAM:RED)}g2.globalAlpha=.95;I.stroke(I.curve([[84,-128],[108,-30],[112,64]],false),CREAM,13);g2.restore();g2.restore()};
+const flower=(I,x,y,r,col=PINK)=>{for(let k=0;k<5;k++){const a=k*1.2566+x;I.fill(I.oval(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.52,r*.3,a),col,[RED,x,y,a,r*.8,r])}I.fill(I.oval(x,y,r*.24),YEL)};
+const bird=(I,x,y,s,f=1)=>{const g2=I.g;g2.save();g2.translate(x,y);g2.scale(s*f,s);
+  I.fill('M-60 20L-230 70L-222 96L-250 112L-64 74Z',INK);I.fill(I.curve([[118,-60],[70,-96],[14,-70],[-40,-10],[-80,60],[-20,84],[60,64],[104,6]]),YEL,[RED,-90,60,-.5,190,260,1]);
+  I.fill(I.curve([[30,-24],[-30,0],[-128,86],[-20,70],[42,24]]),GREEN,[INK,-130,90,-.6,150,140,1]);for(let k=0;k<4;k++)I.stroke(`M${16-k*26} ${4+k*15}l${-34} ${28}`,CREAM,4);
+  I.fill(I.curve([[118,-60],[84,-100],[38,-88],[34,-50],[74,-30],[108,-34]]),INK);I.fill(I.oval(84,-66,13),CREAM);I.fill(I.oval(87,-66,6),INK);I.fill('M112 -72L176 -52L112 -36Z',RED);g2.restore()};
+/* juice: one round body that ran a little, and drops thrown further the smaller they are */
+const splat=(I,x,y,r,s)=>{const p=[];for(let i=0;i<14;i++){const a=i/14*6.283;p.push([x+Math.cos(a)*r*(.86+.26*I.hash(i,s)),y+Math.sin(a)*r*(.8+.24*I.hash(i,s+1))])}
+  const all=[I.curve(p)];for(let k=0;k<17;k++){const a=I.hash(k,s+4)*6.283,d=r*(1.18+1.5*I.hash(k,s+5)**1.6),q=r*(.17-.10*I.hash(k,s+5))*(.5+I.hash(k,s+6));if(y+Math.sin(a)*d<1086)continue;all.push(`M${x+Math.cos(a)*d+q} ${y+Math.sin(a)*d}a${q} ${q} 0 1 0 ${-2*q} 0a${q} ${q} 0 1 0 ${2*q} 0Z`)}return all.join('')};
+const draw=()=>{g.setTransform(2,0,0,2,0,0);I=Ink(g);I.g=g;
+  I.fill(I.rect(0,0,1080,1350),CREAM);
+  I.fill(I.rect(0,0,1080,1062),GREEN,[INK,0,0,Math.PI/2,1000,1080*2.2,.55]);
+  I.fill(I.oval(760,250,215),YEL,[RED,760,470,-Math.PI/2,330,900,1]);
+  for(let k=0;k<30;k++){const a=k/30*6.283;g.save();g.translate(760,250);g.rotate(a);I.fill(`M236 -9L${k%2?300:352} 0L236 9Z`,YEL);g.restore()}
+  /* foliage, back to front */
+  [[1090,120,360,2.7],[1100,430,380,3.05],[640,-20,330,1.75],[930,-30,320,1.35],[1090,650,360,2.75],[560,640,330,-.5],[30,20,330,.5],[-20,520,330,-.75],[-10,300,300,.1]].forEach(([x,y,L,a],i)=>leaf(I,x,y,L,a,INK,GREEN,GREEN));
+  [[1096,260,330,2.6],[1096,560,320,2.95],[600,560,330,-.15],[620,60,270,.35],[-20,140,280,.12],[-14,680,300,-.5],[1000,-20,250,1.9],[850,330,330,2.86]].forEach(([x,y,L,a])=>leaf(I,x,y,L,a,'#19a06f',GREEN,CREAM));
+  [[1096,60,250,2.35,PINK,RED],[610,330,250,-.55,YEL,'#e98a1f'],[1096,690,250,3.3,YEL,'#e98a1f'],[-14,400,210,-.3,PINK,RED]].forEach(([x,y,L,a,c1,c2])=>leaf(I,x,y,L,a,c1,c2,INK));
+  caju(I,935,205,.60,-.25);caju(I,700,190,.42,.35,{col:'#e98a1f'});caju(I,975,545,.54,.22,{col:RED});
+  bird(I,745,560,.95,1);
+  [[610,455,42],[850,392,46],[1030,362,36],[566,92,38],[1008,40,34],[860,40,30],[600,250,28]].forEach(p=>flower(I,...p));
+  /* the fruit */
+  g.save();g.translate(18,16);g.globalAlpha=1;I.fill(I.curve([[318,96],[208,120],[150,240],[104,430],[116,590],[220,672],[330,682],[450,664],[528,560],[520,410],[470,236],[420,118]]),INK);g.restore();
+  leaf(I,322,70,330,-.12,'#19a06f',GREEN,CREAM);leaf(I,300,74,300,3.3,'#19a06f',GREEN,CREAM);I.stroke(I.curve([[318,112],[330,56],[312,-10]],false),INK,30);
+  const F=I.path(I.curve([[318,96],[208,120],[150,240],[104,430],[116,590],[220,672],[330,682],[450,664],[528,560],[520,410],[470,236],[420,118]]));
+  I.fill(F,YEL,[RED,70,330,.1,430,760,1],[RED,320,740,-Math.PI/2,430,620,1],[RED,320,80,Math.PI/2,190,420,.9]);
+  g.save();g.clip(F);for(let i=0;i<120;i++){const u=I.hash(i,4),v=I.hash(i,9);I.fill(I.oval(100+430*u,120+540*v,2.6+3.6*I.hash(i,2)),i%3?'#c92a22':CREAM)}I.stroke(I.curve([[424,190],[470,320],[480,460],[466,540]],false),CREAM,20);I.fill(I.oval(452,592,11,17,.4),CREAM);g.restore();
+  /* the word stands on the bottom of the crowd */
+  g.font='800 442px BG';g.fontStretch='semi-condensed';g.letterSpacing='6px';g.textBaseline='alphabetic';
+  const Y=1040;g.fillStyle=INK;g.fillText('AJU',418+13,Y+12);g.fillStyle=CREAM;g.fillText('AJU',418,Y);g.letterSpacing='0px';
+  const N=[[288,664],[176,680],[84,770],[64,890],[116,1000],[226,1052],[340,1040],[400,984],[388,932],[326,934],[262,930],[214,872],[232,800],[298,772],[372,780],[404,734],[368,682]];
+  g.save();g.translate(13,12);I.fill(I.curve(N),INK);g.restore();I.fill(I.curve(N),CREAM,['#e98a1f',60,1050,-.75,300,620,.9]);I.stroke(I.curve([[118,850],[130,790],[176,736]],false),'#fff',12);
+  /* juice */
+  g.globalCompositeOperation='multiply';for(const [x,y,r,s] of [[900,1200,84,3],[1010,1300,30,8]]){const p=splat(I,x,y,r,s);I.fill(p,'#ffb48a',['#f2683f',x+r*1.6,y+r*.5,Math.PI*1.04,r*2.4,r*5,.75]);I.stroke(p,'#f2683f',2)}g.globalCompositeOperation='source-over';
+  g.fillStyle=INK;g.fontStretch='semi-condensed';g.font='800 66px BG';g.fillText('Venha de camisa velha.',60,1168);
+  g.fontStretch='normal';g.font='600 29px BG';g.fillText('Feira do Caju de Aratuba do Norte',62,1230);g.font='500 29px BG';g.fillText('6 a 8 de novembro, das 16h até acabar o doce',62,1270);g.fillText('Praça do Mercado, entrada livre',62,1310);
+  I.paper(.10)};
+window.film={width:1080,height:1350,seconds:1,ready:document.fonts.load('800 40px BG').then(draw),seek(){}};
+</script>

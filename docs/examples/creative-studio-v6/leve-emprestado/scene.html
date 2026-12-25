@@ -1,0 +1,269 @@
+<!doctype html><meta charset="utf-8"><title>leve emprestado</title>
+<style>@font-face{font-family:YS;src:url(YoungSerif-Regular.ttf)}html,body{margin:0;background:#111}canvas{display:block}</style>
+<canvas id="c" width="1080" height="1920"></canvas><span style="font:20px YS;position:absolute;opacity:0">a</span>
+<script src="motion.js"></script>
+<script>
+/* A reader walks home without looking up. The street, the sea floor and the moon pass under the same feet; only the page turns.
+   Something from the book comes home in the pocket. Fictional library, original drawing. */
+const { TAU, clamp, lerp, mix, ramp, track, spring, drag, stepped, hash, noise, limb, step, curve } = M;
+const W = 1080, H = 1920, GROUND = 1500, X = 470, SECONDS = 18, cv = document.getElementById('c'), g = cv.getContext('2d');
+const P = {
+  night: { sky: '#1d2c44', sky2: '#2a4160', far: '#2f4a69', mid: '#18243a', ground: '#101a2c', line: '#0b1220', lit: '#f6c65b', haze: '#5f86a3',
+    coat: '#e4573d', coatD: '#a9322f', leg: '#0c1424', legD: '#080d18', skin: '#e9a985', hair: '#141a2b', scarf: '#f6c65b', paper: '#f7ecd6', cover: '#2f7f86' },
+  sea: { sky: '#0c5a63', sky2: '#17848a', far: '#0f6d74', mid: '#0a4751', ground: '#e2b98a', line: '#073740', lit: '#ffd9b0', haze: '#5fc0b4',
+    coat: '#ff7f66', coatD: '#c44a55', leg: '#0b3b49', legD: '#082d39', skin: '#ffc4a0', hair: '#0a2f3d', scarf: '#ffe08a', paper: '#fff3da', cover: '#f2b632' },
+  moon: { sky: '#17122e', sky2: '#2a1f4d', far: '#4a3a78', mid: '#8f84b8', ground: '#d8cfe6', line: '#0f0b20', lit: '#ffe9a8', haze: '#7f6fb5',
+    coat: '#f0604a', coatD: '#a22f58', leg: '#241a44', legD: '#1a1233', skin: '#f3c0b4', hair: '#120d26', scarf: '#ffd75e', paper: '#fff7e6', cover: '#3f8f9c' },
+  dawn: { sky: '#f8cfa4', sky2: '#f3a987', far: '#dc8a78', mid: '#8d4c5f', ground: '#57314a', line: '#3b2138', lit: '#fff0c4', haze: '#fbe3c0',
+    coat: '#dd4a35', coatD: '#9b2836', leg: '#2b1a30', legD: '#211325', skin: '#eeb08c', hair: '#2b1a30', scarf: '#f3b43c', paper: '#fff5df', cover: '#2f7f86' },
+};
+/* ------------------------------------------------ print texture: shade is grain, never a soft gradient */
+const tiles = {};
+function grain(color) {
+  if (tiles[color]) return tiles[color];
+  const n = 420, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'); x.fillStyle = color;
+  let s = 9871; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 52000; i++) { const k = 1 - r() ** (1 / 2.5); x.globalAlpha = .35 + .65 * r(); const d = .8 + r() * 1.5; x.fillRect(k * n, r() * n, d, d); }
+  return tiles[color] = c;
+}
+const paper = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), im = x.createImageData(512, 512); let s = 77;
+  for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s / 2147483647; im.data[i] = im.data[i + 1] = im.data[i + 2] = v > .5 ? 255 : 0; im.data[i + 3] = Math.abs(v - .5) * 52; }
+  x.putImageData(im, 0, 0); return c;
+})();
+const path = p => p instanceof Path2D ? p : new Path2D(p);
+/* fill a shape; a shade is [colour, cx, cy, angle, length, breadth, alpha]: dense grain where the arrow starts, none where it ends */
+function fill(p, color, ...shades) {
+  p = path(p); g.fillStyle = color; g.fill(p);
+  for (const [c, cx, cy, a, len, br, al = 1] of shades) { g.save(); g.clip(p); g.translate(cx, cy); g.rotate(a); g.globalAlpha *= al; g.drawImage(grain(c), 0, -br / 2, len, br); g.restore(); }
+}
+const stroke = (p, color, w) => { g.strokeStyle = color; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(path(p)); };
+const rect = (x, y, w, h) => { const p = new Path2D(); p.rect(x, y, w, h); return p; };
+const oval = (x, y, a, b = a, r = 0) => { const p = new Path2D(); p.ellipse(x, y, a, b, r, 0, TAU); return p; };
+
+/* ------------------------------------------------ time: cadence per world, feet that never slide */
+const T1 = [3.55, 4.65], T2 = [7.15, 8.2], T3 = [10.75, 11.75], STOP = [12.0, 13.35], SHUT = 13.75, POP = 14.75;
+const GAIT = {
+  night: { rate: 1, stride: 400, duty: .58, lift: 52, amp: 13, off: .05, float: 0 }, sea: { rate: .66, stride: 420, duty: .55, lift: 96, amp: 24, off: .2, float: 1 },
+  moon: { rate: .6, stride: 620, duty: .36, lift: 74, amp: 58, off: .4, float: .55 }, dawn: { rate: 1, stride: 400, duty: .58, lift: 52, amp: 13, off: .05, float: 0 },
+};
+const gait = t => track([[0, GAIT.night], [T1[0] + .2, GAIT.night], [T1[1], GAIT.sea], [T2[0] + .2, GAIT.sea], [T2[1], GAIT.moon], [T3[0] + .2, GAIT.moon], [T3[1], GAIT.dawn]], t);
+const N = 240, PH = [.12], SC = [0];
+for (let i = 1; i <= STOP[0] * N; i++) { const q = gait((i - .5) / N); PH[i] = PH[i - 1] + q.rate / N; SC[i] = SC[i - 1] + q.rate * q.stride / N; }
+const P0 = PH[PH.length - 1], S0 = SC[SC.length - 1], LAND = Math.ceil(P0 + .35 - .29) + .29;   /* stop with the near foot flat under the hip */
+const at240 = (A, t) => { const k = Math.max(0, t) * N, i = Math.min(A.length - 1, Math.floor(k)); return lerp(A[i], A[Math.min(i + 1, A.length - 1)], k - Math.floor(k)); };
+const phase = t => {
+  if (t <= STOP[0]) return at240(PH, t);
+  const d = STOP[1] - STOP[0], u = clamp((t - STOP[0]) / d); return P0 + (u ** 3 - 2 * u * u + u) * d + (3 * u * u - 2 * u ** 3) * (LAND - P0);
+};
+const scroll = t => t <= STOP[0] ? at240(SC, t) : S0 + (phase(t) - P0) * 400;
+const body = t => { const q = gait(t), k = 1 - ramp(t, STOP[1] - .4, STOP[1] + .1); return -q.amp * k * Math.cos(TAU * (phase(t) * 2 - q.off)) + 6; };
+
+/* ------------------------------------------------ the whale */
+function whale(x, y, s, t, c, { flip = 1, dir = 0, beat = 1.1, stars = false } = {}) {
+  const w = a => Math.sin(TAU * beat * t - a), tail = w(1.1) * 34, mid = w(.4) * 13;
+  g.save(); g.translate(x, y); g.scale(s * flip, s); g.rotate(dir);
+  const b = [[210, 6], [186, -56], [90, -92], [-40, -78], [-150, -34 + mid], [-238, -12 + tail * .8], [-240, 10 + tail * .8], [-140, 30 + mid], [-20, 74], [110, 84], [190, 50]];
+  const fl = [[-232, -4 + tail * .8], [-268, -44 + tail * 1.5], [-330, -62 + tail * 1.7], [-300, -8 + tail * 1.3], [-328, 44 + tail * 1.7], [-266, 34 + tail * 1.5]];
+  if (stars) {
+    const pts = [b[0], b[1], b[2], b[3], b[4], b[5], fl[2], fl[3], fl[4], b[7], b[8], b[9], b[0]];
+    g.globalAlpha = .5; stroke('M' + pts.map(p => p.join(' ')).join('L'), c.lit, 2.2); g.globalAlpha = 1;
+    pts.forEach((p, i) => fill(oval(p[0], p[1], 5 + 5 * hash(i, 3) + 2 * Math.sin(t * 3 + i * 2)), c.lit));
+    fill(oval(140, -6, 9), c.lit); g.restore(); return;
+  }
+  fill(curve(fl, true), c.body, [c.dark, -330, 0, 0, 140, 200]);
+  const shape = path(curve(b, true, .95)); fill(shape, c.body, [c.dark, 0, 90, -Math.PI / 2, 190, 560], [c.dark, -250, 0, 0, 210, 240, .8]);
+  g.save(); g.clip(shape); fill(curve([[214, 26], [120, 34], [20, 40], [-70, 60], [0, 130], [230, 120]], true), c.belly);
+  for (let i = 0; i < 6; i++) stroke(curve([[200 - i * 8, 38 + i * 9], [100, 46 + i * 10], [-10, 54 + i * 8]]), c.dark, 2.2);
+  g.restore();
+  g.save(); g.translate(56, 48); g.rotate(.9 + w(2) * .28); fill(curve([[0, -16], [76, -12], [112, 10], [60, 22], [0, 18]], true), c.dark); g.restore();
+  fill(oval(138, -2, 8.5), c.eye); fill(oval(141, -5, 2.6), c.belly); stroke(curve([[206, 22], [168, 24], [136, 18]]), c.eye, 3.2);
+  g.restore();
+}
+function tailOnly(x, y, s, t, c, r = 0) {
+  const a = Math.sin(TAU * 1.5 * t) * .24; g.save(); g.translate(x, y); g.scale(s, s); g.rotate(r + a * .5);
+  fill(curve([[-15, 14], [-13, -40], [-6, -74], [6, -74], [13, -40], [15, 14]], true), c.body, [c.dark, -16, -30, 0, 26, 120]);
+  g.translate(0, -70); g.rotate(a); fill(curve([[0, 12], [-34, -10], [-74, -34], [-40, -40], [0, -14], [40, -40], [74, -34], [34, -10]], true), c.body, [c.dark, 0, 14, -Math.PI / 2, 44, 160]); g.restore();
+}
+
+/* ------------------------------------------------ worlds */
+const wrap = (x, m) => ((x % m) + m) % m;
+function tile(sx, period, margin, fn) { const a = Math.floor((sx - margin) / period), b = Math.ceil((sx + W + margin) / period); for (let i = a; i <= b; i++) fn(i * period - sx, i); }
+const sky = c => fill(rect(0, 0, W, H), c.sky, [c.sky2, W / 2, GROUND + 20, -Math.PI / 2, 1250, W * 1.1]);
+const ground = (c, dark) => fill(rect(0, GROUND, W, H - GROUND), c.ground, [dark || c.line, W / 2, H, -Math.PI / 2, 430, W * 1.1, .9]);
+function street(t, c, sx, wet) {
+  sky(c);
+  if (!wet) fill(oval(770, 800, 118), c.lit, [c.sky2, 770, 925, -Math.PI / 2, 200, 300, .7]);
+  else for (let i = 0; i < 3; i++) { const x = wrap(i * 520 - sx * .03, 1560) - 240; g.globalAlpha = .55; fill(curve([[x, 330 + i * 90], [x + 130, 270 + i * 90], [x + 330, 290 + i * 90], [x + 480, 340 + i * 90], [x + 240, 370 + i * 90]], true), c.far); g.globalAlpha = 1; }
+  tile(sx * .16, 250, 260, (x, i) => {
+    const h = 360 + 330 * hash(i, 1), w = 236; fill(rect(x, GROUND - h - 90, w, h + 90), c.far, [c.mid, x + w, GROUND - h / 2, Math.PI, 170, h * 1.7, .5]);
+    for (let r = 0; r < 9; r++) for (let k = 0; k < 4; k++) if (hash(i * 40 + r * 5 + k, 2) > (wet ? .72 : .9) && r * 74 < h - 90) fill(rect(x + 26 + k * 50, GROUND - h - 50 + r * 74, 24, 38), c.lit);
+  });
+  tile(sx * .42, 560, 600, (x, i) => {
+    const h = 470 + 260 * hash(i, 7), w = 470;
+    fill(`M${x} ${GROUND}V${GROUND - h}L${x + 60} ${GROUND - h - 54 * hash(i, 9)}H${x + w - 40}L${x + w} ${GROUND - h}V${GROUND}Z`, c.mid, [c.line, x, GROUND - h / 2, 0, 420, h * 1.3, .8]);
+    for (let k = 0; k < 3; k++) for (let r = 0; r < 2; r++) {
+      const on = wet && hash(i * 9 + k + r * 3, 6) > .55, wx = x + 56 + k * 132, wy = GROUND - h + 66 + r * 146;
+      fill(rect(wx, wy, 74, 98), on ? c.lit : c.line, ...(on ? [[c.sky2, wx + 37, wy + 98, -Math.PI / 2, 90, 90, .5]] : []));
+      if (on && hash(i + k, 8) > .5) fill(oval(wx + 37, wy + 84, 15, 22), c.mid);
+    }
+    fill(`M${x + 40} ${GROUND - 176}H${x + w - 40}L${x + w - 14} ${GROUND - 128}H${x + 14}Z`, hash(i, 5) > .4 ? c.coatD : c.far);
+  });
+  ground(c); fill(rect(0, GROUND, W, 14), c.haze); g.globalAlpha = .35;
+  tile(sx, 300, 300, x => stroke(`M${x} ${GROUND + 14}L${x - 210} ${H}`, c.haze, 3)); g.globalAlpha = 1;
+  tile(sx + (wet ? 0 : 470), 860, 500, x => {                                           /* lamps stand on the pavement: they move with the feet */
+    if (wet) { g.save(); g.globalAlpha = .5; g.clip(path(`M${x + 96} ${GROUND - 838}L${x - 170} ${GROUND + 12}H${x + 360}Z`)); g.translate(x + 96, GROUND - 850); g.rotate(Math.PI / 2); g.drawImage(grain(c.lit), 0, -330, 900, 660); g.restore(); }
+    stroke(`M${x} ${GROUND + 6}V${GROUND - 800}Q${x} ${GROUND - 880} ${x + 70} ${GROUND - 880}`, c.line, 15); fill(rect(x - 17, GROUND - 74, 34, 80), c.line);
+    fill(`M${x + 58} ${GROUND - 884}H${x + 134}L${x + 150} ${GROUND - 842}H${x + 42}Z`, c.line); if (wet) fill(oval(x + 96, GROUND - 838, 40, 15), c.lit);
+  });
+  tile(sx, 640, 400, (x, i) => { const w = 150 + 90 * hash(i, 4), y = GROUND + 100 + 120 * hash(i, 11); fill(oval(x, y, w, 21), wet ? c.sky2 : c.sky, [c.lit, x - w, y, 0, w * 1.5, 50, wet ? .5 : .9]); });
+}
+function rain(t, c, sx) {
+  g.save(); g.globalAlpha = .55; g.strokeStyle = c.haze; g.lineCap = 'round';
+  for (let i = 0; i < 150; i++) { const z = .5 + hash(i, 21), y = wrap(hash(i, 22) * 2300 + t * 2300 * z, 2100) - 100, x = wrap(hash(i, 23) * 1300 - sx * .55 * z - y * .16, 1300) - 100; g.lineWidth = 2.2 * z; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 11 * z, y + 66 * z); g.stroke(); }
+  for (let i = 0; i < 26; i++) { const k = t * 2.6 + hash(i, 31), n = Math.floor(k), u = k - n, x = wrap(hash(i * 77 + n, 32) * 1300 - (scroll(t) - scroll(t - u / 2.6)), 1300) - 100, y = GROUND + 30 + 300 * hash(i * 31 + n, 33); g.globalAlpha = .6 * (1 - u); g.lineWidth = 2.5; g.beginPath(); g.ellipse(x, y, 8 + 34 * u, 2.5 + 9 * u, 0, 0, TAU); g.stroke(); }
+  g.restore();
+}
+const WH = { sea: { body: '#0b4c5a', dark: '#07333f', belly: '#9fd3c4', eye: '#fff3da' }, small: { body: '#2b7f8a', dark: '#17505f', belly: '#fff0d2', eye: '#1c2b3a' } };
+function sea(t, c, sx) {
+  sky(c);
+  for (let i = 0; i < 5; i++) { const x = 60 + i * 250 + 40 * Math.sin(t * .7 + i), w = 70 + 40 * hash(i, 3); g.save(); g.globalAlpha = .3; g.clip(path(`M${x} -20H${x + w}L${x + w - 330} ${GROUND}H${x - 520}Z`)); g.translate(x, -20); g.rotate(Math.PI / 2); g.drawImage(grain('#bff0dc'), 0, -400, 1500, 1200); g.restore(); }
+  whale(lerp(1500, -480, ramp(t, 3.9, 8.6, 'linear')), 410 + 34 * Math.sin(t * .9), 1.75, t, WH.sea, { flip: -1, beat: .42, dir: .05 * Math.sin(t * .9 + 1) });
+  tile(sx * .25, 420, 460, (x, i) => { const h = 260 + 260 * hash(i, 13); fill(curve([[x - 170, GROUND + 30], [x - 90, GROUND - h * .6], [x + 20, GROUND - h], [x + 130, GROUND - h * .72], [x + 270, GROUND + 30]], true), c.far, [c.mid, x + 200, GROUND, -Math.PI * .7, 420, 620, .9]); });
+  for (let i = 0; i < 16; i++) { const x = wrap(hash(i, 41) * 500 + 760 - t * 120 - sx * .3, 1700) - 260, y = 1010 + 170 * hash(i, 42) + 16 * Math.sin(t * 2 + i), w = Math.sin(t * 13 + i * 2) * 5; fill(`M${x} ${y}q20 -17 44 0q-24 17 -44 0M${x + 40} ${y}l17 ${-11 + w}v22Z`, i % 4 ? c.lit : c.coat); }
+  ground(c, '#b77c62');
+  for (let r = 0; r < 5; r++) tile(sx * (1 + r * .1), 330, 330, (x, i) => { const y = GROUND + 44 + r * 78, a = x + 90 * hash(i, r); g.globalAlpha = .5; stroke(curve([[a, y], [a + 60, y - 9], [a + 120, y], [a + 180, y + 7]]), '#b77c62', 4); g.globalAlpha = 1; });
+  tile(sx, 520, 400, (x, i) => { const n = 3 + Math.floor(3 * hash(i, 51)), h = 90 + 120 * hash(i, 52); for (let k = 0; k < n; k++) { const b = (k - (n - 1) / 2) * 30, s = Math.sin(t * 1.3 + i + k * .5) * 9; stroke(curve([[x + b * .3, GROUND + 14], [x + b, GROUND - h * .5], [x + b * 1.7 + s, GROUND - h * (.8 + .25 * hash(k, i))]]), i % 2 ? c.coat : c.lit, 15); } });
+}
+function kelp(t, c, sx) {
+  tile(sx * 1.55, 1150, 300, (x, i) => { for (let k = 0; k < 3; k++) {
+    const pts = []; for (let j = 0; j < 9; j++) pts.push([x + k * 74 + Math.sin(t * 1.1 + j * .55 + k + i) * (6 + j * 9), H + 20 - j * (120 + 30 * k)]);
+    stroke(curve(pts), c.line, 17); pts.slice(1).forEach((p, j) => { const s = j % 2 ? 1 : -1; fill(oval(p[0] + s * 34, p[1] - 22, 42, 13, s * (-.6 + Math.sin(t * 1.4 + j) * .2)), c.line); });
+  } });
+}
+function moon(t, c, sx) {
+  sky(c);
+  for (let i = 0; i < 130; i++) { const x = wrap(hash(i, 61) * 1200 - sx * .02, 1200) - 60; g.globalAlpha = .45 + .55 * Math.sin(t * 2.4 * hash(i, 64) + i) ** 2; fill(oval(x, hash(i, 62) * 1420, 1.2 + 2.6 * hash(i, 63) ** 3), c.lit); } g.globalAlpha = 1;
+  const ex = 850 - (t - 8) * 14, earth = oval(ex, 1130, 150); g.save(); fill(earth, '#3f8f9c'); g.clip(earth);
+  fill(curve([[ex - 130, 1060], [ex - 50, 1010], [ex + 20, 1060], [ex - 20, 1130], [ex - 70, 1190], [ex - 120, 1120]], true), '#f0d9a0'); fill(curve([[ex + 30, 1160], [ex + 100, 1130], [ex + 110, 1210], [ex + 40, 1250]], true), '#f0d9a0'); g.restore();
+  g.save(); g.clip(earth); g.translate(ex + 150, 1210); g.rotate(Math.PI * 1.1); g.drawImage(grain('#123c58'), 0, -210, 270, 420); g.restore();
+  whale(lerp(-420, 1400, ramp(t, 7.4, 12.2, 'linear')), 560 + 26 * Math.sin(t), 1.45, t, c, { stars: true, beat: .5 });
+  tile(sx * .2, 520, 560, (x, i) => { const h = 90 + 150 * hash(i, 71); fill(curve([[x - 60, GROUND + 20], [x + 80, GROUND - h * .8], [x + 230, GROUND - h], [x + 420, GROUND - h * .4], [x + 600, GROUND + 20]], true), c.mid, [c.far, x + 520, GROUND, -Math.PI * .8, 520, 420]); });
+  ground(c, c.mid);
+  tile(sx, 470, 360, (x, i) => { const y = GROUND + 60 + 190 * hash(i, 72), w = 60 + 80 * hash(i, 73); fill(oval(x, y, w, w * .24), c.mid, [c.far, x - w, y, 0, w * 1.6, w, .9]); stroke(`M${x - w} ${y}A${w} ${w * .24} 0 0 0 ${x + w} ${y}`, '#fff', 4); });
+}
+function prints(t, c, sx) {
+  for (const k of [0, .5]) for (let n = Math.floor(phase(t) + k); n > phase(t) + k - 4; n--) {
+    const b = when(n - k); if (b < T2[0] + .3) continue;
+    fill(oval(X + gait(b).stride * gait(b).duty / 2 - (sx - scroll(b)) + 26, GROUND + 9 + (k ? 0 : 12), 50, 7), c.mid);
+  }
+}
+const when = target => { let lo = 0, hi = STOP[1]; for (let j = 0; j < 26; j++) { const b = (lo + hi) / 2; phase(b) < target ? lo = b : hi = b; } return lo; };   /* the instant a foot lands */
+
+/* ------------------------------------------------ the reader */
+const book = t => track([[SHUT - .12, 1], [SHUT, 0, 'in'], [POP - .22, 0], [POP - .02, .42, 'out'], [15.1, .42], [15.3, 0, 'in']], t);
+function reader(t, c) {
+  const q = gait(t), f = phase(t), up = q.float, still = ramp(t, STOP[1] - .35, STOP[1] + .2), hip = [X, GROUND - lerp(338, 366, still) + body(t)];
+  const lean = lerp(.10, .02, still) + .03 * Math.sin(TAU * f * 2), sway = s => Math.sin(TAU * phase(s)) * (1 - ramp(s, STOP[1] - .4, STOP[1]));
+  const leg = (k, col, dark) => {
+    let s = step(f + k, q); if (k) { const d = ramp(t, STOP[1] - .28, STOP[1] + .12); s = { x: lerp(s.x, -34, d), y: lerp(s.y, 0, d), angle: lerp(s.angle, 0, d), heel: s.heel * (1 - d) }; }
+    const ank = [X + s.x + s.heel * 26, GROUND - 24 + s.y - s.heel * 46 + (k ? -6 : 0)], h = [hip[0] + (k ? 10 : -6), hip[1]], L = limb(h, ank, 172, 172, -1);
+    stroke(`M${h}L${L.joint}L${L.end}`, col, 54); g.save(); g.translate(...L.end); g.rotate(s.angle);
+    fill(curve([[-26, -20], [18, -22], [44, -2], [84, 8], [88, 26], [-28, 26]], true, .7), dark); fill(rect(-30, 19, 118, 9), c.scarf); g.restore();
+  };
+  g.save(); g.globalAlpha = .5; const high = clamp(-body(t) / 60); fill(oval(X + 6, GROUND + 14, 150 - 50 * high, 15 - 5 * high), c.line); g.restore();
+  leg(.5, c.legD, c.line); leg(0, c.leg, c.line);
+  const at = (x, y) => { const s = Math.sin(lean), k = Math.cos(lean); return [hip[0] + x * k - y * s, hip[1] + x * s + y * k]; };
+  const late = drag(body, t, .07) - body(t), hs = drag(sway, t, .06) * 22, lift = up * (26 + 12 * Math.sin(t * 2.1));
+  const back = [hip[0] - 120 + 16 * still + hs - lift, hip[1] + 92 - late * .9 - lift * 1.4], front = [hip[0] + 82 + hs * .6 + lift * .4, hip[1] + 84 - late * .7 - lift * .6];
+  const gaze = track([[SHUT - .1, 0], [SHUT + .15, .12, 'out'], [POP - .1, .16], [POP + .35, -.52, 'out'], [15.35, -.62], [15.75, -.25], [16.1, .42, 'out'], [16.8, .42], [17.3, -.02]], t);   /* the head follows the whale */
+  const ha = lerp(.34, .10, still) + gaze + .025 * Math.sin(TAU * f * 2 + 1), neck = at(16, -330), hd = [neck[0] + 34 + 26 * Math.sin(ha), neck[1] - 62 + 14 * Math.max(0, ha)];
+  /* scarf: each point repeats what the neck did a little earlier, and floats where there is no weight */
+  const sc = [[neck[0] - 14, neck[1] - 8]];
+  for (let k = 1; k < 8; k++) sc.push([sc[k - 1][0] - 34 * lerp(1, .12, still) - 3 * noise(t * 2 - k * .3, 5),
+    neck[1] - 8 + k * (lerp(16 + 3 * k, -5, up) + still * 22) * .6 + (body(t - k * .055) - body(t)) * .9 + Math.sin(t * lerp(8, 2.6, up) - k * .85) * (4 + k * 2.6) * lerp(1, .25, still)]);
+  stroke(curve(sc), c.scarf, 30); { const e = sc[7], o = sc[6], a = Math.atan2(e[1] - o[1], e[0] - o[0]); for (let k = -1; k < 2; k++) stroke(`M${e}l${Math.cos(a + k * .3) * 28} ${Math.sin(a + k * .3) * 28}`, c.scarf, 7); }
+  /* the book is steadier than the body: the hands absorb the walk */
+  const bk = at(206 - 20 * still, -236 - body(t) * .55 + 40 * ramp(t, 15.9, 16.4)), sh = at(4, -286), hand = [bk[0] - 46, bk[1] + 34], sf = at(26, -284);
+  const far = limb(sf, [bk[0] + 10, bk[1] + 34], 118, 126, 1); stroke(`M${sf}L${far.joint}L${far.end}`, c.coatD, 46);
+  const pk = at(-16, -52);
+  const coat = path(curve([at(-10, -338), at(44, -330), at(78, -262), at(76, -130), [front[0] - 4, front[1] - 60], front, [(front[0] + back[0]) / 2, (front[1] + back[1]) / 2 + 14], back, at(-80, -70), at(-66, -220), at(-46, -312)], true, .8));
+  fill(coat, c.coat, [c.coatD, back[0] - 6, hip[1] - 90, -.12, 200, 640], [c.coatD, hip[0], front[1] + 26, -Math.PI / 2, 210, 380, .7]);
+  stroke(curve([at(66, -300), at(62, -150), [front[0] - 26, front[1] - 8]]), c.coatD, 4); for (let k = 0; k < 3; k++) fill(oval(...at(46, -240 + k * 84), 7), c.coatD);
+  if (t > 16.02) tailOnly(pk[0] + 4, pk[1] + 44 - 30 * spring(t - 16.02, 2.4, .35), .92, t, WH.small, -.12);
+  g.save(); g.clip(coat); fill(curve([[pk[0] - 46, pk[1]], [pk[0] + 44, pk[1] + 4], [pk[0] + 40, pk[1] + 78], [pk[0] - 40, pk[1] + 76]], true, .35), c.coat, [c.coatD, pk[0], pk[1] + 90, -Math.PI / 2, 80, 130, .8]); stroke(`M${pk[0] - 48} ${pk[1]}L${pk[0] + 46} ${pk[1] + 4}`, c.coatD, 7); g.restore();
+  /* head */
+  stroke(`M${neck[0]} ${neck[1] + 6}L${lerp(neck[0], hd[0], .5)} ${lerp(neck[1], hd[1], .6)}`, c.skin, 40);
+  g.save(); g.translate(...hd); g.rotate(ha);
+  const bun = [drag(body, t, .05) - body(t), drag(sway, t, .06) * 5];
+  fill(oval(-66 - bun[1], -62 + bun[0] * .5 - up * 16, 35, 33), c.hair); fill(curve([[-70, -8], [-62, -64], [-6, -86], [48, -66], [44, -26], [-6, -20], [-22, 40], [-58, 40]], true), c.hair);
+  fill(curve([[-28, -26], [10, -46], [46, -36], [54, -10], [98, 12], [92, 28], [58, 24], [50, 54], [14, 66], [-24, 40]], true, .8), c.skin, [c.coat, 66, 62, -2.2, 90, 120, .5]);
+  fill(curve([[-46, -30], [-18, -58], [30, -62], [50, -34], [12, -40], [-14, -8], [-22, 26], [-48, 20]], true), c.hair); fill(oval(-20, 12, 12, 16), c.skin);
+  if ([2.1, 6.2, 9.9, 13.1, 15.7, 17.2].some(b => t > b && t < b + .1)) stroke('M26 -2L42 0', c.hair, 5); else fill(oval(35, -2 + clamp(ha * 6, -5, 6) * .4, 5.5, 7.5), c.hair);
+  stroke(oval(35, 0, 20), c.hair, 5); stroke('M15 0L-12 -2', c.hair, 4); const sm = ramp(t, 14.6, 15); stroke(curve([[36, 45 - 2 * sm], [46, 45 + 3 * sm], [57, 42 - 7 * sm]]), c.coatD, 4.5);
+  g.restore();
+  fill(curve([[neck[0] - 40, neck[1] - 24], [neck[0] + 20, neck[1] - 34], [neck[0] + 52, neck[1] - 8], [neck[0] + 30, neck[1] + 22], [neck[0] - 34, neck[1] + 14]], true), c.scarf, [c.coat, neck[0], neck[1] + 34, -Math.PI / 2, 46, 130, .55]);
+  drawBook(t, c, bk, book(t));
+  /* the near arm is in front of everything; at the end it leaves the book to pat the pocket */
+  const pat = track([[16.25, 0], [16.55, 1], [17.05, 1], [17.35, 0]], t), tap = pat > .9 ? 9 * Math.abs(Math.sin((t - 16.55) * 9)) * (1 - ramp(t, 16.9, 17.1)) : 0;
+  const near = limb(sh, [lerp(hand[0], pk[0] - 40, pat) + 30 * Math.sin(pat * Math.PI), lerp(hand[1], pk[1] + 40, pat) + tap], 122, 128, 1);
+  stroke(`M${sh}L${near.joint}L${near.end}`, c.coat, 52); stroke(`M${sh[0] - 20} ${sh[1] + 24}L${near.joint[0] - 19} ${near.joint[1] + 14}`, c.coatD, 4); fill(oval(near.end[0] + 6, near.end[1] + 2, 23, 20), c.skin);
+}
+function drawBook(t, c, [x, y], open) {
+  g.save(); g.translate(x, y); g.rotate(-.18 + .1 * (1 - open));
+  const side = (s, col, w, off) => { const r = -Math.PI / 2 + s * (.12 + 1.05 * open), ex = Math.cos(r) * w, ey = Math.sin(r) * w * .92; fill(`M${s * off} 30L${s * off + ex} ${30 + ey}l${s * 4} 34L${s * off} 62Z`, col); };
+  side(-1, c.cover, 126, 5); side(1, c.cover, 126, 5); side(-1, c.paper, 114, 3); side(1, c.paper, 114, 3);
+  for (const T of [T1, T2, T3]) { const u = ramp(t, T[0] - .42, T[0] + .12); if (u > 0 && u < 1) { const r = lerp(-.55, -2.6, u), a = Math.cos(r) * 116, b = Math.sin(r) * 116; fill(curve([[0, 30], [a * .5, 30 + b * .62], [a, 30 + b], [a + 2, 58 + b], [0, 60]], true, .5), c.paper, [c.haze, 0, 40, r, 110, 80, .7]); } }
+  stroke('M0 28V62', c.cover, 12);
+  const shut = clamp(1 - open / .22); if (shut) { const w = lerp(10, 47, shut); g.save(); g.translate(0, -6); fill(rect(-w + 7, -66, 2 * w, 130), c.paper); fill(rect(-w, -70, 2 * w, 130), c.cover, [c.line, w, 0, Math.PI, 60, 200, .5]); fill(rect(-w, -70, 11, 130), c.coatD); if (shut > .9) { fill(oval(8, -18, 21), c.scarf); stroke(curve([[-4, -14], [4, -22], [16, -18], [21, -26]]), c.cover, 4.5); } g.restore(); }
+  if (open < .2 && t > SHUT - .05 && t < POP) { g.globalCompositeOperation = 'source-over'; tailOnly(10, -76, .7, t * 1.25, WH.small, .1); }
+  g.restore();
+}
+/* ------------------------------------------------ the page that turns the world */
+function turn(t, T, under, over) {
+  const u = ramp(t, T[0], T[1]), bell = Math.sin(Math.PI * u);
+  const ex = y => lerp(W + 330, -430, u) + 190 * bell * Math.sin(y / H * Math.PI * .9 + .2) - 160 * (y / H - .5), w = y => (90 + 330 * bell) * (.85 + .3 * y / H);
+  const edge = f => { const p = []; for (let y = -40; y <= H + 60; y += 40) p.push([f(y), y]); return p; }, L = edge(ex), poly = pts => path('M' + pts.map(p => p.join(' ')).join('L') + 'Z');
+  under(); g.save(); g.clip(poly([...L, [W + 900, H + 60], [W + 900, -40]])); over(); g.restore();
+  g.globalAlpha = .35; fill(poly([...edge(y => ex(y) - 60), ...L.slice().reverse()]), '#0a0a14'); g.globalAlpha = 1;
+  const leaf = poly([...L, ...edge(y => ex(y) + w(y)).reverse()]); fill(leaf, '#fbf1dc'); g.save(); g.clip(leaf);
+  for (let y = 40, k = 0; y < H; y += 46, k++) { if (k % 9 === 7) continue; const x = ex(y), m = w(y); g.globalAlpha = .75; for (let j = 0, a = 34; a < m - 60; j++) { const n = 22 + 60 * hash(k * 13 + j, 91); stroke(`M${x + a} ${y}H${x + Math.min(m - 34, a + n)}`, '#6b5a57', 9); a += n + 22; } }
+  g.globalAlpha = 1; g.translate(ex(H / 2) + w(H / 2) + 90, H / 2); g.rotate(Math.PI); g.drawImage(grain('#c08f6b'), 0, -H * .65, 330, H * 1.3); g.restore();
+}
+function bubbles(t, c) { for (let i = 0; i < 14; i++) { const b = 4 + i * .27, u = (t - b) / 2.2; if (u < 0 || u > 1) continue; g.globalAlpha = .9 * (1 - u ** 3); stroke(oval(X + 190 - (scroll(t) - scroll(b)) * .35 + 24 * Math.sin(u * 9 + i), GROUND - 700 - u * 760, 9 + 15 * hash(i, 81) + 8 * u), c.lit, 4.5); g.globalAlpha = 1; } }
+/* out of the book, once round the head, into the pocket */
+function escape(t) {
+  if (t < POP || t > 16.08) return;
+  const y0 = GROUND - 320, u = ramp(t, POP, 16.08, u => u < .5 ? .5 * (2 * u) ** .8 : 1 - .5 * (2 - 2 * u) ** 1.25);
+  const k = [[X + 192, y0 - 300], [X + 250, y0 - 430], [X + 205, y0 - 590], [X + 30, y0 - 690], [X - 170, y0 - 600], [X - 235, y0 - 410], [X - 170, y0 - 220], [X - 22, y0 - 60]];
+  const at = v => { const s = clamp(v) * (k.length - 1), i = Math.min(k.length - 2, Math.floor(s)), f = s - i, a = k[Math.max(0, i - 1)], b = k[i], c = k[i + 1], d = k[Math.min(k.length - 1, i + 2)];
+    return [0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3)); };
+  const p = at(u), n = at(u + .01), o = at(u - .01), dir = Math.atan2(n[1] - o[1], n[0] - o[0]), left = n[0] < o[0];
+  whale(p[0], p[1], .43 * ramp(u, 0, .16, 'out') * (1 - .55 * ramp(u, .86, 1)), t, WH.small, { flip: left ? -1 : 1, dir: left ? Math.PI - dir : dir, beat: 2.6 });
+}
+function title(t, c) {
+  g.fillStyle = c.line; g.textBaseline = 'alphabetic';
+  for (const [w, at, x, y] of [['leve', 15.0, 98, 330], ['emprestado.', 15.35, 92, 490]]) { const u = ramp(t, at, at + .5, 'outHard'); if (!u) continue; g.save(); g.beginPath(); g.rect(0, y - 165, W, 215); g.clip(); g.font = '147px YS'; g.fillText(w, x - 8, y + 210 * (1 - u)); g.restore(); }
+  g.globalAlpha = ramp(t, 16.35, 16.8, 'out'); g.font = '45px YS'; g.fillText('Biblioteca Municipal de Vila Serena', 100, 590); g.globalAlpha = 1;
+}
+const world = (name, t) => {
+  const c = P[name], sx = scroll(t);
+  if (name === 'night') { street(t, c, sx, true); reader(t, c); rain(t, c, sx); }
+  if (name === 'sea') { sea(t, c, sx); reader(t, c); bubbles(t, c); kelp(t, c, sx); }
+  if (name === 'moon') { moon(t, c, sx); prints(t, c, sx); reader(t, c); }
+  if (name === 'dawn') { street(t, c, sx, false); reader(t, c); escape(t); title(t, c); }
+};
+const events = () => {
+  const out = [];
+  for (const k of [0, .5]) for (let n = 1; n - k < LAND; n++) { const t = when(n - k); out.push({ t: +t.toFixed(4), kind: 'step', foot: k ? 'far' : 'near', world: t < 4.1 ? 'night' : t < 7.7 ? 'sea' : t < 11.2 ? 'moon' : 'dawn' }); }
+  out.push({ t: STOP[1] + .1, kind: 'step', foot: 'far', world: 'dawn' }, ...[T1, T2, T3].map(T => ({ t: T[0], kind: 'turn', until: T[1] })), { t: SHUT, kind: 'shut' }, { t: POP, kind: 'pop' }, { t: 16.05, kind: 'pocket' }, { t: 16.62, kind: 'pat' }, { t: 16.97, kind: 'pat' });
+  return out.sort((a, b) => a.t - b.t);
+};
+M.define({ width: W, height: H, fps: 24, seconds: SECONDS, events, draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  const seq = [['night', T1], ['sea', T2], ['moon', T3], ['dawn']]; let i = 0; while (seq[i][1] && t >= seq[i][1][1]) i++;
+  const [name, T] = seq[i]; T && t > T[0] ? turn(t, T, () => world(name, t), () => world(seq[i + 1][0], t)) : world(name, t);
+  g.save(); g.globalCompositeOperation = 'overlay'; const o = Math.floor(t * 8) * 137 % 512; for (let x = -o; x < W; x += 512) for (let y = -(o * 3 % 512); y < H; y += 512) g.drawImage(paper, x, y); g.restore();
+} });
+</script>

@@ -126,5 +126,128 @@ class RewardCheck(unittest.TestCase):
         self.assertEqual(self.verdict("Já te pediram dinheiro por uma vaga? Conta nos comentários."), "PASS")
 
 
+class Cutout(unittest.TestCase):
+    def shot(self, d, back, thing=(200, 30, 20)):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (200, 200), back)
+        ImageDraw.Draw(im).ellipse((60, 60, 140, 140), fill=thing)
+        im.save(Path(d, "in.png"))
+        images.key(Path(d, "in.png"), Path(d, "out.png"), .12, .75)
+        return Image.open(Path(d, "out.png"))
+
+    def test_the_backdrop_goes_and_the_object_keeps_its_colour(self):
+        for back in ((0, 192, 64), (0, 48, 255), (10, 170, 220)):  # green, blue, and the cyan a generator gives for blue
+            with self.subTest(back=back), tempfile.TemporaryDirectory() as d:
+                out = self.shot(d, back)
+                self.assertLess(max(out.size), 90)
+                self.assertEqual(out.getpixel((out.width // 2, out.height // 2)), (200, 30, 20, 255))
+                self.assertEqual(out.getpixel((0, 0))[3], 0)
+
+    def test_a_backdrop_that_cannot_be_separated_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            for back, thing in (((200, 200, 200), (200, 30, 20)), ((0, 192, 64), (0, 192, 64))):
+                with self.assertRaises(ValueError):
+                    self.shot(d, back, thing)
+
+
+class Repertoire(unittest.TestCase):
+    HERE = ROOT / "skills/graphic-design-production"
+
+    def ask(self, *words):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(self.HERE / "scripts/arte.py"), "repertorio", *words, "--saida", str(Path(d, "r.png"))],
+                               capture_output=True, text=True, encoding="utf-8")
+            return r.returncode, r.stdout, Path(d, "r.png").is_file()
+
+    def test_every_record_has_its_executed_proof(self):
+        for r in json.loads((self.HERE / "assets/repertorio/repertorio.json").read_text(encoding="utf-8")):
+            self.assertTrue((self.HERE / "assets/repertorio" / r["imagem"]).is_file(), r["nome"])
+            self.assertTrue(all(r[k] for k in ("para", "serve", "quadro", "fora", "como", "falha")), r["nome"])
+
+    def test_two_contrasting_mechanisms_and_the_picture_comes_first(self):
+        code, out, sheet = self.ask("desejo", "--gira", "0")
+        self.assertEqual((code, sheet), (0, True))
+        media = [line.split("(")[1].split(")")[0] for line in out.splitlines() if line[:2] in ("1.", "2.", "3.")]
+        self.assertEqual((len(media), len(set(media))), (2, 2))
+        self.assertIn("abra esta imagem", out.splitlines()[0])
+        self.assertTrue(out.splitlines()[1].endswith("r.png"))
+        first = lambda text: next(line for line in text.splitlines() if line.startswith("1."))
+        self.assertNotEqual(first(out), first(self.ask("desejo", "--gira", "1")[1]))
+
+    def test_the_bench_tells_a_called_reference_from_a_seen_one(self):
+        bench = load("evals/creative/run_bench.py")
+        line = lambda name, **ask: json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": name, "input": ask}]}})
+        call = line("Bash", command="python x/arte.py repertorio desejo --saida ref/r.png")
+        self.assertEqual(bench.exposure(call), {"called": 1, "seen": 0})
+        self.assertEqual(bench.exposure(call + "\n" + line("Read", file_path="C:\\ws\\ref\\r.png")), {"called": 1, "seen": 1})
+        self.assertEqual(bench.exposure(call + "\n" + line("Read", file_path="entrega/01.png")), {"called": 1, "seen": 0})
+
+    def test_an_unknown_purpose_lists_the_known_ones(self):
+        code, out, sheet = self.ask("viral")
+        self.assertEqual((code, sheet), (1, False))
+        self.assertIn("desejo", out)
+
+
+class Recall(unittest.TestCase):
+    ROWS = [
+        {"slug": "a", "verdict": "rejected", "purpose": "desejo", "format": "story", "scope": "brand", "brand": "Um", "words": "nada a ver", "reading": "recorte apertado"},
+        {"slug": "b", "verdict": "chosen", "purpose": "desejo", "format": "cartaz", "scope": "person", "words": ""},
+        {"slug": "c", "verdict": "publish", "purpose": "dado", "format": "deck", "scope": "person", "words": "muito bom"},
+        {"slug": "d", "verdict": "rejected", "purpose": "desejo", "format": "cartaz", "scope": "person", "words": "não deixa claro"},
+        {"slug": "e", "purpose": "desejo", "format": "cartaz"}]
+
+    def test_brand_requires_identity_even_for_person_scope(self):
+        rows = [dict(self.ROWS[0], brand=b, scope=sc) for b, sc in
+                [("", "brand"), ("A+B", "person"), ("A B", "brand"), ("", "unknown")]]
+        for brand in (None, "A-B"):
+            self.assertEqual(memory.recall(rows, "desejo", "story", brand)["episodes"], [])
+        self.assertEqual(len(memory.recall(rows, brand=" a+b ")["episodes"]), 1)
+
+    def test_publish_survives_many_newer_comparison_winners(self):
+        rows = [dict(self.ROWS[1], slug=str(i), date="2026-12-20") for i in range(5)]
+        rows.extend([dict(self.ROWS[1], slug="use", verdict="publish"), self.ROWS[3]])
+        result = memory.recall(rows, "desejo", "cartaz")["episodes"]
+        self.assertEqual(len(result), 4)
+        self.assertEqual(result[0]["slug"], "use")
+        self.assertIn("d", [r["slug"] for r in result])
+
+    def test_cli_keeps_the_subject_of_a_vote_and_ignores_old_sheet(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "votes.jsonl"
+            sheet = Path(tmp) / "old.jpg"
+            sheet.write_bytes(b"other brand")
+            log.write_text(json.dumps(dict(self.ROWS[0], judged="crop")), encoding="utf8")
+            out = json.loads(subprocess.check_output([
+                sys.executable, memory.__file__, "recall", str(log), "--brand", "Um",
+                "--sheet", str(sheet)]))
+            self.assertEqual(out["episodes"][0]["judged"], "crop")
+            self.assertIsNone(out["open_this_image_first"])
+
+    def test_missing_format_is_no_signal(self):
+        self.assertEqual(memory.recall([dict(self.ROWS[1], format=None)], purpose="gente")["episodes"], [])
+
+    def test_one_brand_never_reaches_another(self):
+        slugs = lambda **k: [e["slug"] for e in memory.recall(self.ROWS, **k)["episodes"]]
+        self.assertNotIn("a", slugs(purpose="desejo", form="story"))
+        self.assertNotIn("a", slugs(purpose="desejo", form="story", brand="Dois"))
+        self.assertEqual(slugs(purpose="desejo", form="story", brand="um")[0], "a")
+
+    def test_it_returns_relevant_episodes_of_both_kinds_and_only_judged_ones(self):
+        out = memory.recall(self.ROWS, purpose="desejo", form="cartaz")
+        self.assertEqual({e["slug"] for e in out["episodes"]}, {"b", "d"})
+        self.assertEqual({e["verdict"] for e in out["episodes"]}, {"chosen", "rejected"})
+
+    def test_words_and_reading_stay_apart_and_nothing_becomes_a_rule(self):
+        out = memory.recall(self.ROWS, purpose="desejo", form="story", brand="Um")
+        self.assertEqual((out["episodes"][0]["words"], out["episodes"][0]["reading"]), ("nada a ver", "recorte apertado"))
+        self.assertIn("not a rule", out["note"])
+
+    def test_no_match_says_so_instead_of_filling(self):
+        self.assertEqual(memory.recall(self.ROWS, purpose="gente", form="reels")["episodes"], [])
+
 if __name__ == "__main__":
     unittest.main()

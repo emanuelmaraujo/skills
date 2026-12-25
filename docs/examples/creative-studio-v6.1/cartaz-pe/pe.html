@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Dá pé.</title><style>
+@font-face{font-family:B;src:url(../fonts-grafico/BagelFatOne-Regular.ttf)}@font-face{font-family:H;src:url(../fonts-grafico/HankenGrotesk-VF.ttf);font-weight:100 900}
+*{margin:0}body{position:relative;width:1024px;height:1536px;overflow:hidden;background:#6cc}body>*{position:absolute;left:0;top:0}
+.chao{mix-blend-mode:multiply;filter:url(#agua)}.chao text{font-family:B;fill:#2458d6}
+p{font:600 33px/1.24 H;color:#07304a}</style>
+<svg width="0" height="0"><filter id="agua" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="3" result="m"/><feDisplacementMap in="d" in2="m" scale="8" xChannelSelector="G" yChannelSelector="R"/><feGaussianBlur stdDeviation=".9"/></filter><filter id="luz"><feColorMatrix values="0 3.6 0 0 -2.75 0 3.6 0 0 -2.75 0 3.6 0 0 -2.75 0 0 0 1 0"/></filter></svg>
+<img src="pe-1.webp">
+<svg class="chao" width="1024" height="1536"><text x="34" y="560" font-size="640" letter-spacing="-18">Dá</text><text x="120" y="1056" font-size="640" letter-spacing="-18">pé.</text></svg>
+<img src="pe-1.webp" style="filter:url(#luz);mix-blend-mode:screen;opacity:.55"><img src="pe-mulher.webp">
+<p style="left:66px;top:1236px;width:350px">Natação para quem passou dos 60 e nunca aprendeu.</p>
+<p style="left:66px;top:1392px;width:900px;font-weight:500;font-size:28px;line-height:1.3">Terças e quintas, 7h30, na piscina rasa do Clube Municipal<br>de Vila Aurora. Aula experimental grátis em março.</p></html>

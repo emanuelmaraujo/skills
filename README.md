@@ -1,6 +1,6 @@
 # Skills
 
-Biblioteca de **<!-- count -->91<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **21 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, carreira, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
+Biblioteca de **<!-- count -->96<!-- /count --> [Agent Skills](https://agentskills.io/specification)** (organizadas em **16 grupos** e **12 perfis**) e **21 agentes especializados** para produto web, marca e produção visual, motion, engenharia de software, segurança defensiva, **pentest autorizado e investigação cibernética (DFIR, atribuição forense, análise de malware e cadeia de suprimentos, forense de agentes de IA, sandbox fail-closed, OSINT/CTI avançado e threat hunting)**, IA, negócio, gestão estratégica de TI, liderança, comunicação executiva, BI, automação corporativa, produtividade, aprendizagem, carreira, provas e pesquisa científica. Instalação, descoberta e uso verificados em **Claude Code**, **Codex** e **Antigravity** (com suporte adicional a Gemini CLI).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/lifecycle-dark.svg">
@@ -16,7 +16,7 @@ Requer Git e Python 3.10+. O instalador só usa a biblioteca padrão.
 ```sh
 git clone https://github.com/emanuelmaraujo/skills.git
 cd skills
-python scripts/skills.py install           # vincula as 91 skills em todos os ambientes
+python scripts/skills.py install           # vincula as 96 skills em todos os ambientes
 python scripts/agents.py install           # opcional: instala os 21 agentes (acionamento explícito)
 python scripts/skills.py doctor --probe    # verifica instalação e descoberta real por plataforma
 python scripts/agents.py status            # confere integridade e atualização dos agentes
@@ -184,13 +184,13 @@ O que isso mostra, e o que não mostra:
 | Perfil | Grupos | Skills | Para |
 | --- | --- | ---: | --- |
 | `core` | engineering-tdd-implementer, engineering-independent-review, secure-coding-baseline, frontend-visual-qa, visual-delivery-qa, executive-communication | 6 | Núcleo transversal: implementar com testes, revisar, codificar com segurança, verificar o que é entregue e comunicar. Mantido por `focus` em todo projeto. |
-| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 91 | Biblioteca inteira. |
+| `all` | web-build, web-quality, brand-visual, motion-media, social-growth, seo, engineering, appsec, infosec, cyber-investigation, ai, business, it-management, leadership-comms, office-analytics, learning-research | 96 | Biblioteca inteira. |
 | `web` | web-build, web-quality, seo | 18 | Produto web do conceito à verificação (inclui direção de arte). |
-| `creative` | brand-visual, motion-media, social-growth | 17 | Marca, peças, motion e campanhas. |
+| `creative` | brand-visual, motion-media, social-growth | 22 | Marca, peças, motion e campanhas. |
 | `engineering` | engineering, appsec, ai | 18 | Backend, APIs, SaaS e segurança de aplicação. |
 | `security` | appsec, infosec | 15 | Segurança de aplicações e da organização. |
 | `cyber-investigation` | cyber-investigation, appsec, infosec | 22 | Investigação cibernética autônoma: DFIR, malware, forense de agentes de IA, sandbox, OSINT/CTI, threat hunting e segurança defensiva. |
-| `business` | business, social-growth | 12 | Descoberta, investimento e entrega de projetos. |
+| `business` | business, social-growth | 14 | Descoberta, investimento e entrega de projetos. |
 | `executive` | business, it-management, leadership-comms, office-analytics | 20 | Gestão executiva, TI, liderança, BI, automação e documentos. |
 | `it-leadership` | it-management, leadership-comms, business, infosec | 23 | Coordenação e governança de TI, ITSM, liderança e segurança. |
 | `productivity` | office-analytics, leadership-comms | 8 | Documentos, planilhas, apresentações, BI, comunicação e liderança. |
@@ -233,32 +233,37 @@ O que isso mostra, e o que não mostra:
 | [`brand-identity-system`](skills/brand-identity-system/SKILL.md) | Brand and visual identity system beyond the logo: central idea, voice, typography, color, patterns, imagery, motion, sub-brands and recognition without the logo. Use when conceiving or evolving it; not for a single mark, one campaign or code tokens. |
 | [`logo-design`](skills/logo-design/SKILL.md) | Logos e logotipos: wordmarks, lettering, símbolos, monogramas, ligaturas e emblemas, do conceito aos masters vetoriais. Use ao criar, criticar ou redesenhar um logo; não para a identidade visual completa. |
 | [`logo-animation`](skills/logo-animation/SKILL.md) | Animação de logo e motion branding de marca aprovada: identidade cinética, logo reveals, morphing, lettering animado, vinhetas, loops e 3D. Use ao animar ou revisar; não para desenhar o logo. |
-| [`graphic-design-production`](skills/graphic-design-production/SKILL.md) | Peças gráficas estáticas: cartazes, flyers, banners, capas, mockups e infográficos. Use quando a entrega é uma composição estática; não para carrossel, Story ou post nem identidade de marca. |
+| [`graphic-design-production`](skills/graphic-design-production/SKILL.md) | Cartaz, flyer, banner, capa, mockup, infográfico e outras peças gráficas estáticas. Abra antes de desenhar: traz gerador de fotografia e ilustração, matéria gráfica e conferência do arquivo. Não para carrossel, Story ou post nem identidade de marca. |
 | [`editorial-diagram-design`](skills/editorial-diagram-design/SKILL.md) | Technical and editorial diagrams in HTML+SVG: architecture, ERD, sequence, state, dataflow, timeline, Sankey, Wardley, PR architecture diffs and one-page explainers. Use when designing them; not for logos, dashboards, video or SVG cleanup. |
 | [`vector-asset-production`](skills/vector-asset-production/SKILL.md) | SVG icons and vector assets: icon families, pictograms, highlight icons, spot illustrations and graphic marks, plus normalizing and optimizing SVGs from masters. Use when producing or accepting them; not for full logos or narrative animation. |
-| [`commercial-image-production`](skills/commercial-image-production/SKILL.md) | Imagens comerciais e fotografia de produto: foto, composição híbrida, geração ou edição por IA, cenas, fundos e variações. Use quando a entrega é a imagem; não para diagramar a peça final nem vetor. |
+| [`commercial-image-production`](skills/commercial-image-production/SKILL.md) | Fotografia de produto, cena, ilustração e textura como imagem pronta, criadas ou editadas. Abra antes de dizer que não há foto: traz gerador de imagem e busca em acervo aberto. Não para diagramar a peça final nem vetor. |
 | [`visual-delivery-qa`](skills/visual-delivery-qa/SKILL.md) | Revisa artes e PNGs exportados antes de postar (Stories, carrosséis, anúncios, mockups): fontes, cortes, contraste, legibilidade no celular, fatos e marca. Use ao liberar ou bloquear; não para web navegável nem vídeo. |
 
 </details>
 
 <details>
-<summary><b>Motion, vídeo e 3D</b> · 3 skills · <code>motion-media</code></summary>
+<summary><b>Motion, vídeo e 3D</b> · 6 skills · <code>motion-media</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
-| [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Programmatic video and code-driven explainers: storyboards, animated Stories/Reels, timed SVG, Canvas or 3D audiovisual sequences. Use when authoring an original piece in code; not for ordinary UI transitions. |
+| [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes do primeiro quadro: traz um filme pronto para rodar. Não para produto real em 3D, logo nem interface web. |
+| [`3d-scene-and-motion-production`](skills/3d-scene-and-motion-production/SKILL.md) | Product films, 3D scenes, product renders and cinematic 3D animation in Blender. Open before modelling: it brings a scene that already renders, materials, light and cameras. Not for GLB checks or browser 3D. |
+| [`sound-design-and-audio-production`](skills/sound-design-and-audio-production/SKILL.md) | Sound design, foley, ambience, music, narration, sonic logo and mix for a film or on their own. Open before making any sound: it brings real recordings and a listener that hears the result. Not for stream or loudness checks only. |
+| [`video-editing-and-post-production`](skills/video-editing-and-post-production/SKILL.md) | Film editing: cutting footage, rhythm, cutdowns, vertical reframing, colour grading, compositing, subtitles. Open before running ffmpeg on existing shots. Not for authoring animation or final file checks. |
 | [`video-delivery-qa`](skills/video-delivery-qa/SKILL.md) | Video delivery QA: use when accepting a finished video, caption file or media export against its contract (playback, streams, frames, captions, audio, alpha, channels). Not for authoring it. |
 | [`3d-asset-preflight`](skills/3d-asset-preflight/SKILL.md) | 3D asset preflight for GLB/glTF models and scenes: transforms, materials, scale and export budgets. Use when handing a model from a 3D editor to a web viewer or pipeline; not for building the interactive 3D page. |
 
 </details>
 
 <details>
-<summary><b>Conteúdo, campanhas e crescimento</b> · 5 skills · <code>social-growth</code></summary>
+<summary><b>Conteúdo, campanhas e crescimento</b> · 7 skills · <code>social-growth</code></summary>
 
 | Skill | Quando usar |
 | --- | --- |
+| [`commercial-copywriting`](skills/commercial-copywriting/SKILL.md) | Copy publicitária: título, slogan, anúncio, campanha, página de venda, e-mail comercial, nome. Abra antes de escrever a primeira frase, mesmo em texto curto: traz o método que tira a frase do genérico. Não para roteiro de vídeo nem e-mail interno. |
+| [`audiovisual-scriptwriting`](skills/audiovisual-scriptwriting/SKILL.md) | Roteiro de comercial, vídeo institucional, explicativo, Reels, locução e storyboard. Abra antes de escrever a primeira cena: traz formatos com tempo de fala e o teste da história. Não para animar, montar nem escrever anúncio estático. |
 | [`social-campaign-planning`](skills/social-campaign-planning/SKILL.md) | Planejamento de posts e campanhas sociais: o que publicar, para quem, com que frequência, calendário, voz, distribuição e métricas. Use para várias peças ou canais; não para escrever cada peça. |
-| [`social-content-production`](skills/social-content-production/SKILL.md) | Posts e roteiros para redes sociais: carrosséis, Reels, Stories, feed, thumbnails e anúncios, com hooks, legendas e CTAs. Use ao escrever e produzir as peças; não para calendário, estratégia nem impresso. |
+| [`social-content-production`](skills/social-content-production/SKILL.md) | Carrossel, Reels, Story, post, thumbnail e legenda para redes sociais. Abra antes de criar: traz gerador de imagem, formatos, zonas seguras e exportação das telas. Não para calendário, estratégia nem impresso. |
 | [`launch-and-adoption-planning`](skills/launch-and-adoption-planning/SKILL.md) | Lançamento e adoção de produtos, ferramentas técnicas e open source: developer marketing, quickstarts, demos, comunidades e medição honesta de adoção. Use ao planejar; não para mudança organizacional interna (organizational-change-management). |
 | [`growth-experiment-designer`](skills/growth-experiment-designer/SKILL.md) | A/B tests and experiments: design, randomization, sample planning, guardrails and statistical decision rules. Use when planning a test; not for a general usability review. |
 | [`marketing-analytics-engineer`](skills/marketing-analytics-engineer/SKILL.md) | Web analytics and tracking: event taxonomies, attribution identifiers and funnel instrumentation. Use when implementing or auditing them; not for interpreting an A/B test alone. |
@@ -397,7 +402,7 @@ O que isso mostra, e o que não mostra:
 | [`business-intelligence-analysis`](skills/business-intelligence-analysis/SKILL.md) | BI e KPIs: OKRs/BSC, estatística aplicada, variação/mix-shift, reconciliação e modelagem dimensional/semântica (Power BI, DAX, SQL, Python). Use ao estruturar indicadores; não para UI web de dashboards nem fórmulas de planilhas. |
 | [`corporate-document-production`](skills/corporate-document-production/SKILL.md) | Documentos corporativos Word/PDF: relatórios, pareceres, políticas, manuais, atas e propostas, com formatação e verificação visual. Use ao produzir ou editar .docx/PDF; não para planilhas, slides nem e-mails curtos. |
 | [`spreadsheet-analysis-engineering`](skills/spreadsheet-analysis-engineering/SKILL.md) | Planilhas Excel e Google Sheets (.xlsx, .xlsm, CSV): orçamentos, conciliações, tabelas dinâmicas, Power Query e fórmulas com recálculo. Use ao criar, estruturar ou auditar; não para DAX em Power BI nem relatórios narrativos. |
-| [`executive-presentation-design`](skills/executive-presentation-design/SKILL.md) | Apresentações executivas, slides e decks (PowerPoint .pptx, Google Slides, HTML): títulos de ação, gráficos e objetos nativos editáveis e QA visual. Use ao estruturar ou revisar; não para relatórios Word/PDF nem peças sociais. |
+| [`executive-presentation-design`](skills/executive-presentation-design/SKILL.md) | Apresentações, slides e decks .pptx (executivo, comercial, pitch, aula). Abra antes de começar um deck: traz a ferramenta que monta e mostra os slides. Não para relatório Word/PDF nem peça social. |
 | [`professional-productivity-management`](skills/professional-productivity-management/SKILL.md) | Rotina semanal e reuniões: preparação e síntese de atas, compromissos, prioridades, triagem de pendências, arquivos e consolidação de notas. Use ao organizar o trabalho; não para cronogramas formais nem captura automática de e-mail. |
 
 </details>

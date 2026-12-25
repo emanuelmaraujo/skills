@@ -1,0 +1,557 @@
+{
+"seconds": 15.4,
+"cues": [
+{
+"t": 0,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 13.6,
+"out": 14.6,
+"level": true,
+"gain": 3,
+"pan": -0.6,
+"dist": 0.5,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 0,
+"bus": "lugar",
+"file": "audio/r01-26-crickets-chirping-at-night.flac",
+"loop": 11.15,
+"gain": -19,
+"dist": 0.8,
+"eq": [
+300,
+6000
+]
+},
+{
+"t": 0.15,
+"bus": "foley",
+"file": "audio/hmnsnor-snoring-breathing-nose.flac",
+"in": 1.35,
+"out": 2.65,
+"level": true,
+"gain": 0,
+"pan": 0.2
+},
+{
+"t": 0.85,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 14.5,
+"out": 15.5,
+"level": true,
+"gain": 3,
+"pan": -0.2,
+"dist": 0.3,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 1.5,
+"bus": "foley",
+"file": "audio/hmnsnor-snoring-breathing-nose.flac",
+"in": 4.35,
+"out": 5.4,
+"level": true,
+"gain": 0,
+"pan": 0.2,
+"fade_out": 0.02
+},
+{
+"t": 1.7,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 19.8,
+"out": 20.900000000000002,
+"level": true,
+"gain": 6,
+"pan": 0.15,
+"dist": 0.05,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 2.44,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 8,
+"gain": -7,
+"pan": 0.2
+},
+{
+"t": 2.6,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 24.8,
+"out": 25.700000000000003,
+"level": true,
+"gain": 3,
+"pan": -0.1,
+"dist": 0.45,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 3.0,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.45,
+"seconds": 0.5,
+"gain": -5
+},
+{
+"t": 3.25,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.45,
+"seconds": 0.5,
+"gain": -5
+},
+{
+"t": 3.35,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 26.3,
+"out": 27.200000000000003,
+"level": true,
+"gain": 3,
+"pan": -0.4,
+"dist": 0.35,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 3.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G#2",
+"strength": 0.45,
+"seconds": 0.5,
+"gain": -5
+},
+{
+"t": 4.0,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.45,
+"seconds": 0.5,
+"gain": -5
+},
+{
+"t": 4.1,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 31.3,
+"out": 32.300000000000004,
+"level": true,
+"gain": 3,
+"pan": -0.3,
+"dist": 0.5,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 4.25,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.45,
+"seconds": 0.5,
+"gain": -5
+},
+{
+"t": 4.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G#2",
+"strength": 0.45,
+"seconds": 0.5,
+"gain": -5
+},
+{
+"t": 4.95,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 23.8,
+"out": 24.900000000000002,
+"level": true,
+"gain": 3,
+"pan": -0.75,
+"dist": 0.3,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 5.0,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 10,
+"gain": -6,
+"pan": 0.2
+},
+{
+"t": 5.15,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 11,
+"gain": -6,
+"pan": 0.2
+},
+{
+"t": 5.2,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.35,
+"seconds": 0.16,
+"gain": -6
+},
+{
+"t": 5.325,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D#3",
+"strength": 0.43,
+"seconds": 0.16,
+"gain": -6
+},
+{
+"t": 5.45,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.51,
+"seconds": 0.16,
+"gain": -6
+},
+{
+"t": 5.575,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "F3",
+"strength": 0.59,
+"seconds": 0.16,
+"gain": -6
+},
+{
+"t": 5.7,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "F#3",
+"strength": 0.6699999999999999,
+"seconds": 0.16,
+"gain": -6
+},
+{
+"t": 5.825,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "G3",
+"strength": 0.75,
+"seconds": 0.16,
+"gain": -6
+},
+{
+"t": 6.02,
+"bus": "palma",
+"file": "audio/hmnskin-cu-applause-single-person-clapping.flac",
+"take": 2,
+"gain": 9,
+"pan": -0.35
+},
+{
+"t": 6.02,
+"bus": "palma",
+"voice": "thud",
+"freq": 75,
+"seconds": 0.25,
+"strength": 0.7,
+"gain": -6
+},
+{
+"t": 6.08,
+"bus": "foley",
+"file": "audio/cermmisc-cu-ceramic-plate-spinning-short.flac",
+"take": 2,
+"gain": -17,
+"pan": -0.1
+},
+{
+"t": 8.5,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 14.6,
+"out": 15.2,
+"level": true,
+"gain": 3,
+"pan": 0.4,
+"dist": 0.45,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 8.95,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 19.9,
+"out": 20.45,
+"level": true,
+"gain": 6,
+"pan": 0,
+"dist": 0.1,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 9.35,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 24.9,
+"out": 25.42,
+"level": true,
+"gain": 6,
+"pan": 0.05,
+"dist": 0,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 10.47,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.7,
+"seconds": 0.4,
+"gain": -3
+},
+{
+"t": 10.75,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "G#2",
+"strength": 0.6,
+"seconds": 0.5,
+"gain": -3
+},
+{
+"t": 11.15,
+"bus": "foley",
+"file": "audio/mechswtch-cu-lamp-switch-with-pull-chain.flac",
+"take": 0,
+"gain": 7,
+"pan": 0.25
+},
+{
+"t": 11.4,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 26.4,
+"out": 27.2,
+"level": true,
+"gain": 0,
+"pan": 0.5,
+"dist": 0.5,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 11.95,
+"bus": "palma",
+"file": "audio/hmnskin-cu-applause-single-person-clapping.flac",
+"take": 7,
+"gain": 5,
+"pan": 0.05
+},
+{
+"t": 12.05,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 31.4,
+"out": 31.85,
+"level": true,
+"gain": 0,
+"pan": -0.3,
+"dist": 0.4,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 12.35,
+"bus": "foley",
+"file": "audio/mechswtch-cu-lamp-switch-with-pull-chain.flac",
+"take": 1,
+"gain": 7,
+"pan": 0.25
+},
+{
+"t": 12.4,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 14.6,
+"out": 15.25,
+"level": true,
+"gain": 0,
+"pan": 0.6,
+"dist": 0.45,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 12.95,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D3",
+"strength": 0.9,
+"seconds": 0.9,
+"gain": 0,
+"bend": [
+0,
+-4
+]
+},
+{
+"t": 12.95,
+"bus": "foley",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -1,
+"tune": 5
+},
+{
+"t": 12.95,
+"bus": "foley",
+"file": "audio/toontwang-mcu-springy.flac",
+"take": 11,
+"gain": 5,
+"pan": 0.3,
+"seconds": 0.8
+},
+{
+"t": 13.2,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 24.8,
+"out": 25.700000000000003,
+"level": true,
+"gain": 0,
+"pan": 0.4,
+"dist": 0.45,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 13.2,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "A4",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -6
+},
+{
+"t": 13.45,
+"bus": "musica",
+"instrument": "audio/clarinet-short",
+"note": "F#4",
+"strength": 0.5,
+"seconds": 0.3,
+"gain": -6
+},
+{
+"t": 14.0,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D3",
+"strength": 0.9,
+"seconds": 0.9,
+"gain": -5,
+"bend": [
+0,
+-4
+]
+},
+{
+"t": 14.0,
+"bus": "foley",
+"file": "audio/muscperc-cu-bongo-small-hit.flac",
+"take": "next",
+"gain": -6,
+"tune": 5
+},
+{
+"t": 14.0,
+"bus": "foley",
+"file": "audio/toontwang-mcu-springy.flac",
+"take": 11,
+"gain": 0,
+"pan": 0.3,
+"seconds": 0.8
+},
+{
+"t": 14.1,
+"bus": "mosca",
+"file": "audio/anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+"in": 31.3,
+"out": 32.6,
+"level": true,
+"gain": 0,
+"pan": 0.4,
+"dist": 0.55,
+"fade_in": 0.09,
+"fade_out": 0.12
+},
+{
+"t": 14.75,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": [
+"D4",
+"F#4",
+"D5"
+],
+"strength": 0.6,
+"seconds": 0.6,
+"gain": -3
+},
+{
+"t": 14.75,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "D3",
+"strength": 0.6,
+"seconds": 0.4,
+"gain": -3
+}
+],
+"space": {
+"room": [
+5,
+4,
+3
+],
+"walls": "plaster"
+},
+"buses": {
+"lugar": {
+"gain": 0,
+"verb": -20
+},
+"mosca": {
+"gain": 0,
+"verb": -4
+}
+},
+"silences": [
+{
+"from": 6.5,
+"to": 7.38,
+"db": -30
+}
+]
+}

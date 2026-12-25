@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>Baile da Xepa</title>
+<style>@font-face{font-family:Anybody;src:url(Anybody.ttf);font-weight:100 900}html,body{margin:0;background:#111}canvas{display:block}</style><canvas></canvas>
+<script src="motion.js"></script><script src="letras.js"></script><script src="tipo.js"></script><script>
+/* Colagem em stop motion: pernas em meio-tom, legumes em foto, papel rasgado. Tudo a 12 desenhos por segundo e sempre no compasso (120 bpm). */
+const W=1920,H=1080,S=13,B=.5,Q=W/1672,c=document.querySelector('canvas'),g=c.getContext('2d'),dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';
+const {ramp,lerp,clamp,track,spring,hash,noise,TAU}=M;
+const T={stop:2,land:[2.25,2.5,2.75,3.0],dance:3.5,crouch:7.55,jump:8,letters:[8.5,8.75,9,9.25],awn:9.5,info:11};
+const events=[...[0,.25,.5,.75,1,1.25,1.5,1.75].map(t=>({t,kind:'passo'})),{t:T.stop,kind:'batida'},...T.land.map((t,i)=>({t,kind:'legume'+i})),...[...Array(8)].map((_,i)=>({t:3.5+i*.5,kind:'tempo'})),{t:6.5,kind:'giro'},{t:T.jump,kind:'salto'},...T.letters.map(t=>({t,kind:'letra'})),...[...Array(7)].map((_,i)=>({t:T.awn+i*.125,kind:'toldo'}))];
+const I={},names=['toldo','awning-8',...[2,3,4,5,6,7,9,10,11,12,13].map(i=>'awning-'+i),'berinjela','abacaxi','pimentao','cebola',...[1,2,3,4].flatMap(i=>['coxa'+i,'perna'+i,'braco'+i,'mao'+i])];
+const ready=Promise.all([document.fonts.load('800 60px Anybody'),(async()=>{const i=I.set=new Image();i.src='set.webp';await i.decode()})(),...names.map(f=>{const i=I[f]=new Image();i.src='p/'+f+'.webp';return i.decode()})]);
+/* ---------- papel: toda peça é pousada à mão, então nunca volta ao mesmo lugar */
+let tick=0;const jit=(k,a=1.3)=>(hash(k,tick)-.5)*2*a;
+const sh=(on,d=1)=>{g.shadowColor=on?'rgba(40,0,40,.36)':'transparent';g.shadowBlur=on?11*d*dpr*zoom:0;g.shadowOffsetX=on?-13*d*dpr*zoom:0;g.shadowOffsetY=on?15*d*dpr*zoom:0};let zoom=1;
+const HINGE={coxa1:[.62,70,.36,60],coxa2:[.62,70,.36,60],coxa3:[.62,70,.36,60],coxa4:[.47,60,.40,55],perna1:[.60,60,.48,16],perna2:[.56,60,.50,16],perna3:[.56,60,.50,16],perna4:[.57,60,.50,16],braco1:[.62,75,.28,55],braco2:[.6,75,.3,55],braco3:[.6,75,.3,55],braco4:[.6,75,.3,55],mao1:[.5,50,.5,150],mao2:[.5,55,.5,150],mao3:[.5,60,.5,90],mao4:[.32,55,.45,200]};
+const len=(n,k)=>{const h=HINGE[n],i=I[n];return Math.hypot((h[2]-h[0])*i.width,i.height-h[1]-h[3])*k};
+/* põe a peça com a dobradiça a em A e a dobradiça b apontando para B */
+function bone(n,A,Bp,k,key){const h=HINGE[n],i=I[n],ax=h[0]*i.width,ay=h[1],bx=h[2]*i.width,by=i.height-h[3],r=Math.atan2(Bp[1]-A[1],Bp[0]-A[0])-Math.atan2(by-ay,bx-ax)+jit(key,.008);
+ g.save();g.translate(A[0]+jit(key+.1,.9),A[1]+jit(key+.2,.9));g.rotate(r);g.scale(k,k);g.drawImage(i,-ax,-ay);g.restore()}
+const knee=(a,b,l1,l2,s)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),m=(l1+l2)*.997;if(d>m){b=[a[0]+dx/d*m,a[1]+dy/d*m];dx=b[0]-a[0];dy=b[1]-a[1];d=m}d=Math.max(d,Math.abs(l1-l2)+2);const c1=(l1*l1+d*d-l2*l2)/(2*l1*d),q=Math.atan2(dy,dx)+s*Math.acos(clamp(c1,-1,1));return[[a[0]+Math.cos(q)*l1,a[1]+Math.sin(q)*l1],b]};
+function limb2(u,l,A,Bp,k,s,key){const [K,E]=knee(A,Bp,len(u,k),len(l,k),s);sh(1,.7);bone(l,K,E,k,key);bone(u,A,K,k,key+.5)}
+/* ---------- personagens */
+const FY=962,LK=.40,AK=.335,X=[330,745,1165,1590];
+const V=[{n:'berinjela',k:.70,sink:44},{n:'abacaxi',k:.74,sink:44},{n:'pimentao',k:.70,sink:60},{n:'cebola',k:.66,sink:34}];
+const beat=t=>t/B;
+/* a coreografia inteira: pés, quadril, inclinação e braços em função do tempo musical */
+function pose(i,t){const L=len('coxa1',LK)+len('perna1',LK),stand=FY-L*.955;const o={x:X[i],hip:stand,lean:0,flip:1,f:[[ -34,0],[38,0]],arm:[[-150,60],[150,60]],air:0};
+ const b=beat(t),ph=b*Math.PI;
+ if(t<T.stop){/* entram andando, pernas sem dono; compasso de colcheia */const e=1-(1-t/T.stop)**1;o.x=lerp(X[i]+980+ (i?0:-520),X[i],Math.min(1,e*1.0+.0));if(i==0)o.x=lerp(X[0]+640,X[0],e);
+  const p=t/B+ (i%2)*.5;for(const k of[0,1]){const s=M.step(p+k*.5,{stride:230,duty:.56,lift:88});o.f[k]=[s.x+ (k?6:-6),s.y]}o.hip+=Math.abs(Math.sin(p*TAU))*-14+10;return o}
+ const ld=t-T.land[i];
+ if(t<T.dance){const st=t-T.stop;if(st<.17){o.hip+=16}if(ld>=0){const q=spring(ld,3.2,.38);o.hip+=(1-q)*105*(ld<.02?1:1);o.squash=(1-q)*.32;o.arm=[[-190,-150*(1-q)*3+40],[190,-150*(1-q)*3+40]]}else if(ld>-.17)o.hip+=8;return o}
+ const d=(t-T.dance)/B,bar=d%4,side=i%2?1:-1;
+ if(t<T.crouch){const bounce=Math.abs(Math.sin(d*Math.PI));o.hip+=26*(1-bounce)-6;o.squash=.07*(1-bounce);
+  if(d<4){/* passo para o lado, junta, volta */const sw=[0,1,1,0,0][Math.floor(bar)+0],nx=[1,1,0,0][Math.floor(bar)],u=ramp(bar%1,0,.5,'inOut');const m=lerp(sw,nx,u)*side*-1;o.x+=m*62;o.lean=Math.sin(d*Math.PI)*.10*side;
+   const lead=Math.floor(bar)%2==0;for(const k of[0,1]){const mv=(lead&&(k==(side<0?1:0)))||(!lead&&(k==(side<0?0:1)));if(mv&&bar%1<.5)o.f[k][1]=-Math.sin(bar%1*TAU)*46}
+   const s=Math.sin(d*Math.PI);o.arm=[[-165-30*s,-40-120*s],[165-30*s,-40+120*s]]}
+  else{/* chute no tempo, junta no contratempo; giro de papel no fim */const k=Math.floor(d)%2,u=d%1,kick=Math.sin(clamp(u/.72)*Math.PI);const fk=(k+(i%2))%2;
+   o.f[fk]=[lerp(o.f[fk][0],-215,kick),-175*kick];o.lean=.15*kick;o.x+=20*kick;const s=k?1:-1;o.arm=[[-150-40*kick,-150*s*kick-30],[160,150*s*kick-30]];
+   if(d>=6&&d<7){const v=(d-6);o.flip=[1,.42,-.12,-.8,-1,-.3,.5,1][Math.min(7,Math.floor(v*8))];o.air=-120*Math.sin(v*Math.PI);o.f=[[-30,-20*Math.sin(v*Math.PI)],[34,-55*Math.sin(v*Math.PI)]];o.lean=0;o.arm=[[-60,-210],[60,-210]]}}
+  return o}
+ if(t<T.jump){const u=ramp(t,T.crouch,T.crouch+.25,'out');o.hip+=120*u;o.squash=.17*u;o.arm=[[-170,150*u],[170,150*u]];o.lean=.05*u;return o}
+ const h=t-T.jump,air=.5+(i*.0);
+ if(h<air){const u=h/air,y=-440*4*u*(1-u);o.air=y;const tuck=Math.sin(u*Math.PI);o.f=[[-70*tuck-34,-60*tuck],[90*tuck+38,-120*tuck]];o.arm=[[-120,-230],[120,-230]];return o}
+ /* segundo ato: as mesmas pernas, agora com as letras */
+ const lt=t-T.letters[i],d2=(t-8.5)/B;const bounce=Math.abs(Math.sin(d2*Math.PI));
+ if(lt<0){const q=spring(h-air,3.4,.4);o.hip+=(1-q)*70;return o}
+ const q=spring(lt,3.2,.38),go=ramp(t,9.6,9.9);o.hip+=(1-q)*95+go*(22*(1-bounce)-4);o.squash=(1-q)*.30+go*.05*(1-bounce);
+ const k=Math.floor(d2)%2,u=d2%1,kick=go*Math.sin(clamp(u/.75)*Math.PI),fk=(k+i)%2;if(Math.floor(d2/2)%2==0)o.f[fk]=[lerp(o.f[fk][0],-150,kick),-105*kick];else{o.f[fk][1]=-60*kick;o.x+=Math.sin(d2*Math.PI)*16*go}
+ o.lean=go*Math.sin(d2*Math.PI+i*.0)*.055;o.arm=null;return o}
+function arms(i,o,sx,sy,back,key){if(!o.arm)return;const n=i+1,a=o.arm[back?1:0],s=back?1:-1;const A=[s*sx,sy];g.save();if(back){g.translate(A[0],A[1]);g.scale(-1,1);g.translate(-A[0],-A[1]);const t=[A[0]-(a[0]-0)+0,A[1]+a[1]];limb2('braco'+n,'mao'+n,A,[A[0]-Math.abs(a[0]),t[1]],AK,-1,key)}else limb2('braco'+n,'mao'+n,A,[A[0]-Math.abs(a[0]),A[1]+a[1]],AK,-1,key);g.restore()}
+/* ---------- letras recortadas */
+const LET=['X','E','P','A'],LC=['#d3e51b','#e8141f','#f4efe6','#d3e51b'],LH=410;
+const cut=(()=>{const m={};return(ch,cap,w)=>{const id=ch+cap+w;if(m[id])return m[id];const L=Tipo.word(ch,{cap,w:()=>w,warp:(x,y)=>[x+(hash(Math.round(x),Math.round(y))-.5)*cap*.016,y+(hash(Math.round(y),Math.round(x)+9)-.5)*cap*.016]});return m[id]={p:L[0].path,w:L.width}}})();
+function letter(ch,x,y,cap,w,col,key,lift=1){const L=cut(ch,cap,w);g.save();g.translate(x-L.w/2,y);sh(1,lift);g.lineJoin='round';g.strokeStyle='#f7f2ea';g.lineWidth=cap*.05;g.stroke(L.p);sh(0);g.fillStyle=col;g.fill(L.p);g.clip(L.p);g.globalCompositeOperation='multiply';g.globalAlpha=.5;g.drawImage(gray(),-30+hash(key)*-200,-cap*1.3-hash(key,2)*200,1100,900);g.restore()}
+let gr;const gray=()=>{if(gr)return gr;const k=document.createElement('canvas');k.width=1100;k.height=620;const x=k.getContext('2d');x.filter='grayscale(1) contrast(2.6) brightness(1.28)';x.drawImage(I.set,60,40,1100,620,0,0,1100,620);return gr=k};
+function person(i,t){const o=pose(i,t),key=i*10+1,sq=o.squash||0;g.save();g.translate(o.x,0);g.scale(o.flip,1);
+ const hip=o.hip+o.air,hp=[[-26,hip],[30,hip+4]];
+ /* sombra de contato no chão */
+ const up=clamp(-o.air/440);g.save();sh(0);g.fillStyle='rgba(0,0,60,'+(.34*(1-up*.8))+')';for(const f of o.f){const l=clamp(1+f[1]/160,.2,1);g.beginPath();g.ellipse(f[0]-20,FY+4,72*l*(1-up*.4),10*l,0,0,TAU);g.fill()}g.restore();
+ const second=t>=T.letters[i],veg=t>=T.land[i]-.42&&t<9.2;
+ const v=V[i],im=I[v.n],bodyY=(()=>{if(t<T.land[i]){const u=clamp((t-T.land[i]+.42)/.42);return-(1-u*u)*900}if(t<T.jump)return 0;const h=t-T.jump;return-(h*2600-h*h*520)})();
+ if(veg&&!second)arms(i,o,v.n=='cebola'?105:80,hip+bodyY-(v.n=='pimentao'?190:150)*1,1,key+3);
+ limb2('coxa'+(i+1),'perna'+(i+1),hp[1],[o.f[1][0],FY+o.f[1][1]+o.air],LK,1,key);
+ limb2('coxa'+(i+1),'perna'+(i+1),hp[0],[o.f[0][0],FY+o.f[0][1]+o.air],LK,1,key+1);
+ if(veg&&bodyY>-1300){const lag=t>T.dance&&t<T.jump?M.stepped(noise(t*2,i),12)*.02:0;g.save();g.translate(jit(key+5),hip+v.sink+bodyY+jit(key+6));g.rotate(o.lean+lag+(bodyY<0?bodyY*.00022*(i%2?1:-1):0)+jit(key+7,.008));g.scale(v.k*(1+sq*.7),v.k*(1-sq));sh(1);g.drawImage(im,-im.width/2,-im.height);g.restore();
+  arms(i,o,v.n=='cebola'?120:84,hip+bodyY-(v.n=='pimentao'?185:145)+sq*90,0,key+4)}
+ const la=t-T.letters[i]+.42;if(la>0){const u=clamp(la/.42),fy=-(1-u*u)*900;g.save();g.translate(jit(key+5),hip+30+fy+jit(key+6));g.rotate(o.lean+(1-u)*.25*(i%2?1:-1)+jit(key+7,.007));g.scale(1+sq*.6,1-sq);letter(LET[i],0,0,LH,[.92,1.0,1.08,1.0][i],LC[i],i);g.restore()}
+ g.restore()}
+/* ---------- cenário */
+const pulse=t=>{const p=(t/B)%1;return Math.exp(-5*p)};
+function sun(t){const x=1755,y=345,k=1+.07*pulse(t);g.save();g.translate(x+jit(90),y+jit(91));sh(1,.8);const d=I['awning-8'];g.save();g.scale(k*.92,k*.92);g.drawImage(d,-d.width/2,-d.height/2);g.restore();
+ const r=Math.floor(t/B)*.16;[3,11,13,3,11,13,3,11,13].forEach((n,j)=>{const im=I['awning-'+n],base={3:0,11:-.27,13:.23}[n];g.save();g.rotate(j/9*TAU+r+jit(92+j,.02));g.translate(0,-(176+26*pulse(t)));g.rotate(base);g.scale(.62,.62);g.drawImage(im,-im.width/2,-im.height/2);g.restore()});g.restore()}
+const STRIPE=[95,230,370,513,664,812,960,1108,1257,1400,1525],BD='BAILE DA';
+function awning(t){const y=-86+track([[0,-330],[2.0,-330,'in'],[2.25,0,'in'],[2.34,-16,'out'],[2.5,0]],t),sway=Math.sin(t*TAU/2)*.004;g.save();g.translate(860+jit(80),y+jit(81));g.rotate(sway+jit(82,.0015));sh(1,1.5);g.scale(1.1,1);g.drawImage(I.toldo,-804,0);g.scale(1/1.1,1);
+ [...BD].forEach((ch,j)=>{if(ch==' ')return;const at=T.awn+(j>5?j-1:j)*.125,h=t-at;if(h<-.09)return;const k=h<0?1.5:1+.12*Math.exp(-12*h),sx=STRIPE[j+2]-804;g.save();g.translate(sx*1.1,226);g.rotate((hash(j,5)-.5)*.10+(5-(j+2))*-.028+jit(100+j,.008));g.scale(k,k);letter(ch,0,0,96,.8,(j+2)%2?'#e8141f':'#1b3bd6',j+20,h<0?1.6:.45);g.restore()});g.restore()}
+function draw(t0){const t=M.stepped(t0,12)+1e-4;tick=Math.floor(t0*12+1e-6);g.setTransform(dpr,0,0,dpr,0,0);M.begin(W,H);
+ const hits=[...T.land,...T.letters],shake=hits.reduce((a,q)=>a+(t>=q&&t<q+.2?Math.exp(-14*(t-q)):0),0)+(t>=8.5&&t<8.7?.8:0);
+ const cam=track([[0,[960,800,1.75]],[1.0,[960,800,1.45],'inOut'],[2.0,[930,700,1.12]],[2.25,[960,540,1.0],'out'],[S,[960,540,1.0]]],t);zoom=cam[2];
+ const hw=W/2/cam[2],hh=H/2/cam[2],cx=clamp(cam[0],hw,W-hw),cy=clamp(cam[1],hh,H-hh);
+ g.save();g.translate(W/2,H/2+shake*9*(tick%2?1:-1));g.scale(cam[2]*(1+.006*shake),cam[2]*(1+.006*shake));g.translate(-cx,-cy);
+ sh(0);g.drawImage(I.set,-10,-10,W+20,H+20);sun(t);
+ for(const i of[3,2,1,0])person(i,t);awning(t);
+ if(t>T.info-.1){const s='Sábado, do meio-dia até acabar. Largo da Feira.';const w=1040,x=W/2,y=1030,k=t<T.info?1.12:1;g.save();g.translate(x+jit(70),y+jit(71));g.rotate(-.008+jit(72,.002));g.scale(k,k);sh(1,.7);g.fillStyle='#f7f2ea';g.beginPath();for(let j=0;j<=40;j++)g.lineTo(-w/2+w*j/40,-34+(hash(j,3)-.5)*5);for(let j=0;j<=40;j++)g.lineTo(w/2-w*j/40,30+(hash(j,4)-.5)*5);g.fill();sh(0);g.restore();M.words(g,t,s,{x,y:y-22,size:38,font:'Anybody',weight:800,color:'#1b2fae',align:'center',from:T.info-.1,to:S+1,fade:.01})}
+ g.restore();
+ /* luz de estúdio que varia um nada entre um clique e outro */
+ g.fillStyle=`rgba(255,240,210,${.02+.035*hash(tick,77)})`;g.fillRect(0,0,W,H)}
+M.define({width:W,height:H,fps:24,seconds:S,draw,events,ready});
+</script>

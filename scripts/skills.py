@@ -1020,7 +1020,7 @@ def route_check(head: int | None = None) -> dict:
 
 # --------------------------------------------------------------------------- activation lint
 
-WHEN_CUES = re.compile(r"\b(use (when|for|to)|quando|use para|use ao|ao |when )", re.I)
+WHEN_CUES = re.compile(r"\b(use (when|for|to)|quando|abra antes|open before|use para|use ao|ao |when )", re.I)
 BOUNDARY_CUES = re.compile(r"\b(not for|not when|não|nao|instead|em vez|without|sem )", re.I)
 
 
@@ -1267,6 +1267,8 @@ HIGH_IMPACT_RE = re.compile(
     re.I,
 )
 
+WEB_WORDS_RE = re.compile(r"\b(site|website|web|p[aá]gina|page|landing|navegador|browser|webgl|three\.?js|r3f|scroll\w*|app|portf[oó]lio)\b", re.I)
+
 # Multi-domain intent rules with priority & optional stage hints for multidisciplinary composition.
 DISCOVERY_INTENTS = [
     (re.compile(r"\b(dfir|forense|timeline utc|malware|prompt injection|pentest|auditoria de seguran[cç]a|owasp)\b", re.I),
@@ -1289,6 +1291,52 @@ DISCOVERY_INTENTS = [
      {"domain": "web-experience", "workflow": "web-product", "tier": "flagship", "surface": "experience", "priority": 86,
       "stage_hint": "art-direction+build-experience-ui",
       "boost": ["web-design-orchestrator", "product-art-direction", "premium-landing-builder", "web-motion-engineer", "frontend-visual-qa"]}),
+    # Creative work. Films outrank the web rule above: "3D" alone used to send a product film to a site builder.
+    (re.compile(r"\b(blender|(?:v[ií]deo|filme|abertura|vinheta|anima[cç][aã]o|cena|render|film|scene)\w*(?:\s+\w+){0,2}\s+(?:em\s+)?3d|3d\s+(?:render|film|animation|scene|cinem\w*))\b", re.I),
+     {"domain": "creative-film-3d", "workflow": "creative-production", "tier": "product", "surface": "film-3d", "priority": 89,
+      "stage_hint": "shot+look+motion+sound",
+      "boost": ["3d-scene-and-motion-production", "sound-design-and-audio-production"]}),
+    (re.compile(r"\b(corte (?:uma|a) vers[aã]o|vers[aã]o (?:curta|vertical|reduzida)|editar? (?:o|um|este|meu) v[ií]deo|edi[cç][aã]o de v[ií]deo|legendar?\b.{0,20}v[ií]deo|color grad\w*|cutdown|edit (?:this|the|my) (?:video|footage))\b", re.I),
+     {"domain": "creative-edit", "workflow": "creative-production", "tier": "standard", "surface": "edit", "priority": 88,
+      "stage_hint": "log+cut+finish",
+      "boost": ["video-editing-and-post-production"]}),
+    (re.compile(r"\b(efeitos? sonoros?|sound design|trilha sonora|sonoplastia|(?:logo|identidade) sonor[ao]|sonic logo|mixagem|foley)\b", re.I),
+     {"domain": "creative-sound", "workflow": "creative-production", "tier": "standard", "surface": "film-2d", "priority": 87,
+      "stage_hint": "spot+source+mix",
+      "boost": ["sound-design-and-audio-production"]}),
+    (re.compile(r"\b(roteiro (?:de|para|do) (?:um |uma |o |a )?(?:\w+ )?(?:v[ií]deo|comercial|filme|reels?|explicativo|institucional)|locu[cç][aã]o|storyboard|video script)\b", re.I),
+     {"domain": "creative-script", "workflow": "creative-production", "tier": "standard", "surface": "film-2d", "priority": 87,
+      "stage_hint": "premise+two-columns",
+      "boost": ["audiovisual-scriptwriting"]}),
+    (re.compile(r"\b((?:crie|fa[cç]a|produza|anime|create|make|quero|preciso de)\b.{0,40}\b(?:v[ií]deo|filme|comercial|anima[cç][aã]o|motion|video|animation)|v[ií]deo (?:animado|explicativo|publicit[aá]rio)|motion graphics)\b", re.I),
+     {"domain": "creative-film-2d", "workflow": "creative-production", "tier": "product", "surface": "film-2d", "priority": 87.5,
+      "stage_hint": "script+motion+sound",
+      "boost": ["audiovisual-scriptwriting", "code-driven-motion-storytelling", "sound-design-and-audio-production"]}),
+    (re.compile(r"\b(cartaz\w*|p[oô]ster\w*|flyer\w*|panfleto\w*|banner\w*|outdoor|infogr[aá]fico\w*|capa de (?:livro|disco|revista)|embalage(?:m|ns)|rótulo\w*)\b", re.I),
+     {"domain": "creative-still", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 82,
+      "stage_hint": "idea+words+composition",
+      "boost": ["graphic-design-production", "commercial-copywriting"]}),
+    (re.compile(r"\b(carross?el|carross[eé]is|stories|reels?|(?:um|uma|o|a|novo|pr[oó]ximo|de|instagram) story(?! points?)|(?:post|an[uú]ncio)s? (?:para|de|do|no) (?:o |meu |nosso )?(?:instagram|linkedin|feed|facebook|tiktok))\b", re.I),
+     {"domain": "creative-sequence", "workflow": "creative-production", "tier": "standard", "surface": "sequence", "priority": 81,
+      "stage_hint": "point+sequence",
+      "boost": ["social-content-production", "commercial-copywriting"]}),
+    (re.compile(r"\b(slogan\w*|copy(?:writing)?|headline\w*|campanha (?:publicit[aá]ria|de lan[cç]amento)|texto (?:do|de|para) (?:um )?an[uú]ncio|t[ií]tulo (?:do|de|para) (?:um |o |meu )?an[uú]ncio)\b", re.I),
+     {"domain": "creative-copy", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 80,
+      "stage_hint": "truth+words",
+      "boost": ["commercial-copywriting"]}),
+    # A bare "ad" names no medium: a still unless a more specific rule (film, sequence, copy) also matched.
+    (re.compile(r"\b(?:crie|cria|fa[cç]a|faz|produza|desenhe|monte|quero|preciso de)\b.{0,25}\ban[uú]ncios?\b", re.I),
+     {"domain": "creative-still", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 78,
+      "stage_hint": "idea+words+composition",
+      "boost": ["graphic-design-production"]}),
+    (re.compile(r"\b(?:crie|cria|fa[cç]a|faz|desenhe|redesenhe|refa[cç]a|quero|preciso de|create|design|make)\s+(?:(?:um|uma|o|a|meu|minha|novo|nova|an|the|my|new)\s+){0,2}(?:logo|logotipo|logomarca|wordmark|monograma)\b(?!\s+(?:animad|em movimento|sonor|anima))", re.I),
+     {"domain": "logo", "workflow": None, "tier": "standard", "surface": None, "priority": 78,
+      "stage_hint": "mark",
+      "boost": ["logo-design"]}),
+    (re.compile(r"\b(slides?|decks?|pitch|keynote|powerpoint|pptx|apresenta[cç][aã]o (?:de vendas|comercial|executiva|para (?:a |o |os |as )?\w+))\b", re.I),
+     {"domain": "creative-deck", "workflow": "creative-production", "tier": "standard", "surface": "deck", "priority": 79,
+      "stage_hint": "titles+slides+every-page",
+      "boost": ["executive-presentation-design"]}),
     (re.compile(r"\b(landing page|p[aá]gina de vendas|launch site|pricing page|site comercial)\b", re.I),
      {"domain": "web-persuade", "workflow": "web-product", "tier": "product", "surface": "persuade", "priority": 83,
       "stage_hint": "art-direction+build-landing-ui",
@@ -1313,7 +1361,7 @@ DISCOVERY_INTENTS = [
      {"domain": "research", "workflow": "research-and-decision", "tier": "standard", "surface": None, "priority": 66,
       "stage_hint": "evidence-synthesis",
       "boost": ["market-competitive-research", "academic-evidence-research", "business-case-investment"]}),
-    (re.compile(r"\b(documenta[cç][aã]o t[eé]cnica|manual corporativo|relat[oó]rio executivo|parecer|proposta comercial|apresenta[cç][aã]o executiva|slides|deck)\b", re.I),
+    (re.compile(r"\b(documenta[cç][aã]o t[eé]cnica|manual corporativo|relat[oó]rio executivo|parecer|proposta comercial|apresenta[cç][aã]o executiva)\b", re.I),
      {"domain": "docs", "workflow": None, "tier": "standard", "surface": None, "priority": 55,
       "stage_hint": "documentation-and-comms",
       "boost": ["corporate-document-production", "executive-presentation-design", "executive-communication"]}),
@@ -1464,6 +1512,18 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     """
     lib = library_skills(include_hash=False)
     matched_intents = [(rx, meta) for rx, meta in DISCOVERY_INTENTS if rx.search(prompt)]
+    # Technical uses of marketing vocabulary should not start a production workflow.
+    exclusions = {
+        "creative-sequence": r"\b(?:user stories|storybook)\b",
+        "creative-copy": r"\bcopy (?:the |a |this |my )?(?:config(?:uration)?|files?|folder|directory|path|repo|command)\b",
+        "creative-still": r"\b(?:cookie[s -]*(?:consent )?banner|banner de cookies?|banner component)\b",
+        "creative-film-2d": r"\b(?:css|keyframes|video player|player de v[ií]deo)\b",
+    }
+    matched_intents = [(rx, m) for rx, m in matched_intents
+                       if m["domain"] not in exclusions or not re.search(exclusions[m["domain"]], prompt, re.I)]
+    # A film or a render that mentions 3D or storytelling is not a website unless the request says so.
+    if any(m["domain"].startswith("creative-") for _, m in matched_intents) and not WEB_WORDS_RE.search(prompt):
+        matched_intents = [(rx, m) for rx, m in matched_intents if m["domain"] != "web-experience"]
     high_impact = bool(HIGH_IMPACT_RE.search(prompt))
     is_localized_micro = bool(MICRO_TASK_RE.search(prompt)) and not matched_intents and not high_impact
     if is_localized_micro:
@@ -1502,7 +1562,10 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     matched_map = {r["skill"]: r["matched"] for r in ranked}
 
     # Multidisciplinary intent collection (sorted by priority, not first-regex-wins)
-    sorted_intents = sorted([meta for _, meta in matched_intents], key=lambda m: -m["priority"])
+    # A film inside a page is part of the page: the page keeps the lead.
+    page_leads = bool(WEB_WORDS_RE.search(prompt)) and any(m["domain"].startswith("web-") for _, m in matched_intents)
+    sorted_intents = sorted([meta for _, meta in matched_intents],
+                            key=lambda m: -m["priority"] + (20 if page_leads and m["domain"].startswith("creative-") else 0))
     primary_intent = sorted_intents[0] if sorted_intents else None
     secondary_domains: list[str] = []
     composed_stages: list[str] = []
@@ -1532,6 +1595,10 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     for sk in list(score_map):
         if sk in proj_skills:
             score_map[sk] += 1.2
+
+    # In a creative request the craft that makes the piece leads; words it shares with a companion do not outrank it.
+    if primary_intent and primary_intent["domain"].startswith("creative-") and primary_intent["boost"][0] in score_map:
+        score_map[primary_intent["boost"][0]] = max(score_map.values()) + 0.1
 
     # Remove skills already loaded in the active workflow to stop redundant re-injection
     skipped_loaded = sorted(sk for sk in score_map if sk in already_loaded)

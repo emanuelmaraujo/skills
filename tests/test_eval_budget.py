@@ -1,4 +1,5 @@
 """The spend stop of the selection suite: no model is called here."""
+import json
 import pathlib
 import sys
 import tempfile
@@ -37,6 +38,18 @@ class BudgetTests(unittest.TestCase):
             staged = {p.parent.name for p in pathlib.Path(tmp, ".claude/skills").glob("*/SKILL.md")}
         self.assertEqual(staged, set(ra.skills.library_skills()))
         self.assertIn("project,local", args)
+
+
+
+class Isolation(unittest.TestCase):
+    def test_an_isolated_run_that_reaches_an_installed_library_is_named(self):
+        def used(command):
+            return json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": command}}]}})
+        root = str(ra.ROOT)
+        for path in (root + "\\skills\\ai-governance\\SKILL.md", root.replace("\\", "/") + "/skills/ai-governance/SKILL.md"):
+            self.assertEqual(len(ra.leaked(used("cat " + path))), 1, path)
+        self.assertEqual(ra.leaked(used("cat .claude/skills/ai-governance/SKILL.md; ls C:/tmp/skills/x")), [])
+        self.assertIn("claudeMdExcludes", " ".join(ra.ISOLATED))
 
 
 if __name__ == "__main__":

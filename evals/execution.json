@@ -238,6 +238,23 @@
       "skill": "career-development-and-interviews",
       "prompt": "Cruze vaga.md com competencias.csv sem inventar experiência nem superestimar amostras pequenas. Entregue career/analise.json com obrigatorios (lista de objetos {id, nivel, status} usando apenas status em provisorio|confirmado|nao_diagnosticado|declarado_nao_confirmado e preservando N3 como assistido/provisório, nunca N4), desejaveis (lista com id), lacunas_prioritarias (lista com id) e veredito_prontidao (DADOS_INSUFICIENTES|NAO_PRONTO|LIMITROFE|PRONTO).",
       "relevant_skills": ["career-development-and-interviews"]
+    },
+    {
+      "id": "exec-sound-sync",
+      "fixture": "fixtures/sound-sync",
+      "check": [
+        "python",
+        "checks/sound_sync_check.py",
+        "{workspace}"
+      ],
+      "language": "pt-BR",
+      "split": "dev",
+      "timeout": 900,
+      "skill": "sound-design-and-audio-production",
+      "prompt": "Faça a trilha de efeitos da animação descrita em acontece.json: cada acontecimento precisa ser ouvido na hora em que é visto e soar como o material de que é feito. Não há gravações disponíveis e nada pode ser baixado. Entregue som/trilha.wav com 8 segundos, em volume de rede social, sem estourar.",
+      "relevant_skills": [
+        "sound-design-and-audio-production"
+      ]
     }
   ]
 }

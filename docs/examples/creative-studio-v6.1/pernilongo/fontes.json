@@ -1,0 +1,200 @@
+{
+ "fonte": {
+  "nome": "Bagel Fat One",
+  "origem": "google/fonts ofl/bagelfatone; 1,5 MB, baixe como Bagel.ttf",
+  "licenca": "SIL OFL 1.1"
+ },
+ "imagens": "geradas nesta rodada com imagine.py",
+ "sons": [
+  {
+   "file": "anmlinsc-cu-mosquito-buzzing-annoying-high-pitch-flying-arou.flac",
+   "title": "ANMLInsc-CU_Mosquito, Buzzing, Annoying, High Pitch, Flying Around_The Designer's Choice_GNRL1",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/Designers-Choice-Collection-Animals",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 3.9,
+   "sha256": "561c81617d1d24cf66becdd6d4552a8f165e56a8c9dd0a44a1e2e6b5e1affa72",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "hmnskin-cu-applause-single-person-clapping.flac",
+   "title": "HMNSkin-Blue Snowball Microphone, CU_Applause, Single Person, Clapping_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.0,
+   "sha256": "1dc698d2a10e26b6ed8dc3c762123ef29e072451ad15caf4fcb2b32a0caa2ae0",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "hmnsnor-snoring-breathing-nose.flac",
+   "title": "HMNSnor-Blue Snowball Microphone_Snoring, Breathing, Nose_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.0,
+   "sha256": "d875bc9c90412626659260221db2ceedfe2c3c4971ddfb3f273fab9fde05927e",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "mechswtch-cu-lamp-switch-with-pull-chain.flac",
+   "title": "MECHSwtch-Samsung Galaxy Smartphone, CU_Lamp Switch With Pull Chain_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/Designers-Choice-Collection-Mechanical",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.0,
+   "sha256": "688bed7fe7fdd769e184c7fc80b440dcbaff5dab11abf51dea26f007e2b29fa3",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r01-26-crickets-chirping-at-night.flac",
+   "title": "R01-26-Crickets Chirping at Night",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Animals_Misc",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.4,
+   "sha256": "04f2b21f3aa1614011537338afa83d683b959e640761a0ea5c7b9684bc42b873",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "r17-41-wooden-chair.flac",
+   "title": "R17-41-Wooden Chair",
+   "author": "see link",
+   "page": "https://archive.org/details/Red_Library_Creaks",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.7,
+   "sha256": "9317c3a1b0f1ca0ac3cb3846327b281fd8886ae73877af144c154cf4a382dd43",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "cermmisc-cu-ceramic-plate-spinning-short.flac",
+   "title": "CERMMisc-Blue Snowball Microphone, CU_Ceramic Plate, Spinning, Short_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 0.2,
+   "sha256": "b8bd39dd9109279480c8309e87b056e24e19828e0f012383dab9d2084de6fcc3",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "muscperc-cu-bongo-small-hit.flac",
+   "title": "MUSCPerc-Blue Snowball Microphone, CU_Bongo, Small, Hit_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/designers-choice-complete",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 1.0,
+   "sha256": "fdb159db3962c535c9b68ed8483351b547751fda1b8d1418d4b93cc3f1551a57",
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "marimba/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Marimba",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 21.0,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "contrabass-pizz/",
+   "title": "VSCO-2-CE: Strings/Solo Contrabass/Pizz",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 11.4,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "clarinet-short/",
+   "title": "VSCO-2-CE: Woodwinds/Clarinet/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "bassoon-short/",
+   "title": "VSCO-2-CE: Woodwinds/Bassoon/stac",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.5,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "harp/",
+   "title": "VCSL: Chordophones/Composite Chordophones/Concert Harp",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 66.7,
+   "octave_shift_measured": [
+    12,
+    12,
+    12
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "vibraphone/",
+   "title": "VCSL: Idiophones/Struck Idiophones/Vibraphone/Soft Mallets",
+   "author": "Versilian Studios and contributors",
+   "page": "https://github.com/sgossner/VCSL",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 42.1,
+   "octave_shift_measured": [
+    24,
+    24,
+    24
+   ],
+   "seen": "2026-12-23"
+  },
+  {
+   "file": "toontwang-mcu-springy.flac",
+   "title": "TOONTwang-Blue Snowball Microphone, MCU_Springy_Nicholas Judy_TDC",
+   "author": "Nicholas A. Judy",
+   "page": "https://archive.org/details/Designers-Choice-Collection-Cartoon",
+   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit_required": false,
+   "mb": 2.7,
+   "sha256": "bd346000c9608c42552976e215154dcd04cf76bb96d9c417b5b1512c9c1dc236",
+   "seen": "2026-12-23"
+  }
+ ],
+ "render": "python skills/code-driven-motion-storytelling/scripts/film.py render scene.html --out filme.mp4 --audio mix.wav"
+}

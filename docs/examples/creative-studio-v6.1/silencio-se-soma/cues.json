@@ -1,0 +1,534 @@
+{
+"seconds": 16.4,
+"cues": [
+{
+"t": 0,
+"bus": "aviao",
+"file": "audio/r02-29-airplane-with-loud-hum.flac",
+"in": 15.6,
+"out": 25.0,
+"level": true,
+"gain": -2,
+"fade_in": 0.05,
+"fade_out": 0.45,
+"eq": [
+35,
+1100
+]
+},
+{
+"t": 1.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.6,
+"seconds": 0.9,
+"gain": -3
+},
+{
+"t": 1.75,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "A3",
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6
+},
+{
+"t": 2.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.6,
+"seconds": 0.9,
+"gain": -3
+},
+{
+"t": 2.75,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "G3",
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6
+},
+{
+"t": 3.45,
+"bus": "foley",
+"file": "audio/objbook-book-page-turn-03.flac",
+"level": true,
+"gain": -10,
+"out": 0.5
+},
+{
+"t": 3.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A#2",
+"strength": 0.6,
+"seconds": 0.9,
+"gain": -3
+},
+{
+"t": 3.75,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "F3",
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6
+},
+{
+"t": 4.25,
+"bus": "foley",
+"file": "audio/r17-41-wooden-chair.flac",
+"take": 10,
+"gain": -5
+},
+{
+"t": 4.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.6,
+"seconds": 0.9,
+"gain": -3
+},
+{
+"t": 4.5,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": -0.4
+},
+{
+"t": 4.67,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "C5",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": -0.30000000000000004
+},
+{
+"t": 4.75,
+"bus": "musica",
+"instrument": "audio/bassoon-short",
+"note": "E3",
+"strength": 0.45,
+"seconds": 0.3,
+"gain": -6
+},
+{
+"t": 4.84,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "A4",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": -0.2
+},
+{
+"t": 5.01,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "G4",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": -0.09999999999999998
+},
+{
+"t": 5.18,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "F4",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": 0.0
+},
+{
+"t": 5.35,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "E4",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": 0.09999999999999998
+},
+{
+"t": 5.52,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D4",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": 0.20000000000000007
+},
+{
+"t": 5.69,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "C4",
+"strength": 0.45,
+"seconds": 1.2,
+"gain": -8,
+"pan": 0.30000000000000004
+},
+{
+"t": 6.1,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "C4",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": 0.4
+},
+{
+"t": 6.175,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D4",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": 0.30000000000000004
+},
+{
+"t": 6.25,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "E4",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": 0.2
+},
+{
+"t": 6.325,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "F4",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": 0.09999999999999998
+},
+{
+"t": 6.4,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "G4",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": 0.0
+},
+{
+"t": 6.475,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "A4",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": -0.09999999999999998
+},
+{
+"t": 6.55,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "C5",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": -0.20000000000000007
+},
+{
+"t": 6.625,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D5",
+"strength": 0.55,
+"seconds": 1.4,
+"gain": -7,
+"pan": -0.30000000000000004
+},
+{
+"t": 7.35,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 7.35,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D3",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 7.58,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "F4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 7.58,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 7.81,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 7.81,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 8.04,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "C5",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 8.04,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 8.27,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "D4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 8.27,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D3",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 8.5,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "F4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 8.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "A2",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 8.73,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "A4",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 8.73,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "F2",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 8.96,
+"bus": "musica",
+"instrument": "audio/marimba",
+"note": "C5",
+"strength": 0.5,
+"seconds": 0.4,
+"gain": -6,
+"pan": -0.3
+},
+{
+"t": 8.96,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "C2",
+"strength": 0.5,
+"seconds": 0.25,
+"gain": -7,
+"pan": 0.3
+},
+{
+"t": 9.3,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": [
+"D3",
+"A3",
+"D4",
+"F#4",
+"A4"
+],
+"strength": 0.55,
+"seconds": 2.6,
+"gain": -2,
+"strum": 0.09
+},
+{
+"t": 9.3,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.7,
+"seconds": 1.6,
+"gain": -2
+},
+{
+"t": 11.05,
+"bus": "musica",
+"instrument": "audio/harp",
+"note": [
+"A3",
+"F#3",
+"D3"
+],
+"strength": 0.35,
+"seconds": 1.4,
+"gain": -9,
+"strum": 0.22
+},
+{
+"t": 12.0,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "A4",
+"strength": 0.5,
+"seconds": 1.6,
+"gain": -5
+},
+{
+"t": 12.22,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "F#4",
+"strength": 0.5,
+"seconds": 1.8,
+"gain": -5
+},
+{
+"t": 12.5,
+"bus": "musica",
+"instrument": "audio/vibraphone",
+"note": "D4",
+"strength": 0.55,
+"seconds": 2.6,
+"gain": -4
+},
+{
+"t": 12.5,
+"bus": "musica",
+"instrument": "audio/contrabass-pizz",
+"note": "D2",
+"strength": 0.55,
+"seconds": 1.6,
+"gain": -5
+},
+{
+"t": 13.4,
+"bus": "longe",
+"file": "audio/r02-29-airplane-with-loud-hum.flac",
+"in": 17,
+"out": 20,
+"level": true,
+"gain": -20,
+"fade_in": 1.2,
+"fade_out": 1.4,
+"eq": [
+60,
+300
+],
+"pan": -0.3
+}
+],
+"space": {
+"room": [
+5,
+4,
+3
+],
+"walls": "soft"
+},
+"buses": {
+"aviao": {
+"gain": 0
+},
+"foley": {
+"gain": 2
+}
+}
+}

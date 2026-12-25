@@ -4,14 +4,20 @@
   python creative_memory.py habits log.jsonl [--last 8]      before ideation
   python creative_memory.py check  log.jsonl draft.json      before production
   python creative_memory.py learn  log.jsonl [--by format]   when results arrive
+  python creative_memory.py recall [log.jsonl] --purpose desejo --format story [--brand X] [--sheet s.jpg]
+                                                             what a person chose or refused in similar work
 
 One JSON object per line: date, slug, channel, format, hook, structure [..], motifs [..], medium, cta,
 series (when repetition is intended), metrics {reach, views, saves, shares, comments, follows}.
+For recall, a judged piece also has: verdict (publish: would use it; chosen: best of a comparison; rejected),
+purpose, judged (optional: what was assessed), words (what the person said, literal), reading (what we make of it), scope (person or brand), brand, image.
+Without a path, recall reads $CREATIVE_MEMORY or ~/.creative/episodes.jsonl: private, never inside a library.
 Warnings are questions for the maker, never a veto. Exit codes: 0 read, 2 the log could not be used.
 """
 import argparse
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -166,17 +172,81 @@ def learn(rows, by):
     return {"groups": table, "without_reach": skipped, "reading": note}
 
 
+VERDICTS = ("publish", "chosen", "rejected")
+
+
+def recall(rows, purpose=None, form=None, brand=None, limit=4):
+    """Judged pieces like this one, both kinds. A brand's episodes are shown only to that brand."""
+    def identity(value):
+        return unicodedata.normalize("NFC", str(value or "").strip().casefold())
+
+    target = identity(brand)
+    found = []
+    for row in rows:
+        if row.get("verdict") not in VERDICTS:
+            continue
+        own = identity(row.get("brand"))
+        same = bool(own and own == target)
+        # A named brand always restricts access, even on a mislabeled personal vote.
+        if not same and (own or row.get("scope") != "person"):
+            continue
+        intent = bool(norm(purpose) and norm(purpose) in map(norm, as_list(row.get("purpose"))))
+        medium = bool(norm(form) and norm(form) == norm(row.get("format")))
+        score = 2 * same + 2 * intent + medium
+        if score:
+            found.append((score, row["verdict"] == "publish", bool(row.get("words")),
+                          str(row.get("date", "")), row))
+    found.sort(key=lambda f: f[:-1], reverse=True)
+    kinds = [[f[-1] for f in found if (f[-1]["verdict"] == "rejected") == no] for no in (False, True)]
+    half = limit // 2
+    pick = kinds[0][:max(half, limit - len(kinds[1]))] + kinds[1][:max(half, limit - len(kinds[0]))]
+    order = [f[-1] for f in found]
+    keys = ("slug", "verdict", "judged", "format", "medium", "brand", "words", "reading", "image")
+    return {"episodes": [{k: r[k] for k in keys if r.get(k)} for r in sorted(pick, key=order.index)],
+            "note": "Single episodes, not a rule: the subject decides. 'words' is the person; 'reading' is our guess. "
+                    "'chosen' only beat the others in that round."}
+
+
+def sheet(episodes, out):
+    from PIL import Image, ImageDraw
+    shown = [e for e in episodes if e.get("image") and Path(e["image"]).is_file()]
+    if not shown:
+        return None
+    page = Image.new("RGB", (len(shown) * 376 + 16, 490), "#8a8a8a")
+    for i, e in enumerate(shown):
+        with Image.open(e["image"]) as im:
+            im = im.convert("RGB")
+            im.thumbnail((360, 440))
+            page.paste(im, (16 + i * 376, 40))
+        ImageDraw.Draw(page).text((16 + i * 376, 14), f"{e['verdict'].upper()}  {e['slug']}", fill="white")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    page.save(out)
+    return str(out.resolve())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("habits", "check", "learn"))
-    ap.add_argument("log", type=Path)
+    ap.add_argument("command", choices=("habits", "check", "learn", "recall"))
+    ap.add_argument("log", type=Path, nargs="?")
     ap.add_argument("draft", type=Path, nargs="?")
     ap.add_argument("--last", type=int, default=8)
     ap.add_argument("--by", default="format")
+    for flag in ("--purpose", "--format", "--brand"):
+        ap.add_argument(flag)
+    ap.add_argument("--sheet", type=Path)
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
+        if a.command == "recall":
+            log = a.log or Path(os.environ.get("CREATIVE_MEMORY") or Path.home() / ".creative/episodes.jsonl")
+            out = recall(load(log) if log.is_file() else [], a.purpose, a.format, a.brand)
+            if a.sheet:
+                out = {"open_this_image_first": sheet(out["episodes"], a.sheet), **out}
+            print(json.dumps(out, ensure_ascii=False, indent=1))
+            return 0
+        if not a.log:
+            raise ValueError(f"{a.command} needs a log")
         rows = load(a.log)
         if a.command == "check":
             if not a.draft:
