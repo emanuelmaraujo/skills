@@ -183,7 +183,7 @@ def recall(rows, purpose=None, form=None, brand=None, limit=4):
         if row.get("verdict") not in VERDICTS or (row.get("scope") != "person" and own != norm(brand)):
             continue
         near = 2 * (norm(purpose) in map(norm, as_list(row.get("purpose")))) + (norm(form) == norm(row.get("format")))
-        if near:
+        if near or (brand and own == norm(brand)):
             found.append((near + 2 * bool(brand and own == norm(brand)), bool(row.get("words")), str(row.get("date", "")), row))
     found.sort(key=lambda f: f[:3], reverse=True)
     kinds = [[f[3] for f in found if (f[3]["verdict"] == "rejected") == no] for no in (False, True)]

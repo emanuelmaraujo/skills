@@ -7,6 +7,8 @@ description: "Apresentações, slides e decks .pptx (executivo, comercial, pitch
 
 Um deck vence quando os títulos sozinhos contam a história e cada slide **mostra** a sua prova. Slide de tabela atrás de slide de tabela é documento: ao vivo, uma coisa por slide; o detalhe vai para as notas ou para a versão de leitura.
 
+**Antes de criar, veja o gosto de quem pediu.** `python ../social-content-production/scripts/creative_memory.py recall --purpose desejo --format deck --brand "Marca" --sheet memoria.jpg` traz peças parecidas que a pessoa aprovou e recusou (`--purpose`: desejo, oferta, convite, ideia, marca ou software). Abra a folha se ela existir. Não repita o motivo de uma recusa nem copie a aprovada: o assunto de agora decide. Sem resultado, siga.
+
 1. **Quem decide muda o argumento, não o número de slides.** Só o que os fatos sustentam; o que falta vira pergunta ao apresentador, nunca número inventado.
    - *Dono de negócio pequeno:* uma cena da rotina dele, as opções de verdade (inclusive continuar como está), a conta com os números dele, dois ou três recursos funcionando, preço, como sair e um passo com data.
    - *Grupo de empresa maior:* o problema que as áreas dividem, o custo de não mudar com a premissa à vista, critérios de escolha e onde a alternativa ganha, risco e integração, piloto com condição de seguir ou parar, e uma página que quem defende a ideia possa encaminhar.
