@@ -28,7 +28,9 @@ try:
 except ImportError:
     gate = None
 
-ENV = gate.doctor(["Arial", "Liberation Sans", "DejaVu Sans"]) if gate else {"can_render": False}
+# Linux can resolve Arial through a fontconfig alias. Prefer the actual installed
+# family so clean fixtures exercise the same strict fallback check as production.
+ENV = gate.doctor(["Liberation Sans", "DejaVu Sans", "Arial"]) if gate else {"can_render": False}
 FONT = next((f for f, ok in ENV.get("fonts_installed_here", {}).items() if ok), None)
 needs_pixels = unittest.skipUnless(gate, "Pillow and numpy are not installed")
 needs_browser = unittest.skipUnless(ENV["can_render"] and FONT, "no browser or no known font here")
