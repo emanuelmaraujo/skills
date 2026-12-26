@@ -48,6 +48,11 @@ class LocalContext(unittest.TestCase):
         self.assertEqual(skills.discover("Crie uma página comercial")["workflow"], "web-product")
         self.assertEqual(skills.discover("Crie um comercial de TV")["surface_mode"], "film-2d")
 
+    def test_registry_path_is_canonicalized(self):
+        alias = self.child / ".."
+        self.registry.write_text(json.dumps({str(alias): [self.rule]}), encoding="utf-8")
+        self.assertEqual(self.lookup(self.project, "loja")[0]["skill"], "demo")
+
     def test_limit(self):
         self.save([self.rule, self.rule, self.rule])
         self.assertEqual(len(self.lookup(self.child, "loja")), 2)

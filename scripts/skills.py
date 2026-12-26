@@ -1509,11 +1509,19 @@ def local_project_rules(project: Path | None, prompt: str, lib: dict) -> list[di
         return []
     try:
         roots = json.loads(registry.read_text(encoding="utf-8-sig"))
+        if not isinstance(roots, dict):
+            return []
         current = project.resolve()
+        resolved = {}
+        for key, value in roots.items():
+            path = Path(key)
+            if path.is_absolute():
+                try:
+                    resolved[path.resolve()] = value
+                except (OSError, ValueError, RuntimeError):
+                    continue
         for folder in (current, *current.parents):
-            if not isinstance(roots, dict):
-                return []
-            rules = next((v for k, v in roots.items() if Path(k).is_absolute() and Path(k) == folder), None)
+            rules = resolved.get(folder)
             if rules is not None or (folder / ".git").exists():
                 break
     except (OSError, ValueError, RuntimeError):
