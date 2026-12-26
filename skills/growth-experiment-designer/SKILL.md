@@ -30,3 +30,7 @@ No fabricated lift or premature stopping based on a temporary significant result
 - **Use for:** Task: determine whether CTA A beats CTA B with limited traffic.
 - **Do not use for:** Not this task: list visual problems in a landing page.
 - Load [worked scenario](references/worked-scenario.md) only when the task needs the domain-specific example.
+
+## Experimentos em Reels orgânicos
+
+Escolha público, objetivo, um CTA e uma variável de teste. Compare séries por objetivo, audiência, duração e janela após publicação. Alterne horários ou ordem ao testar ganchos. Compare taxas com denominadores explícitos e mantenha sinais comerciais e de atenção lado a lado. Trate distribuições não randomizadas como observacionais e preserve incerteza quando os números forem baixos.

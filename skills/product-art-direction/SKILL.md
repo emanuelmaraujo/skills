@@ -19,3 +19,7 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Re
 Use the shared report. Include direction, adaptations and rationale, representative prototype or audit evidence, token/component handoff and print proof where applicable.
 
 For a worked example, see [direction and handoff](references/worked-scenario.md).
+
+## Direção de Reels
+
+Defina uma gramática visual por pauta: material, enquadramento, hierarquia e movimento. Use a marca autorizada como assinatura e as evidências do negócio como matéria-prima. Varie o tratamento entre peças adjacentes. Para interface real, capture no celular de homologação com dados sintéticos e confira o enquadramento depois do crop. Identifique ilustração, protótipo, demonstração real e depoimento conforme a evidência disponível.

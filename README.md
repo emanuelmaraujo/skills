@@ -54,6 +54,7 @@ Read [quality gates](docs/quality-gates.md), [architecture](docs/architecture.md
 - [engineering-independent-review](skills/engineering-independent-review/SKILL.md)
 - [product-art-direction](skills/product-art-direction/SKILL.md)
 - [code-driven-motion-storytelling](skills/code-driven-motion-storytelling/SKILL.md)
+- [short-video-editorial](skills/short-video-editorial/SKILL.md)
 - [agent-skill-quality-engineer](skills/agent-skill-quality-engineer/SKILL.md)
 
 ## Business and project creation

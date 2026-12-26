@@ -30,3 +30,7 @@ Never enable third-party trackers or transmit sensitive data without authorizati
 - **Use for:** Task: instrument offer-click and successful signup events.
 - **Do not use for:** Not this task: design a hypothesis about CTA text.
 - Load [worked scenario](references/worked-scenario.md) only when the task needs the domain-specific example.
+
+## Medição de Reels
+
+Vincule media ID a creative ID, campanha, parâmetros UTM e código curto. Para bio compartilhada, use uma opção por peça ou código verbal para separar atribuição direta de assistida. Concilie Meta, cliques e CRM por janela de 1, 7 e 28 dias. Persista ausência como ausente. Separe clique no WhatsApp de conversa iniciada e lead qualificado. Calcule CPL e CAC só com custo e denominador conhecidos.

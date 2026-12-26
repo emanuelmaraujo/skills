@@ -30,3 +30,9 @@ An interactive canvas demo is not an MP4. Never imply rendering without a real m
 - **Use for:** Task: create a 20-second SVG explainer with timed scenes.
 - **Do not use for:** Not this task: animate navigation hover in a website.
 - Load [worked scenario](references/worked-scenario.md) only when the task needs the domain-specific example.
+
+## Reels e vídeo vertical
+
+Modele cada batida como ação, efeito ou revelação. Faça o começo funcionar no mudo e confira primeiro quadro, pontos de contato, payoff e destino do CTA no MP4 final. Veja a [produção de personagem e exportação](references/character-production.md) para rigs, voz, composição e área segura.
+
+Use planos específicos do episódio quando uma composição compartilhada começar a repetir a hierarquia, o ritmo e a reação. Reaproveite dados, legibilidade e exportação. Preserve contorno e expressão das poses-chave antes de simplificar a mecânica. Inspecione uma folha de quadros extraída do vídeo e confirme a ação em movimento.
