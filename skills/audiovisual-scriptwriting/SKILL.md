@@ -20,6 +20,8 @@ Descubra: duração e formato, onde será visto (com ou sem som), o que a pessoa
 3. **Dê ofício à voz.** Escolha um: nenhuma, contraponto (diz o que a imagem não mostra), personagem, ou informação que não cabe em cena. Se ao tirar a narração nada se perde, tire a narração. Nunca repita na tela a frase que está sendo dita: marque só a palavra ou o número que precisa ficar.
 4. **Escreva em duas colunas, por batida,** com tempo, imagem, som e texto na tela. Cada batida muda alguma coisa; a que só continua sai. Indique o som desde aqui: é ele que segura cortes e silêncios. Use [formas, tempos e modelo](references/formas-e-tempos.md).
 5. **Meça falando.** Subtraia as pausas antes de contar palavras e leia em voz alta com cronômetro. Se passou do tempo, corte ideia, não velocidade.
+   Antes do animatic, leia só a cartela final. Compare a marca com a grafia do briefing. Se o nome for uma palavra comum, confira se aparece como assinatura. “Ao lado” não assina um filme da Lado. Confira no briefing cada peça do produto necessária para a ação. Se o gesto exigir um componente sem confirmação, reformule o gesto ou peça a referência. Quando o final depender de uma ação física, confira o sentido do movimento, o ponto de contato e o tempo real da mudança. Se um ajuste exige estender o pé suspenso de uma mesa, desenhe o pé descendo até o piso.
+
 6. **Veja antes de produzir.** Monte um rascunho com quadros simples nos tempos certos e som provisório. Assista sem som e depois só o som. O que não se entende nesse estado, acabamento nenhum conserta.
 
 ## Limites que não se dobram

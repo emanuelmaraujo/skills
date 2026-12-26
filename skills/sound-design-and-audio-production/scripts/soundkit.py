@@ -560,7 +560,31 @@ def hiss(mono):
     return 100 * bad.sum() / loud.sum(), float(np.argmax(np.convolve(bad, np.ones(24), "same")) * hop / SR)
 
 
-def check(path: Path, cues: Path | None, target: float, picture: Path | None) -> int:
+def broadband_windows(mono):
+    """Flag sustained, noise-like upper bands for listening, even without pitched notes."""
+    n = SR // 10
+    win = np.hanning(n)
+    runs, start, peak = [], None, -200
+    for j in range(len(mono) // n + 1):
+        frame = mono[j*n:(j+1)*n]
+        if len(frame) == n:
+            power = abs(np.fft.rfft(frame * win)[300:900]) ** 2
+            level = 10 * np.log10(2 * power.sum() / (n * (win @ win)) + 1e-20)
+            bands = power.reshape(8, -1) + 1e-20
+            flat = np.exp(np.log(bands).mean(1)) / bands.mean(1)
+            active = bands.mean(1) > power.mean() * .01
+            if level > -52 and np.count_nonzero(active & (flat > .32)) >= 5:
+                if start is None:
+                    start = j
+                peak = max(peak, level)
+                continue
+        if start is not None and j - start >= 4:
+            runs.append(dict(start_s=start / 10, end_s=j / 10, peak_band_rms_dbfs=round(float(peak), 1)))
+        start, peak = None, -200
+    return runs
+
+
+def check(path: Path, cues: Path | None, target: float, picture: Path | None, pauses=()) -> int:
     x = load(path)
     mono, secs = x.mean(1), len(x) / SR
     m, bad = measure(path), []
@@ -571,21 +595,29 @@ def check(path: Path, cues: Path | None, target: float, picture: Path | None) ->
     side, mid = np.sqrt(np.mean((x[:, 0] - x[:, 1]) ** 2)), np.sqrt(np.mean((x[:, 0] + x[:, 1]) ** 2))
     if side > mid:
         bad.append("mostly out of phase: it will collapse on a phone speaker")
-    run, longest, at = 0, 0, 0
-    for i in range(0, len(mono), 480):
-        run = run + 1 if np.abs(mono[i:i + 480]).max() < db(-80) else 0
-        if run > longest:
-            longest, at = run, i / SR
-    if longest * .01 > .25:
-        bad.append(f"digital silence for {longest * .01:.2f}s ending at {at:.2f}s: a place is never at zero")
+    gaps, run = [], 0
+    for i in range(0, len(mono) + 480, 480):
+        if i < len(mono) and np.abs(mono[i:i + 480]).max() < db(-80):
+            run += 1
+            continue
+        if run > 25:
+            a, b = round(i / SR - run / 100, 2), round(min(i / SR, secs), 2)
+            gaps.append([a, b])
+            if (a == 0 and b >= round(secs, 2)) or not any(lo <= a and b <= hi for lo, hi in pauses):
+                bad.append(f"digital silence for {run * .01:.2f}s ending at {b:.2f}s: check for dropout")
+        run = 0
     phone = np.stack([band(x[:, k], 350, 9000) for k in (0, 1)], 1)
     kept = 20 * math.log10(np.sqrt(np.mean(phone ** 2)) / (np.sqrt(np.mean(x ** 2)) + 1e-12) + 1e-9)
     if kept < -9:
         bad.append(f"a phone speaker keeps {kept:.0f} dB of the energy: the weight lives where nobody will hear it")
     share, worst = hiss(mono) if len(mono) > 4096 else (0, 0)
     report = {"seconds": round(secs, 2), **m, "phone_band_db": round(kept, 1), "hiss_over_notes_pct": round(share, 1)}
+    report["digital_gaps_s"] = gaps
+    report["broadband_review"] = broadband_windows(mono)
     if share > 4:  # advice, not a failure: set on the clips one person judged: rejected at 4.4 and up (one of 14 tied), preferred at 3.6 and down; the s of a voice also counts
         report["listen_for"] = f"hiss over the notes, worst near {worst:.1f}s: find the source, clean or swap that one and keep the treble of the rest"
+    if report["broadband_review"]:
+        report["listen_for"] = (report.get("listen_for", "") + " Check sustained 3-9 kHz noise against intended textures.").strip()
     if cues:
         sheet, off, n = json.loads(cues.read_text(encoding="utf-8")), [], 0
         hop = 120
@@ -624,6 +656,8 @@ def main() -> int:
     c.add_argument("mix", type=Path)
     c.add_argument("--cues", type=Path)
     c.add_argument("--target", type=float, default=-14)
+    c.add_argument("--pause", nargs=2, type=float, action="append", default=[], metavar=("START", "END"),
+                   help="allow an authored digital gap within this interval in seconds, repeat per gap")
     c.add_argument("--picture", type=Path)
     sub.add_parser("voices")
     h = sub.add_parser("hits")
@@ -642,7 +676,7 @@ def main() -> int:
             print(f"{name}({', '.join(f'{k}={v!r}' for k, v in zip(args, f.__defaults__))})\n    {f.__doc__}")
         print("bodies for struck:", ", ".join(BODIES))
         return 0
-    return render(a.cues, a.out, a.stems) if a.cmd == "render" else check(a.mix, a.cues, a.target, a.picture)
+    return render(a.cues, a.out, a.stems) if a.cmd == "render" else check(a.mix, a.cues, a.target, a.picture, a.pause)
 
 
 if __name__ == "__main__":

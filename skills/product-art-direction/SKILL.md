@@ -23,6 +23,8 @@ Act as a **creative director and brand art director**. Whether defining a fresh 
    - **Thermal print:** design strictly for monochrome at physical size using supported paper widths, printable area, resolution, and encoding; check contrast, wrapping, accents, long item names, totals, and barcode/QR scanability on hardware (or preserve a physical-scale preview and mark hardware print/scan `BLOCKED`). [Printer dimensions and printable area](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/glossary.html)
 3. **Originality, rights, and handoff.** Separate inspiration from licensed production assets; verify newly introduced visuals remain clearly original and distinct from references. Hand full multi-channel brand identity systems to `brand-identity-system`, standalone logos to `logo-design`, motion branding to `logo-animation`, token/component systems to `design-system-architect`, operational UI to `premium-dashboard-builder`, static/campaign execution to `graphic-design-production` or `social-content-production`, visual regression to `frontend-visual-qa`, and printer trust-boundary checks to `secure-coding-baseline`.
 
+**Verify the current SKU before composing.** Pin the requested branch and commit. The default branch, a checkout and a file that still exists can all point at different generations. Trace the live product component to its selected asset, compare bytes with that revision and inspect the silhouette, finish and printed marks. If the owner reports a newer model than the selected asset, hold that image for confirmation.
+
 ## Acceptance evidence
 
 Compare candidate visual directions on the same real task, content, and scale. Record brand fidelity, distinctiveness, hierarchy, legibility, practical trade-offs, and asset licensing.

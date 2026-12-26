@@ -246,7 +246,7 @@ O que isso mostra, e o que não mostra:
 
 | Skill | Quando usar |
 | --- | --- |
-| [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes do primeiro quadro: traz um filme pronto para rodar. Não para produto real em 3D, logo nem interface web. |
+| [`code-driven-motion-storytelling`](skills/code-driven-motion-storytelling/SKILL.md) | Filme em MP4 por código, animação 2D e motion graphics para explicar ou vender. Dirija personagens, encene conflitos, controle pausas e enquadramentos. Exclui logotipos, produtos tridimensionais e interfaces web. |
 | [`3d-scene-and-motion-production`](skills/3d-scene-and-motion-production/SKILL.md) | Product films, 3D scenes, product renders and cinematic 3D animation in Blender. Open before modelling: it brings a scene that already renders, materials, light and cameras. Not for GLB checks or browser 3D. |
 | [`sound-design-and-audio-production`](skills/sound-design-and-audio-production/SKILL.md) | Sound design, foley, ambience, music, narration, sonic logo and mix for a film or on their own. Open before making any sound: it brings real recordings and a listener that hears the result. Not for stream or loudness checks only. |
 | [`video-editing-and-post-production`](skills/video-editing-and-post-production/SKILL.md) | Film editing: cutting footage, rhythm, cutdowns, vertical reframing, colour grading, compositing, subtitles. Open before running ffmpeg on existing shots. Not for authoring animation or final file checks. |

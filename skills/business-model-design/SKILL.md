@@ -20,6 +20,8 @@ Identifique beneficiário, comprador ou patrocinador, segmento atendido, restri�
    Consulte [economia unitária e modelos operacionais](references/unit-economics-and-operating-models.md).
 3. **Teste estresse, gargalos de escala e cenários.** Compare cenários (conservador, base, expansão) identificando o que não escala linearmente (atendimento humano, inadimplência, dependência de um canal ou fornecedor, custo de aquisição crescente). Priorize as hipóteses mais frágeis para validação antes de comprometer capital fixo.
 
+Em plataformas com várias lojas, identifique separadamente quem paga a assinatura, quem opera e quem compra da loja. Não some faturamento do lojista à receita da plataforma. Ao avaliar implantação assistida, inclua tempo de atendimento, margem recorrente e capacidade mensal. Se a contribuição não for positiva, não apresente prazo finito de retorno.
+
 ## Evidência de aceite
 
 Mapeie aquisição, ativação, retenção e receita ou benefício quando aplicáveis. Use coortes apenas com dados de base. Para cada canal ou linha de serviço, declare hipóteses de capacidade e consumo de recursos e conecte variações ao ponto de equilíbrio e à contribuição incremental.

@@ -51,3 +51,11 @@ Never declare success with an automated pass or a generic score out of 10. Extra
 ## Testing a visual reveal
 
 When the payoff is a transformation, watch once with the explanatory line hidden. Can a viewer name both the starting object and what it became? If the line gives away the reveal, try delaying it until the silhouette reads. For a chase, use the same test on the goal and the moment of contact. Compare comprehension before changing the whole scene.
+
+## Acting pass for short visual comedy
+
+Use the following comparison when a gag reads clearly but feels mechanical. Duplicate the cut and lock the sound, premise, duration and main contact frame. In the alternative, choose the one thing to watch before, at and after contact. Let the actor notice the problem before moving. Test a still beat after a failed attempt, a glance toward the consequence and a blink only when the character changes plans. Keep background action quiet through the decision. Let nearby spectators react after contact and pass the reaction outwards if that helps the eye follow it.
+
+Check the three frames around the contact and replay silently at normal speed. If the camera hides the setup or the reaction arrives before its cause, fix timing first. Compare both cuts without revealing the method. A tie favors the less costly treatment. This is an experiment, not a required sequence of gestures.
+
+Further reading on [motion hierarchy](https://github.com/iart-ai/motion-design-skills/blob/main/skills/motion-art-direction/SKILL.md), [anticipation and follow-through](https://github.com/madersasuke/minimax-h3-video-skill/blob/main/skills/minimax-h3-local-video-generator/references/animation-principles.md) and [acting with blinks](https://www.animationmentor.com/blog/blink-for-a-reason-acting-advice-from-ilm-lead-animator-shawn-kelly/).

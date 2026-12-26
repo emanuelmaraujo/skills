@@ -75,6 +75,16 @@ class Case(unittest.TestCase):
 
 @needs_pixels
 class Exports(Case):
+    def test_binary_window_matches_pillow_at_edges_and_interior(self):
+        from PIL import ImageFilter
+        rng = numpy.random.default_rng(73)
+        for shape in ((9, 8), (65, 91)):
+            mask = rng.random(shape) < .006
+            mask[0, 0] = mask[-1, -1] = True
+            legacy = Image.fromarray(mask.astype("uint8") * 255).filter(ImageFilter.MaxFilter(13))
+            numpy.testing.assert_array_equal(gate._box(mask, 6) == 0, numpy.asarray(legacy) == 0)
+
+
     def test_file_defects_are_blocking(self):
         names = self.images()
         shutil.copy(self.dir / names[0], self.dir / "dup.png")

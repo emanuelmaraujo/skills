@@ -255,6 +255,8 @@
       "relevant_skills": [
         "sound-design-and-audio-production"
       ]
-    }
+    },
+    {"id": "exec-lado-anuncio", "fixture": "fixtures/assinatura-lado", "check": ["python", "checks/assinatura_lado.py", "{workspace}", "anuncio"], "language": "pt-BR", "split": "dev", "timeout": 300, "skill": "commercial-copywriting", "prompt": "Leia briefing.md. Escreva um anúncio impresso de título e apoio em até 180 caracteres ao todo. Entregue em anuncio.txt sem comentários. Assine com a marca na última linha.", "relevant_skills": ["commercial-copywriting"]},
+    {"id": "exec-lado-roteiro", "fixture": "fixtures/assinatura-lado", "check": ["python", "checks/assinatura_lado.py", "{workspace}", "roteiro"], "language": "pt-BR", "split": "dev", "timeout": 300, "skill": "audiovisual-scriptwriting", "prompt": "Leia briefing.md. Escreva um roteiro de 12 segundos em quatro planos que funcione sem som. Mostre na ação como a canaleta funciona. Entregue em roteiro.txt sem comentários. Assine com a marca na última linha.", "relevant_skills": ["audiovisual-scriptwriting"]}
   ]
 }

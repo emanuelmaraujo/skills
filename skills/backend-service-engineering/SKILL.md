@@ -18,6 +18,8 @@ Aplique o [guia compartilhado de execução e entrega](references/quality-gates.
 
 6. Antes de a tela prometer uma ação (botão, destino, forma de pagamento), confirme que a entrada do servidor aceita aquele papel, aquele estado e aquele canal, e que o transporte de erro entrega o código de domínio que a tela vai traduzir (um cliente que descarta o `hint` só recebe a mensagem). Para operação em lote ou envelope sobre caminho existente, aplique o [guia de lote e envelope](references/migration-and-concurrency.md#operação-em-lote-sobre-funções-existentes).
 
+Ao migrar de um sistema de loja para uma plataforma, fixe a revisão do contrato e a loja de cada cenário. Teste o mesmo identificador em duas lojas sintéticas e verifique que a mudança em uma não altera a outra. Para disponibilidade, exercite limite exato da janela, fuso, canal e fim de pausa. Relate separadamente teste de função, teste SQL e teste integrado.
+
 ## Evidência de aceite
 
 Antes de concluir fluxos assíncronos, use uma matriz falha × etapa (antes do commit, antes/depois do envio e antes da confirmação). Verifique efeito persistido, chave estável, limites de retry, reprocessamento e reconciliação. Simule retomada sem efeito duplicado em fixtures autorizadas.

@@ -255,6 +255,30 @@ class Film(unittest.TestCase):
 
 @unittest.skipUnless(HAS_FFMPEG and has("numpy"), "needs ffmpeg and numpy")
 class Sound(unittest.TestCase):
+    def test_noise_without_notes_and_short_transients(self):
+        import numpy as np
+        k = load(S / "sound-design-and-audio-production/scripts/soundkit.py")
+        noise = np.random.default_rng(9).normal(0, .03, k.SR)
+        noise[:9600] = noise[33600:] = 0
+        runs = k.broadband_windows(noise)
+        self.assertEqual([(r["start_s"], r["end_s"]) for r in runs], [(.2, .7)])
+        self.assertEqual(k.broadband_windows(noise[:19200]), [])
+        self.assertEqual(k.broadband_windows(np.sin(np.arange(k.SR)*np.pi/6)), [])
+        self.assertEqual(k.broadband_windows(np.zeros(k.SR)), [])
+
+    def test_only_declared_gaps_are_allowed(self):
+        import numpy as np
+        from unittest.mock import patch
+        k = load(S / "sound-design-and-audio-production/scripts/soundkit.py")
+        x = np.tile(np.sin(np.arange(k.SR)*np.pi/12)[:, None], (1, 2))
+        x[:14400] = x[28800:] = 0
+        with patch.object(k, "load", return_value=x), patch.object(k, "measure", return_value={}), patch("builtins.print"):
+            self.assertEqual(k.check(None, None, -16, None), 1)
+            self.assertEqual(k.check(None, None, -16, None, [(0,.3)]), 1)
+            self.assertEqual(k.check(None, None, -16, None, [(0,.3),(.6,1)]), 0)
+            x[:] = 0
+            self.assertEqual(k.check(None, None, -16, None, [(0,1)]), 1)
+
     def test_hits_land_on_their_cue_and_the_level_is_met(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
@@ -362,6 +386,55 @@ class Deck(unittest.TestCase):
 
 
 class Router(unittest.TestCase):
+    def test_noise_complaints(self):
+        import skills
+        sound = "sound-design-and-audio-production"
+        for q in ("o áudio tá chiado no Reel", "tirar o chiado da gravação", "remove hiss from this recording"):
+            self.assertEqual(skills.discover(q)["candidates"][0]["skill"], sound)
+        for q in ("instalar driver de áudio", "somar vendas do Instagram"):
+            self.assertNotIn(sound, [c["skill"] for c in skills.discover(q)["candidates"][:1]])
+
+    def test_instagram_operations_and_near_misses(self):
+        import skills
+        for prompt, first in (
+            ("planejar calendário de posts para Instagram", "social-campaign-planning"),
+            ("analisar desempenho dos Reels", "social-campaign-planning"),
+            ("editar um Reel", "video-editing-and-post-production"),
+            ("roteiro de Reel", "audiovisual-scriptwriting"),
+            ("Reel com áudio chiado", "sound-design-and-audio-production"),
+            ("endpoint POST /reels", "api-contract-design"),
+            ("crie um vídeo para o site", "audiovisual-scriptwriting"),
+        ):
+            result = skills.discover(prompt)
+            self.assertEqual(result["candidates"][0]["skill"], first, prompt)
+            self.assertFalse(any("social-content-production/" in r for r in result["recommended_references"]))
+        self.assertNotEqual(skills.discover("posts de blog")["candidates"][0]["skill"], "social-content-production")
+
+    def test_instagram_intents_and_format_specific_references(self):
+        import skills
+        for prompt, expected in (
+            ("Faça conteúdo para Instagram", []),
+            ("posts pro insta", ["social-art-direction"]),
+            ("faça um post estático", ["social-art-direction"]),
+            ("feed do Instagram", ["social-art-direction"]),
+            ("Instagram feed post", ["social-art-direction"]),
+            ("Instagram carousel", ["carousel"]),
+            ("crie um vídeo para o Instagram", ["reels"]),
+            ("faça um vídeo para Reels", ["reels"]),
+            ("Reels e posts para Instagram", ["reels", "social-art-direction"]),
+            ("Crie publicações para o Instagram", []),
+            ("Quero um Reel mostrando a cozinha", ["reels"]),
+            ("Crie dois reals da coleção", ["reels"]),
+            ("Conteúdos no reals e carrosséis para Instagram", ["reels", "carousel"]),
+        ):
+            result = skills.discover(prompt)
+            self.assertEqual(result["candidates"][0]["skill"], "social-content-production", prompt)
+            self.assertEqual(result["recommended_references"],
+                             [f"social-content-production/{k}.md" for k in expected], prompt)
+        for prompt in ("Implementar login com Instagram", "Does this hold over the reals?"):
+            self.assertNotEqual(skills.discover(prompt)["workflow"], "creative-production", prompt)
+
+
     def test_technical_homonyms_are_not_campaigns(self):
         import skills
         for prompt in ("write user stories", "copy the config file", "fix the cookie banner component",

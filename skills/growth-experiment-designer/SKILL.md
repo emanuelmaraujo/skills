@@ -20,6 +20,8 @@ Measure causal impact with predeclared hypotheses and fair comparisons.
 3. Plan sticky variant assignment, exposure events and exclusions; validate both variants and data consistency.
 4. Evaluate with real closed-window data, checking sample-ratio mismatch, uncertainty and harms. Offer alternatives if traffic is insufficient.
 
+For multi-tenant products, keep merchant acquisition separate from consumer activity. Link exposure, qualified inquiry, attended demo and first successful operation with an explicit attribution window. Record missing and zero separately. Treat blind creative votes as preference data. To measure uplift, isolate a single change, deduplicate at the assignment unit and predefine how to handle insufficient traffic.
+
 ## Acceptance evidence
 
 Specify the minimum detectable effect, statistical power or decision model and planned handling of early stopping. Compare assigned and exposed samples separately. If exposure or allocation fails an agreed check, pause the decision and identify the data that must be recollected.

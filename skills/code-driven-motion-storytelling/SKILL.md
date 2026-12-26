@@ -1,6 +1,6 @@
 ---
 name: code-driven-motion-storytelling
-description: "Filme de motion graphics e animação 2D em MP4, feito por código: personagem, tipografia cinética, explainer. Abra antes do primeiro quadro: traz um filme pronto para rodar. Não para produto real em 3D, logo nem interface web."
+description: "Filme em MP4 por código, animação 2D e motion graphics para explicar ou vender. Dirija personagens, encene conflitos, controle pausas e enquadramentos. Exclui logotipos, produtos tridimensionais e interfaces web."
 ---
 
 # code-driven-motion-storytelling
@@ -28,6 +28,10 @@ This gives a running film in grey: camera, depth, cause and effect, a title, and
 4. **Direct the movement.** Ease by role, anticipation before force, follow-through after it, stillness on purpose. A camera move needs a reason. [Motion craft](references/motion-craft.md) has the repertoire for cuts and carriers.
 5. **Sound from the action.** Give every event its cue in `score.json`; for anything beyond a draft, open `sound-design-and-audio-production`. No whoosh over a movement that has no air.
 6. **Look at it as its enemy.** Run `make` without `--draft`, fix every staging note, open the frame sheet, then `film.py strip` around each fast passage and each title, and a few frames at full size and at 360 px. Ask which three seconds could belong to a competitor, and redo those. The end card is a shot too: the story ends in it, it does not stop for it.
+
+Keep contact, sliding friction and room tone independently mutable. In a repeated action, vary pressure or release with the picture and let the sound stop when contact breaks. Audition the busiest gesture twice in succession. For an audio-only revision, remux the approved video stream and compare its hash before and after.
+
+**Test contact in local coordinates.** Pick the precise feature on each object (mouth opening and tip, not face center and product center). Transform both into screen coordinates through the approach. Inspect anticipation, touch, maximum compression and release frame by frame. Keep the contact point visible. Change the silhouette only at closure, at the contacted feature, and keep that change after separation. Check occlusion for duplicate outlines and slide the recorded attack to the same frame.
 
 ## Deliverables
 
