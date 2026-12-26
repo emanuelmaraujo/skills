@@ -22,6 +22,7 @@ O verificador literal foi desenvolvido depois de observar essas falhas. Nas oito
 ## Revisão de imagens
 
 O detector de ampliação em visual_gate.py passou a calcular uma única máscara por imagem para os dois níveis de desfoque. No teste binário, uma janela sem pixels fortes é equivalente ao complemento do filtro de máximo. Comparação local em ordem alternada com a implementação anterior, um par por imagem, sob carga. Nas 14 páginas em DPR 2 de Fita e Sona, mediana de 1,745 s para 0,586 s por página. As 14 páginas, um fundo uniforme e uma ampliação sintética produziram exatamente os mesmos pares de intensidade e tamanho de célula. Não extrapolar para a revisão completa. O teste de bordas usa o filtro anterior como referência.
+
 ## Mostra cega de campanhas inéditas
 
 Comparação em cinco pedidos fictícios. A base de cada SKILL.md foi extraída de a95d56cc4d77972a802e4504e02b67ca7c50d554 e conferida contra a instalação do checkout principal, com normalização de fim de linha. A candidata foi congelada antes da geração. A ordem das letras de cada par foi sorteada separadamente e guardada fora do pacote público. A comparação testa a orientação de escrita injetada no pedido e o resultado depois da produção. Não mede escolha espontânea de skills nem execução autônoma de toda a cadeia.
