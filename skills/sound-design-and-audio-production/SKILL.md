@@ -21,6 +21,12 @@ Find out where it will be heard (phone, headphones, room, broadcast), whether th
 6. **Mix by contrast.** Decide what is in front in each scene and lower the rest. A bus 15 dB over its neighbours (`bus_rms_while_active_db`) swallows them. Then run `soundkit.py check mix.wav --cues cues.json` for sync, peaks, mono loss, loudness and hiss; `clean` only what hisses.
 7. **Have it heard.** `python scripts/listen.py hear mix.wav` says what a stranger recognises; `compare old new --brief "..."` hints: it preferred a piece a person found noisy. A person decides, on phone and headphones; till then, nobody heard it.
 
+**When someone hears hiss**, keep the approved picture and compare source, isolated buses and decoded export at matched loudness. Mute beds and friction separately. Replace a noisy synthetic layer before filtering the master. For recorded speech, profile a genuine room-only passage and check consonants after any cleanup. For effects, preserve the transient and shorten the tail. Never add noise just to pass a silence check.
+
+Run `soundkit.py check final.mp4 --target -16` for a −16 LUFS brief. Review `broadband_review` even if the note detector passes. It marks sustained flat energy in mono at 3–9 kHz above −52 dBFS for at least 0.4 s. Rain can trigger it and quiet hiss can escape. Declare storyboard rests individually with `--pause START END` in seconds. Inspect every gap against the edit. Keep an original and a level-matched listening copy.
+
+**Audit meaning before mastering.** Listen to the actual takes. A prompt timestamp is not a recorded onset. Solo each foreground sound at picture speed and identify the visible source, material and frame of contact. Align the audible attack, trimming unrelated sounds. Mute it once. If the action reads better without it, remove it. Avoid beeps for eye movement, impact sounds for captions and repeated pulses to fill rests. Review the decoded mix with picture. A noise report cannot establish plausibility.
+
 ## Limits that do not bend
 
 - No recording without a licence that covers this use; no imitation of a known song, voice or sonic logo.

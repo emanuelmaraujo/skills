@@ -18,7 +18,11 @@ Descubra ou pergunte: quem lê e em que situação (onde está, o que acabou de 
 3. **Abra distância.** Escreva a versão óbvia e risque-a. Depois faça pelo menos cinco candidatas que você julgue improváveis, cada uma por um caminho diferente (situação extrema, consequência, inversão, objeto que fala pelo todo, o que ninguém admite). Dez variações da mesma ideia contam como uma.
 4. **Escolha pela imagem e pela boca.** Leia em voz alta. Fica a frase que faz ver alguma coisa, que tem uma palavra que ninguém esperava ali e que uma pessoa diria. Se a peça tem imagem, a frase não descreve a imagem: uma completa a outra.
 5. **Passe três peneiras separadas** no texto inteiro: *e daí?* (cada frase muda algo para o leitor), *prove* (cada afirmação tem fato, número, cena ou garantia) e *corte* (tire a primeira frase, os adjetivos e o fecho que resume). Confira os vícios em [português que se fala](references/portugues-falado.md).
+   Se a marca foi fornecida e deve aparecer, confira a assinatura sozinha, sem o briefing ou comentários. Para texto em arquivo, rode `python scripts/check_brand.py assinatura.txt --brand "Nome aprovado"` dentro desta skill. A checagem aceita o nome original ou caixa alta. Se a marca for uma palavra comum, confirme que identifica o anunciante na frase. O teste literal não detecta todos os usos ambíguos. Preserve grafia e acentos aprovados.
+
 6. **Entregue a recomendada e a que perdeu por pouco**, com o motivo em uma linha. Teste com gente quando houver o que perder: 12 a 13 leitores do público bastam para achar o que não se entende, não para prever venda.
+
+**Leia o fecho junto da imagem.** Se a frase só narra o gesto visível, teste o que ela acrescenta à promessa. Quando a graça está em quem cedeu à tentação, “Até o sol deu uma mordida” faz do personagem improvável um argumento de desejo. Preserve palavras curtas que carregam a virada. Não transforme a construção em fórmula para outras campanhas.
 
 ## Limites que não se dobram
 

@@ -1259,7 +1259,7 @@ MICRO_TASK_RE = re.compile(
 
 # Impact/risk signals decoupled from prompt length: a 5-word prompt touching money, auth, or migrations is high-risk.
 HIGH_IMPACT_RE = re.compile(
-    r"\b(pagamento\w*|payment\w*|reembolso\w*|refund\w*|cobran[cç]a\w*|billing|checkout|fatura\w*|"
+    r"\b(pagamento\w*|payment\w*|estornos?|reembolso\w*|refund\w*|cobran[cç]a\w*|billing|checkout|fatura\w*|"
     r"auth\w*|autentica\w*|autoriza\w*|jwt|oauth|passkey|rls|multi-?tenant|isolamento de tenant|"
     r"migra[cç][aã]o|migre|migration|schema|concorr[eê]ncia|concurrency|idempot[eê]ncia|webhook\w*|"
     r"transa[cç][aã]o|transaction|criptograf\w*|segredo\w*|secret\w*|lgpd|pii|pentest|dfir|malware|"
@@ -1300,7 +1300,9 @@ DISCOVERY_INTENTS = [
      {"domain": "creative-edit", "workflow": "creative-production", "tier": "standard", "surface": "edit", "priority": 88,
       "stage_hint": "log+cut+finish",
       "boost": ["video-editing-and-post-production"]}),
-    (re.compile(r"\b(efeitos? sonoros?|sound design|trilha sonora|sonoplastia|(?:logo|identidade) sonor[ao]|sonic logo|mixagem|foley)\b", re.I),
+    (re.compile(r"\b(efeitos? sonoros?|sound design|trilha sonora|sonoplastia|(?:logo|identidade) sonor[ao]|sonic logo|mixagem|foley|"
+                r"(?:[aá]udio|som|grava[cç][aã]o) (?:(?:t[aá]|est[aá]|ficou|com|tem) ){0,2}(?:chiado|ru[ií]do)|"
+                r"chiado (?:n[oa]|d[oa]) (?:reels?|[aá]udio|v[ií]deo|grava[cç][aã]o)|limpar (?:o )?[aá]udio (?:do|da) (?:reels?|v[ií]deo|grava[cç][aã]o)|remove hiss from (?:this |the )?(?:recording|audio))\b", re.I),
      {"domain": "creative-sound", "workflow": "creative-production", "tier": "standard", "surface": "film-2d", "priority": 87,
       "stage_hint": "spot+source+mix",
       "boost": ["sound-design-and-audio-production"]}),
@@ -1308,7 +1310,7 @@ DISCOVERY_INTENTS = [
      {"domain": "creative-script", "workflow": "creative-production", "tier": "standard", "surface": "film-2d", "priority": 87,
       "stage_hint": "premise+two-columns",
       "boost": ["audiovisual-scriptwriting"]}),
-    (re.compile(r"\b((?:crie|fa[cç]a|produza|anime|create|make|quero|preciso de)\b.{0,40}\b(?:v[ií]deo|filme|comercial|anima[cç][aã]o|motion|video|animation)|v[ií]deo (?:animado|explicativo|publicit[aá]rio)|motion graphics)\b", re.I),
+    (re.compile(r"\b((?:crie|fa[cç]a|produza|anime|create|make|quero|preciso de)\b.{0,40}\b(?:v[ií]deo|filme|(?<!site )(?<!página )(?<!pagina )(?<!apresentação )(?<!apresentacao )comercial|anima[cç][aã]o|motion|video|animation)|v[ií]deo (?:animado|explicativo|publicit[aá]rio)|motion graphics)\b", re.I),
      {"domain": "creative-film-2d", "workflow": "creative-production", "tier": "product", "surface": "film-2d", "priority": 87.5,
       "stage_hint": "script+motion+sound",
       "boost": ["audiovisual-scriptwriting", "code-driven-motion-storytelling", "sound-design-and-audio-production"]}),
@@ -1316,7 +1318,9 @@ DISCOVERY_INTENTS = [
      {"domain": "creative-still", "workflow": "creative-production", "tier": "standard", "surface": "still", "priority": 82,
       "stage_hint": "idea+words+composition",
       "boost": ["graphic-design-production", "commercial-copywriting"]}),
-    (re.compile(r"\b(carross?el|carross[eé]is|stories|reels?|(?:um|uma|o|a|novo|pr[oó]ximo|de|instagram) story(?! points?)|(?:post|an[uú]ncio)s? (?:para|de|do|no) (?:o |meu |nosso )?(?:instagram|linkedin|feed|facebook|tiktok))\b", re.I),
+    (re.compile(r"\b(?:posts? est[aá]ticos?|feed (?:do |no )?(?:instagram|insta)|instagram (?:feed )?(?:posts?|carousel)|"
+                r"(?:posts?|v[ií]deos?) (?:para|pro|no|do|de) (?:o |meu |nosso )?(?:insta|instagram|reels?)|"
+                r"carross?el|carross[eé]is|stories|reels?|(?:conte[uú]dos?|publica[cç](?:[aã]o|[oõ]es)) (?:para|pro|no|do|de) (?:o |meu |nosso )?instagram|(?:um |dois |meus |no |para |crie |fa[cç]a )reals|(?:um|uma|o|a|novo|pr[oó]ximo|de|instagram) story(?! points?)|(?:post|an[uú]ncio)s? (?:para|de|do|no) (?:o |meu |nosso )?(?:instagram|linkedin|feed|facebook|tiktok))\b", re.I),
      {"domain": "creative-sequence", "workflow": "creative-production", "tier": "standard", "surface": "sequence", "priority": 81,
       "stage_hint": "point+sequence",
       "boost": ["social-content-production", "commercial-copywriting"]}),
@@ -1337,7 +1341,7 @@ DISCOVERY_INTENTS = [
      {"domain": "creative-deck", "workflow": "creative-production", "tier": "standard", "surface": "deck", "priority": 79,
       "stage_hint": "titles+slides+every-page",
       "boost": ["executive-presentation-design"]}),
-    (re.compile(r"\b(landing page|p[aá]gina de vendas|launch site|pricing page|site comercial)\b", re.I),
+    (re.compile(r"\b(landing page|p[aá]gina (?:de vendas|comercial)|launch site|pricing page|site comercial)\b", re.I),
      {"domain": "web-persuade", "workflow": "web-product", "tier": "product", "surface": "persuade", "priority": 83,
       "stage_hint": "art-direction+build-landing-ui",
       "boost": ["web-design-orchestrator", "product-art-direction", "premium-landing-builder", "frontend-visual-qa"]}),
@@ -1498,6 +1502,43 @@ def _active_workflow_context(project: Path | None) -> dict | None:
     }
 
 
+def local_project_rules(project: Path | None, prompt: str, lib: dict) -> list[dict]:
+    """Optional operator-owned hints. Never import instructions from a target repository."""
+    registry = CODE_ROOT / ".skills-local" / "contexts.json"
+    if not project or not registry.is_file() or not project.is_dir():
+        return []
+    try:
+        roots = json.loads(registry.read_text(encoding="utf-8-sig"))
+        current = project.resolve()
+        for folder in (current, *current.parents):
+            if not isinstance(roots, dict):
+                return []
+            rules = next((v for k, v in roots.items() if Path(k).is_absolute() and Path(k) == folder), None)
+            if rules is not None or (folder / ".git").exists():
+                break
+    except (OSError, ValueError, RuntimeError):
+        return []
+    if not isinstance(rules, list):
+        return []
+
+    def words(value: str) -> str:
+        plain = "".join(c for c in unicodedata.normalize("NFKD", value.casefold()) if not unicodedata.combining(c))
+        return " " + " ".join(re.findall(r"[a-z0-9]+", plain)) + " "
+
+    query = words(prompt)
+    hits = []
+    for rule in rules:
+        if not isinstance(rule, dict) or not isinstance(rule.get("terms"), list):
+            continue
+        skill, check = rule.get("skill"), rule.get("check")
+        if not isinstance(skill, str) or skill not in lib or not isinstance(check, str) or not check.strip():
+            continue
+        terms = [words(term) for term in rule["terms"] if isinstance(term, str) and term.strip()]
+        if any(term.strip() and term in query for term in terms):
+            hits.append({"skill": skill, "check": " ".join(check.split())[:400]})
+    return hits[:2]
+
+
 def discover(prompt: str, project: Path | None = None, top: int | None = None) -> dict:
     """Dynamic, impact-aware, multidisciplinary & stage-aware skill discovery.
 
@@ -1521,6 +1562,36 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     }
     matched_intents = [(rx, m) for rx, m in matched_intents
                        if m["domain"] not in exclusions or not re.search(exclusions[m["domain"]], prompt, re.I)]
+    # Route by the requested operation. A platform or an HTTP path alone does not imply a brief.
+    http_reels = re.search(r"\b(?:post|get|delete|patch|put)\s+/\S*reels?\b", prompt, re.I)
+    if http_reels:
+        matched_intents = [(rx, m) for rx, m in matched_intents if m["domain"] != "creative-sequence"]
+        matched_intents.append((http_reels.re, {"domain": "api-route", "workflow": None, "surface": None,
+                                                "priority": 86, "tier": "standard", "stage_hint": "contract",
+                                                "boost": ["api-contract-design"]}))
+    elif any(m["domain"] == "creative-sequence" for _, m in matched_intents) or re.search(r"\binstagram\b", prompt, re.I):
+        # Generic video creation yields to the named distribution format. Keep specialist intents.
+        if any(m["domain"] == "creative-sequence" for _, m in matched_intents):
+            matched_intents = [(r, m) for r, m in matched_intents if m["domain"] != "creative-film-2d"]
+        operations = (
+            (r"\b(?:calend[aá]rio (?:editorial|de posts|de conte[uú]do)|content calendar|planejar (?:posts|reels))\b",
+             "social-campaign-planning", "plan"),
+            (r"\bquant[oa]s (?:pedidos|vendas|cliques|visitas|mensagens)\b.{0,45}\b(?:stories|story|reels?|posts?|instagram)\b",
+             "social-campaign-planning", "measure"),
+            (r"\b(?:analis(?:ar|e)|medir|avaliar|compare|analyze)\b.{0,32}\b(?:desempenho|reten[cç][aã]o|alcance|m[eé]tricas|performance|insights)\b",
+             "social-campaign-planning", "measure"),
+            (r"\b(?:editar|edite|cortar|recortar|edit|trim) (?:um |o |este |meu |the |this )?reels?\b",
+             "video-editing-and-post-production", "edit"),
+        )
+        for pattern, skill, stage in operations:
+            rx = re.compile(pattern, re.I)
+            if rx.search(prompt):
+                matched_intents = [(r, m) for r, m in matched_intents if m["domain"] != "creative-sequence"]
+                editing = stage == "edit"
+                matched_intents.append((rx, {"domain": "social-" + stage, "workflow": "creative-production" if editing else None,
+                                             "tier": "standard", "surface": "edit" if editing else None, "priority": 88,
+                                             "stage_hint": stage, "boost": [skill]}))
+                break
     # A film or a render that mentions 3D or storytelling is not a website unless the request says so.
     if any(m["domain"].startswith("creative-") for _, m in matched_intents) and not WEB_WORDS_RE.search(prompt):
         matched_intents = [(rx, m) for rx, m in matched_intents if m["domain"] != "web-experience"]
@@ -1558,6 +1629,9 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
 
     max_pool = max(14, (top or 5) * 3)
     ranked = route(prompt, top=max_pool, lib=lib)
+
+    if http_reels:
+        ranked = [r for r in ranked if r["skill"] != "social-content-production"]
     score_map = {r["skill"]: float(r["score"]) for r in ranked}
     matched_map = {r["skill"]: r["matched"] for r in ranked}
 
@@ -1585,6 +1659,14 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
         for idx_s, sk in enumerate(boost_list):
             if sk in lib:
                 score_map[sk] = max(score_map.get(sk, 0.0), 0.0) + (base_boost - idx_s * 0.7)
+
+    guidance = local_project_rules(project, prompt, lib)
+    if not wf_ctx:
+        for index, hint in enumerate(guidance):
+            sk = hint["skill"]
+            # Keep explicit intent and risk classification authoritative.
+            boost = 4.0 if primary_intent else (5.5 if high_impact else 9.0)
+            score_map[sk] = score_map.get(sk, 0.0) + boost / (index + 1)
 
     # Active workflow stage awareness: prioritize immediate pending stage owner skills
     if wf_ctx and wf_ctx["next_stage_skills"]:
@@ -1630,6 +1712,9 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
     elif wf_ctx and wf_ctx["next_stage"]:
         # Mid-workflow: only surface skills needed for the current pending stage (1-2)
         dynamic_cap = 2 if not is_multidisciplinary else 3
+    elif seen_domains in ({"social-measure"}, {"social-plan"}, {"social-edit"}, {"api-route"}):
+        # A generic word like performance can otherwise add an unrelated engineering skill.
+        dynamic_cap = 1
     elif is_multidisciplinary:
         dynamic_cap = min(5, 2 + len(secondary_domains))
     elif tier in ("product", "flagship", "high-risk", "deep", "multi-goal"):
@@ -1674,6 +1759,15 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
         rec_refs: list[str] = list(wf_ctx["next_stage_unread_refs"])
     else:
         rec_refs = []
+        if candidates and candidates[0]["skill"] == "social-campaign-planning" and "social-measure" in seen_domains:
+            rec_refs.append("social-campaign-planning/audience-and-learning.md")
+        if candidates and candidates[0]["skill"] == "social-content-production":
+            if re.search(r"\b(?:reels?|reals|v[ií]deos? (?:para|pro|no|do) (?:o )?insta(?:gram)?)\b", prompt, re.I):
+                rec_refs.append("social-content-production/reels.md")
+            if re.search(r"\b(?:carross?el|carross[eé]is|carousel)\b", prompt, re.I):
+                rec_refs.append("social-content-production/carousel.md")
+            if len(rec_refs) < 2 and re.search(r"\b(?:posts?|feed)\b", prompt, re.I):
+                rec_refs.append("social-content-production/social-art-direction.md")
         if tier in ("product", "flagship", "high-risk", "deep"):
             ref_hints = {
                 "design-system-architect": "design-system-architect/interface-craft.md",
@@ -1697,6 +1791,7 @@ def discover(prompt: str, project: Path | None = None, top: int | None = None) -
         "composed_stages": composed_stages,
         "project_profiles": proj_profiles,
         "project_context_source": pctx["source"],
+        "project_guidance": guidance,
         "project_constraints": pctx["constraints"][:4],
         "active_stage": wf_ctx["next_stage"] if wf_ctx else None,
         "skipped_already_loaded": skipped_loaded,
@@ -1940,6 +2035,8 @@ def main(argv: list[str] | None = None) -> int:
             for c in rep["candidates"]:
                 star = "*" if c["in_project_profile"] else " "
                 print(f" {star} {c['score']:>5}  {c['skill']:<34} {c['description']}")
+            for hint in rep.get("project_guidance", []):
+                print(f"  [{hint['skill']}] {hint['check']}")
             if rep.get("recommended_references"):
                 print(f"  refs (essential): {', '.join(rep['recommended_references'])}")
             for cf in rep["plugin_conflicts"]:

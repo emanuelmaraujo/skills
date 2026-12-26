@@ -354,7 +354,10 @@ def check_sequence(rep, images):
 
 def upscale_lattice(img):
     """A blown-up bitmap keeps its grid at two blurs; compression beats only under the wide one, film grain only under the narrow one."""
-    return min(lattice(img, 1.6), lattice(img, .8))
+    img, soft = _soft_regions(img)
+    if soft is None:
+        return 0.0, 0.0
+    return min(_lattice_score(img, soft, 1.6), _lattice_score(img, soft, .8))
 
 
 def lattice(img, blur):
@@ -363,27 +366,36 @@ def lattice(img, blur):
     A real blur or a gradient has no grid, so it stays near zero. Calibrated on one published defect (0.12) against
     171 other images, where the highest was 0.054. Cells of 8 and 16 px are skipped: JPEG makes those by itself.
     """
+    img, soft = _soft_regions(img)
+    return (0.0, 0.0) if soft is None else _lattice_score(img, soft, blur)
+
+
+def _box(a, r):
+    c = np.pad(np.pad(a, r, mode="edge").cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    k = 2 * r + 1
+    return (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / k ** 2
+
+
+def _soft_regions(img):
     if img.width > 1400:
         img = img.resize((img.width // 2, img.height // 2), Image.BOX)
     raw = np.asarray(img.convert("RGB"), dtype=float)
     dx = np.abs(np.diff(raw, axis=1)).max(2)[:-1]
     dy = np.abs(np.diff(raw, axis=0)).max(2)[:, :-1]
 
-    def box(a, r):
-        c = np.pad(np.pad(a, r, mode="edge").cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-        k = 2 * r + 1
-        return (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / k ** 2
-
     steep = np.maximum(dx, dy)
-    drawn = Image.fromarray(np.uint8((steep > 40) * 255)).filter(ImageFilter.MaxFilter(13))  # text and line art
-    soft = np.asarray(drawn) == 0
-    soft &= box(steep * soft, 20) > .8
-    if soft.mean() < .1:
-        return 0.0, 0.0
+    # A zero count in the 13x13 window is exactly the complement of a
+    # binary maximum filter. Reuse this blur-independent mask for both passes.
+    soft = _box(steep > 40, 6) == 0
+    soft &= _box(steep * soft, 20) > .8
+    return img, soft if soft.mean() >= .1 else None
+
+
+def _lattice_score(img, soft, blur):
     light = np.asarray(img.convert("L").filter(ImageFilter.GaussianBlur(blur)), dtype=float)
     cells, power = np.arange(6, 41, .1), []
     for grad, axis in ((np.abs(np.diff(light, axis=1))[:-1], 0), (np.abs(np.diff(light, axis=0))[:, :-1], 1)):
-        rel, n = np.where(soft, grad / (box(grad, 24) + .3), 0), soft.sum(axis)
+        rel, n = np.where(soft, grad / (_box(grad, 24) + .3), 0), soft.sum(axis)
         ok = n > 60
         if ok.sum() < 300:
             return 0.0, 0.0

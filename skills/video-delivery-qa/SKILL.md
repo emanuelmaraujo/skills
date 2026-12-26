@@ -14,6 +14,8 @@ Apply the [shared execution and delivery guide](references/quality-gates.md). Wo
 3. When a moving object crosses a title or a focal detail, scrub through the closest approach. Check the path before, during and after the crossing, including on the final re-export. Inspect labeled frames at the opening, each risky transition, densest caption or composition, final content and loop seam where applicable. Listen for sync, speech intelligibility, clipping and missing audio. Review caption timing, wording, visual placement and collisions. When transparency matters, inspect decoded alpha over light and dark backgrounds.
 4. Record timestamp, expected result and evidence for each failure. Repeat checks on the final, exact deliverable if a correction was requested. Keep preview, metadata, decode and destination-player evidence distinct.
 
+When the complaint is audible noise, compare the same seconds of the master and decoded delivery with loudness matched. Record timestamps, suspected layer, integrated loudness and true peak. For effects without music, use the broadband review in `sound-design-and-audio-production` if available. Flag listening on a phone as pending until a person confirms. A loudness pass cannot resolve an audible complaint.
+
 ## Acceptance evidence
 
 Tie observations to the exact asset version, delivery channel and tolerances. Exercise a caption beyond the media duration and missing alpha when required, as well as a valid file. Report a successful decode separately from delivery acceptance.

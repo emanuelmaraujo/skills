@@ -1,5 +1,7 @@
 # Direção de arte para redes sociais
 
+Ao adaptar um Reel para o feed, componha a cena novamente em 4:5. Teste se o instante escolhido faz sentido para quem nunca viu a animação. Confira a distância entre a silhueta completa, incluindo orelhas, raios e acessórios, e o título, a chamada e a assinatura. Compare as propostas sem mostrar qual Reel deu origem a cada post.
+
 ## 1. A ideia nasce do material, não de um molde
 
 Antes de posicionar qualquer elemento, leia o material disponível (foto, produto, serviço, história) em busca de uma propriedade física ou cultural concreta: a dureza de uma sombra solar, o peso de uma rocha, o gesto mecânico de girar uma tampa, a textura do papel, o contraste de temperatura.

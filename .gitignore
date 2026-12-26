@@ -3,3 +3,4 @@ __pycache__/
 build/
 .skills-workflow/
 !evals/fixtures/*/.skills-workflow/
+/.skills-local/
